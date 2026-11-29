@@ -2494,7 +2494,23 @@ paths:
               schema:
                 "$ref": "#/components/schemas/OrbitQueryResponse"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '402':
+          description: Payment required
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
+        '429':
+          description: Too many requests
+        '502':
+          description: Bad gateway
+        '504':
+          description: Gateway timeout
       requestBody:
         required: true
         content:
@@ -2524,10 +2540,24 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/OrbitQueryResponse"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '402':
+          description: Payment required
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
+        '429':
+          description: Too many requests
+        '502':
+          description: Bad gateway
+        '504':
+          description: Gateway timeout
       parameters:
       - name: name
         required: true
@@ -2688,8 +2718,16 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesOrbitSkillCollection"
         '401':
           description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Skills are not available
+        '429':
+          description: Too many requests
+        '503':
+          description: Service unavailable
+        '504':
+          description: Gateway timeout
   "/api/v4/orbit/skills/{name}":
     get:
       operationId: getApiV4OrbitSkillsName
@@ -2711,8 +2749,16 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesOrbitSkill"
         '401':
           description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Skill not found or skills are not available
+        '429':
+          description: Too many requests
+        '503':
+          description: Service unavailable
+        '504':
+          description: Gateway timeout
         '400':
           description: Bad Request
       parameters:
@@ -2756,8 +2802,16 @@ paths:
                 type: string
         '401':
           description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Skill file not found or skills are not available
+        '429':
+          description: Too many requests
+        '503':
+          description: Service unavailable
+        '504':
+          description: Gateway timeout
         '400':
           description: Bad Request
       parameters:
@@ -2954,10 +3008,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -3030,7 +3088,13 @@ paths:
         '201':
           description: Created
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       requestBody:
         required: true
         content:
@@ -3050,7 +3114,15 @@ paths:
         '201':
           description: Created
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       requestBody:
         required: true
         content:
@@ -4848,7 +4920,13 @@ paths:
         '201':
           description: Created
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '429':
+          description: Too many requests
       requestBody:
         required: true
         content:
@@ -5120,10 +5198,16 @@ paths:
       responses:
         '201':
           description: Created
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -5154,10 +5238,16 @@ paths:
       responses:
         '201':
           description: Created
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -5188,10 +5278,16 @@ paths:
       responses:
         '201':
           description: Created
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -5218,8 +5314,12 @@ paths:
       responses:
         '200':
           description: OK
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -5249,8 +5349,12 @@ paths:
               schema:
                 type: string
                 format: binary
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
       parameters:
       - name: export_id
         required: true
@@ -5488,7 +5592,11 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesGroupsRepositoryStorageMove"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       parameters:
       - name: page
         required: false
@@ -5520,7 +5628,11 @@ paths:
         '202':
           description: 202 Accepted
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -5543,10 +5655,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: repository_storage_move_id
         required: true
@@ -5571,10 +5687,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesGroupsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -5616,10 +5736,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -5649,10 +5773,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -5686,10 +5814,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIteration"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -5819,10 +5949,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIteration"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -5947,6 +6079,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesDependenciesVulnerabilities"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -5974,8 +6112,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -6003,6 +6145,10 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
         '400':
           description: Validation error
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -6037,6 +6183,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -6080,6 +6230,10 @@ paths:
           description: No Content
         '400':
           description: Failed to delete SamlGroupLink record
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -6126,10 +6280,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesResourceIterationEvent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -6180,8 +6338,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesResourceIterationEvent"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -6224,10 +6386,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesResourceWeightEvent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -6278,6 +6444,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesResourceWeightEvent"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '400':
@@ -6322,6 +6492,8 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '400':
@@ -6369,6 +6541,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
+        '403':
+          description: Forbidden
         '409':
           description: Conflict
         '404':
@@ -6407,6 +6581,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '400':
@@ -6444,6 +6620,8 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -6481,8 +6659,12 @@ paths:
       responses:
         '204':
           description: Resource deleted
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
+        '412':
+          description: Precondition failed
         '400':
           description: Bad Request
       parameters:
@@ -6517,6 +6699,8 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '400':
@@ -6567,6 +6751,8 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
         '400':
           description: Bad request
+        '403':
+          description: Forbidden
         '409':
           description: Conflict
         '404':
@@ -6606,6 +6792,8 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
         '400':
           description: Bad request
+        '403':
+          description: Forbidden
         '404':
           description: Not found
       parameters:
@@ -6651,6 +6839,8 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesProtectedEnvironment"
         '400':
           description: Bad request
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -6694,8 +6884,12 @@ paths:
       responses:
         '204':
           description: Resource deleted
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
+        '412':
+          description: Precondition failed
         '400':
           description: Bad Request
       parameters:
@@ -6733,10 +6927,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesAnalyticsDeploymentFrequency"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -6798,7 +6996,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesAnalyticsGroupActivityIssuesCount"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: group_path
         required: true
@@ -6824,7 +7028,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesAnalyticsGroupActivityMergeRequestsCount"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: group_path
         required: true
@@ -6849,7 +7059,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesAnalyticsGroupActivityNewMembersCount"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: group_path
         required: true
@@ -6876,7 +7092,11 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesAnalyticsCodeReviewMergeRequest"
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: project_id
         required: true
@@ -7402,10 +7622,18 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityExport"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -7441,10 +7669,18 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityExport"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -7476,7 +7712,15 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityExport"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '422':
+          description: Unprocessable entity
+        '429':
+          description: Too many requests
       requestBody:
         required: false
         content:
@@ -7498,10 +7742,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityExport"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7529,10 +7777,14 @@ paths:
               schema:
                 type: string
                 format: binary
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7558,10 +7810,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityArchiveExport"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7600,10 +7856,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityArchiveExport"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7629,10 +7889,14 @@ paths:
               schema:
                 type: string
                 format: binary
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7657,10 +7921,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesVulnerabilityRelatedIssue"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7682,10 +7950,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityIssueLink"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -7714,10 +7988,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerabilityIssueLink"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7749,10 +8027,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/VulnerabilitiesFindingEntity"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7909,10 +8191,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7937,10 +8223,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -7971,10 +8261,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8000,10 +8294,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8035,10 +8333,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8069,10 +8371,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8120,10 +8426,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesVulnerability"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8160,10 +8470,12 @@ paths:
             text/plain:
               schema:
                 type: string
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8207,10 +8519,12 @@ paths:
             text/plain:
               schema:
                 type: string
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8512,10 +8826,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesPersonalAccessToken"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8648,8 +8966,12 @@ paths:
           description: No Content
         '400':
           description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8684,10 +9006,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesPersonalAccessTokenWithToken"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8725,10 +9051,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesResourceAccessToken"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8864,8 +9194,12 @@ paths:
           description: No Content
         '400':
           description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8907,8 +9241,12 @@ paths:
           description: No Content
         '400':
           description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -8948,10 +9286,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesSshKeyWithUserId"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9029,8 +9371,14 @@ paths:
           description: No Content
         '400':
           description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
+        '412':
+          description: Precondition failed
       parameters:
       - name: id
         required: true
@@ -9066,10 +9414,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMergeRequestDependency"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9113,10 +9463,14 @@ paths:
       responses:
         '201':
           description: Created
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '409':
+          description: Conflict
       parameters:
       - name: id
         required: true
@@ -9148,10 +9502,12 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9182,10 +9538,12 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9223,10 +9581,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMergeRequestDependency"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9402,10 +9762,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesGroupHook"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -9453,6 +9817,10 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesGroupHook"
         '400':
           description: Validation error
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -9489,6 +9857,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupHook"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '400':
@@ -9525,6 +9897,10 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesGroupHook"
         '400':
           description: Validation error
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
         '422':
@@ -9561,8 +9937,14 @@ paths:
       responses:
         '204':
           description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
+        '412':
+          description: Precondition failed
         '400':
           description: Bad Request
       parameters:
@@ -10004,10 +10386,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -10030,8 +10416,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -10061,10 +10451,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -10098,8 +10492,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -10132,10 +10530,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -10158,8 +10560,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -10189,10 +10595,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -10226,8 +10636,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -11173,8 +11587,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesLdapGroupLink"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -11202,8 +11620,14 @@ paths:
                 "$ref": "#/components/schemas/APIEntitiesLdapGroupLink"
         '400':
           description: Validation error
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
           description: Not found
+        '409':
+          description: Conflict
         '422':
           description: Unprocessable entity
       parameters:
@@ -11231,10 +11655,14 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -11278,8 +11706,12 @@ paths:
       responses:
         '204':
           description: Resource deleted
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -11310,8 +11742,12 @@ paths:
       responses:
         '204':
           description: Resource deleted
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -12137,7 +12573,11 @@ paths:
         '200':
           description: OK
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -12162,7 +12602,11 @@ paths:
         '200':
           description: OK
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -14227,10 +14671,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesExternalStatusCheck"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -14262,10 +14712,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesExternalStatusCheck"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14308,10 +14762,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesExternalStatusCheck"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -14344,10 +14804,18 @@ paths:
       responses:
         '204':
           description: No Content
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -14383,10 +14851,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMergeRequestsStatusCheckResponse"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '409':
+          description: Conflict
       parameters:
       - name: id
         required: true
@@ -14426,8 +14900,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMergeRequestsStatusCheck"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -14458,10 +14936,16 @@ paths:
       responses:
         '202':
           description: Accepted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -14625,10 +15109,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14656,8 +15144,12 @@ paths:
       responses:
         '200':
           description: OK
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -14680,10 +15172,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14917,10 +15413,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesClustersAgentUrlConfiguration"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14954,10 +15454,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgentUrlConfiguration"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14996,10 +15500,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgentUrlConfiguration"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -15033,10 +15541,16 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
       parameters:
       - name: id
         required: true
@@ -15572,7 +16086,13 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesAuditEvent"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '429':
+          description: Too many requests
       parameters:
       - name: entity_type
         required: true
@@ -15645,10 +16165,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesAuditEvent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
