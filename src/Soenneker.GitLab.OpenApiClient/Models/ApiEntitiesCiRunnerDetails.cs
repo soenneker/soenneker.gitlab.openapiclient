@@ -242,15 +242,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiRunnerDetailsRunnerType? RunnerType { get => _explicitNullValueRunnerType; set { _explicitNullValueRunnerType = value; AdditionalData?.Remove("runner_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_type"); else _explicitNullProperties?.Remove("runner_type"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiRunnerDetailsRunnerType? _explicitNullValueRunnerType = default!;
         /// <summary>The run_untagged property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RunUntagged { get => _explicitNullValueRunUntagged; set { _explicitNullValueRunUntagged = value; AdditionalData?.Remove("run_untagged"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_untagged"); else _explicitNullProperties?.Remove("run_untagged"); } }
-        private string? _explicitNullValueRunUntagged = default!;
-#nullable restore
-#else
-        public string RunUntagged { get => _explicitNullValueRunUntagged; set { _explicitNullValueRunUntagged = value; AdditionalData?.Remove("run_untagged"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_untagged"); else _explicitNullProperties?.Remove("run_untagged"); } }
-        private string _explicitNullValueRunUntagged = default!;
-#endif
+        public bool? RunUntagged { get => _explicitNullValueRunUntagged; set { _explicitNullValueRunUntagged = value; AdditionalData?.Remove("run_untagged"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("run_untagged"); else _explicitNullProperties?.Remove("run_untagged"); } }
+        private bool? _explicitNullValueRunUntagged = default!;
         /// <summary>The status property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -264,12 +257,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The tag_list property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
-        private string? _explicitNullValueTagList = default!;
+        public List<string>? TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
+        private List<string>? _explicitNullValueTagList = default!;
 #nullable restore
 #else
-        public string TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
-        private string _explicitNullValueTagList = default!;
+        public List<string> TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
+        private List<string> _explicitNullValueTagList = default!;
 #endif
         /// <summary>Expiry time of the runner authentication token. `null` if the token does not expire. Returned only to users who can view sensitive runner data. For instance runners, only administrators.</summary>
         public DateTimeOffset? TokenExpiresAt { get => _explicitNullValueTokenExpiresAt; set { _explicitNullValueTokenExpiresAt = value; AdditionalData?.Remove("token_expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_expires_at"); else _explicitNullProperties?.Remove("token_expires_at"); } }
@@ -340,10 +333,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "projects", n => { Projects = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBasicProjectDetails>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBasicProjectDetails.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revision", n => { Revision = n.GetStringValue(); } },
-                { "run_untagged", n => { RunUntagged = n.GetStringValue(); } },
+                { "run_untagged", n => { RunUntagged = n.GetBoolValue(); } },
                 { "runner_type", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiRunnerDetailsRunnerType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRunnerType = default; _explicitNullProperties?.Remove("runner_type"); AdditionalData["runner_type"] = unknown; } else { RunnerType = parsed; AdditionalData.Remove("runner_type"); } } },
                 { "status", n => { Status = n.GetStringValue(); } },
-                { "tag_list", n => { TagList = n.GetStringValue(); } },
+                { "tag_list", n => { TagList = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "token_expires_at", n => { TokenExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
@@ -378,9 +371,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBasicProjectDetails>("projects", Projects);
             writer.WriteStringValue("revision", Revision);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiRunnerDetailsRunnerType>("runner_type", RunnerType);
-            writer.WriteStringValue("run_untagged", RunUntagged);
+            writer.WriteBoolValue("run_untagged", RunUntagged);
             writer.WriteStringValue("status", Status);
-            writer.WriteStringValue("tag_list", TagList);
+            writer.WriteCollectionOfPrimitiveValues<string>("tag_list", TagList);
             writer.WriteDateTimeOffsetValue("token_expires_at", TokenExpiresAt);
             writer.WriteStringValue("uuid", Uuid);
             writer.WriteStringValue("version", Version);

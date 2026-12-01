@@ -740,7 +740,7 @@ tags:
 - name: Files
   description: |-
     Use this API to manage [repository files](https://docs.gitlab.com/user/project/repository/).
-    You can also [configure rate limits](https://docs.gitlab.com/administration/settings/files_api_rate_limits/)
+    You can also [configure rate limits](https://docs.gitlab.com/rate_limits/api/repository-files/)
     for this API.
 
     Personal access tokens with the `api` scope have read-write access to repository files. Tokens with
@@ -1658,6 +1658,16 @@ tags:
   x-displayName: 'Packages: RubyGem'
   externalDocs:
     url: https://docs.gitlab.com/api/packages/rubygems/
+- name: 'Packages: Swift'
+  description: |-
+    Use this API to interact with the Swift package registry. Generally these endpoints are used by
+    Swift Package Manager itself and are not meant for manual consumption. For more information, see the
+    [package registry](https://docs.gitlab.com/user/packages/package_registry/).
+
+    > [!warning]
+    > These endpoints are under development and are not ready for production use. They are behind a
+    > feature flag that is disabled by default.
+  x-displayName: 'Packages: Swift'
 - name: Pipeline schedules
   description: |-
     Use this API to interact with [pipeline schedules](https://docs.gitlab.com/ci/pipelines/schedules/).
@@ -4622,6 +4632,10 @@ paths:
         is `true`, the flow must have a composite identity service account, either
         configured for the flow in the AI Catalog or behind the request's composite
         identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`,
+        disabled by default. If the flow resolves a SAST vulnerability that already
+        has a resolution in progress, returns `409 Conflict` with `reason` set to
+        `resolution_in_progress` or `resolution_merge_request_open`. This check is
+        behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`,
         disabled by default.
       tags:
       - GitLab Duo workflows
@@ -4640,6 +4654,8 @@ paths:
           description: 403 Forbidden
         '404':
           description: Not found
+        '409':
+          description: Conflict
         '422':
           description: Unprocessable entity
         '429':
@@ -4879,8 +4895,10 @@ paths:
         from the beginning. The original workflow is not modified and keeps its `failed`
         or `stopped` status. Only project-level workflows with a `failed` or `stopped`
         status can be restarted. Other workflows return `403 Forbidden`. Restarting
-        a workflow while a restart of it is in progress returns `409 Conflict`. The
-        response describes the new session, so `id` is the ID of the new session.
+        a workflow while a restart of it is in progress returns `409 Conflict`, as
+        does restarting a SAST vulnerability resolution while another resolution of
+        the vulnerability is in progress. The response describes the new session,
+        so `id` is the ID of the new session.
       tags:
       - GitLab Duo workflows
       responses:
@@ -8557,8 +8575,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalSettings"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -8585,10 +8607,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalSettings"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -14987,8 +15013,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -15035,10 +15065,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -15073,10 +15107,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24728,7 +24766,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+                "$ref": "#/components/schemas/APIEntitiesIssueNoteWithCommandSummary"
         '404':
           description: Not Found
         '400':
@@ -30575,10 +30613,14 @@ paths:
       responses:
         '204':
           description: No Content
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Administrator access required
+        '404':
+          description: Queue not found
       parameters:
       - name: queue_name
         required: true
@@ -33271,6 +33313,46 @@ paths:
         description: ID of the system hook.
         schema:
           type: integer
+        in: path
+  "/api/v4/projects/{id}/packages/swift/{package_scope}/{package_name}":
+    get:
+      operationId: getApiV4ProjectsIdPackagesSwiftPackageScopePackageName
+      summary: List all releases for a Swift package
+      description: Lists all releases available for a package identifier, highest
+        version first.
+      tags:
+      - 'Packages: Swift'
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      parameters:
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the project.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: package_scope
+        required: true
+        description: Scope of the Swift package.
+        schema:
+          type: string
+        in: path
+      - name: package_name
+        required: true
+        description: Name of the Swift package.
+        schema:
+          type: string
         in: path
   "/api/v4/projects/{id}/attestations/signing_certificates":
     get:
@@ -47351,7 +47433,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47378,7 +47460,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47428,7 +47510,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47453,7 +47535,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47485,7 +47567,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47524,7 +47606,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -47571,7 +47653,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: ID of the group.
+        description: ID or URL-encoded path of the group.
         schema:
           oneOf:
           - type: integer
@@ -49146,10 +49228,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalState"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       deprecated: true
       parameters:
       - name: id
@@ -49315,8 +49403,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMergeRequestApprovalState"
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -67035,10 +67125,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -67072,10 +67166,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGoModuleVersion"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -67111,10 +67209,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -67150,10 +67252,14 @@ paths:
       responses:
         '200':
           description: OK
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -67294,90 +67400,6 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GeoFailuresRequest"
-  "/api/v4/geo/proxy_git_ssh/info_refs_upload_pack":
-    post:
-      operationId: postApiV4GeoProxyGitSshInfoRefsUploadPack
-      summary: Proxy a git-upload-pack info/refs request to the primary site
-      description: Proxies a git-upload-pack info/refs request from a secondary site
-        to the primary site.
-      tags:
-      - Geo
-      responses:
-        '200':
-          description: OK
-        '401':
-          description: 401 Unauthorized
-        '400':
-          description: Bad Request
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              "$ref": "#/components/schemas/postApiV4GeoProxyGitSshInfoRefsUploadPackRequest"
-  "/api/v4/geo/proxy_git_ssh/upload_pack":
-    post:
-      operationId: postApiV4GeoProxyGitSshUploadPack
-      summary: Proxy a git-upload-pack request to the primary site
-      description: Proxies a git-upload-pack request from a secondary site to the
-        primary site.
-      tags:
-      - Geo
-      responses:
-        '200':
-          description: OK
-        '401':
-          description: 401 Unauthorized
-        '400':
-          description: Bad Request
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              "$ref": "#/components/schemas/postApiV4GeoProxyGitSshUploadPackRequest"
-  "/api/v4/geo/proxy_git_ssh/info_refs_receive_pack":
-    post:
-      operationId: postApiV4GeoProxyGitSshInfoRefsReceivePack
-      summary: Proxy a git-receive-pack info/refs request to the primary site
-      description: Proxies a git-receive-pack info/refs request from a secondary site
-        to the primary site.
-      tags:
-      - Geo
-      responses:
-        '200':
-          description: OK
-        '401':
-          description: 401 Unauthorized
-        '400':
-          description: Bad Request
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              "$ref": "#/components/schemas/postApiV4GeoProxyGitSshInfoRefsReceivePackRequest"
-  "/api/v4/geo/proxy_git_ssh/receive_pack":
-    post:
-      operationId: postApiV4GeoProxyGitSshReceivePack
-      summary: Proxy a git-receive-pack request to the primary site
-      description: Proxies a git-receive-pack request from a secondary site to the
-        primary site.
-      tags:
-      - Geo
-      responses:
-        '200':
-          description: OK
-        '401':
-          description: 401 Unauthorized
-        '400':
-          description: Bad Request
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              "$ref": "#/components/schemas/postApiV4GeoProxyGitSshReceivePackRequest"
   "/api/v4/geo/node_proxy/{id}/graphql":
     post:
       operationId: postApiV4GeoNodeProxyIdGraphql
@@ -72603,6 +72625,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           minLength: 1
@@ -77753,10 +77776,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesClustersAgent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -77798,10 +77825,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -77832,10 +77863,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgent"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -77861,10 +77896,16 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
       parameters:
       - name: id
         required: true
@@ -77898,10 +77939,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesClustersAgentTokenBasic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -77951,10 +77996,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgentTokenWithToken"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -77992,10 +78041,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesClustersAgentToken"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -78027,10 +78080,14 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -88597,6 +88654,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           nullable: true
@@ -89131,6 +89189,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           nullable: true
@@ -89182,6 +89241,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           nullable: true
@@ -89301,6 +89361,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           nullable: true
@@ -89342,6 +89403,7 @@ paths:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           nullable: true
@@ -92185,9 +92247,14 @@ components:
         evidence_source:
           type: string
         supporting_messages:
-          type: string
+          type: array
+          items:
+            type: object
+          nullable: true
         assets:
-          type: string
+          type: array
+          items:
+            type: object
         details:
           type: string
         state:
@@ -101511,6 +101578,14 @@ components:
           type: boolean
         lock_built_in_project_templates_enabled:
           type: boolean
+        ai_governance_enabled:
+          type: boolean
+        lock_ai_governance_enabled:
+          type: boolean
+        ai_audit_events_storage_enabled:
+          type: boolean
+        lock_ai_audit_events_storage_enabled:
+          type: boolean
     APIEntitiesServiceAccount:
       type: object
       properties:
@@ -101807,6 +101882,108 @@ components:
           example: 1
         commands_changes:
           type: object
+    APIEntitiesIssueNoteWithCommandSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the note.
+          format: int64
+          example: 1
+        type:
+          type: string
+          description: Type of the note, such as `DiscussionNote` or `DiffNote`. `null`
+            for a plain note.
+          example: DiscussionNote
+        body:
+          type: string
+          description: Content of the note.
+          example: Note body.
+        author:
+          description: Author of the note.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        created_at:
+          type: string
+          description: Date and time when the note was created.
+          format: date-time
+          example: '2022-01-31T15:10:44.988Z'
+        updated_at:
+          type: string
+          description: Date and time when the note was last updated.
+          format: date-time
+          example: '2022-01-31T15:10:44.988Z'
+        system:
+          type: boolean
+          description: If `true`, the note is a system note.
+          example: false
+        noteable_id:
+          type: integer
+          description: ID of the object the note belongs to, such as an issue or merge
+            request.
+          format: int64
+          example: 1
+        noteable_type:
+          type: string
+          description: Type of the object the note belongs to, such as `Issue` or
+            `MergeRequest`.
+          example: Issue
+        project_id:
+          type: integer
+          description: ID of the project the note belongs to.
+          format: int64
+          example: 1
+        commit_id:
+          type: string
+          example: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
+        position:
+          type: object
+          description: Position of the note in the diff. Returned only for diff notes.
+        resolvable:
+          type: boolean
+          description: If `true`, the note can be resolved.
+          example: false
+        resolved:
+          type: boolean
+          description: If `true`, the note is resolved. Returned only for resolvable
+            notes.
+          example: false
+        resolved_by:
+          description: User who resolved the note. Returned only for resolvable notes.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        resolved_at:
+          type: string
+          description: Date and time when the note was resolved. Returned only for
+            resolvable notes.
+          format: date-time
+          example: '2022-01-31T15:10:44.988Z'
+        suggestions:
+          type: array
+          description: Suggestions in the note. Returned only for diff notes on merge
+            requests.
+          items:
+            "$ref": "#/components/schemas/APIEntitiesSuggestion"
+        confidential:
+          type: boolean
+          example: false
+        internal:
+          type: boolean
+          example: false
+        imported:
+          type: boolean
+          example: false
+        imported_from:
+          type: string
+          example: github
+        noteable_iid:
+          type: integer
+          example: 1
+        commands_changes:
+          type: object
+        summary:
+          type: array
+          description: Response messages from quick actions in the note.
+          items:
+            type: string
     APIEntitiesDiscussion:
       type: object
       properties:
@@ -105944,6 +106121,12 @@ components:
           type: boolean
           description: Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043)
             in GitLab 19.3.
+        ai_governance_enabled:
+          type: boolean
+          description: If `true`, AI Governance is turned on for the project. Returned
+            only for users with the Developer, Maintainer, or Owner role, and for
+            auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185)
+            in GitLab 19.7.
     APIEntitiesProjectsWithCatalogSetting:
       type: object
       properties:
@@ -110155,6 +110338,14 @@ components:
           type: object
           example:
             token: secr3t
+        filter:
+          type: object
+          example:
+            merge_request:
+              rules:
+              - field: user.username
+                operator: eq
+                value: alice
     ProjectImportEntity:
       type: object
       properties:
@@ -112225,9 +112416,14 @@ components:
             in GitLab 19.6.
           example: '01966aa0-f383-7a6b-b694-cd4f2f96cca1'
         tag_list:
-          type: string
+          type: array
+          example:
+          - docker
+          - ruby
+          items:
+            type: string
         run_untagged:
-          type: string
+          type: boolean
         locked:
           type: string
         maximum_timeout:
@@ -112361,7 +112557,8 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         name:
           type: string
         stage:
@@ -112374,35 +112571,45 @@ components:
           items:
             type: string
         pipeline_id:
-          type: string
+          type: integer
+          format: int64
         project_id:
-          type: string
+          type: integer
+          format: int64
         project_name:
           type: string
         project_full_path:
           type: string
         namespace_id:
-          type: string
+          type: integer
+          format: int64
         root_namespace_id:
-          type: string
+          type: integer
+          format: int64
         organization_id:
-          type: string
+          type: integer
+          format: int64
         instance_id:
           type: string
         instance_uuid:
           type: string
         user_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         scoped_user_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         time_in_queue_seconds:
-          type: string
+          type: integer
+          nullable: true
         project_jobs_running_on_instance_runners_count:
           type: string
         queue_size:
-          type: string
+          type: integer
         queue_depth:
-          type: string
+          type: integer
     APIEntitiesCiJobRequestGitInfo:
       type: object
       properties:
@@ -112417,13 +112624,15 @@ components:
         ref_type:
           type: string
         refspecs:
-          type: string
+          type: array
+          items:
+            type: string
         depth:
           type: string
         repo_object_format:
           type: string
         protected:
-          type: string
+          type: boolean
     APIEntitiesCiJobRequestRunnerInfo:
       type: object
       properties:
@@ -112472,7 +112681,10 @@ components:
         name:
           type: string
         entrypoint:
-          type: string
+          type: array
+          items:
+            type: string
+          nullable: true
         ports:
           type: array
           items:
@@ -112480,14 +112692,20 @@ components:
         executor_opts:
           type: string
         pull_policy:
-          type: string
+          type: array
+          items:
+            type: string
+          nullable: true
     APIEntitiesCiJobRequestService:
       type: object
       properties:
         name:
           type: string
         entrypoint:
-          type: string
+          type: array
+          items:
+            type: string
+          nullable: true
         ports:
           type: array
           items:
@@ -112495,11 +112713,17 @@ components:
         executor_opts:
           type: string
         pull_policy:
-          type: string
+          type: array
+          items:
+            type: string
+          nullable: true
         alias:
           type: string
         command:
-          type: string
+          type: array
+          items:
+            type: string
+          nullable: true
         variables:
           type: array
           items:
@@ -112580,11 +112804,12 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         token:
           type: string
         allow_git_fetch:
-          type: string
+          type: boolean
         job_info:
           "$ref": "#/components/schemas/APIEntitiesCiJobRequestJobInfo"
         git_info:
@@ -112592,9 +112817,13 @@ components:
         runner_info:
           "$ref": "#/components/schemas/APIEntitiesCiJobRequestRunnerInfo"
         inputs:
-          type: string
+          type: array
+          items:
+            type: object
         variables:
-          type: string
+          type: array
+          items:
+            type: object
         steps:
           type: array
           items:
@@ -121803,8 +122032,7 @@ components:
           nullable: true
         iframe_rendering_enabled:
           type: boolean
-          description: If `true`, allows rendering of iframes in Markdown. Default
-            is `false`.
+          description: If `true`, allows rendering of iframes. Default is `false`.
           nullable: true
         iframe_rendering_allowlist:
           type: array
@@ -124839,6 +125067,34 @@ components:
             Becomes `false` when `duo_code_suggestions_enabled` changes to `true`,
             unless the same request sets this attribute. GitLab Self-Managed, Premium
             and Ultimate only.
+          nullable: true
+        ai_governance_enabled:
+          type: boolean
+          description: 'If `true`, turns on AI Governance for all groups and projects.
+            Default: `false`. Changing the value updates all groups and projects.
+            Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+            in GitLab 19.7.'
+          nullable: true
+        lock_ai_governance_enabled:
+          type: boolean
+          description: 'If `true`, enforces the `ai_governance_enabled` setting for
+            all groups and projects. Default: `false`. Premium and Ultimate only.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+            in GitLab 19.7.'
+          nullable: true
+        ai_audit_events_storage_enabled:
+          type: boolean
+          description: 'If `true`, stores AI audit events for all groups and projects.
+            Default: `false`. Changing the value updates all groups and projects.
+            Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+            in GitLab 19.7.'
+          nullable: true
+        lock_ai_audit_events_storage_enabled:
+          type: boolean
+          description: 'If `true`, enforces the `ai_audit_events_storage_enabled`
+            setting for all groups and projects. Default: `false`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+            in GitLab 19.7.'
           nullable: true
         duo_workflows_default_image_registry:
           type: string
@@ -137018,6 +137274,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdServicesDroneCiRequest:
@@ -137255,6 +137516,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
     putApiV4ProjectsIdServicesGooglePlayRequest:
       type: object
       properties:
@@ -137352,6 +137618,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -137715,6 +137986,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -137923,6 +138199,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -138221,6 +138502,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdServicesMicrosoftTeamsRequest:
@@ -138292,6 +138578,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -138448,6 +138739,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdServicesTeamcityRequest:
@@ -138584,6 +138880,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -138657,6 +138958,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdServicesWebexTeamsRequest:
@@ -138728,6 +139034,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -139450,6 +139761,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdIntegrationsDroneCiRequest:
@@ -139687,6 +140003,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
     putApiV4ProjectsIdIntegrationsGooglePlayRequest:
       type: object
       properties:
@@ -139784,6 +140105,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -140147,6 +140473,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -140355,6 +140686,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -140653,6 +140989,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdIntegrationsMicrosoftTeamsRequest:
@@ -140724,6 +141065,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -140880,6 +141226,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdIntegrationsTeamcityRequest:
@@ -141016,6 +141367,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -141089,6 +141445,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4ProjectsIdIntegrationsWebexTeamsRequest:
@@ -141160,6 +141521,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -141882,6 +142248,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4GroupsIdIntegrationsDroneCiRequest:
@@ -142119,6 +142490,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
     putApiV4GroupsIdIntegrationsGooglePlayRequest:
       type: object
       properties:
@@ -142216,6 +142592,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -142579,6 +142960,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -142787,6 +143173,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -143085,6 +143476,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4GroupsIdIntegrationsMicrosoftTeamsRequest:
@@ -143156,6 +143552,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -143312,6 +143713,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4GroupsIdIntegrationsTeamcityRequest:
@@ -143448,6 +143854,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - token
       - room
@@ -143521,6 +143932,11 @@ components:
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
           nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
+          nullable: true
       required:
       - webhook
     putApiV4GroupsIdIntegrationsWebexTeamsRequest:
@@ -143592,6 +144008,11 @@ components:
           type: boolean
           description: Indicates whether to inherit the default settings. Defaults
             to `false`.
+          nullable: true
+        filter:
+          type: object
+          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
+            feature flag
           nullable: true
       required:
       - webhook
@@ -145149,123 +145570,6 @@ components:
       required:
       - geo_node_id
       - failures
-    postApiV4GeoProxyGitSshInfoRefsUploadPackRequest:
-      type: object
-      properties:
-        secret_token:
-          type: string
-          description: Secret token used to authenticate requests from GitLab Shell.
-          nullable: true
-        data:
-          type: object
-          description: Object that contains the payload data for the Geo operation.
-          properties:
-            gl_id:
-              type: string
-              description: ID of the user performing the operation.
-              nullable: true
-            primary_repo:
-              type: string
-              description: Primary repository to clone or pull from.
-              nullable: true
-          required:
-          - gl_id
-          - primary_repo
-          nullable: true
-      required:
-      - secret_token
-      - data
-    postApiV4GeoProxyGitSshUploadPackRequest:
-      type: object
-      properties:
-        secret_token:
-          type: string
-          description: Secret token used to authenticate requests from GitLab Shell
-            to Geo proxy endpoints.
-          nullable: true
-        data:
-          type: object
-          description: Object that contains the payload data for the Geo operation.
-          properties:
-            gl_id:
-              type: string
-              description: ID of the user performing the operation.
-              nullable: true
-            primary_repo:
-              type: string
-              description: Primary repository to clone or pull from.
-              nullable: true
-          required:
-          - gl_id
-          - primary_repo
-          nullable: true
-        output:
-          type: string
-          description: Output from `git-upload-pack`.
-          nullable: true
-      required:
-      - secret_token
-      - data
-      - output
-    postApiV4GeoProxyGitSshInfoRefsReceivePackRequest:
-      type: object
-      properties:
-        secret_token:
-          type: string
-          description: Secret token used to authenticate requests from GitLab Shell
-            to Geo proxy endpoints.
-          nullable: true
-        data:
-          type: object
-          description: Object that contains the payload data for the Geo operation.
-          properties:
-            gl_id:
-              type: string
-              description: ID of the user performing the operation.
-              nullable: true
-            primary_repo:
-              type: string
-              description: Primary repository to push to.
-              nullable: true
-          required:
-          - gl_id
-          - primary_repo
-          nullable: true
-      required:
-      - secret_token
-      - data
-    postApiV4GeoProxyGitSshReceivePackRequest:
-      type: object
-      properties:
-        secret_token:
-          type: string
-          description: Secret token used to authenticate requests from GitLab Shell
-            to Geo proxy endpoints.
-          nullable: true
-        data:
-          type: object
-          description: Object that contains the payload data for the Geo operation.
-          properties:
-            gl_id:
-              type: string
-              description: ID of the user performing the operation.
-              nullable: true
-            primary_repo:
-              type: string
-              description: Primary repository to push to.
-              nullable: true
-          required:
-          - gl_id
-          - primary_repo
-          nullable: true
-        output:
-          type: string
-          description: Output from `git-receive-pack`.
-          nullable: true
-      required:
-      - secret_token
-      - data
-      - output
     putApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequest:
       type: object
       properties:
@@ -149328,6 +149632,7 @@ components:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           description: Database name for which the migration is skipped.
@@ -149709,6 +150014,7 @@ components:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           description: Name of the database.
@@ -149724,6 +150030,7 @@ components:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           description: Name of the database.
@@ -149739,6 +150046,7 @@ components:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           description: Name of the database.
@@ -149754,6 +150062,7 @@ components:
           - ci
           - sec
           - mr_diff
+          - pm
           - embedding
           - geo
           description: Name of the database.

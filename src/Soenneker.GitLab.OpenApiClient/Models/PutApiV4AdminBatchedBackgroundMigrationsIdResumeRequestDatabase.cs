@@ -23,6 +23,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         MrDiff,
         #pragma warning restore CS1591
+        [EnumMember(Value = "pm")]
+        #pragma warning disable CS1591
+        Pm,
+        #pragma warning restore CS1591
         [EnumMember(Value = "embedding")]
         #pragma warning disable CS1591
         Embedding,

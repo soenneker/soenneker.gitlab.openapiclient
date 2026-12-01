@@ -25,6 +25,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("confidential_note_events") is { } nullNodeConfidentialNoteEvents && nullNodeConfidentialNoteEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfidentialNoteEvents = null;
             if (parseNode.GetChildNode("confidential_work_item_events") is null) { _explicitNullValueConfidentialWorkItemEvents = default!; _explicitNullProperties?.Remove("confidential_work_item_events"); }
             else if (parseNode.GetChildNode("confidential_work_item_events") is { } nullNodeConfidentialWorkItemEvents && nullNodeConfidentialWorkItemEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfidentialWorkItemEvents = null;
+            if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
+            else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
             if (parseNode.GetChildNode("issues_events") is null) { _explicitNullValueIssuesEvents = default!; _explicitNullProperties?.Remove("issues_events"); }
             else if (parseNode.GetChildNode("issues_events") is { } nullNodeIssuesEvents && nullNodeIssuesEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IssuesEvents = null;
             if (parseNode.GetChildNode("merge_requests_events") is null) { _explicitNullValueMergeRequestsEvents = default!; _explicitNullProperties?.Remove("merge_requests_events"); }
@@ -72,6 +74,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The confidential_work_item_events property</summary>
         public bool? ConfidentialWorkItemEvents { get => _explicitNullValueConfidentialWorkItemEvents; set { _explicitNullValueConfidentialWorkItemEvents = value; AdditionalData?.Remove("confidential_work_item_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_work_item_events"); else _explicitNullProperties?.Remove("confidential_work_item_events"); } }
         private bool? _explicitNullValueConfidentialWorkItemEvents = default!;
+        /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty? _explicitNullValueFilter = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty _explicitNullValueFilter = default!;
+#endif
         /// <summary>Trigger event when a work item is created, updated, or closed.</summary>
         public bool? IssuesEvents { get => _explicitNullValueIssuesEvents; set { _explicitNullValueIssuesEvents = value; AdditionalData?.Remove("issues_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues_events"); else _explicitNullProperties?.Remove("issues_events"); } }
         private bool? _explicitNullValueIssuesEvents = default!;
@@ -138,12 +150,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "branches_to_be_notified", n => { BranchesToBeNotified = n.GetStringValue(); } },
                 { "confidential_issues_events", n => { ConfidentialIssuesEvents = n.GetBoolValue(); } },
                 { "confidential_note_events", n => { ConfidentialNoteEvents = n.GetBoolValue(); } },
                 { "confidential_work_item_events", n => { ConfidentialWorkItemEvents = n.GetBoolValue(); } },
+                { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty.CreateFromDiscriminatorValue); } },
                 { "issues_events", n => { IssuesEvents = n.GetBoolValue(); } },
                 { "merge_requests_events", n => { MergeRequestsEvents = n.GetBoolValue(); } },
                 { "note_events", n => { NoteEvents = n.GetBoolValue(); } },
@@ -169,6 +182,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("confidential_issues_events", ConfidentialIssuesEvents);
             writer.WriteBoolValue("confidential_note_events", ConfidentialNoteEvents);
             writer.WriteBoolValue("confidential_work_item_events", ConfidentialWorkItemEvents);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty>("filter", Filter);
             writer.WriteBoolValue("issues_events", IssuesEvents);
             writer.WriteBoolValue("merge_requests_events", MergeRequestsEvents);
             writer.WriteBoolValue("note_events", NoteEvents);

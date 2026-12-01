@@ -50,22 +50,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The command property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; AdditionalData?.Remove("command"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
-        private string? _explicitNullValueCommand = default!;
+        public List<string>? Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; AdditionalData?.Remove("command"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
+        private List<string>? _explicitNullValueCommand = default!;
 #nullable restore
 #else
-        public string Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; AdditionalData?.Remove("command"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
-        private string _explicitNullValueCommand = default!;
+        public List<string> Command { get => _explicitNullValueCommand; set { _explicitNullValueCommand = value; AdditionalData?.Remove("command"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("command"); else _explicitNullProperties?.Remove("command"); } }
+        private List<string> _explicitNullValueCommand = default!;
 #endif
         /// <summary>The entrypoint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; AdditionalData?.Remove("entrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
-        private string? _explicitNullValueEntrypoint = default!;
+        public List<string>? Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; AdditionalData?.Remove("entrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
+        private List<string>? _explicitNullValueEntrypoint = default!;
 #nullable restore
 #else
-        public string Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; AdditionalData?.Remove("entrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
-        private string _explicitNullValueEntrypoint = default!;
+        public List<string> Entrypoint { get => _explicitNullValueEntrypoint; set { _explicitNullValueEntrypoint = value; AdditionalData?.Remove("entrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entrypoint"); else _explicitNullProperties?.Remove("entrypoint"); } }
+        private List<string> _explicitNullValueEntrypoint = default!;
 #endif
         /// <summary>The executor_opts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -100,12 +100,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The pull_policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PullPolicy { get => _explicitNullValuePullPolicy; set { _explicitNullValuePullPolicy = value; AdditionalData?.Remove("pull_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_policy"); else _explicitNullProperties?.Remove("pull_policy"); } }
-        private string? _explicitNullValuePullPolicy = default!;
+        public List<string>? PullPolicy { get => _explicitNullValuePullPolicy; set { _explicitNullValuePullPolicy = value; AdditionalData?.Remove("pull_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_policy"); else _explicitNullProperties?.Remove("pull_policy"); } }
+        private List<string>? _explicitNullValuePullPolicy = default!;
 #nullable restore
 #else
-        public string PullPolicy { get => _explicitNullValuePullPolicy; set { _explicitNullValuePullPolicy = value; AdditionalData?.Remove("pull_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_policy"); else _explicitNullProperties?.Remove("pull_policy"); } }
-        private string _explicitNullValuePullPolicy = default!;
+        public List<string> PullPolicy { get => _explicitNullValuePullPolicy; set { _explicitNullValuePullPolicy = value; AdditionalData?.Remove("pull_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pull_policy"); else _explicitNullProperties?.Remove("pull_policy"); } }
+        private List<string> _explicitNullValuePullPolicy = default!;
 #endif
         /// <summary>The variables property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -143,12 +143,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "alias", n => { Alias = n.GetStringValue(); } },
-                { "command", n => { Command = n.GetStringValue(); } },
-                { "entrypoint", n => { Entrypoint = n.GetStringValue(); } },
+                { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "entrypoint", n => { Entrypoint = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "executor_opts", n => { ExecutorOpts = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "ports", n => { Ports = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestPort>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestPort.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "pull_policy", n => { PullPolicy = n.GetStringValue(); } },
+                { "pull_policy", n => { PullPolicy = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "variables", n => { Variables = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestServiceVariablesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestServiceVariablesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -160,12 +160,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("alias", Alias);
-            writer.WriteStringValue("command", Command);
-            writer.WriteStringValue("entrypoint", Entrypoint);
+            writer.WriteCollectionOfPrimitiveValues<string>("command", Command);
+            writer.WriteCollectionOfPrimitiveValues<string>("entrypoint", Entrypoint);
             writer.WriteStringValue("executor_opts", ExecutorOpts);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestPort>("ports", Ports);
-            writer.WriteStringValue("pull_policy", PullPolicy);
+            writer.WriteCollectionOfPrimitiveValues<string>("pull_policy", PullPolicy);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestServiceVariablesItemProperty>("variables", Variables);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

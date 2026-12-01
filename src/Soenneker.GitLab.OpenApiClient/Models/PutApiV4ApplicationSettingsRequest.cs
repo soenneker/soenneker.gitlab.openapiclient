@@ -31,8 +31,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("after_sign_up_text") is { } nullNodeAfterSignUpText && nullNodeAfterSignUpText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AfterSignUpText = null;
             if (parseNode.GetChildNode("ai_action_api_rate_limit") is null) { _explicitNullValueAiActionApiRateLimit = default!; _explicitNullProperties?.Remove("ai_action_api_rate_limit"); }
             else if (parseNode.GetChildNode("ai_action_api_rate_limit") is { } nullNodeAiActionApiRateLimit && nullNodeAiActionApiRateLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiActionApiRateLimit = null;
+            if (parseNode.GetChildNode("ai_audit_events_storage_enabled") is null) { _explicitNullValueAiAuditEventsStorageEnabled = default!; _explicitNullProperties?.Remove("ai_audit_events_storage_enabled"); }
+            else if (parseNode.GetChildNode("ai_audit_events_storage_enabled") is { } nullNodeAiAuditEventsStorageEnabled && nullNodeAiAuditEventsStorageEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiAuditEventsStorageEnabled = null;
             if (parseNode.GetChildNode("ai_audit_events_streaming_enabled") is null) { _explicitNullValueAiAuditEventsStreamingEnabled = default!; _explicitNullProperties?.Remove("ai_audit_events_streaming_enabled"); }
             else if (parseNode.GetChildNode("ai_audit_events_streaming_enabled") is { } nullNodeAiAuditEventsStreamingEnabled && nullNodeAiAuditEventsStreamingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiAuditEventsStreamingEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_enabled") is null) { _explicitNullValueAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("ai_governance_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_enabled") is { } nullNodeAiGovernanceEnabled && nullNodeAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceEnabled = null;
             if (parseNode.GetChildNode("akismet_api_key") is null) { _explicitNullValueAkismetApiKey = default!; _explicitNullProperties?.Remove("akismet_api_key"); }
             else if (parseNode.GetChildNode("akismet_api_key") is { } nullNodeAkismetApiKey && nullNodeAkismetApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AkismetApiKey = null;
             if (parseNode.GetChildNode("akismet_enabled") is null) { _explicitNullValueAkismetEnabled = default!; _explicitNullProperties?.Remove("akismet_enabled"); }
@@ -791,6 +795,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("label_delete_limit") is { } nullNodeLabelDeleteLimit && nullNodeLabelDeleteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LabelDeleteLimit = null;
             if (parseNode.GetChildNode("local_markdown_version") is null) { _explicitNullValueLocalMarkdownVersion = default!; _explicitNullProperties?.Remove("local_markdown_version"); }
             else if (parseNode.GetChildNode("local_markdown_version") is { } nullNodeLocalMarkdownVersion && nullNodeLocalMarkdownVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalMarkdownVersion = null;
+            if (parseNode.GetChildNode("lock_ai_audit_events_storage_enabled") is null) { _explicitNullValueLockAiAuditEventsStorageEnabled = default!; _explicitNullProperties?.Remove("lock_ai_audit_events_storage_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_audit_events_storage_enabled") is { } nullNodeLockAiAuditEventsStorageEnabled && nullNodeLockAiAuditEventsStorageEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiAuditEventsStorageEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_enabled") is null) { _explicitNullValueLockAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_enabled") is { } nullNodeLockAiGovernanceEnabled && nullNodeLockAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceEnabled = null;
             if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is null) { _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!; _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); }
             else if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is { } nullNodeLockBuiltInProjectTemplatesEnabled && nullNodeLockBuiltInProjectTemplatesEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockBuiltInProjectTemplatesEnabled = null;
             if (parseNode.GetChildNode("lock_duo_code_suggestions_enabled") is null) { _explicitNullValueLockDuoCodeSuggestionsEnabled = default!; _explicitNullProperties?.Remove("lock_duo_code_suggestions_enabled"); }
@@ -1666,6 +1674,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum requests a user can make per 8 hours to aiAction endpoint. Default: `160`. Must be greater than `0`.</summary>
         public int? AiActionApiRateLimit { get => _explicitNullValueAiActionApiRateLimit; set { _explicitNullValueAiActionApiRateLimit = value; AdditionalData?.Remove("ai_action_api_rate_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_action_api_rate_limit"); else _explicitNullProperties?.Remove("ai_action_api_rate_limit"); } }
         private int? _explicitNullValueAiActionApiRateLimit = default!;
+        /// <summary>If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.</summary>
+        public bool? AiAuditEventsStorageEnabled { get => _explicitNullValueAiAuditEventsStorageEnabled; set { _explicitNullValueAiAuditEventsStorageEnabled = value; AdditionalData?.Remove("ai_audit_events_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_audit_events_storage_enabled"); else _explicitNullProperties?.Remove("ai_audit_events_storage_enabled"); } }
+        private bool? _explicitNullValueAiAuditEventsStorageEnabled = default!;
         /// <summary>The ai_audit_events_streaming_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1676,6 +1687,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string AiAuditEventsStreamingEnabled { get => _explicitNullValueAiAuditEventsStreamingEnabled; set { _explicitNullValueAiAuditEventsStreamingEnabled = value; AdditionalData?.Remove("ai_audit_events_streaming_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_audit_events_streaming_enabled"); else _explicitNullProperties?.Remove("ai_audit_events_streaming_enabled"); } }
         private string _explicitNullValueAiAuditEventsStreamingEnabled = default!;
 #endif
+        /// <summary>If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.</summary>
+        public bool? AiGovernanceEnabled { get => _explicitNullValueAiGovernanceEnabled; set { _explicitNullValueAiGovernanceEnabled = value; AdditionalData?.Remove("ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_enabled"); else _explicitNullProperties?.Remove("ai_governance_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceEnabled = default!;
         /// <summary>API key for Akismet spam protection. Generate API key at http://www.akismet.com</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4248,7 +4262,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string IframeRenderingAllowlistRaw { get => _explicitNullValueIframeRenderingAllowlistRaw; set { _explicitNullValueIframeRenderingAllowlistRaw = value; AdditionalData?.Remove("iframe_rendering_allowlist_raw"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iframe_rendering_allowlist_raw"); else _explicitNullProperties?.Remove("iframe_rendering_allowlist_raw"); } }
         private string _explicitNullValueIframeRenderingAllowlistRaw = default!;
 #endif
-        /// <summary>If `true`, allows rendering of iframes in Markdown. Default is `false`.</summary>
+        /// <summary>If `true`, allows rendering of iframes. Default is `false`.</summary>
         public bool? IframeRenderingEnabled { get => _explicitNullValueIframeRenderingEnabled; set { _explicitNullValueIframeRenderingEnabled = value; AdditionalData?.Remove("iframe_rendering_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iframe_rendering_enabled"); else _explicitNullProperties?.Remove("iframe_rendering_enabled"); } }
         private bool? _explicitNullValueIframeRenderingEnabled = default!;
         /// <summary>Maximum number of concurrently running jobs for each import worker type: project and group file-based import, direct transfer, and the GitHub, Bitbucket Cloud, Bitbucket Server, and Jira importer stages. Applied independently for each worker type. Default is `100`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250280) in GitLab 19.1.</summary>
@@ -4514,6 +4528,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Local Markdown version. Increase this value to invalidate all cached Markdown.</summary>
         public int? LocalMarkdownVersion { get => _explicitNullValueLocalMarkdownVersion; set { _explicitNullValueLocalMarkdownVersion = value; AdditionalData?.Remove("local_markdown_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_markdown_version"); else _explicitNullProperties?.Remove("local_markdown_version"); } }
         private int? _explicitNullValueLocalMarkdownVersion = default!;
+        /// <summary>If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.</summary>
+        public bool? LockAiAuditEventsStorageEnabled { get => _explicitNullValueLockAiAuditEventsStorageEnabled; set { _explicitNullValueLockAiAuditEventsStorageEnabled = value; AdditionalData?.Remove("lock_ai_audit_events_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_audit_events_storage_enabled"); else _explicitNullProperties?.Remove("lock_ai_audit_events_storage_enabled"); } }
+        private bool? _explicitNullValueLockAiAuditEventsStorageEnabled = default!;
+        /// <summary>If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.</summary>
+        public bool? LockAiGovernanceEnabled { get => _explicitNullValueLockAiGovernanceEnabled; set { _explicitNullValueLockAiGovernanceEnabled = value; AdditionalData?.Remove("lock_ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceEnabled = default!;
         /// <summary>If `true`, enforces the `built_in_project_templates_enabled` setting for all groups. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/235284) in GitLab 19.0 [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named `use_built_in_project_templates_enabled`. [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/593623) in GitLab 19.2. Feature flag `use_built_in_project_templates_enabled` removed.</summary>
         public bool? LockBuiltInProjectTemplatesEnabled { get => _explicitNullValueLockBuiltInProjectTemplatesEnabled; set { _explicitNullValueLockBuiltInProjectTemplatesEnabled = value; AdditionalData?.Remove("lock_built_in_project_templates_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_built_in_project_templates_enabled"); else _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); } }
         private bool? _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!;
@@ -7723,7 +7743,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(798)
+            return new Dictionary<string, Action<IParseNode>>(802)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -7732,7 +7752,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "after_sign_out_path", n => { AfterSignOutPath = n.GetStringValue(); } },
                 { "after_sign_up_text", n => { AfterSignUpText = n.GetStringValue(); } },
                 { "ai_action_api_rate_limit", n => { AiActionApiRateLimit = n.GetIntValue(); } },
+                { "ai_audit_events_storage_enabled", n => { AiAuditEventsStorageEnabled = n.GetBoolValue(); } },
                 { "ai_audit_events_streaming_enabled", n => { AiAuditEventsStreamingEnabled = n.GetStringValue(); } },
+                { "ai_governance_enabled", n => { AiGovernanceEnabled = n.GetBoolValue(); } },
                 { "akismet_api_key", n => { AkismetApiKey = n.GetStringValue(); } },
                 { "akismet_enabled", n => { AkismetEnabled = n.GetBoolValue(); } },
                 { "allow_account_deletion", n => { AllowAccountDeletion = n.GetStringValue(); } },
@@ -8112,6 +8134,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "kroki_url", n => { KrokiUrl = n.GetStringValue(); } },
                 { "label_delete_limit", n => { LabelDeleteLimit = n.GetStringValue(); } },
                 { "local_markdown_version", n => { LocalMarkdownVersion = n.GetIntValue(); } },
+                { "lock_ai_audit_events_storage_enabled", n => { LockAiAuditEventsStorageEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_enabled", n => { LockAiGovernanceEnabled = n.GetBoolValue(); } },
                 { "lock_built_in_project_templates_enabled", n => { LockBuiltInProjectTemplatesEnabled = n.GetBoolValue(); } },
                 { "lock_duo_code_suggestions_enabled", n => { LockDuoCodeSuggestionsEnabled = n.GetBoolValue(); } },
                 { "lock_duo_custom_agents_enabled", n => { LockDuoCustomAgentsEnabled = n.GetBoolValue(); } },
@@ -8539,7 +8563,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("after_sign_out_path", AfterSignOutPath);
             writer.WriteStringValue("after_sign_up_text", AfterSignUpText);
             writer.WriteIntValue("ai_action_api_rate_limit", AiActionApiRateLimit);
+            writer.WriteBoolValue("ai_audit_events_storage_enabled", AiAuditEventsStorageEnabled);
             writer.WriteStringValue("ai_audit_events_streaming_enabled", AiAuditEventsStreamingEnabled);
+            writer.WriteBoolValue("ai_governance_enabled", AiGovernanceEnabled);
             writer.WriteStringValue("akismet_api_key", AkismetApiKey);
             writer.WriteBoolValue("akismet_enabled", AkismetEnabled);
             writer.WriteStringValue("allow_account_deletion", AllowAccountDeletion);
@@ -8919,6 +8945,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("kroki_url", KrokiUrl);
             writer.WriteStringValue("label_delete_limit", LabelDeleteLimit);
             writer.WriteIntValue("local_markdown_version", LocalMarkdownVersion);
+            writer.WriteBoolValue("lock_ai_audit_events_storage_enabled", LockAiAuditEventsStorageEnabled);
+            writer.WriteBoolValue("lock_ai_governance_enabled", LockAiGovernanceEnabled);
             writer.WriteBoolValue("lock_built_in_project_templates_enabled", LockBuiltInProjectTemplatesEnabled);
             writer.WriteBoolValue("lock_duo_code_suggestions_enabled", LockDuoCodeSuggestionsEnabled);
             writer.WriteBoolValue("lock_duo_custom_agents_enabled", LockDuoCustomAgentsEnabled);

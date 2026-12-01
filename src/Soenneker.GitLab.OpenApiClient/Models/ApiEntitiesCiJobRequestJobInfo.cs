@@ -60,15 +60,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string? _explicitNullValueId = default!;
-#nullable restore
-#else
-        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string _explicitNullValueId = default!;
-#endif
+        public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private long? _explicitNullValueId = default!;
         /// <summary>The instance_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,35 +93,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The namespace_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
-        private string? _explicitNullValueNamespaceId = default!;
-#nullable restore
-#else
-        public string NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
-        private string _explicitNullValueNamespaceId = default!;
-#endif
+        public long? NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
+        private long? _explicitNullValueNamespaceId = default!;
         /// <summary>The organization_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
-        private string? _explicitNullValueOrganizationId = default!;
-#nullable restore
-#else
-        public string OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
-        private string _explicitNullValueOrganizationId = default!;
-#endif
+        public long? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
+        private long? _explicitNullValueOrganizationId = default!;
         /// <summary>The pipeline_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PipelineId { get => _explicitNullValuePipelineId; set { _explicitNullValuePipelineId = value; AdditionalData?.Remove("pipeline_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_id"); else _explicitNullProperties?.Remove("pipeline_id"); } }
-        private string? _explicitNullValuePipelineId = default!;
-#nullable restore
-#else
-        public string PipelineId { get => _explicitNullValuePipelineId; set { _explicitNullValuePipelineId = value; AdditionalData?.Remove("pipeline_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_id"); else _explicitNullProperties?.Remove("pipeline_id"); } }
-        private string _explicitNullValuePipelineId = default!;
-#endif
+        public long? PipelineId { get => _explicitNullValuePipelineId; set { _explicitNullValuePipelineId = value; AdditionalData?.Remove("pipeline_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_id"); else _explicitNullProperties?.Remove("pipeline_id"); } }
+        private long? _explicitNullValuePipelineId = default!;
         /// <summary>The project_full_path property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,15 +112,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueProjectFullPath = default!;
 #endif
         /// <summary>The project_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
-        private string? _explicitNullValueProjectId = default!;
-#nullable restore
-#else
-        public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
-        private string _explicitNullValueProjectId = default!;
-#endif
+        public long? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
+        private long? _explicitNullValueProjectId = default!;
         /// <summary>The project_jobs_running_on_instance_runners_count property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -170,45 +135,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueProjectName = default!;
 #endif
         /// <summary>The queue_depth property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? QueueDepth { get => _explicitNullValueQueueDepth; set { _explicitNullValueQueueDepth = value; AdditionalData?.Remove("queue_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_depth"); else _explicitNullProperties?.Remove("queue_depth"); } }
-        private string? _explicitNullValueQueueDepth = default!;
-#nullable restore
-#else
-        public string QueueDepth { get => _explicitNullValueQueueDepth; set { _explicitNullValueQueueDepth = value; AdditionalData?.Remove("queue_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_depth"); else _explicitNullProperties?.Remove("queue_depth"); } }
-        private string _explicitNullValueQueueDepth = default!;
-#endif
+        public int? QueueDepth { get => _explicitNullValueQueueDepth; set { _explicitNullValueQueueDepth = value; AdditionalData?.Remove("queue_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_depth"); else _explicitNullProperties?.Remove("queue_depth"); } }
+        private int? _explicitNullValueQueueDepth = default!;
         /// <summary>The queue_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? QueueSize { get => _explicitNullValueQueueSize; set { _explicitNullValueQueueSize = value; AdditionalData?.Remove("queue_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_size"); else _explicitNullProperties?.Remove("queue_size"); } }
-        private string? _explicitNullValueQueueSize = default!;
-#nullable restore
-#else
-        public string QueueSize { get => _explicitNullValueQueueSize; set { _explicitNullValueQueueSize = value; AdditionalData?.Remove("queue_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_size"); else _explicitNullProperties?.Remove("queue_size"); } }
-        private string _explicitNullValueQueueSize = default!;
-#endif
+        public int? QueueSize { get => _explicitNullValueQueueSize; set { _explicitNullValueQueueSize = value; AdditionalData?.Remove("queue_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_size"); else _explicitNullProperties?.Remove("queue_size"); } }
+        private int? _explicitNullValueQueueSize = default!;
         /// <summary>The root_namespace_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RootNamespaceId { get => _explicitNullValueRootNamespaceId; set { _explicitNullValueRootNamespaceId = value; AdditionalData?.Remove("root_namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root_namespace_id"); else _explicitNullProperties?.Remove("root_namespace_id"); } }
-        private string? _explicitNullValueRootNamespaceId = default!;
-#nullable restore
-#else
-        public string RootNamespaceId { get => _explicitNullValueRootNamespaceId; set { _explicitNullValueRootNamespaceId = value; AdditionalData?.Remove("root_namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root_namespace_id"); else _explicitNullProperties?.Remove("root_namespace_id"); } }
-        private string _explicitNullValueRootNamespaceId = default!;
-#endif
+        public long? RootNamespaceId { get => _explicitNullValueRootNamespaceId; set { _explicitNullValueRootNamespaceId = value; AdditionalData?.Remove("root_namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root_namespace_id"); else _explicitNullProperties?.Remove("root_namespace_id"); } }
+        private long? _explicitNullValueRootNamespaceId = default!;
         /// <summary>The scoped_user_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ScopedUserId { get => _explicitNullValueScopedUserId; set { _explicitNullValueScopedUserId = value; AdditionalData?.Remove("scoped_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scoped_user_id"); else _explicitNullProperties?.Remove("scoped_user_id"); } }
-        private string? _explicitNullValueScopedUserId = default!;
-#nullable restore
-#else
-        public string ScopedUserId { get => _explicitNullValueScopedUserId; set { _explicitNullValueScopedUserId = value; AdditionalData?.Remove("scoped_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scoped_user_id"); else _explicitNullProperties?.Remove("scoped_user_id"); } }
-        private string _explicitNullValueScopedUserId = default!;
-#endif
+        public long? ScopedUserId { get => _explicitNullValueScopedUserId; set { _explicitNullValueScopedUserId = value; AdditionalData?.Remove("scoped_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scoped_user_id"); else _explicitNullProperties?.Remove("scoped_user_id"); } }
+        private long? _explicitNullValueScopedUserId = default!;
         /// <summary>The stage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -230,25 +167,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<string> _explicitNullValueTagList = default!;
 #endif
         /// <summary>The time_in_queue_seconds property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TimeInQueueSeconds { get => _explicitNullValueTimeInQueueSeconds; set { _explicitNullValueTimeInQueueSeconds = value; AdditionalData?.Remove("time_in_queue_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_in_queue_seconds"); else _explicitNullProperties?.Remove("time_in_queue_seconds"); } }
-        private string? _explicitNullValueTimeInQueueSeconds = default!;
-#nullable restore
-#else
-        public string TimeInQueueSeconds { get => _explicitNullValueTimeInQueueSeconds; set { _explicitNullValueTimeInQueueSeconds = value; AdditionalData?.Remove("time_in_queue_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_in_queue_seconds"); else _explicitNullProperties?.Remove("time_in_queue_seconds"); } }
-        private string _explicitNullValueTimeInQueueSeconds = default!;
-#endif
+        public int? TimeInQueueSeconds { get => _explicitNullValueTimeInQueueSeconds; set { _explicitNullValueTimeInQueueSeconds = value; AdditionalData?.Remove("time_in_queue_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_in_queue_seconds"); else _explicitNullProperties?.Remove("time_in_queue_seconds"); } }
+        private int? _explicitNullValueTimeInQueueSeconds = default!;
         /// <summary>The user_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserId { get => _explicitNullValueUserId; set { _explicitNullValueUserId = value; AdditionalData?.Remove("user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_id"); else _explicitNullProperties?.Remove("user_id"); } }
-        private string? _explicitNullValueUserId = default!;
-#nullable restore
-#else
-        public string UserId { get => _explicitNullValueUserId; set { _explicitNullValueUserId = value; AdditionalData?.Remove("user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_id"); else _explicitNullProperties?.Remove("user_id"); } }
-        private string _explicitNullValueUserId = default!;
-#endif
+        public long? UserId { get => _explicitNullValueUserId; set { _explicitNullValueUserId = value; AdditionalData?.Remove("user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_id"); else _explicitNullProperties?.Remove("user_id"); } }
+        private long? _explicitNullValueUserId = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo"/> and sets the default values.
         /// </summary>
@@ -274,25 +197,25 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(19)
             {
-                { "id", n => { Id = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetLongValue(); } },
                 { "instance_id", n => { InstanceId = n.GetStringValue(); } },
                 { "instance_uuid", n => { InstanceUuid = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "namespace_id", n => { NamespaceId = n.GetStringValue(); } },
-                { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
-                { "pipeline_id", n => { PipelineId = n.GetStringValue(); } },
+                { "namespace_id", n => { NamespaceId = n.GetLongValue(); } },
+                { "organization_id", n => { OrganizationId = n.GetLongValue(); } },
+                { "pipeline_id", n => { PipelineId = n.GetLongValue(); } },
                 { "project_full_path", n => { ProjectFullPath = n.GetStringValue(); } },
-                { "project_id", n => { ProjectId = n.GetStringValue(); } },
+                { "project_id", n => { ProjectId = n.GetLongValue(); } },
                 { "project_jobs_running_on_instance_runners_count", n => { ProjectJobsRunningOnInstanceRunnersCount = n.GetStringValue(); } },
                 { "project_name", n => { ProjectName = n.GetStringValue(); } },
-                { "queue_depth", n => { QueueDepth = n.GetStringValue(); } },
-                { "queue_size", n => { QueueSize = n.GetStringValue(); } },
-                { "root_namespace_id", n => { RootNamespaceId = n.GetStringValue(); } },
-                { "scoped_user_id", n => { ScopedUserId = n.GetStringValue(); } },
+                { "queue_depth", n => { QueueDepth = n.GetIntValue(); } },
+                { "queue_size", n => { QueueSize = n.GetIntValue(); } },
+                { "root_namespace_id", n => { RootNamespaceId = n.GetLongValue(); } },
+                { "scoped_user_id", n => { ScopedUserId = n.GetLongValue(); } },
                 { "stage", n => { Stage = n.GetStringValue(); } },
                 { "tag_list", n => { TagList = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "time_in_queue_seconds", n => { TimeInQueueSeconds = n.GetStringValue(); } },
-                { "user_id", n => { UserId = n.GetStringValue(); } },
+                { "time_in_queue_seconds", n => { TimeInQueueSeconds = n.GetIntValue(); } },
+                { "user_id", n => { UserId = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -302,25 +225,25 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("id", Id);
+            writer.WriteLongValue("id", Id);
             writer.WriteStringValue("instance_id", InstanceId);
             writer.WriteStringValue("instance_uuid", InstanceUuid);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("namespace_id", NamespaceId);
-            writer.WriteStringValue("organization_id", OrganizationId);
-            writer.WriteStringValue("pipeline_id", PipelineId);
+            writer.WriteLongValue("namespace_id", NamespaceId);
+            writer.WriteLongValue("organization_id", OrganizationId);
+            writer.WriteLongValue("pipeline_id", PipelineId);
             writer.WriteStringValue("project_full_path", ProjectFullPath);
-            writer.WriteStringValue("project_id", ProjectId);
+            writer.WriteLongValue("project_id", ProjectId);
             writer.WriteStringValue("project_jobs_running_on_instance_runners_count", ProjectJobsRunningOnInstanceRunnersCount);
             writer.WriteStringValue("project_name", ProjectName);
-            writer.WriteStringValue("queue_depth", QueueDepth);
-            writer.WriteStringValue("queue_size", QueueSize);
-            writer.WriteStringValue("root_namespace_id", RootNamespaceId);
-            writer.WriteStringValue("scoped_user_id", ScopedUserId);
+            writer.WriteIntValue("queue_depth", QueueDepth);
+            writer.WriteIntValue("queue_size", QueueSize);
+            writer.WriteLongValue("root_namespace_id", RootNamespaceId);
+            writer.WriteLongValue("scoped_user_id", ScopedUserId);
             writer.WriteStringValue("stage", Stage);
             writer.WriteCollectionOfPrimitiveValues<string>("tag_list", TagList);
-            writer.WriteStringValue("time_in_queue_seconds", TimeInQueueSeconds);
-            writer.WriteStringValue("user_id", UserId);
+            writer.WriteIntValue("time_in_queue_seconds", TimeInQueueSeconds);
+            writer.WriteLongValue("user_id", UserId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

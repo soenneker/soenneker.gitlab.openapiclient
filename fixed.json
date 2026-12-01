@@ -3003,7 +3003,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Create a flow",
-        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default.",
+        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, disabled by default.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflows",
         "requestBody": {
           "content": {
@@ -3036,6 +3036,9 @@
           },
           "404": {
             "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
           },
           "422": {
             "description": "Unprocessable entity"
@@ -3386,7 +3389,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Restart a failed or stopped workflow as a new session",
-        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
+        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflowsWorkflowIdRestart",
         "parameters": [
           {
@@ -8753,8 +8756,14 @@
               }
             }
           },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
           "404": {
-            "description": "Not Found"
+            "description": "Not found"
           },
           "400": {
             "description": "Bad Request"
@@ -8807,11 +8816,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           },
           "200": {
             "description": "Created",
@@ -18048,8 +18063,14 @@
               }
             }
           },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
           "404": {
-            "description": "Not Found"
+            "description": "Not found"
           },
           "400": {
             "description": "Bad Request"
@@ -18096,11 +18117,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           },
           "200": {
             "description": "Created",
@@ -18165,11 +18192,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         },
         "x-gitlab-tier": "premium"
@@ -32457,7 +32490,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
+                  "$ref": "#/components/schemas/ApiEntitiesIssueNoteWithCommandSummary"
                 }
               }
             }
@@ -32473,7 +32506,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
+                  "$ref": "#/components/schemas/ApiEntitiesIssueNoteWithCommandSummary"
                 }
               }
             },
@@ -41428,11 +41461,17 @@
           "204": {
             "description": "No Content"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Administrator access required"
+          },
+          "404": {
+            "description": "Queue not found"
           }
         }
       }
@@ -45221,6 +45260,69 @@
           },
           "400": {
             "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/v4/projects/{id}/packages/swift/{packageScope}/{packageName}": {
+      "get": {
+        "tags": [
+          "Packages: Swift"
+        ],
+        "summary": "List all releases for a Swift package",
+        "description": "Lists all releases available for a package identifier, highest version first.",
+        "operationId": "GetApiV4ProjectsIdPackagesSwiftPackageScopePackageName",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID or URL-encoded path of the project.",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "packageScope",
+            "in": "path",
+            "description": "Scope of the Swift package.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "packageName",
+            "in": "path",
+            "description": "Name of the Swift package.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
           }
         }
       }
@@ -64705,7 +64807,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -64751,7 +64853,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -64827,7 +64929,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -64866,7 +64968,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -64905,7 +65007,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -64967,7 +65069,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -65040,7 +65142,7 @@
           {
             "name": "id",
             "in": "path",
-            "description": "ID of the group.",
+            "description": "ID or URL-encoded path of the group.",
             "required": true,
             "schema": {
               "anyOf": [
@@ -67526,11 +67628,20 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "Unprocessable entity"
           },
           "200": {
             "description": "Created",
@@ -67792,8 +67903,11 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden"
+          },
           "404": {
-            "description": "Not Found"
+            "description": "Not found"
           },
           "400": {
             "description": "Bad Request"
@@ -93055,11 +93169,17 @@
           "200": {
             "description": "OK"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -93119,11 +93239,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -93176,11 +93302,17 @@
           "200": {
             "description": "OK"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -93233,11 +93365,17 @@
           "200": {
             "description": "OK"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -93414,130 +93552,6 @@
           },
           "400": {
             "description": "400 Bad request"
-          }
-        }
-      }
-    },
-    "/api/v4/geo/proxy_git_ssh/info_refs_upload_pack": {
-      "post": {
-        "tags": [
-          "Geo"
-        ],
-        "summary": "Proxy a git-upload-pack info/refs request to the primary site",
-        "description": "Proxies a git-upload-pack info/refs request from a secondary site to the primary site.",
-        "operationId": "PostApiV4GeoProxyGitSshInfoRefsUploadPack",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshInfoRefsUploadPackRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "401 Unauthorized"
-          },
-          "400": {
-            "description": "Bad Request"
-          }
-        }
-      }
-    },
-    "/api/v4/geo/proxy_git_ssh/upload_pack": {
-      "post": {
-        "tags": [
-          "Geo"
-        ],
-        "summary": "Proxy a git-upload-pack request to the primary site",
-        "description": "Proxies a git-upload-pack request from a secondary site to the primary site.",
-        "operationId": "PostApiV4GeoProxyGitSshUploadPack",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshUploadPackRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "401 Unauthorized"
-          },
-          "400": {
-            "description": "Bad Request"
-          }
-        }
-      }
-    },
-    "/api/v4/geo/proxy_git_ssh/info_refs_receive_pack": {
-      "post": {
-        "tags": [
-          "Geo"
-        ],
-        "summary": "Proxy a git-receive-pack info/refs request to the primary site",
-        "description": "Proxies a git-receive-pack info/refs request from a secondary site to the primary site.",
-        "operationId": "PostApiV4GeoProxyGitSshInfoRefsReceivePack",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshInfoRefsReceivePackRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "401 Unauthorized"
-          },
-          "400": {
-            "description": "Bad Request"
-          }
-        }
-      }
-    },
-    "/api/v4/geo/proxy_git_ssh/receive_pack": {
-      "post": {
-        "tags": [
-          "Geo"
-        ],
-        "summary": "Proxy a git-receive-pack request to the primary site",
-        "description": "Proxies a git-receive-pack request from a secondary site to the primary site.",
-        "operationId": "PostApiV4GeoProxyGitSshReceivePack",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshReceivePackRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "401 Unauthorized"
-          },
-          "400": {
-            "description": "Bad Request"
           }
         }
       }
@@ -108480,11 +108494,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       },
@@ -108534,11 +108554,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           },
           "200": {
             "description": "Created",
@@ -108600,11 +108626,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       },
@@ -108646,11 +108678,20 @@
           "204": {
             "description": "Resource deleted"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "412": {
+            "description": "Precondition failed"
           }
         }
       }
@@ -108723,11 +108764,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       },
@@ -108786,11 +108833,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           },
           "200": {
             "description": "Created",
@@ -108861,11 +108914,17 @@
               }
             }
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       },
@@ -108916,11 +108975,17 @@
           "204": {
             "description": "Resource deleted"
           },
-          "404": {
-            "description": "Not Found"
-          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -128379,10 +128444,17 @@
             "type": "string"
           },
           "supporting_messages": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VulnerabilitiesFindingEntitySupportingMessagesItemProperty"
+            },
+            "nullable": true
           },
           "assets": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VulnerabilitiesFindingEntityAssetsItemProperty"
+            }
           },
           "details": {
             "type": "string"
@@ -140983,6 +141055,18 @@
           },
           "lock_built_in_project_templates_enabled": {
             "type": "boolean"
+          },
+          "ai_governance_enabled": {
+            "type": "boolean"
+          },
+          "lock_ai_governance_enabled": {
+            "type": "boolean"
+          },
+          "ai_audit_events_storage_enabled": {
+            "type": "boolean"
+          },
+          "lock_ai_audit_events_storage_enabled": {
+            "type": "boolean"
           }
         }
       },
@@ -141332,6 +141416,127 @@
           },
           "commands_changes": {
             "$ref": "#/components/schemas/ApiEntitiesNoteCommandsChangesProperty"
+          }
+        }
+      },
+      "ApiEntitiesIssueNoteWithCommandSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "ID of the note.",
+            "format": "int64",
+            "example": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of the note, such as \u0060DiscussionNote\u0060 or \u0060DiffNote\u0060. \u0060null\u0060 for a plain note.",
+            "example": "DiscussionNote"
+          },
+          "body": {
+            "type": "string",
+            "description": "Content of the note.",
+            "example": "Note body."
+          },
+          "author": {
+            "$ref": "#/components/schemas/ApiEntitiesUserBasic"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Date and time when the note was created.",
+            "format": "date-time",
+            "example": "2022-01-31T15:10:44.988Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "Date and time when the note was last updated.",
+            "format": "date-time",
+            "example": "2022-01-31T15:10:44.988Z"
+          },
+          "system": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the note is a system note.",
+            "example": false
+          },
+          "noteable_id": {
+            "type": "integer",
+            "description": "ID of the object the note belongs to, such as an issue or merge request.",
+            "format": "int64",
+            "example": 1
+          },
+          "noteable_type": {
+            "type": "string",
+            "description": "Type of the object the note belongs to, such as \u0060Issue\u0060 or \u0060MergeRequest\u0060.",
+            "example": "Issue"
+          },
+          "project_id": {
+            "type": "integer",
+            "description": "ID of the project the note belongs to.",
+            "format": "int64",
+            "example": 1
+          },
+          "commit_id": {
+            "type": "string",
+            "example": "7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d"
+          },
+          "position": {
+            "$ref": "#/components/schemas/ApiEntitiesIssueNoteWithCommandSummaryPositionProperty"
+          },
+          "resolvable": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the note can be resolved.",
+            "example": false
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the note is resolved. Returned only for resolvable notes.",
+            "example": false
+          },
+          "resolved_by": {
+            "$ref": "#/components/schemas/ApiEntitiesUserBasic"
+          },
+          "resolved_at": {
+            "type": "string",
+            "description": "Date and time when the note was resolved. Returned only for resolvable notes.",
+            "format": "date-time",
+            "example": "2022-01-31T15:10:44.988Z"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesSuggestion"
+            },
+            "description": "Suggestions in the note. Returned only for diff notes on merge requests."
+          },
+          "confidential": {
+            "type": "boolean",
+            "example": false
+          },
+          "internal": {
+            "type": "boolean",
+            "example": false
+          },
+          "imported": {
+            "type": "boolean",
+            "example": false
+          },
+          "imported_from": {
+            "type": "string",
+            "example": "github"
+          },
+          "noteable_iid": {
+            "type": "integer",
+            "example": 1
+          },
+          "commands_changes": {
+            "$ref": "#/components/schemas/ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Response messages from quick actions in the note."
           }
         }
       },
@@ -145867,6 +146072,10 @@
           "cicd_catalog_enabled": {
             "type": "boolean",
             "description": "Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3."
+          },
+          "ai_governance_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7."
           }
         }
       },
@@ -150823,6 +151032,9 @@
           },
           "properties": {
             "$ref": "#/components/schemas/ApiEntitiesIntegrationPropertiesProperty"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/ApiEntitiesIntegrationFilterProperty"
           }
         }
       },
@@ -153432,10 +153644,17 @@
             "example": "01966aa0-f383-7a6b-b694-cd4f2f96cca1"
           },
           "tag_list": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "docker",
+              "ruby"
+            ]
           },
           "run_untagged": {
-            "type": "string"
+            "type": "boolean"
           },
           "locked": {
             "type": "string"
@@ -153605,7 +153824,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "name": {
             "type": "string"
@@ -153624,10 +153844,12 @@
             ]
           },
           "pipeline_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "project_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "project_name": {
             "type": "string"
@@ -153636,13 +153858,16 @@
             "type": "string"
           },
           "namespace_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "root_namespace_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "organization_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "instance_id": {
             "type": "string"
@@ -153651,22 +153876,27 @@
             "type": "string"
           },
           "user_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           },
           "scoped_user_id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           },
           "time_in_queue_seconds": {
-            "type": "string"
+            "type": "integer",
+            "nullable": true
           },
           "project_jobs_running_on_instance_runners_count": {
             "type": "string"
           },
           "queue_size": {
-            "type": "string"
+            "type": "integer"
           },
           "queue_depth": {
-            "type": "string"
+            "type": "integer"
           }
         }
       },
@@ -153689,7 +153919,10 @@
             "type": "string"
           },
           "refspecs": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "depth": {
             "type": "string"
@@ -153698,7 +153931,7 @@
             "type": "string"
           },
           "protected": {
-            "type": "string"
+            "type": "boolean"
           }
         }
       },
@@ -153774,7 +154007,11 @@
             "type": "string"
           },
           "entrypoint": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           },
           "ports": {
             "type": "array",
@@ -153786,7 +154023,11 @@
             "type": "string"
           },
           "pull_policy": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           }
         }
       },
@@ -153797,7 +154038,11 @@
             "type": "string"
           },
           "entrypoint": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           },
           "ports": {
             "type": "array",
@@ -153809,13 +154054,21 @@
             "type": "string"
           },
           "pull_policy": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           },
           "alias": {
             "type": "string"
           },
           "command": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           },
           "variables": {
             "type": "array",
@@ -153935,13 +154188,14 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "token": {
             "type": "string"
           },
           "allow_git_fetch": {
-            "type": "string"
+            "type": "boolean"
           },
           "job_info": {
             "$ref": "#/components/schemas/ApiEntitiesCiJobRequestJobInfo"
@@ -153953,10 +154207,16 @@
             "$ref": "#/components/schemas/ApiEntitiesCiJobRequestRunnerInfo"
           },
           "inputs": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesCiJobRequestResponseInputsItemProperty"
+            }
           },
           "variables": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesCiJobRequestResponseVariablesItemProperty"
+            }
           },
           "steps": {
             "type": "array",
@@ -161984,7 +162244,7 @@
           },
           "iframe_rendering_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, allows rendering of iframes in Markdown. Default is \u0060false\u0060.",
+            "description": "If \u0060true\u0060, allows rendering of iframes. Default is \u0060false\u0060.",
             "nullable": true
           },
           "iframe_rendering_allowlist": {
@@ -164696,6 +164956,26 @@
           "lock_duo_code_suggestions_enabled": {
             "type": "boolean",
             "description": "If \u0060true\u0060, enforces the Code Suggestions enabled setting for all groups. Always \u0060true\u0060 when \u0060duo_code_suggestions_enabled\u0060 is \u0060false\u0060. Becomes \u0060false\u0060 when \u0060duo_code_suggestions_enabled\u0060 changes to \u0060true\u0060, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.",
+            "nullable": true
+          },
+          "ai_governance_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, turns on AI Governance for all groups and projects. Default: \u0060false\u0060. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.",
+            "nullable": true
+          },
+          "lock_ai_governance_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, enforces the \u0060ai_governance_enabled\u0060 setting for all groups and projects. Default: \u0060false\u0060. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.",
+            "nullable": true
+          },
+          "ai_audit_events_storage_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, stores AI audit events for all groups and projects. Default: \u0060false\u0060. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.",
+            "nullable": true
+          },
+          "lock_ai_audit_events_storage_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, enforces the \u0060ai_audit_events_storage_enabled\u0060 setting for all groups and projects. Default: \u0060false\u0060. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.",
             "nullable": true
           },
           "duo_workflows_default_image_registry": {
@@ -173911,6 +174191,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesDiscordRequestFilterProperty"
           }
         }
       },
@@ -174193,6 +174476,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilterProperty"
           }
         }
       },
@@ -174314,6 +174600,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesHangoutsChatRequestFilterProperty"
           }
         }
       },
@@ -174728,6 +175017,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesMatrixRequestFilterProperty"
           }
         }
       },
@@ -174981,6 +175273,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesPumbleRequestFilterProperty"
           }
         }
       },
@@ -175344,6 +175639,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesSlackRequestFilterProperty"
           }
         }
       },
@@ -175430,6 +175728,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilterProperty"
           }
         }
       },
@@ -175615,6 +175916,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesMattermostRequestFilterProperty"
           }
         }
       },
@@ -175777,6 +176081,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesTelegramRequestFilterProperty"
           }
         }
       },
@@ -175863,6 +176170,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesUnifyCircuitRequestFilterProperty"
           }
         }
       },
@@ -175949,6 +176259,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty"
           }
         }
       },
@@ -176822,6 +177135,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsDiscordRequestFilterProperty"
           }
         }
       },
@@ -177104,6 +177420,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestFilterProperty"
           }
         }
       },
@@ -177225,6 +177544,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsHangoutsChatRequestFilterProperty"
           }
         }
       },
@@ -177639,6 +177961,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsMatrixRequestFilterProperty"
           }
         }
       },
@@ -177892,6 +178217,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsPumbleRequestFilterProperty"
           }
         }
       },
@@ -178255,6 +178583,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsSlackRequestFilterProperty"
           }
         }
       },
@@ -178341,6 +178672,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestFilterProperty"
           }
         }
       },
@@ -178526,6 +178860,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty"
           }
         }
       },
@@ -178688,6 +179025,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsTelegramRequestFilterProperty"
           }
         }
       },
@@ -178774,6 +179114,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestFilterProperty"
           }
         }
       },
@@ -178860,6 +179203,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdIntegrationsWebexTeamsRequestFilterProperty"
           }
         }
       },
@@ -179733,6 +180079,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsDiscordRequestFilterProperty"
           }
         }
       },
@@ -180015,6 +180364,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestFilterProperty"
           }
         }
       },
@@ -180136,6 +180488,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsHangoutsChatRequestFilterProperty"
           }
         }
       },
@@ -180550,6 +180905,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsMatrixRequestFilterProperty"
           }
         }
       },
@@ -180803,6 +181161,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsPumbleRequestFilterProperty"
           }
         }
       },
@@ -181166,6 +181527,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsSlackRequestFilterProperty"
           }
         }
       },
@@ -181252,6 +181616,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestFilterProperty"
           }
         }
       },
@@ -181437,6 +181804,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsMattermostRequestFilterProperty"
           }
         }
       },
@@ -181599,6 +181969,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsTelegramRequestFilterProperty"
           }
         }
       },
@@ -181685,6 +182058,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsUnifyCircuitRequestFilterProperty"
           }
         }
       },
@@ -181771,6 +182147,9 @@
             "type": "boolean",
             "description": "Indicates whether to inherit the default settings. Defaults to \u0060false\u0060.",
             "nullable": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PutApiV4GroupsIdIntegrationsWebexTeamsRequestFilterProperty"
           }
         }
       },
@@ -182704,86 +183083,6 @@
               "$ref": "#/components/schemas/PostApiV4GeoFailuresRequestFailuresItem"
             },
             "description": "Persistent verification failures reported by the secondary",
-            "nullable": true
-          }
-        }
-      },
-      "PostApiV4GeoProxyGitSshInfoRefsUploadPackRequest": {
-        "required": [
-          "secret_token",
-          "data"
-        ],
-        "type": "object",
-        "properties": {
-          "secret_token": {
-            "type": "string",
-            "description": "Secret token used to authenticate requests from GitLab Shell.",
-            "nullable": true
-          },
-          "data": {
-            "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestData"
-          }
-        }
-      },
-      "PostApiV4GeoProxyGitSshUploadPackRequest": {
-        "required": [
-          "secret_token",
-          "data",
-          "output"
-        ],
-        "type": "object",
-        "properties": {
-          "secret_token": {
-            "type": "string",
-            "description": "Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.",
-            "nullable": true
-          },
-          "data": {
-            "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshUploadPackRequestData"
-          },
-          "output": {
-            "type": "string",
-            "description": "Output from \u0060git-upload-pack\u0060.",
-            "nullable": true
-          }
-        }
-      },
-      "PostApiV4GeoProxyGitSshInfoRefsReceivePackRequest": {
-        "required": [
-          "secret_token",
-          "data"
-        ],
-        "type": "object",
-        "properties": {
-          "secret_token": {
-            "type": "string",
-            "description": "Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.",
-            "nullable": true
-          },
-          "data": {
-            "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestData"
-          }
-        }
-      },
-      "PostApiV4GeoProxyGitSshReceivePackRequest": {
-        "required": [
-          "secret_token",
-          "data",
-          "output"
-        ],
-        "type": "object",
-        "properties": {
-          "secret_token": {
-            "type": "string",
-            "description": "Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.",
-            "nullable": true
-          },
-          "data": {
-            "$ref": "#/components/schemas/PostApiV4GeoProxyGitSshReceivePackRequestData"
-          },
-          "output": {
-            "type": "string",
-            "description": "Output from \u0060git-receive-pack\u0060.",
             "nullable": true
           }
         }
@@ -191258,90 +191557,6 @@
           }
         }
       },
-      "PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestData": {
-        "required": [
-          "gl_id",
-          "primary_repo"
-        ],
-        "type": "object",
-        "properties": {
-          "gl_id": {
-            "type": "string",
-            "description": "ID of the user performing the operation.",
-            "nullable": true
-          },
-          "primary_repo": {
-            "type": "string",
-            "description": "Primary repository to clone or pull from.",
-            "nullable": true
-          }
-        },
-        "description": "Object that contains the payload data for the Geo operation.",
-        "nullable": true
-      },
-      "PostApiV4GeoProxyGitSshUploadPackRequestData": {
-        "required": [
-          "gl_id",
-          "primary_repo"
-        ],
-        "type": "object",
-        "properties": {
-          "gl_id": {
-            "type": "string",
-            "description": "ID of the user performing the operation.",
-            "nullable": true
-          },
-          "primary_repo": {
-            "type": "string",
-            "description": "Primary repository to clone or pull from.",
-            "nullable": true
-          }
-        },
-        "description": "Object that contains the payload data for the Geo operation.",
-        "nullable": true
-      },
-      "PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestData": {
-        "required": [
-          "gl_id",
-          "primary_repo"
-        ],
-        "type": "object",
-        "properties": {
-          "gl_id": {
-            "type": "string",
-            "description": "ID of the user performing the operation.",
-            "nullable": true
-          },
-          "primary_repo": {
-            "type": "string",
-            "description": "Primary repository to push to.",
-            "nullable": true
-          }
-        },
-        "description": "Object that contains the payload data for the Geo operation.",
-        "nullable": true
-      },
-      "PostApiV4GeoProxyGitSshReceivePackRequestData": {
-        "required": [
-          "gl_id",
-          "primary_repo"
-        ],
-        "type": "object",
-        "properties": {
-          "gl_id": {
-            "type": "string",
-            "description": "ID of the user performing the operation.",
-            "nullable": true
-          },
-          "primary_repo": {
-            "type": "string",
-            "description": "Primary repository to push to.",
-            "nullable": true
-          }
-        },
-        "description": "Object that contains the payload data for the Geo operation.",
-        "nullable": true
-      },
       "PostApiV4ProjectsIdFeatureFlagsRequestStrategiesItem": {
         "required": [
           "name"
@@ -196201,6 +196416,12 @@
       "VulnerabilitiesFindingEntityRemediationsItemProperty": {
         "type": "object"
       },
+      "VulnerabilitiesFindingEntitySupportingMessagesItemProperty": {
+        "type": "object"
+      },
+      "VulnerabilitiesFindingEntityAssetsItemProperty": {
+        "type": "object"
+      },
       "ApiEntitiesGroupHookUrlVariablesItemProperty": {
         "type": "object"
       },
@@ -196332,6 +196553,13 @@
         "description": "Position of the note in the diff. Returned only for diff notes."
       },
       "ApiEntitiesNoteCommandsChangesProperty": {
+        "type": "object"
+      },
+      "ApiEntitiesIssueNoteWithCommandSummaryPositionProperty": {
+        "type": "object",
+        "description": "Position of the note in the diff. Returned only for diff notes."
+      },
+      "ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty": {
         "type": "object"
       },
       "ApiEntitiesWikiPageFrontMatterProperty": {
@@ -196511,6 +196739,20 @@
           "token": "secr3t"
         }
       },
+      "ApiEntitiesIntegrationFilterProperty": {
+        "type": "object",
+        "example": {
+          "merge_request": {
+            "rules": [
+              {
+                "field": "user.username",
+                "operator": "eq",
+                "value": "alice"
+              }
+            ]
+          }
+        }
+      },
       "ApiEntitiesGlqlFieldParametersProperty": {
         "type": "object",
         "description": "Resolved parameter metadata for parameterised fields, absent when the field has no parameters",
@@ -196618,6 +196860,12 @@
         }
       },
       "ApiEntitiesCiJobRequestServiceVariablesItemProperty": {
+        "type": "object"
+      },
+      "ApiEntitiesCiJobRequestResponseInputsItemProperty": {
+        "type": "object"
+      },
+      "ApiEntitiesCiJobRequestResponseVariablesItemProperty": {
         "type": "object"
       },
       "ApiEntitiesClustersAgentsAuthorizationsCiAccessConfigurationProperty": {
@@ -196741,6 +196989,171 @@
       "PostApiV4IntegrationsSlackEventsRequestEventProperty": {
         "type": "object",
         "description": "Event object with variable properties.",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesDiscordRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesHangoutsChatRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesMatrixRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesPumbleRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesSlackRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesMattermostRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesTelegramRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesUnifyCircuitRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsDiscordRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsHangoutsChatRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsMatrixRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsPumbleRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsSlackRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsTelegramRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4ProjectsIdIntegrationsWebexTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsDiscordRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsHangoutsChatRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsMatrixRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsPumbleRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsSlackRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsMattermostRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsTelegramRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsUnifyCircuitRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "nullable": true
+      },
+      "PutApiV4GroupsIdIntegrationsWebexTeamsRequestFilterProperty": {
+        "type": "object",
+        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
         "nullable": true
       },
       "PostApiV4ImportGithubRequestOptionalStagesProperty": {
@@ -207345,6 +207758,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -207370,6 +207784,10 @@
             {
               "value": "mr_diff",
               "name": "MrDiff"
+            },
+            {
+              "value": "pm",
+              "name": "Pm"
             },
             {
               "value": "embedding",
@@ -207628,6 +208046,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -207655,6 +208074,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -207671,6 +208094,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -207698,6 +208122,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -207714,6 +208142,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -207741,6 +208170,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -207757,6 +208190,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -207782,6 +208216,10 @@
             {
               "value": "mr_diff",
               "name": "MrDiff"
+            },
+            {
+              "value": "pm",
+              "name": "Pm"
             },
             {
               "value": "embedding",
@@ -220863,6 +221301,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -220886,6 +221325,10 @@
             {
               "value": "mr_diff",
               "name": "MrDiff"
+            },
+            {
+              "value": "pm",
+              "name": "Pm"
             },
             {
               "value": "embedding",
@@ -224391,6 +224834,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -224415,6 +224859,10 @@
             {
               "value": "mr_diff",
               "name": "MrDiff"
+            },
+            {
+              "value": "pm",
+              "name": "Pm"
             },
             {
               "value": "embedding",
@@ -224455,6 +224903,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -224481,6 +224930,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -224497,6 +224950,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -224523,6 +224977,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -224539,6 +224997,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -224565,6 +225024,10 @@
               "name": "MrDiff"
             },
             {
+              "value": "pm",
+              "name": "Pm"
+            },
+            {
               "value": "embedding",
               "name": "Embedding"
             },
@@ -224581,6 +225044,7 @@
           "ci",
           "sec",
           "mr_diff",
+          "pm",
           "embedding",
           "geo"
         ],
@@ -224605,6 +225069,10 @@
             {
               "value": "mr_diff",
               "name": "MrDiff"
+            },
+            {
+              "value": "pm",
+              "name": "Pm"
             },
             {
               "value": "embedding",
@@ -225103,7 +225571,7 @@
     },
     {
       "name": "Files",
-      "description": "Use this API to manage [repository files](https://docs.gitlab.com/user/project/repository/).\nYou can also [configure rate limits](https://docs.gitlab.com/administration/settings/files_api_rate_limits/)\nfor this API.\n\nPersonal access tokens with the \u0060api\u0060 scope have read-write access to repository files. Tokens with\nthe \u0060read_api\u0060 or \u0060read_repository\u0060 scope have read access.",
+      "description": "Use this API to manage [repository files](https://docs.gitlab.com/user/project/repository/).\nYou can also [configure rate limits](https://docs.gitlab.com/rate_limits/api/repository-files/)\nfor this API.\n\nPersonal access tokens with the \u0060api\u0060 scope have read-write access to repository files. Tokens with\nthe \u0060read_api\u0060 or \u0060read_repository\u0060 scope have read access.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/repository_files/"
       },
@@ -225550,6 +226018,11 @@
         "url": "https://docs.gitlab.com/api/packages/rubygems/"
       },
       "x-displayName": "Packages: RubyGem"
+    },
+    {
+      "name": "Packages: Swift",
+      "description": "Use this API to interact with the Swift package registry. Generally these endpoints are used by\nSwift Package Manager itself and are not meant for manual consumption. For more information, see the\n[package registry](https://docs.gitlab.com/user/packages/package_registry/).\n\n\u003E [!warning]\n\u003E These endpoints are under development and are not ready for production use. They are behind a\n\u003E feature flag that is disabled by default.",
+      "x-displayName": "Packages: Swift"
     },
     {
       "name": "Pipeline schedules",
@@ -226071,6 +226544,12 @@
     "VulnerabilitiesFindingEntityRemediationsItem": {
       "type": "object"
     },
+    "VulnerabilitiesFindingEntitySupportingMessagesItem": {
+      "type": "object"
+    },
+    "VulnerabilitiesFindingEntityAssetsItem": {
+      "type": "object"
+    },
     "ApiEntitiesGroupHookUrlVariablesItem": {
       "type": "object"
     },
@@ -226202,6 +226681,13 @@
       "description": "Position of the note in the diff. Returned only for diff notes."
     },
     "ApiEntitiesNoteCommandsChanges": {
+      "type": "object"
+    },
+    "ApiEntitiesIssueNoteWithCommandSummaryPosition": {
+      "type": "object",
+      "description": "Position of the note in the diff. Returned only for diff notes."
+    },
+    "ApiEntitiesIssueNoteWithCommandSummaryCommandsChanges": {
       "type": "object"
     },
     "ApiEntitiesWikiPageFrontMatter": {
@@ -226381,6 +226867,20 @@
         "token": "secr3t"
       }
     },
+    "ApiEntitiesIntegrationFilter": {
+      "type": "object",
+      "example": {
+        "merge_request": {
+          "rules": [
+            {
+              "field": "user.username",
+              "operator": "eq",
+              "value": "alice"
+            }
+          ]
+        }
+      }
+    },
     "ApiEntitiesGlqlFieldParameters": {
       "type": "object",
       "description": "Resolved parameter metadata for parameterised fields, absent when the field has no parameters",
@@ -226488,6 +226988,12 @@
       }
     },
     "ApiEntitiesCiJobRequestServiceVariablesItem": {
+      "type": "object"
+    },
+    "ApiEntitiesCiJobRequestResponseInputsItem": {
+      "type": "object"
+    },
+    "ApiEntitiesCiJobRequestResponseVariablesItem": {
       "type": "object"
     },
     "ApiEntitiesClustersAgentsAuthorizationsCiAccessConfiguration": {
@@ -226611,6 +227117,171 @@
     "PostApiV4IntegrationsSlackEventsRequestEvent": {
       "type": "object",
       "description": "Event object with variable properties.",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesDiscordRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesHangoutsChatRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesMatrixRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesPumbleRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesSlackRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesMattermostRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesTelegramRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesUnifyCircuitRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdServicesWebexTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsDiscordRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsHangoutsChatRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsMatrixRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsPumbleRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsSlackRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsMattermostRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsTelegramRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4ProjectsIdIntegrationsWebexTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsDiscordRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsHangoutsChatRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsMatrixRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsPumbleRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsSlackRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsMattermostRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsTelegramRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsUnifyCircuitRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "nullable": true
+    },
+    "PutApiV4GroupsIdIntegrationsWebexTeamsRequestFilter": {
+      "type": "object",
+      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
       "nullable": true
     },
     "PostApiV4ImportGithubRequestOptionalStages": {

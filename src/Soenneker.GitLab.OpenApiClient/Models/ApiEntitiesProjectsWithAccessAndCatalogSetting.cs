@@ -17,6 +17,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("ai_governance_enabled") is null) { _explicitNullValueAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("ai_governance_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_enabled") is { } nullNodeAiGovernanceEnabled && nullNodeAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceEnabled = null;
             if (parseNode.GetChildNode("allow_merge_on_skipped_pipeline") is null) { _explicitNullValueAllowMergeOnSkippedPipeline = default!; _explicitNullProperties?.Remove("allow_merge_on_skipped_pipeline"); }
             else if (parseNode.GetChildNode("allow_merge_on_skipped_pipeline") is { } nullNodeAllowMergeOnSkippedPipeline && nullNodeAllowMergeOnSkippedPipeline.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowMergeOnSkippedPipeline = null;
             if (parseNode.GetChildNode("allow_pipeline_trigger_approve_deployment") is null) { _explicitNullValueAllowPipelineTriggerApproveDeployment = default!; _explicitNullProperties?.Remove("allow_pipeline_trigger_approve_deployment"); }
@@ -355,6 +357,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.</summary>
+        public bool? AiGovernanceEnabled { get => _explicitNullValueAiGovernanceEnabled; set { _explicitNullValueAiGovernanceEnabled = value; AdditionalData?.Remove("ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_enabled"); else _explicitNullProperties?.Remove("ai_governance_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceEnabled = default!;
         /// <summary>If `true`, merges are allowed when the pipeline is skipped.</summary>
         public bool? AllowMergeOnSkippedPipeline { get => _explicitNullValueAllowMergeOnSkippedPipeline; set { _explicitNullValueAllowMergeOnSkippedPipeline = value; AdditionalData?.Remove("allow_merge_on_skipped_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_merge_on_skipped_pipeline"); else _explicitNullProperties?.Remove("allow_merge_on_skipped_pipeline"); } }
         private bool? _explicitNullValueAllowMergeOnSkippedPipeline = default!;
@@ -1460,8 +1465,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(167)
+            return new Dictionary<string, Action<IParseNode>>(168)
             {
+                { "ai_governance_enabled", n => { AiGovernanceEnabled = n.GetBoolValue(); } },
                 { "allow_merge_on_skipped_pipeline", n => { AllowMergeOnSkippedPipeline = n.GetBoolValue(); } },
                 { "allow_pipeline_trigger_approve_deployment", n => { AllowPipelineTriggerApproveDeployment = n.GetBoolValue(); } },
                 { "analytics_access_level", n => { AnalyticsAccessLevel = n.GetStringValue(); } },
@@ -1638,6 +1644,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("ai_governance_enabled", AiGovernanceEnabled);
             writer.WriteBoolValue("allow_merge_on_skipped_pipeline", AllowMergeOnSkippedPipeline);
             writer.WriteBoolValue("allow_pipeline_trigger_approve_deployment", AllowPipelineTriggerApproveDeployment);
             writer.WriteStringValue("analytics_access_level", AnalyticsAccessLevel);

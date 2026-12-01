@@ -33,6 +33,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("deployment_events") is null) { _explicitNullValueDeploymentEvents = default!; _explicitNullProperties?.Remove("deployment_events"); }
             else if (parseNode.GetChildNode("deployment_events") is { } nullNodeDeploymentEvents && nullNodeDeploymentEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeploymentEvents = null;
+            if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
+            else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("incident_events") is null) { _explicitNullValueIncidentEvents = default!; _explicitNullProperties?.Remove("incident_events"); }
@@ -93,6 +95,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The deployment_events property</summary>
         public bool? DeploymentEvents { get => _explicitNullValueDeploymentEvents; set { _explicitNullValueDeploymentEvents = value; AdditionalData?.Remove("deployment_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_events"); else _explicitNullProperties?.Remove("deployment_events"); } }
         private bool? _explicitNullValueDeploymentEvents = default!;
+        /// <summary>The filter property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty? _explicitNullValueFilter = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty _explicitNullValueFilter = default!;
+#endif
         /// <summary>The id property</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
@@ -185,7 +197,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "alert_events", n => { AlertEvents = n.GetBoolValue(); } },
@@ -195,6 +207,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "confidential_note_events", n => { ConfidentialNoteEvents = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "deployment_events", n => { DeploymentEvents = n.GetBoolValue(); } },
+                { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "incident_events", n => { IncidentEvents = n.GetBoolValue(); } },
                 { "inherited", n => { Inherited = n.GetBoolValue(); } },
@@ -228,6 +241,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("confidential_note_events", ConfidentialNoteEvents);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteBoolValue("deployment_events", DeploymentEvents);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIntegrationFilterProperty>("filter", Filter);
             writer.WriteLongValue("id", Id);
             writer.WriteBoolValue("incident_events", IncidentEvents);
             writer.WriteBoolValue("inherited", Inherited);

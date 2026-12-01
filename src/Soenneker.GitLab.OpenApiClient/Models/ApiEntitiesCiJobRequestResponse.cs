@@ -64,15 +64,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The allow_git_fetch property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowGitFetch { get => _explicitNullValueAllowGitFetch; set { _explicitNullValueAllowGitFetch = value; AdditionalData?.Remove("allow_git_fetch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_git_fetch"); else _explicitNullProperties?.Remove("allow_git_fetch"); } }
-        private string? _explicitNullValueAllowGitFetch = default!;
-#nullable restore
-#else
-        public string AllowGitFetch { get => _explicitNullValueAllowGitFetch; set { _explicitNullValueAllowGitFetch = value; AdditionalData?.Remove("allow_git_fetch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_git_fetch"); else _explicitNullProperties?.Remove("allow_git_fetch"); } }
-        private string _explicitNullValueAllowGitFetch = default!;
-#endif
+        public bool? AllowGitFetch { get => _explicitNullValueAllowGitFetch; set { _explicitNullValueAllowGitFetch = value; AdditionalData?.Remove("allow_git_fetch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_git_fetch"); else _explicitNullProperties?.Remove("allow_git_fetch"); } }
+        private bool? _explicitNullValueAllowGitFetch = default!;
         /// <summary>The artifacts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,15 +137,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestHook> _explicitNullValueHooks = default!;
 #endif
         /// <summary>The id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string? _explicitNullValueId = default!;
-#nullable restore
-#else
-        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string _explicitNullValueId = default!;
-#endif
+        public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private long? _explicitNullValueId = default!;
         /// <summary>The image property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -166,12 +152,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The inputs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Inputs { get => _explicitNullValueInputs; set { _explicitNullValueInputs = value; AdditionalData?.Remove("inputs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputs"); else _explicitNullProperties?.Remove("inputs"); } }
-        private string? _explicitNullValueInputs = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>? Inputs { get => _explicitNullValueInputs; set { _explicitNullValueInputs = value; AdditionalData?.Remove("inputs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputs"); else _explicitNullProperties?.Remove("inputs"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>? _explicitNullValueInputs = default!;
 #nullable restore
 #else
-        public string Inputs { get => _explicitNullValueInputs; set { _explicitNullValueInputs = value; AdditionalData?.Remove("inputs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputs"); else _explicitNullProperties?.Remove("inputs"); } }
-        private string _explicitNullValueInputs = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty> Inputs { get => _explicitNullValueInputs; set { _explicitNullValueInputs = value; AdditionalData?.Remove("inputs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inputs"); else _explicitNullProperties?.Remove("inputs"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty> _explicitNullValueInputs = default!;
 #endif
         /// <summary>The job_info property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -266,12 +252,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The variables property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
-        private string? _explicitNullValueVariables = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty>? Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty>? _explicitNullValueVariables = default!;
 #nullable restore
 #else
-        public string Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
-        private string _explicitNullValueVariables = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty> Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty> _explicitNullValueVariables = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponse"/> and sets the default values.
@@ -298,7 +284,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(21)
             {
-                { "allow_git_fetch", n => { AllowGitFetch = n.GetStringValue(); } },
+                { "allow_git_fetch", n => { AllowGitFetch = n.GetBoolValue(); } },
                 { "artifacts", n => { Artifacts = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestArtifacts>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestArtifacts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "cache", n => { Cache = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCache>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCache.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "credentials", n => { Credentials = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCredentials>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCredentials.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -306,9 +292,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "features", n => { Features = n.GetStringValue(); } },
                 { "git_info", n => { GitInfo = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestGitInfo>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestGitInfo.CreateFromDiscriminatorValue); } },
                 { "hooks", n => { Hooks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestHook>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestHook.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "id", n => { Id = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetLongValue(); } },
                 { "image", n => { Image = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage.CreateFromDiscriminatorValue); } },
-                { "inputs", n => { Inputs = n.GetStringValue(); } },
+                { "inputs", n => { Inputs = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "job_info", n => { JobInfo = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo.CreateFromDiscriminatorValue); } },
                 { "policy_options", n => { PolicyOptions = n.GetStringValue(); } },
                 { "run", n => { Run = n.GetStringValue(); } },
@@ -318,7 +304,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "steps", n => { Steps = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestStep>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestStep.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "suspend_options", n => { SuspendOptions = n.GetStringValue(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
-                { "variables", n => { Variables = n.GetStringValue(); } },
+                { "variables", n => { Variables = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -328,7 +314,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("allow_git_fetch", AllowGitFetch);
+            writer.WriteBoolValue("allow_git_fetch", AllowGitFetch);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestArtifacts>("artifacts", Artifacts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCache>("cache", Cache);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestCredentials>("credentials", Credentials);
@@ -336,9 +322,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("features", Features);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestGitInfo>("git_info", GitInfo);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestHook>("hooks", Hooks);
-            writer.WriteStringValue("id", Id);
+            writer.WriteLongValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage>("image", Image);
-            writer.WriteStringValue("inputs", Inputs);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>("inputs", Inputs);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo>("job_info", JobInfo);
             writer.WriteStringValue("policy_options", PolicyOptions);
             writer.WriteStringValue("run", Run);
@@ -348,7 +334,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestStep>("steps", Steps);
             writer.WriteStringValue("suspend_options", SuspendOptions);
             writer.WriteStringValue("token", Token);
-            writer.WriteStringValue("variables", Variables);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseVariablesItemProperty>("variables", Variables);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

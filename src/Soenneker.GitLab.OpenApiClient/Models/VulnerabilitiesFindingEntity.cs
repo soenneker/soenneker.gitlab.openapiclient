@@ -116,12 +116,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The assets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Assets { get => _explicitNullValueAssets; set { _explicitNullValueAssets = value; AdditionalData?.Remove("assets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assets"); else _explicitNullProperties?.Remove("assets"); } }
-        private string? _explicitNullValueAssets = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>? Assets { get => _explicitNullValueAssets; set { _explicitNullValueAssets = value; AdditionalData?.Remove("assets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assets"); else _explicitNullProperties?.Remove("assets"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>? _explicitNullValueAssets = default!;
 #nullable restore
 #else
-        public string Assets { get => _explicitNullValueAssets; set { _explicitNullValueAssets = value; AdditionalData?.Remove("assets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assets"); else _explicitNullProperties?.Remove("assets"); } }
-        private string _explicitNullValueAssets = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty> Assets { get => _explicitNullValueAssets; set { _explicitNullValueAssets = value; AdditionalData?.Remove("assets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assets"); else _explicitNullProperties?.Remove("assets"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty> _explicitNullValueAssets = default!;
 #endif
         /// <summary>The auto_severity_override property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -486,12 +486,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The supporting_messages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? SupportingMessages { get => _explicitNullValueSupportingMessages; set { _explicitNullValueSupportingMessages = value; AdditionalData?.Remove("supporting_messages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supporting_messages"); else _explicitNullProperties?.Remove("supporting_messages"); } }
-        private string? _explicitNullValueSupportingMessages = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>? SupportingMessages { get => _explicitNullValueSupportingMessages; set { _explicitNullValueSupportingMessages = value; AdditionalData?.Remove("supporting_messages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supporting_messages"); else _explicitNullProperties?.Remove("supporting_messages"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>? _explicitNullValueSupportingMessages = default!;
 #nullable restore
 #else
-        public string SupportingMessages { get => _explicitNullValueSupportingMessages; set { _explicitNullValueSupportingMessages = value; AdditionalData?.Remove("supporting_messages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supporting_messages"); else _explicitNullProperties?.Remove("supporting_messages"); } }
-        private string _explicitNullValueSupportingMessages = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty> SupportingMessages { get => _explicitNullValueSupportingMessages; set { _explicitNullValueSupportingMessages = value; AdditionalData?.Remove("supporting_messages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supporting_messages"); else _explicitNullProperties?.Remove("supporting_messages"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty> _explicitNullValueSupportingMessages = default!;
 #endif
         /// <summary>The unverified property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -539,7 +539,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(41)
             {
                 { "ai_resolution_enabled", n => { AiResolutionEnabled = n.GetStringValue(); } },
-                { "assets", n => { Assets = n.GetStringValue(); } },
+                { "assets", n => { Assets = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "auto_severity_override", n => { AutoSeverityOverride = n.GetStringValue(); } },
                 { "blob_path", n => { BlobPath = n.GetStringValue(); } },
                 { "create_jira_issue_url", n => { CreateJiraIssueUrl = n.GetStringValue(); } },
@@ -576,7 +576,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "solution", n => { Solution = n.GetStringValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
                 { "state_transitions", n => { StateTransitions = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "supporting_messages", n => { SupportingMessages = n.GetStringValue(); } },
+                { "supporting_messages", n => { SupportingMessages = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "unverified", n => { Unverified = n.GetStringValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
             };
@@ -589,7 +589,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("ai_resolution_enabled", AiResolutionEnabled);
-            writer.WriteStringValue("assets", Assets);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>("assets", Assets);
             writer.WriteStringValue("auto_severity_override", AutoSeverityOverride);
             writer.WriteStringValue("blob_path", BlobPath);
             writer.WriteStringValue("create_jira_issue_url", CreateJiraIssueUrl);
@@ -626,7 +626,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("solution", Solution);
             writer.WriteStringValue("state", State);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity>("state_transitions", StateTransitions);
-            writer.WriteStringValue("supporting_messages", SupportingMessages);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>("supporting_messages", SupportingMessages);
             writer.WriteStringValue("unverified", Unverified);
             writer.WriteStringValue("uuid", Uuid);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

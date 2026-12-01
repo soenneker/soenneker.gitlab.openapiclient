@@ -37,6 +37,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("deployment_channel") is { } nullNodeDeploymentChannel && nullNodeDeploymentChannel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeploymentChannel = null;
             if (parseNode.GetChildNode("deployment_events") is null) { _explicitNullValueDeploymentEvents = default!; _explicitNullProperties?.Remove("deployment_events"); }
             else if (parseNode.GetChildNode("deployment_events") is { } nullNodeDeploymentEvents && nullNodeDeploymentEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeploymentEvents = null;
+            if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
+            else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
             if (parseNode.GetChildNode("incident_channel") is null) { _explicitNullValueIncidentChannel = default!; _explicitNullProperties?.Remove("incident_channel"); }
             else if (parseNode.GetChildNode("incident_channel") is { } nullNodeIncidentChannel && nullNodeIncidentChannel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncidentChannel = null;
             if (parseNode.GetChildNode("incident_events") is null) { _explicitNullValueIncidentEvents = default!; _explicitNullProperties?.Remove("incident_events"); }
@@ -165,6 +167,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Trigger event when a deployment starts or finishes.</summary>
         public bool? DeploymentEvents { get => _explicitNullValueDeploymentEvents; set { _explicitNullValueDeploymentEvents = value; AdditionalData?.Remove("deployment_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_events"); else _explicitNullProperties?.Remove("deployment_events"); } }
         private bool? _explicitNullValueDeploymentEvents = default!;
+        /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty? _explicitNullValueFilter = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty _explicitNullValueFilter = default!;
+#endif
         /// <summary>The name of the channel to receive incident_events notifications</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -357,7 +369,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(36)
+            return new Dictionary<string, Action<IParseNode>>(37)
             {
                 { "alert_channel", n => { AlertChannel = n.GetStringValue(); } },
                 { "branches_to_be_notified", n => { BranchesToBeNotified = n.GetStringValue(); } },
@@ -369,6 +381,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "confidential_work_item_events", n => { ConfidentialWorkItemEvents = n.GetBoolValue(); } },
                 { "deployment_channel", n => { DeploymentChannel = n.GetStringValue(); } },
                 { "deployment_events", n => { DeploymentEvents = n.GetBoolValue(); } },
+                { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty.CreateFromDiscriminatorValue); } },
                 { "incident_channel", n => { IncidentChannel = n.GetStringValue(); } },
                 { "incident_events", n => { IncidentEvents = n.GetBoolValue(); } },
                 { "issue_channel", n => { IssueChannel = n.GetStringValue(); } },
@@ -414,6 +427,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("confidential_work_item_events", ConfidentialWorkItemEvents);
             writer.WriteStringValue("deployment_channel", DeploymentChannel);
             writer.WriteBoolValue("deployment_events", DeploymentEvents);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty>("filter", Filter);
             writer.WriteStringValue("incident_channel", IncidentChannel);
             writer.WriteBoolValue("incident_events", IncidentEvents);
             writer.WriteStringValue("issue_channel", IssueChannel);

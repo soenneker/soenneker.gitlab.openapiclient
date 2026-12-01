@@ -19,6 +19,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Protection;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Pypi;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Rpm;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Rubygems;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Swift;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Terraform;
 using Soenneker.GitLab.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -108,6 +109,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Rubygems.RubygemsRequestBuilder Rubygems
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Rubygems.RubygemsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The swift property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Swift.SwiftRequestBuilder Swift
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Swift.SwiftRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The terraform property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Packages.Terraform.TerraformRequestBuilder Terraform

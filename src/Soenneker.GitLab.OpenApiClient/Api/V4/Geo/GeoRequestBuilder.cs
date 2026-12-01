@@ -5,7 +5,6 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Failures;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Node_proxy;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy;
-using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy_git_ssh;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Repositories;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Retrieve;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Status;
@@ -35,11 +34,6 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Geo
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy.ProxyRequestBuilder Proxy
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy.ProxyRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The proxy_git_ssh property</summary>
-        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy_git_ssh.Proxy_git_sshRequestBuilder Proxy_git_ssh
-        {
-            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Proxy_git_ssh.Proxy_git_sshRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The repositories property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Geo.Repositories.RepositoriesRequestBuilder Repositories

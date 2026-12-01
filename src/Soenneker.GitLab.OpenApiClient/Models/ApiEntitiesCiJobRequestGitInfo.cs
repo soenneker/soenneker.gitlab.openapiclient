@@ -60,15 +60,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDepth = default!;
 #endif
         /// <summary>The protected property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Protected { get => _explicitNullValueProtected; set { _explicitNullValueProtected = value; AdditionalData?.Remove("protected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected"); else _explicitNullProperties?.Remove("protected"); } }
-        private string? _explicitNullValueProtected = default!;
-#nullable restore
-#else
-        public string Protected { get => _explicitNullValueProtected; set { _explicitNullValueProtected = value; AdditionalData?.Remove("protected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected"); else _explicitNullProperties?.Remove("protected"); } }
-        private string _explicitNullValueProtected = default!;
-#endif
+        public bool? Protected { get => _explicitNullValueProtected; set { _explicitNullValueProtected = value; AdditionalData?.Remove("protected"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected"); else _explicitNullProperties?.Remove("protected"); } }
+        private bool? _explicitNullValueProtected = default!;
         /// <summary>The ref property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,12 +75,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The refspecs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Refspecs { get => _explicitNullValueRefspecs; set { _explicitNullValueRefspecs = value; AdditionalData?.Remove("refspecs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refspecs"); else _explicitNullProperties?.Remove("refspecs"); } }
-        private string? _explicitNullValueRefspecs = default!;
+        public List<string>? Refspecs { get => _explicitNullValueRefspecs; set { _explicitNullValueRefspecs = value; AdditionalData?.Remove("refspecs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refspecs"); else _explicitNullProperties?.Remove("refspecs"); } }
+        private List<string>? _explicitNullValueRefspecs = default!;
 #nullable restore
 #else
-        public string Refspecs { get => _explicitNullValueRefspecs; set { _explicitNullValueRefspecs = value; AdditionalData?.Remove("refspecs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refspecs"); else _explicitNullProperties?.Remove("refspecs"); } }
-        private string _explicitNullValueRefspecs = default!;
+        public List<string> Refspecs { get => _explicitNullValueRefspecs; set { _explicitNullValueRefspecs = value; AdditionalData?.Remove("refspecs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refspecs"); else _explicitNullProperties?.Remove("refspecs"); } }
+        private List<string> _explicitNullValueRefspecs = default!;
 #endif
         /// <summary>The ref_type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -156,10 +149,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "before_sha", n => { BeforeSha = n.GetStringValue(); } },
                 { "depth", n => { Depth = n.GetStringValue(); } },
-                { "protected", n => { Protected = n.GetStringValue(); } },
+                { "protected", n => { Protected = n.GetBoolValue(); } },
                 { "ref", n => { Ref = n.GetStringValue(); } },
                 { "ref_type", n => { RefType = n.GetStringValue(); } },
-                { "refspecs", n => { Refspecs = n.GetStringValue(); } },
+                { "refspecs", n => { Refspecs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "repo_object_format", n => { RepoObjectFormat = n.GetStringValue(); } },
                 { "repo_url", n => { RepoUrl = n.GetStringValue(); } },
                 { "sha", n => { Sha = n.GetStringValue(); } },
@@ -174,9 +167,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("before_sha", BeforeSha);
             writer.WriteStringValue("depth", Depth);
-            writer.WriteStringValue("protected", Protected);
+            writer.WriteBoolValue("protected", Protected);
             writer.WriteStringValue("ref", Ref);
-            writer.WriteStringValue("refspecs", Refspecs);
+            writer.WriteCollectionOfPrimitiveValues<string>("refspecs", Refspecs);
             writer.WriteStringValue("ref_type", RefType);
             writer.WriteStringValue("repo_object_format", RepoObjectFormat);
             writer.WriteStringValue("repo_url", RepoUrl);
