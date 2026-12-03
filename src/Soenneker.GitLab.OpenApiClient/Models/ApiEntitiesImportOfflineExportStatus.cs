@@ -24,5 +24,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         Failed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "canceled")]
+        #pragma warning disable CS1591
+        Canceled,
+        #pragma warning restore CS1591
     }
 }

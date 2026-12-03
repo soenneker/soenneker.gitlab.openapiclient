@@ -96,7 +96,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string IssuesEnabled { get => _explicitNullValueIssuesEnabled; set { _explicitNullValueIssuesEnabled = value; AdditionalData?.Remove("issues_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues_enabled"); else _explicitNullProperties?.Remove("issues_enabled"); } }
         private string _explicitNullValueIssuesEnabled = default!;
 #endif
-        /// <summary>Comma-separated list of allowed Jira issue statuses.</summary>
+        /// <summary>Comma-separated list of allowed Jira issue statuses. Statuses are case-sensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JiraAllowedStatusesAsString { get => _explicitNullValueJiraAllowedStatusesAsString; set { _explicitNullValueJiraAllowedStatusesAsString = value; AdditionalData?.Remove("jira_allowed_statuses_as_string"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_allowed_statuses_as_string"); else _explicitNullProperties?.Remove("jira_allowed_statuses_as_string"); } }
@@ -106,16 +106,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string JiraAllowedStatusesAsString { get => _explicitNullValueJiraAllowedStatusesAsString; set { _explicitNullValueJiraAllowedStatusesAsString = value; AdditionalData?.Remove("jira_allowed_statuses_as_string"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_allowed_statuses_as_string"); else _explicitNullProperties?.Remove("jira_allowed_statuses_as_string"); } }
         private string _explicitNullValueJiraAllowedStatusesAsString = default!;
 #endif
-        /// <summary>Verify the committer is the assignee of the Jira issues referenced in commit messages.</summary>
+        /// <summary>Verify the commit author is the assignee of the referenced Jira issue. Commits without an existing Jira issue, and unassigned issues, pass this check.</summary>
         public bool? JiraAssigneeCheckEnabled { get => _explicitNullValueJiraAssigneeCheckEnabled; set { _explicitNullValueJiraAssigneeCheckEnabled = value; AdditionalData?.Remove("jira_assignee_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_assignee_check_enabled"); else _explicitNullProperties?.Remove("jira_assignee_check_enabled"); } }
         private bool? _explicitNullValueJiraAssigneeCheckEnabled = default!;
         /// <summary>The authentication method to use with Jira. Use `0` for basic authentication, `1` for Jira personal access token, and `2` for Jira Cloud service accounts. Defaults to `0`.</summary>
         public int? JiraAuthType { get => _explicitNullValueJiraAuthType; set { _explicitNullValueJiraAuthType = value; AdditionalData?.Remove("jira_auth_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_auth_type"); else _explicitNullProperties?.Remove("jira_auth_type"); } }
         private int? _explicitNullValueJiraAuthType = default!;
-        /// <summary>Verify Jira issues referenced in commit messages exist before allowing the push.</summary>
+        /// <summary>Check commits against the selected rules before allowing the push.</summary>
         public bool? JiraCheckEnabled { get => _explicitNullValueJiraCheckEnabled; set { _explicitNullValueJiraCheckEnabled = value; AdditionalData?.Remove("jira_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_check_enabled"); else _explicitNullProperties?.Remove("jira_check_enabled"); } }
         private bool? _explicitNullValueJiraCheckEnabled = default!;
-        /// <summary>Verify the Jira issues referenced in commit messages exist in Jira.</summary>
+        /// <summary>Require every commit message to reference a Jira issue that exists in Jira.</summary>
         public bool? JiraExistsCheckEnabled { get => _explicitNullValueJiraExistsCheckEnabled; set { _explicitNullValueJiraExistsCheckEnabled = value; AdditionalData?.Remove("jira_exists_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_exists_check_enabled"); else _explicitNullProperties?.Remove("jira_exists_check_enabled"); } }
         private bool? _explicitNullValueJiraExistsCheckEnabled = default!;
         /// <summary>Prefix to match Jira issue keys.</summary>
@@ -148,7 +148,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string JiraIssueTransitionId { get => _explicitNullValueJiraIssueTransitionId; set { _explicitNullValueJiraIssueTransitionId = value; AdditionalData?.Remove("jira_issue_transition_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_issue_transition_id"); else _explicitNullProperties?.Remove("jira_issue_transition_id"); } }
         private string _explicitNullValueJiraIssueTransitionId = default!;
 #endif
-        /// <summary>Verify the status of Jira issues referenced in commit messages.</summary>
+        /// <summary>Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.</summary>
         public bool? JiraStatusCheckEnabled { get => _explicitNullValueJiraStatusCheckEnabled; set { _explicitNullValueJiraStatusCheckEnabled = value; AdditionalData?.Remove("jira_status_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_status_check_enabled"); else _explicitNullProperties?.Remove("jira_status_check_enabled"); } }
         private bool? _explicitNullValueJiraStatusCheckEnabled = default!;
         /// <summary>Trigger event when a merge request is created, updated, or merged.</summary>

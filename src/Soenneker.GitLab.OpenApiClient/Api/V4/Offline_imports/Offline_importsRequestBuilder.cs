@@ -22,7 +22,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Offline_importsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/offline_imports", pathParameters)
+        public Offline_importsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/offline_imports{?page*,per_page*,sort*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,30 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Offline_importsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/offline_imports", rawUrl)
+        public Offline_importsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/offline_imports{?page*,per_page*,sort*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        /// Lists the offline transfer imports started by the authenticated user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
+        /// </summary>
+        /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesImportOfflineImport&gt;</returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesImportOfflineImport>?> GetAsync(Action<RequestConfiguration<global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder.Offline_importsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesImportOfflineImport>> GetAsync(Action<RequestConfiguration<global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder.Offline_importsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesImportOfflineImport>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesImportOfflineImport.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
+        }
+        /// <summary>
+        /// Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBulkImport"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +73,26 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBulkImport>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBulkImport.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        /// Lists the offline transfer imports started by the authenticated user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder.Offline_importsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder.Offline_importsRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -83,6 +121,25 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_imports.Offline_importsRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Lists the offline transfer imports started by the authenticated user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Offline_importsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Page number of results to retrieve.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Number of items to list per page.</summary>
+            [QueryParameter("per_page")]
+            public int? PerPage { get; set; }
+            /// <summary>Sort results in ascending or descending order by creation date.</summary>
+            [QueryParameter("sort")]
+            public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4OfflineImportsSortParameter? Sort { get; set; }
+            /// <summary>Return offline transfer imports with the specified status.</summary>
+            [QueryParameter("status")]
+            public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4OfflineImportsStatusParameter? Status { get; set; }
         }
     }
 }

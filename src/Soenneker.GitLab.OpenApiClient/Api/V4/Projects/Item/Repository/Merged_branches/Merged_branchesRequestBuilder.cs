@@ -33,7 +33,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Merged_
         {
         }
         /// <summary>
-        /// Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted.
+        /// Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted. This endpoint is rate-limited for each user. On GitLab.com, each user can make 60 requests every minute. The limit is shared with deleting merged branches in the UI. An administrator can change the limit with the `delete_merged_branches_limit` application setting. This rate limit is behind a feature flag named `delete_merged_branches_rate_limit`, disabled by default.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -50,7 +50,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Merged_
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted.
+        /// Deletes all branches that are merged into the default branch for a project. Protected branches are not deleted. This endpoint is rate-limited for each user. On GitLab.com, each user can make 60 requests every minute. The limit is shared with deleting merged branches in the UI. An administrator can change the limit with the `delete_merged_branches_limit` application setting. This rate limit is behind a feature flag named `delete_merged_branches_rate_limit`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

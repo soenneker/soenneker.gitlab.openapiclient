@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues
         {
         }
         /// <summary>
-        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.
+        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpicIssue&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.
+        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,7 +94,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues.IssuesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.
+        /// Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IssuesRequestBuilderGetQueryParameters 

@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item.Cancel;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -16,6 +17,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Offline_exportsItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The cancel property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item.Cancel.CancelRequestBuilder Cancel
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item.Offline_exportsItemRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -33,7 +39,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item
         {
         }
         /// <summary>
-        /// Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        /// Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +57,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Offline_exports.Item
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        /// Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

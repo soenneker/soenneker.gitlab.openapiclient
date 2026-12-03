@@ -82,15 +82,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDomain = default!;
 #endif
         /// <summary>The enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
-        private string? _explicitNullValueEnabled = default!;
-#nullable restore
-#else
-        public string Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
-        private string _explicitNullValueEnabled = default!;
-#endif
+        public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
+        private bool? _explicitNullValueEnabled = default!;
         /// <summary>The environment_scope property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,25 +95,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEnvironmentScope = default!;
 #endif
         /// <summary>The id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string? _explicitNullValueId = default!;
-#nullable restore
-#else
-        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string _explicitNullValueId = default!;
-#endif
+        public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private long? _explicitNullValueId = default!;
         /// <summary>The managed property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Managed { get => _explicitNullValueManaged; set { _explicitNullValueManaged = value; AdditionalData?.Remove("managed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("managed"); else _explicitNullProperties?.Remove("managed"); } }
-        private string? _explicitNullValueManaged = default!;
-#nullable restore
-#else
-        public string Managed { get => _explicitNullValueManaged; set { _explicitNullValueManaged = value; AdditionalData?.Remove("managed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("managed"); else _explicitNullProperties?.Remove("managed"); } }
-        private string _explicitNullValueManaged = default!;
-#endif
+        public bool? Managed { get => _explicitNullValueManaged; set { _explicitNullValueManaged = value; AdditionalData?.Remove("managed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("managed"); else _explicitNullProperties?.Remove("managed"); } }
+        private bool? _explicitNullValueManaged = default!;
         /// <summary>The management_project property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -142,15 +121,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The namespace_per_environment property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NamespacePerEnvironment { get => _explicitNullValueNamespacePerEnvironment; set { _explicitNullValueNamespacePerEnvironment = value; AdditionalData?.Remove("namespace_per_environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_per_environment"); else _explicitNullProperties?.Remove("namespace_per_environment"); } }
-        private string? _explicitNullValueNamespacePerEnvironment = default!;
-#nullable restore
-#else
-        public string NamespacePerEnvironment { get => _explicitNullValueNamespacePerEnvironment; set { _explicitNullValueNamespacePerEnvironment = value; AdditionalData?.Remove("namespace_per_environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_per_environment"); else _explicitNullProperties?.Remove("namespace_per_environment"); } }
-        private string _explicitNullValueNamespacePerEnvironment = default!;
-#endif
+        public bool? NamespacePerEnvironment { get => _explicitNullValueNamespacePerEnvironment; set { _explicitNullValueNamespacePerEnvironment = value; AdditionalData?.Remove("namespace_per_environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_per_environment"); else _explicitNullProperties?.Remove("namespace_per_environment"); } }
+        private bool? _explicitNullValueNamespacePerEnvironment = default!;
         /// <summary>The platform_kubernetes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -229,13 +201,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "cluster_type", n => { ClusterType = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "domain", n => { Domain = n.GetStringValue(); } },
-                { "enabled", n => { Enabled = n.GetStringValue(); } },
+                { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "environment_scope", n => { EnvironmentScope = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetStringValue(); } },
-                { "managed", n => { Managed = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetLongValue(); } },
+                { "managed", n => { Managed = n.GetBoolValue(); } },
                 { "management_project", n => { ManagementProject = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectIdentity.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "namespace_per_environment", n => { NamespacePerEnvironment = n.GetStringValue(); } },
+                { "namespace_per_environment", n => { NamespacePerEnvironment = n.GetBoolValue(); } },
                 { "platform_kubernetes", n => { PlatformKubernetes = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlatformKubernetes>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlatformKubernetes.CreateFromDiscriminatorValue); } },
                 { "platform_type", n => { PlatformType = n.GetStringValue(); } },
                 { "provider_gcp", n => { ProviderGcp = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProviderGcp>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProviderGcp.CreateFromDiscriminatorValue); } },
@@ -253,13 +225,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("cluster_type", ClusterType);
             writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("domain", Domain);
-            writer.WriteStringValue("enabled", Enabled);
+            writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("environment_scope", EnvironmentScope);
-            writer.WriteStringValue("id", Id);
-            writer.WriteStringValue("managed", Managed);
+            writer.WriteLongValue("id", Id);
+            writer.WriteBoolValue("managed", Managed);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectIdentity>("management_project", ManagementProject);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("namespace_per_environment", NamespacePerEnvironment);
+            writer.WriteBoolValue("namespace_per_environment", NamespacePerEnvironment);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlatformKubernetes>("platform_kubernetes", PlatformKubernetes);
             writer.WriteStringValue("platform_type", PlatformType);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProviderGcp>("provider_gcp", ProviderGcp);

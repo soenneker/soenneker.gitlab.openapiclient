@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Ite
         {
         }
         /// <summary>
-        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
+        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequestChanges"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequestChanges>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequestChanges.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
+        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -83,7 +83,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Ite
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Item.Changes.ChangesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
+        /// Retrieves changes for a specified merge request. The diffs have the same size limits as other diffs returned by the API or shown in the UI. When the limits affect the results, the `overflow` field is `true`. Requests count toward the merge request diff read rate limit. By default, the limit is 300 requests every minute for each user or IP address, set by the `merge_requests_read_diffs_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. Deprecated in GitLab 15.7 and scheduled for removal in API v5. Use GET /projects/:id/merge_requests/:merge_request_iid/diffs instead.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ChangesRequestBuilderGetQueryParameters 

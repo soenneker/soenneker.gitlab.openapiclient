@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
         {
         }
         /// <summary>
-        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`.
+        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`.
+        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -79,7 +79,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics.Issues_statisticsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`.
+        /// Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Issues_statisticsRequestBuilderGetQueryParameters 
@@ -122,7 +122,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             /// <summary>Return issues associated with the epic with the given ID. `None` returns issues that are not associated with an epic. `Any` returns issues that are associated with an epic. Premium and Ultimate only.</summary>
             [QueryParameter("epic_id")]
             public int? EpicId { get; set; }
-            /// <summary>The health status of the issue. Must be one of: on_track, needs_attention, at_risk, none, any</summary>
+            /// <summary>The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only.</summary>
             [QueryParameter("health_status")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4IssuesStatisticsHealthStatusParameter? HealthStatus { get; set; }
             /// <summary>Return only the issues having the given `iid`.</summary>
@@ -158,7 +158,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             [QueryParameter("iteration_title")]
             public string IterationTitle { get; set; }
 #endif
-            /// <summary>Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.</summary>
+            /// <summary>Comma-separated list of label names. Issues must have all labels to be returned. `None` lists all issues with no labels. `Any` lists all issues with at least one label. `No+Label` (deprecated) lists all issues with no labels. Predefined names are case-insensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("labels")]
@@ -191,7 +191,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             [QueryParameter("my_reaction_emoji")]
             public string MyReactionEmoji { get; set; }
 #endif
-            /// <summary>Return issues that do not match the specified parameters.</summary>
+            /// <summary>Return issues that do not match the specified parameters. Accepts `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`, `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`, and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not")]
@@ -276,7 +276,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             /// <summary>Return issues that do not have the specified weight.</summary>
             [QueryParameter("not%5Bweight%5D")]
             public int? Notweight { get; set; }
-            /// <summary>Return issues for the given scope.</summary>
+            /// <summary>Return issues for the given scope. On GitLab.com, `all` returns `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.</summary>
             [QueryParameter("scope")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4IssuesStatisticsScopeParameter? Scope { get; set; }
             /// <summary>Search issues against their `title` and `description`.</summary>
@@ -295,7 +295,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues_statistics
             /// <summary>Return issues updated on or before the specified time.</summary>
             [QueryParameter("updated_before")]
             public DateTimeOffset? UpdatedBefore { get; set; }
-            /// <summary>The weight of the issue</summary>
+            /// <summary>Return issues with the specified weight. `None` returns issues with no weight assigned. `Any` returns issues with a weight assigned. Premium and Ultimate only.</summary>
             [QueryParameter("weight")]
             public int? Weight { get; set; }
         }

@@ -51,7 +51,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The details_path property</summary>
+        /// <summary>Path to the detailed view.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DetailsPath { get => _explicitNullValueDetailsPath; set { _explicitNullValueDetailsPath = value; AdditionalData?.Remove("details_path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details_path"); else _explicitNullProperties?.Remove("details_path"); } }
@@ -61,7 +61,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string DetailsPath { get => _explicitNullValueDetailsPath; set { _explicitNullValueDetailsPath = value; AdditionalData?.Remove("details_path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details_path"); else _explicitNullProperties?.Remove("details_path"); } }
         private string _explicitNullValueDetailsPath = default!;
 #endif
-        /// <summary>The favicon property</summary>
+        /// <summary>Path to the status favicon.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Favicon { get => _explicitNullValueFavicon; set { _explicitNullValueFavicon = value; AdditionalData?.Remove("favicon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("favicon"); else _explicitNullProperties?.Remove("favicon"); } }
@@ -71,7 +71,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Favicon { get => _explicitNullValueFavicon; set { _explicitNullValueFavicon = value; AdditionalData?.Remove("favicon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("favicon"); else _explicitNullProperties?.Remove("favicon"); } }
         private string _explicitNullValueFavicon = default!;
 #endif
-        /// <summary>The group property</summary>
+        /// <summary>Status group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Group { get => _explicitNullValueGroup; set { _explicitNullValueGroup = value; AdditionalData?.Remove("group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group"); else _explicitNullProperties?.Remove("group"); } }
@@ -81,10 +81,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Group { get => _explicitNullValueGroup; set { _explicitNullValueGroup = value; AdditionalData?.Remove("group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group"); else _explicitNullProperties?.Remove("group"); } }
         private string _explicitNullValueGroup = default!;
 #endif
-        /// <summary>The has_details property</summary>
+        /// <summary>If `true`, a detailed view is available.</summary>
         public bool? HasDetails { get => _explicitNullValueHasDetails; set { _explicitNullValueHasDetails = value; AdditionalData?.Remove("has_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_details"); else _explicitNullProperties?.Remove("has_details"); } }
         private bool? _explicitNullValueHasDetails = default!;
-        /// <summary>The icon property</summary>
+        /// <summary>Name of the status icon.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
@@ -94,7 +94,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; AdditionalData?.Remove("icon"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
         private string _explicitNullValueIcon = default!;
 #endif
-        /// <summary>The illustration property</summary>
+        /// <summary>Illustration for the status, with `image`, `size`, `title` and `content`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.DetailedStatusEntityIllustrationProperty? Illustration { get => _explicitNullValueIllustration; set { _explicitNullValueIllustration = value; AdditionalData?.Remove("illustration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illustration"); else _explicitNullProperties?.Remove("illustration"); } }
@@ -104,7 +104,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.DetailedStatusEntityIllustrationProperty Illustration { get => _explicitNullValueIllustration; set { _explicitNullValueIllustration = value; AdditionalData?.Remove("illustration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("illustration"); else _explicitNullProperties?.Remove("illustration"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.DetailedStatusEntityIllustrationProperty _explicitNullValueIllustration = default!;
 #endif
-        /// <summary>The label property</summary>
+        /// <summary>Status label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Label { get => _explicitNullValueLabel; set { _explicitNullValueLabel = value; AdditionalData?.Remove("label"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("label"); else _explicitNullProperties?.Remove("label"); } }
@@ -114,7 +114,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Label { get => _explicitNullValueLabel; set { _explicitNullValueLabel = value; AdditionalData?.Remove("label"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("label"); else _explicitNullProperties?.Remove("label"); } }
         private string _explicitNullValueLabel = default!;
 #endif
-        /// <summary>The text property</summary>
+        /// <summary>Status text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get => _explicitNullValueText; set { _explicitNullValueText = value; AdditionalData?.Remove("text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
@@ -124,7 +124,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Text { get => _explicitNullValueText; set { _explicitNullValueText = value; AdditionalData?.Remove("text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
         private string _explicitNullValueText = default!;
 #endif
-        /// <summary>The tooltip property</summary>
+        /// <summary>Status tooltip text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tooltip { get => _explicitNullValueTooltip; set { _explicitNullValueTooltip = value; AdditionalData?.Remove("tooltip"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tooltip"); else _explicitNullProperties?.Remove("tooltip"); } }

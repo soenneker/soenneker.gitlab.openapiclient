@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
         {
         }
         /// <summary>
-        /// Lists all commits for a specified project repository.
+        /// Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCommit&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCommitDetail>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCommitDetail.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all commits for a specified project repository.
+        /// Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -136,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits.CommitsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all commits for a specified project repository.
+        /// Lists all commits for a specified project repository. Requests that use the `with_stats` or `all` parameter are rate-limited for each user, or for each IP address for unauthenticated requests. A request with `with_stats` counts as the number of commits returned, and a request that uses `all` counts as `3` more. The default limit is 5,000 every minute, set by the `project_repository_commits_api_limit` application setting. A limit of `0` disables it. This rate limit is behind a feature flag named `rate_limit_project_repository_commits_api`, disabled by default.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CommitsRequestBuilderGetQueryParameters 

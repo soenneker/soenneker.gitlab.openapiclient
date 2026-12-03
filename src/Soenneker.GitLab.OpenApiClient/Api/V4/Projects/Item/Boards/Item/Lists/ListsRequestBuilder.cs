@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Boards.Item.Lists
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates an issue board list.
+        /// Creates an issue board list. For status lists, the response includes a `status` object.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesList"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Boards.Item.Lists
             return requestInfo;
         }
         /// <summary>
-        /// Creates an issue board list.
+        /// Creates an issue board list. For status lists, the response includes a `status` object.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

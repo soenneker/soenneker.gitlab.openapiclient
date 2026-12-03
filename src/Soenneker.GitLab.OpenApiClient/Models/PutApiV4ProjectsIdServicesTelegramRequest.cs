@@ -25,6 +25,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("confidential_note_events") is { } nullNodeConfidentialNoteEvents && nullNodeConfidentialNoteEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfidentialNoteEvents = null;
             if (parseNode.GetChildNode("confidential_work_item_events") is null) { _explicitNullValueConfidentialWorkItemEvents = default!; _explicitNullProperties?.Remove("confidential_work_item_events"); }
             else if (parseNode.GetChildNode("confidential_work_item_events") is { } nullNodeConfidentialWorkItemEvents && nullNodeConfidentialWorkItemEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfidentialWorkItemEvents = null;
+            if (parseNode.GetChildNode("disable_link_previews") is null) { _explicitNullValueDisableLinkPreviews = default!; _explicitNullProperties?.Remove("disable_link_previews"); }
+            else if (parseNode.GetChildNode("disable_link_previews") is { } nullNodeDisableLinkPreviews && nullNodeDisableLinkPreviews.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableLinkPreviews = null;
             if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
             else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
             if (parseNode.GetChildNode("hostname") is null) { _explicitNullValueHostname = default!; _explicitNullProperties?.Remove("hostname"); }
@@ -84,6 +86,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The confidential_work_item_events property</summary>
         public bool? ConfidentialWorkItemEvents { get => _explicitNullValueConfidentialWorkItemEvents; set { _explicitNullValueConfidentialWorkItemEvents = value; AdditionalData?.Remove("confidential_work_item_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_work_item_events"); else _explicitNullProperties?.Remove("confidential_work_item_events"); } }
         private bool? _explicitNullValueConfidentialWorkItemEvents = default!;
+        /// <summary>Send notifications without link previews.</summary>
+        public bool? DisableLinkPreviews { get => _explicitNullValueDisableLinkPreviews; set { _explicitNullValueDisableLinkPreviews = value; AdditionalData?.Remove("disable_link_previews"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_link_previews"); else _explicitNullProperties?.Remove("disable_link_previews"); } }
+        private bool? _explicitNullValueDisableLinkPreviews = default!;
         /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -196,12 +201,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "branches_to_be_notified", n => { BranchesToBeNotified = n.GetStringValue(); } },
                 { "confidential_issues_events", n => { ConfidentialIssuesEvents = n.GetBoolValue(); } },
                 { "confidential_note_events", n => { ConfidentialNoteEvents = n.GetBoolValue(); } },
                 { "confidential_work_item_events", n => { ConfidentialWorkItemEvents = n.GetBoolValue(); } },
+                { "disable_link_previews", n => { DisableLinkPreviews = n.GetBoolValue(); } },
                 { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesTelegramRequestFilterProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesTelegramRequestFilterProperty.CreateFromDiscriminatorValue); } },
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
                 { "incident_events", n => { IncidentEvents = n.GetBoolValue(); } },
@@ -233,6 +239,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("confidential_issues_events", ConfidentialIssuesEvents);
             writer.WriteBoolValue("confidential_note_events", ConfidentialNoteEvents);
             writer.WriteBoolValue("confidential_work_item_events", ConfidentialWorkItemEvents);
+            writer.WriteBoolValue("disable_link_previews", DisableLinkPreviews);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesTelegramRequestFilterProperty>("filter", Filter);
             writer.WriteStringValue("hostname", Hostname);
             writer.WriteBoolValue("incident_events", IncidentEvents);

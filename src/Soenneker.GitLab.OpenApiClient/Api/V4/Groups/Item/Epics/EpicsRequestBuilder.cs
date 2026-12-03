@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
         {
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a new epic
+        /// Creates a new epic. `start_date` and `end_date` are composite values and should not be set directly. They are deprecated aliases for `start_date_fixed` and `due_date_fixed`. To set the dates, use `start_date_is_fixed`, `start_date_fixed`, `due_date_is_fixed`, and `due_date_fixed`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic"/></returns>
         /// <param name="body">The request body</param>
@@ -86,7 +86,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new epic
+        /// Creates a new epic. `start_date` and `end_date` are composite values and should not be set directly. They are deprecated aliases for `start_date_fixed` and `due_date_fixed`. To set the dates, use `start_date_is_fixed`, `start_date_fixed`, `due_date_is_fixed`, and `due_date_fixed`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.EpicsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EpicsRequestBuilderGetQueryParameters 
@@ -189,7 +189,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics
             [QueryParameter("my_reaction_emoji")]
             public string MyReactionEmoji { get; set; }
 #endif
-            /// <summary>Return epics that do not match the specified parameters.</summary>
+            /// <summary>Return epics that do not match the specified parameters. Accepts `author_id`, `author_username`, and `labels`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not")]

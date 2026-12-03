@@ -30,6 +30,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Gitlab_subscription.Gitlab_subscriptionRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The minus property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Minus_RequestBuilder Minus
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Minus_RequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The storage property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Storage.StorageRequestBuilder Storage
         {

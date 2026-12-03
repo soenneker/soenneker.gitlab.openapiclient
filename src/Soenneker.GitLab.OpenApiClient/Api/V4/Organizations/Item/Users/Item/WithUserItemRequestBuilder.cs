@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
         {
         }
         /// <summary>
-        /// Removes a user from an organization, including their group and project memberships in it. The last owner of an organization cannot be removed. This feature was introduced in GitLab 19.6.
+        /// Removes a user from an organization, including their group and project memberships in it. The last owner of an organization cannot be removed. A user cannot be removed from their home organization, which is the organization they belong to by default, or from their only organization. You must be an instance or organization administrator, unless you are removing yourself. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -51,7 +51,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a single user of an organization. This feature was introduced in GitLab 19.7.
+        /// Gets a single user of an organization. You must be an instance or organization administrator. When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint. The flag is disabled by default. This feature was introduced in GitLab 19.7.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Changes the access level of a user in an organization, for example to promote them to owner. This feature was introduced in GitLab 19.6.
+        /// Changes the access level of a user in an organization, for example to promote them to owner. You must be an instance or organization administrator. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser"/></returns>
         /// <param name="body">The request body</param>
@@ -89,7 +89,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Removes a user from an organization, including their group and project memberships in it. The last owner of an organization cannot be removed. This feature was introduced in GitLab 19.6.
+        /// Removes a user from an organization, including their group and project memberships in it. The last owner of an organization cannot be removed. A user cannot be removed from their home organization, which is the organization they belong to by default, or from their only organization. You must be an instance or organization administrator, unless you are removing yourself. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -107,7 +107,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
             return requestInfo;
         }
         /// <summary>
-        /// Gets a single user of an organization. This feature was introduced in GitLab 19.7.
+        /// Gets a single user of an organization. You must be an instance or organization administrator. When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint. The flag is disabled by default. This feature was introduced in GitLab 19.7.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.Item
             return requestInfo;
         }
         /// <summary>
-        /// Changes the access level of a user in an organization, for example to promote them to owner. This feature was introduced in GitLab 19.6.
+        /// Changes the access level of a user in an organization, for example to promote them to owner. You must be an instance or organization administrator. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -7,17 +7,21 @@ namespace Soenneker.GitLab.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestDatabase
     {
-        [EnumMember(Value = "main")]
-        #pragma warning disable CS1591
-        Main,
-        #pragma warning restore CS1591
         [EnumMember(Value = "ci")]
         #pragma warning disable CS1591
         Ci,
         #pragma warning restore CS1591
-        [EnumMember(Value = "sec")]
+        [EnumMember(Value = "embedding")]
         #pragma warning disable CS1591
-        Sec,
+        Embedding,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "geo")]
+        #pragma warning disable CS1591
+        Geo,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "main")]
+        #pragma warning disable CS1591
+        Main,
         #pragma warning restore CS1591
         [EnumMember(Value = "mr_diff")]
         #pragma warning disable CS1591
@@ -27,13 +31,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         Pm,
         #pragma warning restore CS1591
-        [EnumMember(Value = "embedding")]
+        [EnumMember(Value = "sec")]
         #pragma warning disable CS1591
-        Embedding,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "geo")]
-        #pragma warning disable CS1591
-        Geo,
+        Sec,
         #pragma warning restore CS1591
     }
 }

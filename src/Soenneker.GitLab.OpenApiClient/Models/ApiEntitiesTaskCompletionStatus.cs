@@ -25,10 +25,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The completed_count property</summary>
+        /// <summary>Number of completed task list items in the description. `0` if there are none.</summary>
         public int? CompletedCount { get => _explicitNullValueCompletedCount; set { _explicitNullValueCompletedCount = value; AdditionalData?.Remove("completed_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completed_count"); else _explicitNullProperties?.Remove("completed_count"); } }
         private int? _explicitNullValueCompletedCount = default!;
-        /// <summary>The count property</summary>
+        /// <summary>Total number of task list items in the description. `0` if there are none.</summary>
         public int? Count { get => _explicitNullValueCount; set { _explicitNullValueCount = value; AdditionalData?.Remove("count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("count"); else _explicitNullProperties?.Remove("count"); } }
         private int? _explicitNullValueCount = default!;
         /// <summary>

@@ -118,10 +118,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApprovalStateApproversItemProperty> Approvers { get => _explicitNullValueApprovers; set { _explicitNullValueApprovers = value; AdditionalData?.Remove("approvers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approvers"); else _explicitNullProperties?.Remove("approvers"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApprovalStateApproversItemProperty> _explicitNullValueApprovers = default!;
 #endif
-        /// <summary>The created_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was created.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>The description property</summary>
+        /// <summary>Description of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -134,10 +134,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, at least one `regular` or `any_approver` approval rule applies to the merge request.</summary>
         public bool? HasApprovalRules { get => _explicitNullValueHasApprovalRules; set { _explicitNullValueHasApprovalRules = value; AdditionalData?.Remove("has_approval_rules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_approval_rules"); else _explicitNullProperties?.Remove("has_approval_rules"); } }
         private bool? _explicitNullValueHasApprovalRules = default!;
-        /// <summary>The id property</summary>
+        /// <summary>ID of the issue or merge request.</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>The iid property</summary>
+        /// <summary>Internal ID of the issue or merge request in the project.</summary>
         public int? Iid { get => _explicitNullValueIid; set { _explicitNullValueIid = value; AdditionalData?.Remove("iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iid"); else _explicitNullProperties?.Remove("iid"); } }
         private int? _explicitNullValueIid = default!;
         /// <summary>Approval rules that have fewer eligible approvers than the approvals they require.</summary>
@@ -166,13 +166,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, the project can have more than one approval rule.</summary>
         public bool? MultipleApprovalRulesAvailable { get => _explicitNullValueMultipleApprovalRulesAvailable; set { _explicitNullValueMultipleApprovalRulesAvailable = value; AdditionalData?.Remove("multiple_approval_rules_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multiple_approval_rules_available"); else _explicitNullProperties?.Remove("multiple_approval_rules_available"); } }
         private bool? _explicitNullValueMultipleApprovalRulesAvailable = default!;
-        /// <summary>The project_id property</summary>
+        /// <summary>ID of the project that contains the issue or merge request. For a merge request, the target project.</summary>
         public long? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
         private long? _explicitNullValueProjectId = default!;
         /// <summary>If `true`, approvers must authenticate again to approve. Deprecated. Use `require_reauthentication_to_approve` from the project approval configuration instead.</summary>
         public bool? RequirePasswordToApprove { get => _explicitNullValueRequirePasswordToApprove; set { _explicitNullValueRequirePasswordToApprove = value; AdditionalData?.Remove("require_password_to_approve"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_password_to_approve"); else _explicitNullProperties?.Remove("require_password_to_approve"); } }
         private bool? _explicitNullValueRequirePasswordToApprove = default!;
-        /// <summary>The state property</summary>
+        /// <summary>State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
@@ -192,7 +192,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic> SuggestedApprovers { get => _explicitNullValueSuggestedApprovers; set { _explicitNullValueSuggestedApprovers = value; AdditionalData?.Remove("suggested_approvers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggested_approvers"); else _explicitNullProperties?.Remove("suggested_approvers"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic> _explicitNullValueSuggestedApprovers = default!;
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -202,7 +202,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
-        /// <summary>The updated_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was last updated.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
         /// <summary>If `true`, the current user can approve the merge request.</summary>

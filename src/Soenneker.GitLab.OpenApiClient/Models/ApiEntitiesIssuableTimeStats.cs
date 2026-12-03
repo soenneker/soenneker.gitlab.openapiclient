@@ -29,7 +29,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The human_time_estimate property</summary>
+        /// <summary>Human-readable `time_estimate`, like `3h 30m`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HumanTimeEstimate { get => _explicitNullValueHumanTimeEstimate; set { _explicitNullValueHumanTimeEstimate = value; AdditionalData?.Remove("human_time_estimate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_time_estimate"); else _explicitNullProperties?.Remove("human_time_estimate"); } }
@@ -39,7 +39,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string HumanTimeEstimate { get => _explicitNullValueHumanTimeEstimate; set { _explicitNullValueHumanTimeEstimate = value; AdditionalData?.Remove("human_time_estimate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_time_estimate"); else _explicitNullProperties?.Remove("human_time_estimate"); } }
         private string _explicitNullValueHumanTimeEstimate = default!;
 #endif
-        /// <summary>The human_total_time_spent property</summary>
+        /// <summary>Human-readable `total_time_spent`, like `3h 30m`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HumanTotalTimeSpent { get => _explicitNullValueHumanTotalTimeSpent; set { _explicitNullValueHumanTotalTimeSpent = value; AdditionalData?.Remove("human_total_time_spent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_total_time_spent"); else _explicitNullProperties?.Remove("human_total_time_spent"); } }
@@ -49,10 +49,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string HumanTotalTimeSpent { get => _explicitNullValueHumanTotalTimeSpent; set { _explicitNullValueHumanTotalTimeSpent = value; AdditionalData?.Remove("human_total_time_spent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_total_time_spent"); else _explicitNullProperties?.Remove("human_total_time_spent"); } }
         private string _explicitNullValueHumanTotalTimeSpent = default!;
 #endif
-        /// <summary>The time_estimate property</summary>
+        /// <summary>Estimated time to complete, in seconds.</summary>
         public int? TimeEstimate { get => _explicitNullValueTimeEstimate; set { _explicitNullValueTimeEstimate = value; AdditionalData?.Remove("time_estimate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_estimate"); else _explicitNullProperties?.Remove("time_estimate"); } }
         private int? _explicitNullValueTimeEstimate = default!;
-        /// <summary>The total_time_spent property</summary>
+        /// <summary>Total time spent, in seconds.</summary>
         public int? TotalTimeSpent { get => _explicitNullValueTotalTimeSpent; set { _explicitNullValueTotalTimeSpent = value; AdditionalData?.Remove("total_time_spent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_time_spent"); else _explicitNullProperties?.Remove("total_time_spent"); } }
         private int? _explicitNullValueTotalTimeSpent = default!;
         /// <summary>

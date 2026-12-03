@@ -65,7 +65,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.</summary>
+        /// <summary>Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AddLabels { get => _explicitNullValueAddLabels; set { _explicitNullValueAddLabels = value; AdditionalData?.Remove("add_labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("add_labels"); else _explicitNullProperties?.Remove("add_labels"); } }
@@ -88,7 +88,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<int?> AssigneeIds { get => _explicitNullValueAssigneeIds; set { _explicitNullValueAssigneeIds = value; AdditionalData?.Remove("assignee_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignee_ids"); else _explicitNullProperties?.Remove("assignee_ids"); } }
         private List<int?> _explicitNullValueAssigneeIds = default!;
 #endif
-        /// <summary>If `true`, the issue is confidential.</summary>
+        /// <summary>If `true`, the issue is confidential. If not set, a new issue is not confidential.</summary>
         public bool? Confidential { get => _explicitNullValueConfidential; set { _explicitNullValueConfidential = value; AdditionalData?.Remove("confidential"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential"); else _explicitNullProperties?.Remove("confidential"); } }
         private bool? _explicitNullValueConfidential = default!;
         /// <summary>Date and time the issue was created. Requires administrator or project/group owner rights.</summary>
@@ -107,7 +107,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, locks the issue&apos;s discussion so only project members can add or edit comments.</summary>
         public bool? DiscussionLocked { get => _explicitNullValueDiscussionLocked; set { _explicitNullValueDiscussionLocked = value; AdditionalData?.Remove("discussion_locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discussion_locked"); else _explicitNullProperties?.Remove("discussion_locked"); } }
         private bool? _explicitNullValueDiscussionLocked = default!;
-        /// <summary>ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.</summary>
+        /// <summary>ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DiscussionToResolve { get => _explicitNullValueDiscussionToResolve; set { _explicitNullValueDiscussionToResolve = value; AdditionalData?.Remove("discussion_to_resolve"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discussion_to_resolve"); else _explicitNullProperties?.Remove("discussion_to_resolve"); } }
@@ -136,10 +136,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Internal ID to assign to the new issue. Administrators or project owners only.</summary>
         public int? Iid { get => _explicitNullValueIid; set { _explicitNullValueIid = value; AdditionalData?.Remove("iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iid"); else _explicitNullProperties?.Remove("iid"); } }
         private int? _explicitNullValueIid = default!;
-        /// <summary>The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket</summary>
+        /// <summary>The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequestIssueType? IssueType { get => _explicitNullValueIssueType; set { _explicitNullValueIssueType = value; AdditionalData?.Remove("issue_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_type"); else _explicitNullProperties?.Remove("issue_type"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequestIssueType? _explicitNullValueIssueType = default!;
-        /// <summary>Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.</summary>
+        /// <summary>Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
@@ -152,7 +152,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Internal ID of a merge request for which to resolve discussions. This fills the issue with a default description and marks all discussions as resolved, unless a title or description is provided.</summary>
         public int? MergeRequestToResolveDiscussionsOf { get => _explicitNullValueMergeRequestToResolveDiscussionsOf; set { _explicitNullValueMergeRequestToResolveDiscussionsOf = value; AdditionalData?.Remove("merge_request_to_resolve_discussions_of"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_to_resolve_discussions_of"); else _explicitNullProperties?.Remove("merge_request_to_resolve_discussions_of"); } }
         private int? _explicitNullValueMergeRequestToResolveDiscussionsOf = default!;
-        /// <summary>The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.</summary>
+        /// <summary>The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Milestone { get => _explicitNullValueMilestone; set { _explicitNullValueMilestone = value; AdditionalData?.Remove("milestone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("milestone"); else _explicitNullProperties?.Remove("milestone"); } }
@@ -162,7 +162,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Milestone { get => _explicitNullValueMilestone; set { _explicitNullValueMilestone = value; AdditionalData?.Remove("milestone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("milestone"); else _explicitNullProperties?.Remove("milestone"); } }
         private string _explicitNullValueMilestone = default!;
 #endif
-        /// <summary>Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.</summary>
+        /// <summary>Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.</summary>
         public int? MilestoneId { get => _explicitNullValueMilestoneId; set { _explicitNullValueMilestoneId = value; AdditionalData?.Remove("milestone_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("milestone_id"); else _explicitNullProperties?.Remove("milestone_id"); } }
         private int? _explicitNullValueMilestoneId = default!;
         /// <summary>Comma-separated label names to remove from the issue.</summary>
@@ -198,7 +198,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
-        /// <summary>The weight of the issue</summary>
+        /// <summary>The weight of the issue. Must be `0` or greater. Premium and Ultimate only.</summary>
         public int? Weight { get => _explicitNullValueWeight; set { _explicitNullValueWeight = value; AdditionalData?.Remove("weight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("weight"); else _explicitNullProperties?.Remove("weight"); } }
         private int? _explicitNullValueWeight = default!;
         /// <summary>

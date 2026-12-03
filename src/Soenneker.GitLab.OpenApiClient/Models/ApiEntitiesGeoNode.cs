@@ -17,6 +17,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("blob_download_timeout") is null) { _explicitNullValueBlobDownloadTimeout = default!; _explicitNullProperties?.Remove("blob_download_timeout"); }
+            else if (parseNode.GetChildNode("blob_download_timeout") is { } nullNodeBlobDownloadTimeout && nullNodeBlobDownloadTimeout.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlobDownloadTimeout = null;
             if (parseNode.GetChildNode("checksum_mismatch_report_threshold") is null) { _explicitNullValueChecksumMismatchReportThreshold = default!; _explicitNullProperties?.Remove("checksum_mismatch_report_threshold"); }
             else if (parseNode.GetChildNode("checksum_mismatch_report_threshold") is { } nullNodeChecksumMismatchReportThreshold && nullNodeChecksumMismatchReportThreshold.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChecksumMismatchReportThreshold = null;
             if (parseNode.GetChildNode("checksum_mismatch_self_heal_cooldown_minutes") is null) { _explicitNullValueChecksumMismatchSelfHealCooldownMinutes = default!; _explicitNullProperties?.Remove("checksum_mismatch_self_heal_cooldown_minutes"); }
@@ -67,6 +69,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The blob_download_timeout property</summary>
+        public int? BlobDownloadTimeout { get => _explicitNullValueBlobDownloadTimeout; set { _explicitNullValueBlobDownloadTimeout = value; AdditionalData?.Remove("blob_download_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blob_download_timeout"); else _explicitNullProperties?.Remove("blob_download_timeout"); } }
+        private int? _explicitNullValueBlobDownloadTimeout = default!;
         /// <summary>The checksum_mismatch_report_threshold property</summary>
         public int? ChecksumMismatchReportThreshold { get => _explicitNullValueChecksumMismatchReportThreshold; set { _explicitNullValueChecksumMismatchReportThreshold = value; AdditionalData?.Remove("checksum_mismatch_report_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checksum_mismatch_report_threshold"); else _explicitNullProperties?.Remove("checksum_mismatch_report_threshold"); } }
         private int? _explicitNullValueChecksumMismatchReportThreshold = default!;
@@ -236,8 +241,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
+                { "blob_download_timeout", n => { BlobDownloadTimeout = n.GetIntValue(); } },
                 { "checksum_mismatch_report_threshold", n => { ChecksumMismatchReportThreshold = n.GetIntValue(); } },
                 { "checksum_mismatch_self_heal_cooldown_minutes", n => { ChecksumMismatchSelfHealCooldownMinutes = n.GetIntValue(); } },
                 { "clone_protocol", n => { CloneProtocol = n.GetStringValue(); } },
@@ -270,6 +276,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("blob_download_timeout", BlobDownloadTimeout);
             writer.WriteIntValue("checksum_mismatch_report_threshold", ChecksumMismatchReportThreshold);
             writer.WriteIntValue("checksum_mismatch_self_heal_cooldown_minutes", ChecksumMismatchSelfHealCooldownMinutes);
             writer.WriteStringValue("clone_protocol", CloneProtocol);

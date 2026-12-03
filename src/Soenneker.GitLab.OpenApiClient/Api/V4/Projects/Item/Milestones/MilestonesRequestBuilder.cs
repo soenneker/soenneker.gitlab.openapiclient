@@ -169,7 +169,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Milestones
             /// <summary>Number of items to list per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>The search criteria for the title or description of the milestone</summary>
+            /// <summary>The search criteria for the title or description of the milestone. The match is case-insensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]
@@ -179,7 +179,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Milestones
             [QueryParameter("search")]
             public string Search { get; set; }
 #endif
-            /// <summary>The search criteria for the title of the milestone</summary>
+            /// <summary>The search criteria for the title of the milestone. The match is case-insensitive. To search for multiple terms, separate them with an escaped space, either `+` or `%20`. Results must match all terms.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search_title")]
@@ -198,7 +198,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Milestones
             /// <summary>Return &quot;active&quot;, &quot;closed&quot;, or &quot;all&quot; milestones</summary>
             [QueryParameter("state")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdMilestonesStateParameter? State { get; set; }
-            /// <summary>The title of the milestones</summary>
+            /// <summary>Return only the milestones that have the given `title`. The match is case-sensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("title")]

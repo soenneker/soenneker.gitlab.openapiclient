@@ -120,7 +120,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic Assignee { get => _explicitNullValueAssignee; set { _explicitNullValueAssignee = value; AdditionalData?.Remove("assignee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignee"); else _explicitNullProperties?.Remove("assignee"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic _explicitNullValueAssignee = default!;
 #endif
-        /// <summary>The assignees property</summary>
+        /// <summary>Users assigned to the issue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic>? Assignees { get => _explicitNullValueAssignees; set { _explicitNullValueAssignees = value; AdditionalData?.Remove("assignees"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignees"); else _explicitNullProperties?.Remove("assignees"); } }
@@ -140,10 +140,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; AdditionalData?.Remove("author"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic _explicitNullValueAuthor = default!;
 #endif
-        /// <summary>The blocking_issues_count property</summary>
+        /// <summary>Number of issues the issue is blocking.</summary>
         public int? BlockingIssuesCount { get => _explicitNullValueBlockingIssuesCount; set { _explicitNullValueBlockingIssuesCount = value; AdditionalData?.Remove("blocking_issues_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blocking_issues_count"); else _explicitNullProperties?.Remove("blocking_issues_count"); } }
         private int? _explicitNullValueBlockingIssuesCount = default!;
-        /// <summary>The closed_at property</summary>
+        /// <summary>Timestamp of when the issue was closed.</summary>
         public DateTimeOffset? ClosedAt { get => _explicitNullValueClosedAt; set { _explicitNullValueClosedAt = value; AdditionalData?.Remove("closed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_at"); else _explicitNullProperties?.Remove("closed_at"); } }
         private DateTimeOffset? _explicitNullValueClosedAt = default!;
         /// <summary>The closed_by property</summary>
@@ -156,13 +156,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic ClosedBy { get => _explicitNullValueClosedBy; set { _explicitNullValueClosedBy = value; AdditionalData?.Remove("closed_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_by"); else _explicitNullProperties?.Remove("closed_by"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic _explicitNullValueClosedBy = default!;
 #endif
-        /// <summary>The confidential property</summary>
+        /// <summary>Whether the issue is confidential.</summary>
         public bool? Confidential { get => _explicitNullValueConfidential; set { _explicitNullValueConfidential = value; AdditionalData?.Remove("confidential"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential"); else _explicitNullProperties?.Remove("confidential"); } }
         private bool? _explicitNullValueConfidential = default!;
-        /// <summary>The created_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was created.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>The description property</summary>
+        /// <summary>Description of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -172,13 +172,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>The discussion_locked property</summary>
+        /// <summary>Whether comments on the issue are locked to members only.</summary>
         public bool? DiscussionLocked { get => _explicitNullValueDiscussionLocked; set { _explicitNullValueDiscussionLocked = value; AdditionalData?.Remove("discussion_locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discussion_locked"); else _explicitNullProperties?.Remove("discussion_locked"); } }
         private bool? _explicitNullValueDiscussionLocked = default!;
-        /// <summary>The downvotes property</summary>
+        /// <summary>Number of downvotes the issue has received.</summary>
         public int? Downvotes { get => _explicitNullValueDownvotes; set { _explicitNullValueDownvotes = value; AdditionalData?.Remove("downvotes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("downvotes"); else _explicitNullProperties?.Remove("downvotes"); } }
         private int? _explicitNullValueDownvotes = default!;
-        /// <summary>The due_date property</summary>
+        /// <summary>Due date of the issue.</summary>
         public Date? DueDate { get => _explicitNullValueDueDate; set { _explicitNullValueDueDate = value; AdditionalData?.Remove("due_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("due_date"); else _explicitNullProperties?.Remove("due_date"); } }
         private Date? _explicitNullValueDueDate = default!;
         /// <summary>The epic property</summary>
@@ -191,20 +191,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.EpicBaseEntity Epic { get => _explicitNullValueEpic; set { _explicitNullValueEpic = value; AdditionalData?.Remove("epic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("epic"); else _explicitNullProperties?.Remove("epic"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.EpicBaseEntity _explicitNullValueEpic = default!;
 #endif
-        /// <summary>The epic_iid property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EpicIid { get => _explicitNullValueEpicIid; set { _explicitNullValueEpicIid = value; AdditionalData?.Remove("epic_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("epic_iid"); else _explicitNullProperties?.Remove("epic_iid"); } }
-        private string? _explicitNullValueEpicIid = default!;
-#nullable restore
-#else
-        public string EpicIid { get => _explicitNullValueEpicIid; set { _explicitNullValueEpicIid = value; AdditionalData?.Remove("epic_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("epic_iid"); else _explicitNullProperties?.Remove("epic_iid"); } }
-        private string _explicitNullValueEpicIid = default!;
-#endif
+        /// <summary>IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.</summary>
+        public int? EpicIid { get => _explicitNullValueEpicIid; set { _explicitNullValueEpicIid = value; AdditionalData?.Remove("epic_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("epic_iid"); else _explicitNullProperties?.Remove("epic_iid"); } }
+        private int? _explicitNullValueEpicIid = default!;
         /// <summary>The has_tasks property</summary>
         public bool? HasTasks { get => _explicitNullValueHasTasks; set { _explicitNullValueHasTasks = value; AdditionalData?.Remove("has_tasks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_tasks"); else _explicitNullProperties?.Remove("has_tasks"); } }
         private bool? _explicitNullValueHasTasks = default!;
-        /// <summary>The health_status property</summary>
+        /// <summary>Health status of the issue. Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HealthStatus { get => _explicitNullValueHealthStatus; set { _explicitNullValueHealthStatus = value; AdditionalData?.Remove("health_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("health_status"); else _explicitNullProperties?.Remove("health_status"); } }
@@ -214,10 +207,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string HealthStatus { get => _explicitNullValueHealthStatus; set { _explicitNullValueHealthStatus = value; AdditionalData?.Remove("health_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("health_status"); else _explicitNullProperties?.Remove("health_status"); } }
         private string _explicitNullValueHealthStatus = default!;
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>ID of the issue or merge request.</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>The iid property</summary>
+        /// <summary>Internal ID of the issue or merge request in the project.</summary>
         public int? Iid { get => _explicitNullValueIid; set { _explicitNullValueIid = value; AdditionalData?.Remove("iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iid"); else _explicitNullProperties?.Remove("iid"); } }
         private int? _explicitNullValueIid = default!;
         /// <summary>The imported property</summary>
@@ -233,7 +226,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ImportedFrom { get => _explicitNullValueImportedFrom; set { _explicitNullValueImportedFrom = value; AdditionalData?.Remove("imported_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("imported_from"); else _explicitNullProperties?.Remove("imported_from"); } }
         private string _explicitNullValueImportedFrom = default!;
 #endif
-        /// <summary>The issue_type property</summary>
+        /// <summary>Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? IssueType { get => _explicitNullValueIssueType; set { _explicitNullValueIssueType = value; AdditionalData?.Remove("issue_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_type"); else _explicitNullProperties?.Remove("issue_type"); } }
@@ -253,7 +246,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIteration Iteration { get => _explicitNullValueIteration; set { _explicitNullValueIteration = value; AdditionalData?.Remove("iteration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iteration"); else _explicitNullProperties?.Remove("iteration"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIteration _explicitNullValueIteration = default!;
 #endif
-        /// <summary>The labels property</summary>
+        /// <summary>Labels of the issue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
@@ -273,7 +266,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemLinks Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("_links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_links"); else _explicitNullProperties?.Remove("_links"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemLinks _explicitNullValueLinks = default!;
 #endif
-        /// <summary>The merge_requests_count property</summary>
+        /// <summary>Number of merge requests that close the issue on merge.</summary>
         public int? MergeRequestsCount { get => _explicitNullValueMergeRequestsCount; set { _explicitNullValueMergeRequestsCount = value; AdditionalData?.Remove("merge_requests_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_count"); else _explicitNullProperties?.Remove("merge_requests_count"); } }
         private int? _explicitNullValueMergeRequestsCount = default!;
         /// <summary>The milestone property</summary>
@@ -289,7 +282,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The moved_to_id property</summary>
         public long? MovedToId { get => _explicitNullValueMovedToId; set { _explicitNullValueMovedToId = value; AdditionalData?.Remove("moved_to_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moved_to_id"); else _explicitNullProperties?.Remove("moved_to_id"); } }
         private long? _explicitNullValueMovedToId = default!;
-        /// <summary>The project_id property</summary>
+        /// <summary>ID of the project that contains the issue or merge request. For a merge request, the target project.</summary>
         public long? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
         private long? _explicitNullValueProjectId = default!;
         /// <summary>The references property</summary>
@@ -318,7 +311,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The start_date property</summary>
         public Date? StartDate { get => _explicitNullValueStartDate; set { _explicitNullValueStartDate = value; AdditionalData?.Remove("start_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_date"); else _explicitNullProperties?.Remove("start_date"); } }
         private Date? _explicitNullValueStartDate = default!;
-        /// <summary>The state property</summary>
+        /// <summary>State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
@@ -361,7 +354,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssuableTimeStats TimeStats { get => _explicitNullValueTimeStats; set { _explicitNullValueTimeStats = value; AdditionalData?.Remove("time_stats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_stats"); else _explicitNullProperties?.Remove("time_stats"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssuableTimeStats _explicitNullValueTimeStats = default!;
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -381,16 +374,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private string _explicitNullValueType = default!;
 #endif
-        /// <summary>The updated_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was last updated.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
-        /// <summary>The upvotes property</summary>
+        /// <summary>Number of upvotes the issue has received.</summary>
         public int? Upvotes { get => _explicitNullValueUpvotes; set { _explicitNullValueUpvotes = value; AdditionalData?.Remove("upvotes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upvotes"); else _explicitNullProperties?.Remove("upvotes"); } }
         private int? _explicitNullValueUpvotes = default!;
-        /// <summary>The user_notes_count property</summary>
+        /// <summary>Number of user notes on the issue.</summary>
         public int? UserNotesCount { get => _explicitNullValueUserNotesCount; set { _explicitNullValueUserNotesCount = value; AdditionalData?.Remove("user_notes_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_notes_count"); else _explicitNullProperties?.Remove("user_notes_count"); } }
         private int? _explicitNullValueUserNotesCount = default!;
-        /// <summary>The web_url property</summary>
+        /// <summary>Web URL of the issue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebUrl { get => _explicitNullValueWebUrl; set { _explicitNullValueWebUrl = value; AdditionalData?.Remove("web_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_url"); else _explicitNullProperties?.Remove("web_url"); } }
@@ -400,7 +393,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string WebUrl { get => _explicitNullValueWebUrl; set { _explicitNullValueWebUrl = value; AdditionalData?.Remove("web_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_url"); else _explicitNullProperties?.Remove("web_url"); } }
         private string _explicitNullValueWebUrl = default!;
 #endif
-        /// <summary>The weight property</summary>
+        /// <summary>Weight of the issue. Premium and Ultimate only.</summary>
         public int? Weight { get => _explicitNullValueWeight; set { _explicitNullValueWeight = value; AdditionalData?.Remove("weight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("weight"); else _explicitNullProperties?.Remove("weight"); } }
         private int? _explicitNullValueWeight = default!;
         /// <summary>
@@ -441,7 +434,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "downvotes", n => { Downvotes = n.GetIntValue(); } },
                 { "due_date", n => { DueDate = n.GetDateValue(); } },
                 { "epic", n => { Epic = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.EpicBaseEntity>(global::Soenneker.GitLab.OpenApiClient.Models.EpicBaseEntity.CreateFromDiscriminatorValue); } },
-                { "epic_iid", n => { EpicIid = n.GetStringValue(); } },
+                { "epic_iid", n => { EpicIid = n.GetIntValue(); } },
                 { "has_tasks", n => { HasTasks = n.GetBoolValue(); } },
                 { "health_status", n => { HealthStatus = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
@@ -494,7 +487,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("downvotes", Downvotes);
             writer.WriteDateValue("due_date", DueDate);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.EpicBaseEntity>("epic", Epic);
-            writer.WriteStringValue("epic_iid", EpicIid);
+            writer.WriteIntValue("epic_iid", EpicIid);
             writer.WriteBoolValue("has_tasks", HasTasks);
             writer.WriteStringValue("health_status", HealthStatus);
             writer.WriteLongValue("id", Id);

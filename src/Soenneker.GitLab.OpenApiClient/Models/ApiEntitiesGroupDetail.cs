@@ -220,58 +220,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueAllowedEmailDomainsList = default!;
 #endif
         /// <summary>The allow_merge_on_skipped_pipeline property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowMergeOnSkippedPipeline { get => _explicitNullValueAllowMergeOnSkippedPipeline; set { _explicitNullValueAllowMergeOnSkippedPipeline = value; AdditionalData?.Remove("allow_merge_on_skipped_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_merge_on_skipped_pipeline"); else _explicitNullProperties?.Remove("allow_merge_on_skipped_pipeline"); } }
-        private string? _explicitNullValueAllowMergeOnSkippedPipeline = default!;
-#nullable restore
-#else
-        public string AllowMergeOnSkippedPipeline { get => _explicitNullValueAllowMergeOnSkippedPipeline; set { _explicitNullValueAllowMergeOnSkippedPipeline = value; AdditionalData?.Remove("allow_merge_on_skipped_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_merge_on_skipped_pipeline"); else _explicitNullProperties?.Remove("allow_merge_on_skipped_pipeline"); } }
-        private string _explicitNullValueAllowMergeOnSkippedPipeline = default!;
-#endif
+        public bool? AllowMergeOnSkippedPipeline { get => _explicitNullValueAllowMergeOnSkippedPipeline; set { _explicitNullValueAllowMergeOnSkippedPipeline = value; AdditionalData?.Remove("allow_merge_on_skipped_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_merge_on_skipped_pipeline"); else _explicitNullProperties?.Remove("allow_merge_on_skipped_pipeline"); } }
+        private bool? _explicitNullValueAllowMergeOnSkippedPipeline = default!;
         /// <summary>The allow_personal_snippets property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowPersonalSnippets { get => _explicitNullValueAllowPersonalSnippets; set { _explicitNullValueAllowPersonalSnippets = value; AdditionalData?.Remove("allow_personal_snippets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_personal_snippets"); else _explicitNullProperties?.Remove("allow_personal_snippets"); } }
-        private string? _explicitNullValueAllowPersonalSnippets = default!;
-#nullable restore
-#else
-        public string AllowPersonalSnippets { get => _explicitNullValueAllowPersonalSnippets; set { _explicitNullValueAllowPersonalSnippets = value; AdditionalData?.Remove("allow_personal_snippets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_personal_snippets"); else _explicitNullProperties?.Remove("allow_personal_snippets"); } }
-        private string _explicitNullValueAllowPersonalSnippets = default!;
-#endif
+        public bool? AllowPersonalSnippets { get => _explicitNullValueAllowPersonalSnippets; set { _explicitNullValueAllowPersonalSnippets = value; AdditionalData?.Remove("allow_personal_snippets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_personal_snippets"); else _explicitNullProperties?.Remove("allow_personal_snippets"); } }
+        private bool? _explicitNullValueAllowPersonalSnippets = default!;
         /// <summary>The archived property</summary>
         public bool? Archived { get => _explicitNullValueArchived; set { _explicitNullValueArchived = value; AdditionalData?.Remove("archived"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("archived"); else _explicitNullProperties?.Remove("archived"); } }
         private bool? _explicitNullValueArchived = default!;
         /// <summary>The auto_ban_user_on_excessive_projects_download property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoBanUserOnExcessiveProjectsDownload { get => _explicitNullValueAutoBanUserOnExcessiveProjectsDownload; set { _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = value; AdditionalData?.Remove("auto_ban_user_on_excessive_projects_download"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_ban_user_on_excessive_projects_download"); else _explicitNullProperties?.Remove("auto_ban_user_on_excessive_projects_download"); } }
-        private string? _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = default!;
-#nullable restore
-#else
-        public string AutoBanUserOnExcessiveProjectsDownload { get => _explicitNullValueAutoBanUserOnExcessiveProjectsDownload; set { _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = value; AdditionalData?.Remove("auto_ban_user_on_excessive_projects_download"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_ban_user_on_excessive_projects_download"); else _explicitNullProperties?.Remove("auto_ban_user_on_excessive_projects_download"); } }
-        private string _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = default!;
-#endif
+        public bool? AutoBanUserOnExcessiveProjectsDownload { get => _explicitNullValueAutoBanUserOnExcessiveProjectsDownload; set { _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = value; AdditionalData?.Remove("auto_ban_user_on_excessive_projects_download"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_ban_user_on_excessive_projects_download"); else _explicitNullProperties?.Remove("auto_ban_user_on_excessive_projects_download"); } }
+        private bool? _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = default!;
         /// <summary>The auto_devops_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
-        private string? _explicitNullValueAutoDevopsEnabled = default!;
-#nullable restore
-#else
-        public string AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
-        private string _explicitNullValueAutoDevopsEnabled = default!;
-#endif
+        public bool? AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
+        private bool? _explicitNullValueAutoDevopsEnabled = default!;
         /// <summary>The auto_duo_code_review_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
-        private string? _explicitNullValueAutoDuoCodeReviewEnabled = default!;
-#nullable restore
-#else
-        public string AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
-        private string _explicitNullValueAutoDuoCodeReviewEnabled = default!;
-#endif
+        public bool? AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
+        private bool? _explicitNullValueAutoDuoCodeReviewEnabled = default!;
         /// <summary>The avatar_url property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -342,15 +307,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDescription = default!;
 #endif
         /// <summary>The duo_code_review_decisions_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
-        private string? _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
-#nullable restore
-#else
-        public string DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
-        private string _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
-#endif
+        public bool? DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
+        private bool? _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
         /// <summary>The duo_code_review_default_level property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -383,7 +341,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDuoNamespaceAccessRulesItemProperty> DuoNamespaceAccessRules { get => _explicitNullValueDuoNamespaceAccessRules; set { _explicitNullValueDuoNamespaceAccessRules = value; AdditionalData?.Remove("duo_namespace_access_rules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_namespace_access_rules"); else _explicitNullProperties?.Remove("duo_namespace_access_rules"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDuoNamespaceAccessRulesItemProperty> _explicitNullValueDuoNamespaceAccessRules = default!;
 #endif
-        /// <summary>The duo_remote_flows_enabled property</summary>
+        /// <summary>If `true`, GitLab Duo remote flows are turned on for the group. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only.</summary>
         public bool? DuoRemoteFlowsEnabled { get => _explicitNullValueDuoRemoteFlowsEnabled; set { _explicitNullValueDuoRemoteFlowsEnabled = value; AdditionalData?.Remove("duo_remote_flows_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_remote_flows_enabled"); else _explicitNullProperties?.Remove("duo_remote_flows_enabled"); } }
         private bool? _explicitNullValueDuoRemoteFlowsEnabled = default!;
         /// <summary>The emails_disabled property</summary>
@@ -406,25 +364,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? ExperimentFeaturesEnabled { get => _explicitNullValueExperimentFeaturesEnabled; set { _explicitNullValueExperimentFeaturesEnabled = value; AdditionalData?.Remove("experiment_features_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experiment_features_enabled"); else _explicitNullProperties?.Remove("experiment_features_enabled"); } }
         private bool? _explicitNullValueExperimentFeaturesEnabled = default!;
         /// <summary>The extra_shared_runners_minutes_limit property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExtraSharedRunnersMinutesLimit { get => _explicitNullValueExtraSharedRunnersMinutesLimit; set { _explicitNullValueExtraSharedRunnersMinutesLimit = value; AdditionalData?.Remove("extra_shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("extra_shared_runners_minutes_limit"); } }
-        private string? _explicitNullValueExtraSharedRunnersMinutesLimit = default!;
-#nullable restore
-#else
-        public string ExtraSharedRunnersMinutesLimit { get => _explicitNullValueExtraSharedRunnersMinutesLimit; set { _explicitNullValueExtraSharedRunnersMinutesLimit = value; AdditionalData?.Remove("extra_shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("extra_shared_runners_minutes_limit"); } }
-        private string _explicitNullValueExtraSharedRunnersMinutesLimit = default!;
-#endif
+        public int? ExtraSharedRunnersMinutesLimit { get => _explicitNullValueExtraSharedRunnersMinutesLimit; set { _explicitNullValueExtraSharedRunnersMinutesLimit = value; AdditionalData?.Remove("extra_shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("extra_shared_runners_minutes_limit"); } }
+        private int? _explicitNullValueExtraSharedRunnersMinutesLimit = default!;
         /// <summary>The file_template_project_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FileTemplateProjectId { get => _explicitNullValueFileTemplateProjectId; set { _explicitNullValueFileTemplateProjectId = value; AdditionalData?.Remove("file_template_project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("file_template_project_id"); else _explicitNullProperties?.Remove("file_template_project_id"); } }
-        private string? _explicitNullValueFileTemplateProjectId = default!;
-#nullable restore
-#else
-        public string FileTemplateProjectId { get => _explicitNullValueFileTemplateProjectId; set { _explicitNullValueFileTemplateProjectId = value; AdditionalData?.Remove("file_template_project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("file_template_project_id"); else _explicitNullProperties?.Remove("file_template_project_id"); } }
-        private string _explicitNullValueFileTemplateProjectId = default!;
-#endif
+        public long? FileTemplateProjectId { get => _explicitNullValueFileTemplateProjectId; set { _explicitNullValueFileTemplateProjectId = value; AdditionalData?.Remove("file_template_project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("file_template_project_id"); else _explicitNullProperties?.Remove("file_template_project_id"); } }
+        private long? _explicitNullValueFileTemplateProjectId = default!;
         /// <summary>The full_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -459,15 +403,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueIpRestrictionRanges = default!;
 #endif
         /// <summary>The ldap_access property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LdapAccess { get => _explicitNullValueLdapAccess; set { _explicitNullValueLdapAccess = value; AdditionalData?.Remove("ldap_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ldap_access"); else _explicitNullProperties?.Remove("ldap_access"); } }
-        private string? _explicitNullValueLdapAccess = default!;
-#nullable restore
-#else
-        public string LdapAccess { get => _explicitNullValueLdapAccess; set { _explicitNullValueLdapAccess = value; AdditionalData?.Remove("ldap_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ldap_access"); else _explicitNullProperties?.Remove("ldap_access"); } }
-        private string _explicitNullValueLdapAccess = default!;
-#endif
+        public int? LdapAccess { get => _explicitNullValueLdapAccess; set { _explicitNullValueLdapAccess = value; AdditionalData?.Remove("ldap_access"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ldap_access"); else _explicitNullProperties?.Remove("ldap_access"); } }
+        private int? _explicitNullValueLdapAccess = default!;
         /// <summary>The ldap_cn property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -500,7 +437,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, the GitLab Duo features enabled setting is enforced for all subgroups. Premium and Ultimate only.</summary>
         public bool? LockDuoFeaturesEnabled { get => _explicitNullValueLockDuoFeaturesEnabled; set { _explicitNullValueLockDuoFeaturesEnabled = value; AdditionalData?.Remove("lock_duo_features_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_duo_features_enabled"); else _explicitNullProperties?.Remove("lock_duo_features_enabled"); } }
         private bool? _explicitNullValueLockDuoFeaturesEnabled = default!;
-        /// <summary>The lock_duo_remote_flows_enabled property</summary>
+        /// <summary>If `true`, the GitLab Duo remote flows setting is enforced by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only.</summary>
         public bool? LockDuoRemoteFlowsEnabled { get => _explicitNullValueLockDuoRemoteFlowsEnabled; set { _explicitNullValueLockDuoRemoteFlowsEnabled = value; AdditionalData?.Remove("lock_duo_remote_flows_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_duo_remote_flows_enabled"); else _explicitNullProperties?.Remove("lock_duo_remote_flows_enabled"); } }
         private bool? _explicitNullValueLockDuoRemoteFlowsEnabled = default!;
         /// <summary>The lock_math_rendering_limits_enabled property</summary>
@@ -529,25 +466,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? MaxArtifactsSize { get => _explicitNullValueMaxArtifactsSize; set { _explicitNullValueMaxArtifactsSize = value; AdditionalData?.Remove("max_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_artifacts_size"); else _explicitNullProperties?.Remove("max_artifacts_size"); } }
         private int? _explicitNullValueMaxArtifactsSize = default!;
         /// <summary>The membership_lock property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MembershipLock { get => _explicitNullValueMembershipLock; set { _explicitNullValueMembershipLock = value; AdditionalData?.Remove("membership_lock"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("membership_lock"); else _explicitNullProperties?.Remove("membership_lock"); } }
-        private string? _explicitNullValueMembershipLock = default!;
-#nullable restore
-#else
-        public string MembershipLock { get => _explicitNullValueMembershipLock; set { _explicitNullValueMembershipLock = value; AdditionalData?.Remove("membership_lock"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("membership_lock"); else _explicitNullProperties?.Remove("membership_lock"); } }
-        private string _explicitNullValueMembershipLock = default!;
-#endif
+        public bool? MembershipLock { get => _explicitNullValueMembershipLock; set { _explicitNullValueMembershipLock = value; AdditionalData?.Remove("membership_lock"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("membership_lock"); else _explicitNullProperties?.Remove("membership_lock"); } }
+        private bool? _explicitNullValueMembershipLock = default!;
         /// <summary>The mentions_disabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MentionsDisabled { get => _explicitNullValueMentionsDisabled; set { _explicitNullValueMentionsDisabled = value; AdditionalData?.Remove("mentions_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mentions_disabled"); else _explicitNullProperties?.Remove("mentions_disabled"); } }
-        private string? _explicitNullValueMentionsDisabled = default!;
-#nullable restore
-#else
-        public string MentionsDisabled { get => _explicitNullValueMentionsDisabled; set { _explicitNullValueMentionsDisabled = value; AdditionalData?.Remove("mentions_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mentions_disabled"); else _explicitNullProperties?.Remove("mentions_disabled"); } }
-        private string _explicitNullValueMentionsDisabled = default!;
-#endif
+        public bool? MentionsDisabled { get => _explicitNullValueMentionsDisabled; set { _explicitNullValueMentionsDisabled = value; AdditionalData?.Remove("mentions_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mentions_disabled"); else _explicitNullProperties?.Remove("mentions_disabled"); } }
+        private bool? _explicitNullValueMentionsDisabled = default!;
         /// <summary>Name of the group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -559,38 +482,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The only_allow_merge_if_all_discussions_are_resolved property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OnlyAllowMergeIfAllDiscussionsAreResolved { get => _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved; set { _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = value; AdditionalData?.Remove("only_allow_merge_if_all_discussions_are_resolved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_all_discussions_are_resolved"); else _explicitNullProperties?.Remove("only_allow_merge_if_all_discussions_are_resolved"); } }
-        private string? _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = default!;
-#nullable restore
-#else
-        public string OnlyAllowMergeIfAllDiscussionsAreResolved { get => _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved; set { _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = value; AdditionalData?.Remove("only_allow_merge_if_all_discussions_are_resolved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_all_discussions_are_resolved"); else _explicitNullProperties?.Remove("only_allow_merge_if_all_discussions_are_resolved"); } }
-        private string _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = default!;
-#endif
+        public bool? OnlyAllowMergeIfAllDiscussionsAreResolved { get => _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved; set { _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = value; AdditionalData?.Remove("only_allow_merge_if_all_discussions_are_resolved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_all_discussions_are_resolved"); else _explicitNullProperties?.Remove("only_allow_merge_if_all_discussions_are_resolved"); } }
+        private bool? _explicitNullValueOnlyAllowMergeIfAllDiscussionsAreResolved = default!;
         /// <summary>The only_allow_merge_if_pipeline_succeeds property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OnlyAllowMergeIfPipelineSucceeds { get => _explicitNullValueOnlyAllowMergeIfPipelineSucceeds; set { _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = value; AdditionalData?.Remove("only_allow_merge_if_pipeline_succeeds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_pipeline_succeeds"); else _explicitNullProperties?.Remove("only_allow_merge_if_pipeline_succeeds"); } }
-        private string? _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = default!;
-#nullable restore
-#else
-        public string OnlyAllowMergeIfPipelineSucceeds { get => _explicitNullValueOnlyAllowMergeIfPipelineSucceeds; set { _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = value; AdditionalData?.Remove("only_allow_merge_if_pipeline_succeeds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_pipeline_succeeds"); else _explicitNullProperties?.Remove("only_allow_merge_if_pipeline_succeeds"); } }
-        private string _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = default!;
-#endif
+        public bool? OnlyAllowMergeIfPipelineSucceeds { get => _explicitNullValueOnlyAllowMergeIfPipelineSucceeds; set { _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = value; AdditionalData?.Remove("only_allow_merge_if_pipeline_succeeds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("only_allow_merge_if_pipeline_succeeds"); else _explicitNullProperties?.Remove("only_allow_merge_if_pipeline_succeeds"); } }
+        private bool? _explicitNullValueOnlyAllowMergeIfPipelineSucceeds = default!;
         /// <summary>The organization_id property</summary>
         public long? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
         private long? _explicitNullValueOrganizationId = default!;
         /// <summary>The parent_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ParentId { get => _explicitNullValueParentId; set { _explicitNullValueParentId = value; AdditionalData?.Remove("parent_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_id"); else _explicitNullProperties?.Remove("parent_id"); } }
-        private string? _explicitNullValueParentId = default!;
-#nullable restore
-#else
-        public string ParentId { get => _explicitNullValueParentId; set { _explicitNullValueParentId = value; AdditionalData?.Remove("parent_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_id"); else _explicitNullProperties?.Remove("parent_id"); } }
-        private string _explicitNullValueParentId = default!;
-#endif
+        public long? ParentId { get => _explicitNullValueParentId; set { _explicitNullValueParentId = value; AdditionalData?.Remove("parent_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent_id"); else _explicitNullProperties?.Remove("parent_id"); } }
+        private long? _explicitNullValueParentId = default!;
         /// <summary>The path property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -602,15 +504,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValuePath = default!;
 #endif
         /// <summary>The prevent_forking_outside_group property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PreventForkingOutsideGroup { get => _explicitNullValuePreventForkingOutsideGroup; set { _explicitNullValuePreventForkingOutsideGroup = value; AdditionalData?.Remove("prevent_forking_outside_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevent_forking_outside_group"); else _explicitNullProperties?.Remove("prevent_forking_outside_group"); } }
-        private string? _explicitNullValuePreventForkingOutsideGroup = default!;
-#nullable restore
-#else
-        public string PreventForkingOutsideGroup { get => _explicitNullValuePreventForkingOutsideGroup; set { _explicitNullValuePreventForkingOutsideGroup = value; AdditionalData?.Remove("prevent_forking_outside_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevent_forking_outside_group"); else _explicitNullProperties?.Remove("prevent_forking_outside_group"); } }
-        private string _explicitNullValuePreventForkingOutsideGroup = default!;
-#endif
+        public bool? PreventForkingOutsideGroup { get => _explicitNullValuePreventForkingOutsideGroup; set { _explicitNullValuePreventForkingOutsideGroup = value; AdditionalData?.Remove("prevent_forking_outside_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevent_forking_outside_group"); else _explicitNullProperties?.Remove("prevent_forking_outside_group"); } }
+        private bool? _explicitNullValuePreventForkingOutsideGroup = default!;
         /// <summary>If `true`, groups in this namespace cannot be shared with groups outside the namespace. Returned only for top-level groups.</summary>
         public bool? PreventSharingGroupsOutsideHierarchy { get => _explicitNullValuePreventSharingGroupsOutsideHierarchy; set { _explicitNullValuePreventSharingGroupsOutsideHierarchy = value; AdditionalData?.Remove("prevent_sharing_groups_outside_hierarchy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevent_sharing_groups_outside_hierarchy"); else _explicitNullProperties?.Remove("prevent_sharing_groups_outside_hierarchy"); } }
         private bool? _explicitNullValuePreventSharingGroupsOutsideHierarchy = default!;
@@ -690,15 +585,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSamlGroupLink> _explicitNullValueSamlGroupLinks = default!;
 #endif
         /// <summary>The service_access_tokens_expiration_enforced property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ServiceAccessTokensExpirationEnforced { get => _explicitNullValueServiceAccessTokensExpirationEnforced; set { _explicitNullValueServiceAccessTokensExpirationEnforced = value; AdditionalData?.Remove("service_access_tokens_expiration_enforced"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_access_tokens_expiration_enforced"); else _explicitNullProperties?.Remove("service_access_tokens_expiration_enforced"); } }
-        private string? _explicitNullValueServiceAccessTokensExpirationEnforced = default!;
-#nullable restore
-#else
-        public string ServiceAccessTokensExpirationEnforced { get => _explicitNullValueServiceAccessTokensExpirationEnforced; set { _explicitNullValueServiceAccessTokensExpirationEnforced = value; AdditionalData?.Remove("service_access_tokens_expiration_enforced"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_access_tokens_expiration_enforced"); else _explicitNullProperties?.Remove("service_access_tokens_expiration_enforced"); } }
-        private string _explicitNullValueServiceAccessTokensExpirationEnforced = default!;
-#endif
+        public bool? ServiceAccessTokensExpirationEnforced { get => _explicitNullValueServiceAccessTokensExpirationEnforced; set { _explicitNullValueServiceAccessTokensExpirationEnforced = value; AdditionalData?.Remove("service_access_tokens_expiration_enforced"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_access_tokens_expiration_enforced"); else _explicitNullProperties?.Remove("service_access_tokens_expiration_enforced"); } }
+        private bool? _explicitNullValueServiceAccessTokensExpirationEnforced = default!;
         /// <summary>The shared_projects property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -710,15 +598,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject> _explicitNullValueSharedProjects = default!;
 #endif
         /// <summary>The shared_runners_minutes_limit property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SharedRunnersMinutesLimit { get => _explicitNullValueSharedRunnersMinutesLimit; set { _explicitNullValueSharedRunnersMinutesLimit = value; AdditionalData?.Remove("shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("shared_runners_minutes_limit"); } }
-        private string? _explicitNullValueSharedRunnersMinutesLimit = default!;
-#nullable restore
-#else
-        public string SharedRunnersMinutesLimit { get => _explicitNullValueSharedRunnersMinutesLimit; set { _explicitNullValueSharedRunnersMinutesLimit = value; AdditionalData?.Remove("shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("shared_runners_minutes_limit"); } }
-        private string _explicitNullValueSharedRunnersMinutesLimit = default!;
-#endif
+        public int? SharedRunnersMinutesLimit { get => _explicitNullValueSharedRunnersMinutesLimit; set { _explicitNullValueSharedRunnersMinutesLimit = value; AdditionalData?.Remove("shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("shared_runners_minutes_limit"); } }
+        private int? _explicitNullValueSharedRunnersMinutesLimit = default!;
         /// <summary>The shared_runners_setting property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -779,15 +660,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? TwoFactorGracePeriod { get => _explicitNullValueTwoFactorGracePeriod; set { _explicitNullValueTwoFactorGracePeriod = value; AdditionalData?.Remove("two_factor_grace_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_grace_period"); else _explicitNullProperties?.Remove("two_factor_grace_period"); } }
         private int? _explicitNullValueTwoFactorGracePeriod = default!;
         /// <summary>The unique_project_download_limit property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueProjectDownloadLimit { get => _explicitNullValueUniqueProjectDownloadLimit; set { _explicitNullValueUniqueProjectDownloadLimit = value; AdditionalData?.Remove("unique_project_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit"); else _explicitNullProperties?.Remove("unique_project_download_limit"); } }
-        private string? _explicitNullValueUniqueProjectDownloadLimit = default!;
-#nullable restore
-#else
-        public string UniqueProjectDownloadLimit { get => _explicitNullValueUniqueProjectDownloadLimit; set { _explicitNullValueUniqueProjectDownloadLimit = value; AdditionalData?.Remove("unique_project_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit"); else _explicitNullProperties?.Remove("unique_project_download_limit"); } }
-        private string _explicitNullValueUniqueProjectDownloadLimit = default!;
-#endif
+        public int? UniqueProjectDownloadLimit { get => _explicitNullValueUniqueProjectDownloadLimit; set { _explicitNullValueUniqueProjectDownloadLimit = value; AdditionalData?.Remove("unique_project_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit"); else _explicitNullProperties?.Remove("unique_project_download_limit"); } }
+        private int? _explicitNullValueUniqueProjectDownloadLimit = default!;
         /// <summary>The unique_project_download_limit_alertlist property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -809,15 +683,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<string> _explicitNullValueUniqueProjectDownloadLimitAllowlist = default!;
 #endif
         /// <summary>The unique_project_download_limit_interval_in_seconds property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueProjectDownloadLimitIntervalInSeconds { get => _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds; set { _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = value; AdditionalData?.Remove("unique_project_download_limit_interval_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit_interval_in_seconds"); else _explicitNullProperties?.Remove("unique_project_download_limit_interval_in_seconds"); } }
-        private string? _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = default!;
-#nullable restore
-#else
-        public string UniqueProjectDownloadLimitIntervalInSeconds { get => _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds; set { _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = value; AdditionalData?.Remove("unique_project_download_limit_interval_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit_interval_in_seconds"); else _explicitNullProperties?.Remove("unique_project_download_limit_interval_in_seconds"); } }
-        private string _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = default!;
-#endif
+        public int? UniqueProjectDownloadLimitIntervalInSeconds { get => _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds; set { _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = value; AdditionalData?.Remove("unique_project_download_limit_interval_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_project_download_limit_interval_in_seconds"); else _explicitNullProperties?.Remove("unique_project_download_limit_interval_in_seconds"); } }
+        private int? _explicitNullValueUniqueProjectDownloadLimitIntervalInSeconds = default!;
         /// <summary>The visibility property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -829,15 +696,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueVisibility = default!;
 #endif
         /// <summary>The web_based_commit_signing_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WebBasedCommitSigningEnabled { get => _explicitNullValueWebBasedCommitSigningEnabled; set { _explicitNullValueWebBasedCommitSigningEnabled = value; AdditionalData?.Remove("web_based_commit_signing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_based_commit_signing_enabled"); else _explicitNullProperties?.Remove("web_based_commit_signing_enabled"); } }
-        private string? _explicitNullValueWebBasedCommitSigningEnabled = default!;
-#nullable restore
-#else
-        public string WebBasedCommitSigningEnabled { get => _explicitNullValueWebBasedCommitSigningEnabled; set { _explicitNullValueWebBasedCommitSigningEnabled = value; AdditionalData?.Remove("web_based_commit_signing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_based_commit_signing_enabled"); else _explicitNullProperties?.Remove("web_based_commit_signing_enabled"); } }
-        private string _explicitNullValueWebBasedCommitSigningEnabled = default!;
-#endif
+        public bool? WebBasedCommitSigningEnabled { get => _explicitNullValueWebBasedCommitSigningEnabled; set { _explicitNullValueWebBasedCommitSigningEnabled = value; AdditionalData?.Remove("web_based_commit_signing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_based_commit_signing_enabled"); else _explicitNullProperties?.Remove("web_based_commit_signing_enabled"); } }
+        private bool? _explicitNullValueWebBasedCommitSigningEnabled = default!;
         /// <summary>URL to access the group in a browser.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -884,13 +744,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(89)
             {
                 { "ai_settings", n => { AiSettings = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings.CreateFromDiscriminatorValue); } },
-                { "allow_merge_on_skipped_pipeline", n => { AllowMergeOnSkippedPipeline = n.GetStringValue(); } },
-                { "allow_personal_snippets", n => { AllowPersonalSnippets = n.GetStringValue(); } },
+                { "allow_merge_on_skipped_pipeline", n => { AllowMergeOnSkippedPipeline = n.GetBoolValue(); } },
+                { "allow_personal_snippets", n => { AllowPersonalSnippets = n.GetBoolValue(); } },
                 { "allowed_email_domains_list", n => { AllowedEmailDomainsList = n.GetStringValue(); } },
                 { "archived", n => { Archived = n.GetBoolValue(); } },
-                { "auto_ban_user_on_excessive_projects_download", n => { AutoBanUserOnExcessiveProjectsDownload = n.GetStringValue(); } },
-                { "auto_devops_enabled", n => { AutoDevopsEnabled = n.GetStringValue(); } },
-                { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetStringValue(); } },
+                { "auto_ban_user_on_excessive_projects_download", n => { AutoBanUserOnExcessiveProjectsDownload = n.GetBoolValue(); } },
+                { "auto_devops_enabled", n => { AutoDevopsEnabled = n.GetBoolValue(); } },
+                { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetBoolValue(); } },
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
                 { "built_in_project_templates_enabled", n => { BuiltInProjectTemplatesEnabled = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
@@ -900,7 +760,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "default_branch_protection", n => { DefaultBranchProtection = n.GetIntValue(); } },
                 { "default_branch_protection_defaults", n => { DefaultBranchProtectionDefaults = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "duo_code_review_decisions_enabled", n => { DuoCodeReviewDecisionsEnabled = n.GetStringValue(); } },
+                { "duo_code_review_decisions_enabled", n => { DuoCodeReviewDecisionsEnabled = n.GetBoolValue(); } },
                 { "duo_code_review_default_level", n => { DuoCodeReviewDefaultLevel = n.GetStringValue(); } },
                 { "duo_code_review_level_allowed", n => { DuoCodeReviewLevelAllowed = n.GetBoolValue(); } },
                 { "duo_code_suggestions_enabled", n => { DuoCodeSuggestionsEnabled = n.GetBoolValue(); } },
@@ -912,13 +772,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "emails_enabled", n => { EmailsEnabled = n.GetBoolValue(); } },
                 { "enabled_git_access_protocol", n => { EnabledGitAccessProtocol = n.GetStringValue(); } },
                 { "experiment_features_enabled", n => { ExperimentFeaturesEnabled = n.GetBoolValue(); } },
-                { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetStringValue(); } },
-                { "file_template_project_id", n => { FileTemplateProjectId = n.GetStringValue(); } },
+                { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetIntValue(); } },
+                { "file_template_project_id", n => { FileTemplateProjectId = n.GetLongValue(); } },
                 { "full_name", n => { FullName = n.GetStringValue(); } },
                 { "full_path", n => { FullPath = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "ip_restriction_ranges", n => { IpRestrictionRanges = n.GetStringValue(); } },
-                { "ldap_access", n => { LdapAccess = n.GetStringValue(); } },
+                { "ldap_access", n => { LdapAccess = n.GetIntValue(); } },
                 { "ldap_cn", n => { LdapCn = n.GetStringValue(); } },
                 { "ldap_group_links", n => { LdapGroupLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lfs_enabled", n => { LfsEnabled = n.GetBoolValue(); } },
@@ -932,15 +792,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "marked_for_deletion_on", n => { MarkedForDeletionOn = n.GetStringValue(); } },
                 { "math_rendering_limits_enabled", n => { MathRenderingLimitsEnabled = n.GetBoolValue(); } },
                 { "max_artifacts_size", n => { MaxArtifactsSize = n.GetIntValue(); } },
-                { "membership_lock", n => { MembershipLock = n.GetStringValue(); } },
-                { "mentions_disabled", n => { MentionsDisabled = n.GetStringValue(); } },
+                { "membership_lock", n => { MembershipLock = n.GetBoolValue(); } },
+                { "mentions_disabled", n => { MentionsDisabled = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "only_allow_merge_if_all_discussions_are_resolved", n => { OnlyAllowMergeIfAllDiscussionsAreResolved = n.GetStringValue(); } },
-                { "only_allow_merge_if_pipeline_succeeds", n => { OnlyAllowMergeIfPipelineSucceeds = n.GetStringValue(); } },
+                { "only_allow_merge_if_all_discussions_are_resolved", n => { OnlyAllowMergeIfAllDiscussionsAreResolved = n.GetBoolValue(); } },
+                { "only_allow_merge_if_pipeline_succeeds", n => { OnlyAllowMergeIfPipelineSucceeds = n.GetBoolValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetLongValue(); } },
-                { "parent_id", n => { ParentId = n.GetStringValue(); } },
+                { "parent_id", n => { ParentId = n.GetLongValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
-                { "prevent_forking_outside_group", n => { PreventForkingOutsideGroup = n.GetStringValue(); } },
+                { "prevent_forking_outside_group", n => { PreventForkingOutsideGroup = n.GetBoolValue(); } },
                 { "prevent_sharing_groups_outside_hierarchy", n => { PreventSharingGroupsOutsideHierarchy = n.GetBoolValue(); } },
                 { "project_creation_level", n => { ProjectCreationLevel = n.GetStringValue(); } },
                 { "projects", n => { Projects = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -953,10 +813,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "root_storage_statistics", n => { RootStorageStatistics = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNamespaceRootStorageStatistics>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNamespaceRootStorageStatistics.CreateFromDiscriminatorValue); } },
                 { "runners_token", n => { RunnersToken = n.GetStringValue(); } },
                 { "saml_group_links", n => { SamlGroupLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSamlGroupLink>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSamlGroupLink.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "service_access_tokens_expiration_enforced", n => { ServiceAccessTokensExpirationEnforced = n.GetStringValue(); } },
+                { "service_access_tokens_expiration_enforced", n => { ServiceAccessTokensExpirationEnforced = n.GetBoolValue(); } },
                 { "share_with_group_lock", n => { ShareWithGroupLock = n.GetBoolValue(); } },
                 { "shared_projects", n => { SharedProjects = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "shared_runners_minutes_limit", n => { SharedRunnersMinutesLimit = n.GetStringValue(); } },
+                { "shared_runners_minutes_limit", n => { SharedRunnersMinutesLimit = n.GetIntValue(); } },
                 { "shared_runners_setting", n => { SharedRunnersSetting = n.GetStringValue(); } },
                 { "shared_with_groups", n => { SharedWithGroups = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailSharedWithGroupsItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailSharedWithGroupsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "show_diff_preview_in_email", n => { ShowDiffPreviewInEmail = n.GetBoolValue(); } },
@@ -964,12 +824,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "step_up_auth_required_oauth_provider", n => { StepUpAuthRequiredOauthProvider = n.GetStringValue(); } },
                 { "subgroup_creation_level", n => { SubgroupCreationLevel = n.GetStringValue(); } },
                 { "two_factor_grace_period", n => { TwoFactorGracePeriod = n.GetIntValue(); } },
-                { "unique_project_download_limit", n => { UniqueProjectDownloadLimit = n.GetStringValue(); } },
+                { "unique_project_download_limit", n => { UniqueProjectDownloadLimit = n.GetIntValue(); } },
                 { "unique_project_download_limit_alertlist", n => { UniqueProjectDownloadLimitAlertlist = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "unique_project_download_limit_allowlist", n => { UniqueProjectDownloadLimitAllowlist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "unique_project_download_limit_interval_in_seconds", n => { UniqueProjectDownloadLimitIntervalInSeconds = n.GetStringValue(); } },
+                { "unique_project_download_limit_interval_in_seconds", n => { UniqueProjectDownloadLimitIntervalInSeconds = n.GetIntValue(); } },
                 { "visibility", n => { Visibility = n.GetStringValue(); } },
-                { "web_based_commit_signing_enabled", n => { WebBasedCommitSigningEnabled = n.GetStringValue(); } },
+                { "web_based_commit_signing_enabled", n => { WebBasedCommitSigningEnabled = n.GetBoolValue(); } },
                 { "web_url", n => { WebUrl = n.GetStringValue(); } },
                 { "wiki_access_level", n => { WikiAccessLevel = n.GetStringValue(); } },
             };
@@ -983,12 +843,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings>("ai_settings", AiSettings);
             writer.WriteStringValue("allowed_email_domains_list", AllowedEmailDomainsList);
-            writer.WriteStringValue("allow_merge_on_skipped_pipeline", AllowMergeOnSkippedPipeline);
-            writer.WriteStringValue("allow_personal_snippets", AllowPersonalSnippets);
+            writer.WriteBoolValue("allow_merge_on_skipped_pipeline", AllowMergeOnSkippedPipeline);
+            writer.WriteBoolValue("allow_personal_snippets", AllowPersonalSnippets);
             writer.WriteBoolValue("archived", Archived);
-            writer.WriteStringValue("auto_ban_user_on_excessive_projects_download", AutoBanUserOnExcessiveProjectsDownload);
-            writer.WriteStringValue("auto_devops_enabled", AutoDevopsEnabled);
-            writer.WriteStringValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
+            writer.WriteBoolValue("auto_ban_user_on_excessive_projects_download", AutoBanUserOnExcessiveProjectsDownload);
+            writer.WriteBoolValue("auto_devops_enabled", AutoDevopsEnabled);
+            writer.WriteBoolValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
             writer.WriteStringValue("avatar_url", AvatarUrl);
             writer.WriteBoolValue("built_in_project_templates_enabled", BuiltInProjectTemplatesEnabled);
             writer.WriteStringValue("created_at", CreatedAt);
@@ -998,7 +858,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("default_branch_protection", DefaultBranchProtection);
             writer.WriteStringValue("default_branch_protection_defaults", DefaultBranchProtectionDefaults);
             writer.WriteStringValue("description", Description);
-            writer.WriteStringValue("duo_code_review_decisions_enabled", DuoCodeReviewDecisionsEnabled);
+            writer.WriteBoolValue("duo_code_review_decisions_enabled", DuoCodeReviewDecisionsEnabled);
             writer.WriteStringValue("duo_code_review_default_level", DuoCodeReviewDefaultLevel);
             writer.WriteBoolValue("duo_code_review_level_allowed", DuoCodeReviewLevelAllowed);
             writer.WriteBoolValue("duo_code_suggestions_enabled", DuoCodeSuggestionsEnabled);
@@ -1010,13 +870,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("emails_enabled", EmailsEnabled);
             writer.WriteStringValue("enabled_git_access_protocol", EnabledGitAccessProtocol);
             writer.WriteBoolValue("experiment_features_enabled", ExperimentFeaturesEnabled);
-            writer.WriteStringValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);
-            writer.WriteStringValue("file_template_project_id", FileTemplateProjectId);
+            writer.WriteIntValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);
+            writer.WriteLongValue("file_template_project_id", FileTemplateProjectId);
             writer.WriteStringValue("full_name", FullName);
             writer.WriteStringValue("full_path", FullPath);
             writer.WriteLongValue("id", Id);
             writer.WriteStringValue("ip_restriction_ranges", IpRestrictionRanges);
-            writer.WriteStringValue("ldap_access", LdapAccess);
+            writer.WriteIntValue("ldap_access", LdapAccess);
             writer.WriteStringValue("ldap_cn", LdapCn);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink>("ldap_group_links", LdapGroupLinks);
             writer.WriteBoolValue("lfs_enabled", LfsEnabled);
@@ -1030,15 +890,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("marked_for_deletion_on", MarkedForDeletionOn);
             writer.WriteBoolValue("math_rendering_limits_enabled", MathRenderingLimitsEnabled);
             writer.WriteIntValue("max_artifacts_size", MaxArtifactsSize);
-            writer.WriteStringValue("membership_lock", MembershipLock);
-            writer.WriteStringValue("mentions_disabled", MentionsDisabled);
+            writer.WriteBoolValue("membership_lock", MembershipLock);
+            writer.WriteBoolValue("mentions_disabled", MentionsDisabled);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("only_allow_merge_if_all_discussions_are_resolved", OnlyAllowMergeIfAllDiscussionsAreResolved);
-            writer.WriteStringValue("only_allow_merge_if_pipeline_succeeds", OnlyAllowMergeIfPipelineSucceeds);
+            writer.WriteBoolValue("only_allow_merge_if_all_discussions_are_resolved", OnlyAllowMergeIfAllDiscussionsAreResolved);
+            writer.WriteBoolValue("only_allow_merge_if_pipeline_succeeds", OnlyAllowMergeIfPipelineSucceeds);
             writer.WriteLongValue("organization_id", OrganizationId);
-            writer.WriteStringValue("parent_id", ParentId);
+            writer.WriteLongValue("parent_id", ParentId);
             writer.WriteStringValue("path", Path);
-            writer.WriteStringValue("prevent_forking_outside_group", PreventForkingOutsideGroup);
+            writer.WriteBoolValue("prevent_forking_outside_group", PreventForkingOutsideGroup);
             writer.WriteBoolValue("prevent_sharing_groups_outside_hierarchy", PreventSharingGroupsOutsideHierarchy);
             writer.WriteStringValue("project_creation_level", ProjectCreationLevel);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject>("projects", Projects);
@@ -1051,9 +911,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNamespaceRootStorageStatistics>("root_storage_statistics", RootStorageStatistics);
             writer.WriteStringValue("runners_token", RunnersToken);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSamlGroupLink>("saml_group_links", SamlGroupLinks);
-            writer.WriteStringValue("service_access_tokens_expiration_enforced", ServiceAccessTokensExpirationEnforced);
+            writer.WriteBoolValue("service_access_tokens_expiration_enforced", ServiceAccessTokensExpirationEnforced);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProject>("shared_projects", SharedProjects);
-            writer.WriteStringValue("shared_runners_minutes_limit", SharedRunnersMinutesLimit);
+            writer.WriteIntValue("shared_runners_minutes_limit", SharedRunnersMinutesLimit);
             writer.WriteStringValue("shared_runners_setting", SharedRunnersSetting);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailSharedWithGroupsItemProperty>("shared_with_groups", SharedWithGroups);
             writer.WriteBoolValue("share_with_group_lock", ShareWithGroupLock);
@@ -1062,12 +922,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("step_up_auth_required_oauth_provider", StepUpAuthRequiredOauthProvider);
             writer.WriteStringValue("subgroup_creation_level", SubgroupCreationLevel);
             writer.WriteIntValue("two_factor_grace_period", TwoFactorGracePeriod);
-            writer.WriteStringValue("unique_project_download_limit", UniqueProjectDownloadLimit);
+            writer.WriteIntValue("unique_project_download_limit", UniqueProjectDownloadLimit);
             writer.WriteCollectionOfPrimitiveValues<int?>("unique_project_download_limit_alertlist", UniqueProjectDownloadLimitAlertlist);
             writer.WriteCollectionOfPrimitiveValues<string>("unique_project_download_limit_allowlist", UniqueProjectDownloadLimitAllowlist);
-            writer.WriteStringValue("unique_project_download_limit_interval_in_seconds", UniqueProjectDownloadLimitIntervalInSeconds);
+            writer.WriteIntValue("unique_project_download_limit_interval_in_seconds", UniqueProjectDownloadLimitIntervalInSeconds);
             writer.WriteStringValue("visibility", Visibility);
-            writer.WriteStringValue("web_based_commit_signing_enabled", WebBasedCommitSigningEnabled);
+            writer.WriteBoolValue("web_based_commit_signing_enabled", WebBasedCommitSigningEnabled);
             writer.WriteStringValue("web_url", WebUrl);
             writer.WriteStringValue("wiki_access_level", WikiAccessLevel);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

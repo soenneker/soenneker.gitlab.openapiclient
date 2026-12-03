@@ -102,10 +102,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Locale { get => _explicitNullValueLocale; set { _explicitNullValueLocale = value; AdditionalData?.Remove("locale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locale"); else _explicitNullProperties?.Remove("locale"); } }
         private string _explicitNullValueLocale = default!;
 #endif
-        /// <summary>Whether notifications carry the full content or only identifiers</summary>
+        /// <summary>Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode? PayloadMode { get => _explicitNullValuePayloadMode; set { _explicitNullValuePayloadMode = value; AdditionalData?.Remove("payload_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payload_mode"); else _explicitNullProperties?.Remove("payload_mode"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode? _explicitNullValuePayloadMode = default!;
-        /// <summary>The device platform</summary>
+        /// <summary>The device platform. New registrations default to `ios`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPlatform? Platform { get => _explicitNullValuePlatform; set { _explicitNullValuePlatform = value; AdditionalData?.Remove("platform"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("platform"); else _explicitNullProperties?.Remove("platform"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPlatform? _explicitNullValuePlatform = default!;
         /// <summary>

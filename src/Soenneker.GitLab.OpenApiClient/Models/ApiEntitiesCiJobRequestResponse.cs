@@ -41,6 +41,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("inputs") is { } nullNodeInputs && nullNodeInputs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inputs = null;
             if (parseNode.GetChildNode("job_info") is null) { _explicitNullValueJobInfo = default!; _explicitNullProperties?.Remove("job_info"); }
             else if (parseNode.GetChildNode("job_info") is { } nullNodeJobInfo && nullNodeJobInfo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobInfo = null;
+            if (parseNode.GetChildNode("job_scoped_runner_token") is null) { _explicitNullValueJobScopedRunnerToken = default!; _explicitNullProperties?.Remove("job_scoped_runner_token"); }
+            else if (parseNode.GetChildNode("job_scoped_runner_token") is { } nullNodeJobScopedRunnerToken && nullNodeJobScopedRunnerToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobScopedRunnerToken = null;
             if (parseNode.GetChildNode("policy_options") is null) { _explicitNullValuePolicyOptions = default!; _explicitNullProperties?.Remove("policy_options"); }
             else if (parseNode.GetChildNode("policy_options") is { } nullNodePolicyOptions && nullNodePolicyOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyOptions = null;
             if (parseNode.GetChildNode("run") is null) { _explicitNullValueRun = default!; _explicitNullProperties?.Remove("run"); }
@@ -169,6 +171,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo JobInfo { get => _explicitNullValueJobInfo; set { _explicitNullValueJobInfo = value; AdditionalData?.Remove("job_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_info"); else _explicitNullProperties?.Remove("job_info"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo _explicitNullValueJobInfo = default!;
 #endif
+        /// <summary>Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobScopedRunnerToken { get => _explicitNullValueJobScopedRunnerToken; set { _explicitNullValueJobScopedRunnerToken = value; AdditionalData?.Remove("job_scoped_runner_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_scoped_runner_token"); else _explicitNullProperties?.Remove("job_scoped_runner_token"); } }
+        private string? _explicitNullValueJobScopedRunnerToken = default!;
+#nullable restore
+#else
+        public string JobScopedRunnerToken { get => _explicitNullValueJobScopedRunnerToken; set { _explicitNullValueJobScopedRunnerToken = value; AdditionalData?.Remove("job_scoped_runner_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_scoped_runner_token"); else _explicitNullProperties?.Remove("job_scoped_runner_token"); } }
+        private string _explicitNullValueJobScopedRunnerToken = default!;
+#endif
         /// <summary>The policy_options property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -282,7 +294,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "allow_git_fetch", n => { AllowGitFetch = n.GetBoolValue(); } },
                 { "artifacts", n => { Artifacts = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestArtifacts>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestArtifacts.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -296,6 +308,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "image", n => { Image = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage.CreateFromDiscriminatorValue); } },
                 { "inputs", n => { Inputs = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "job_info", n => { JobInfo = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo.CreateFromDiscriminatorValue); } },
+                { "job_scoped_runner_token", n => { JobScopedRunnerToken = n.GetStringValue(); } },
                 { "policy_options", n => { PolicyOptions = n.GetStringValue(); } },
                 { "run", n => { Run = n.GetStringValue(); } },
                 { "runner_info", n => { RunnerInfo = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRunnerInfo>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRunnerInfo.CreateFromDiscriminatorValue); } },
@@ -326,6 +339,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestImage>("image", Image);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestResponseInputsItemProperty>("inputs", Inputs);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo>("job_info", JobInfo);
+            writer.WriteStringValue("job_scoped_runner_token", JobScopedRunnerToken);
             writer.WriteStringValue("policy_options", PolicyOptions);
             writer.WriteStringValue("run", Run);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRunnerInfo>("runner_info", RunnerInfo);

@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
         {
         }
         /// <summary>
-        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.
+        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token. Supports offset-based and keyset-based pagination. Keyset-based pagination is recommended for consecutive pages of results, and is available only when `order_by` is `created_at`, `due_date`, `relative_position`, `title`, or `updated_at`.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,27 +66,27 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates an issue for a specified project.
+        /// Creates an issue for a specified project. If the project has issues turned off, `403 Forbidden` is returned.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue"/></returns>
+        /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetails"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue?> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetails?> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetails> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdIssuesRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetails>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetails.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.
+        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token. Supports offset-based and keyset-based pagination. Keyset-based pagination is recommended for consecutive pages of results, and is available only when `order_by` is `created_at`, `due_date`, `relative_position`, `title`, or `updated_at`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             return requestInfo;
         }
         /// <summary>
-        /// Creates an issue for a specified project.
+        /// Creates an issue for a specified project. If the project has issues turned off, `403 Forbidden` is returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues.IssuesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.
+        /// Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token. Supports offset-based and keyset-based pagination. Keyset-based pagination is recommended for consecutive pages of results, and is available only when `order_by` is `created_at`, `due_date`, `relative_position`, `title`, or `updated_at`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IssuesRequestBuilderGetQueryParameters 
@@ -195,7 +195,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             /// <summary>Return issues associated with the epic with the given ID. `None` returns issues that are not associated with an epic. `Any` returns issues that are associated with an epic. Premium and Ultimate only.</summary>
             [QueryParameter("epic_id")]
             public int? EpicId { get; set; }
-            /// <summary>The health status of the issue. Must be one of: on_track, needs_attention, at_risk, none, any</summary>
+            /// <summary>The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only.</summary>
             [QueryParameter("health_status")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdIssuesHealthStatusParameter? HealthStatus { get; set; }
             /// <summary>Return only the issues having the given `iid`.</summary>
@@ -234,7 +234,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             [QueryParameter("iteration_title")]
             public string IterationTitle { get; set; }
 #endif
-            /// <summary>Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.</summary>
+            /// <summary>Comma-separated list of label names. Issues must have all labels to be returned. `None` lists all issues with no labels. `Any` lists all issues with at least one label. `No+Label` (deprecated) lists all issues with no labels. Predefined names are case-insensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("labels")]
@@ -267,7 +267,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             [QueryParameter("my_reaction_emoji")]
             public string MyReactionEmoji { get; set; }
 #endif
-            /// <summary>Return issues that do not match the specified parameters.</summary>
+            /// <summary>Return issues that do not match the specified parameters. Accepts `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`, `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`, and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not")]
@@ -361,7 +361,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             /// <summary>Number of items to list per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Return issues for the given scope.</summary>
+            /// <summary>Return issues for the given scope. Default is `all`.</summary>
             [QueryParameter("scope")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdIssuesScopeParameter? Scope { get; set; }
             /// <summary>Search issues against their `title` and `description`.</summary>
@@ -386,7 +386,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues
             /// <summary>Return issues updated on or before the specified time.</summary>
             [QueryParameter("updated_before")]
             public DateTimeOffset? UpdatedBefore { get; set; }
-            /// <summary>The weight of the issue</summary>
+            /// <summary>Return issues with the specified weight. `None` returns issues with no weight assigned. `Any` returns issues with a weight assigned. Premium and Ultimate only.</summary>
             [QueryParameter("weight")]
             public int? Weight { get; set; }
             /// <summary>If `true`, the response returns more details for each label in the labels field: `name`, `color`, `description`, `description_html`, `text_color`.</summary>

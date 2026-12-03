@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Todos
         {
         }
         /// <summary>
-        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request.
+        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request. This endpoint is rate-limited for each user. The default is 300 requests every minute, configurable with the `todos_list_api_limit` application setting. Set the limit to `0` to turn it off. After you reach the limit, you receive `429 Too Many Requests`. The rate limit is behind the `todos_list_api_rate_limit` feature flag.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesTodo&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -72,7 +72,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Todos
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request.
+        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request. This endpoint is rate-limited for each user. The default is 300 requests every minute, configurable with the `todos_list_api_limit` application setting. Set the limit to `0` to turn it off. After you reach the limit, you receive `429 Too Many Requests`. The rate limit is behind the `todos_list_api_rate_limit` feature flag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -100,7 +100,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Todos
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Todos.TodosRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request.
+        /// Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request. This endpoint is rate-limited for each user. The default is 300 requests every minute, configurable with the `todos_list_api_limit` application setting. Set the limit to `0` to turn it off. After you reach the limit, you receive `429 Too Many Requests`. The rate limit is behind the `todos_list_api_rate_limit` feature flag.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TodosRequestBuilderGetQueryParameters 

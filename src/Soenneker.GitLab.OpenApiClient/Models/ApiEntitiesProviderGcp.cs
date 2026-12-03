@@ -36,15 +36,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The cluster_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ClusterId { get => _explicitNullValueClusterId; set { _explicitNullValueClusterId = value; AdditionalData?.Remove("cluster_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cluster_id"); else _explicitNullProperties?.Remove("cluster_id"); } }
-        private string? _explicitNullValueClusterId = default!;
-#nullable restore
-#else
-        public string ClusterId { get => _explicitNullValueClusterId; set { _explicitNullValueClusterId = value; AdditionalData?.Remove("cluster_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cluster_id"); else _explicitNullProperties?.Remove("cluster_id"); } }
-        private string _explicitNullValueClusterId = default!;
-#endif
+        public long? ClusterId { get => _explicitNullValueClusterId; set { _explicitNullValueClusterId = value; AdditionalData?.Remove("cluster_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cluster_id"); else _explicitNullProperties?.Remove("cluster_id"); } }
+        private long? _explicitNullValueClusterId = default!;
         /// <summary>The endpoint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,7 +123,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(7)
             {
-                { "cluster_id", n => { ClusterId = n.GetStringValue(); } },
+                { "cluster_id", n => { ClusterId = n.GetLongValue(); } },
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
                 { "gcp_project_id", n => { GcpProjectId = n.GetStringValue(); } },
                 { "machine_type", n => { MachineType = n.GetStringValue(); } },
@@ -146,7 +139,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("cluster_id", ClusterId);
+            writer.WriteLongValue("cluster_id", ClusterId);
             writer.WriteStringValue("endpoint", Endpoint);
             writer.WriteStringValue("gcp_project_id", GcpProjectId);
             writer.WriteStringValue("machine_type", MachineType);

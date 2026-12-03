@@ -245,15 +245,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEnterpriseGroupAssociatedAt = default!;
 #endif
         /// <summary>The enterprise_group_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EnterpriseGroupId { get => _explicitNullValueEnterpriseGroupId; set { _explicitNullValueEnterpriseGroupId = value; AdditionalData?.Remove("enterprise_group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_id"); else _explicitNullProperties?.Remove("enterprise_group_id"); } }
-        private string? _explicitNullValueEnterpriseGroupId = default!;
-#nullable restore
-#else
-        public string EnterpriseGroupId { get => _explicitNullValueEnterpriseGroupId; set { _explicitNullValueEnterpriseGroupId = value; AdditionalData?.Remove("enterprise_group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_id"); else _explicitNullProperties?.Remove("enterprise_group_id"); } }
-        private string _explicitNullValueEnterpriseGroupId = default!;
-#endif
+        public long? EnterpriseGroupId { get => _explicitNullValueEnterpriseGroupId; set { _explicitNullValueEnterpriseGroupId = value; AdditionalData?.Remove("enterprise_group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_id"); else _explicitNullProperties?.Remove("enterprise_group_id"); } }
+        private long? _explicitNullValueEnterpriseGroupId = default!;
         /// <summary>If `true`, the user is external.</summary>
         public bool? External { get => _explicitNullValueExternal; set { _explicitNullValueExternal = value; AdditionalData?.Remove("external"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external"); else _explicitNullProperties?.Remove("external"); } }
         private bool? _explicitNullValueExternal = default!;
@@ -304,15 +297,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity> _explicitNullValueIdentities = default!;
 #endif
         /// <summary>The is_admin property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsAdmin { get => _explicitNullValueIsAdmin; set { _explicitNullValueIsAdmin = value; AdditionalData?.Remove("is_admin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_admin"); else _explicitNullProperties?.Remove("is_admin"); } }
-        private string? _explicitNullValueIsAdmin = default!;
-#nullable restore
-#else
-        public string IsAdmin { get => _explicitNullValueIsAdmin; set { _explicitNullValueIsAdmin = value; AdditionalData?.Remove("is_admin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_admin"); else _explicitNullProperties?.Remove("is_admin"); } }
-        private string _explicitNullValueIsAdmin = default!;
-#endif
+        public bool? IsAdmin { get => _explicitNullValueIsAdmin; set { _explicitNullValueIsAdmin = value; AdditionalData?.Remove("is_admin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_admin"); else _explicitNullProperties?.Remove("is_admin"); } }
+        private bool? _explicitNullValueIsAdmin = default!;
         /// <summary>If `true`, the user is an auditor. Premium and Ultimate only.</summary>
         public bool? IsAuditor { get => _explicitNullValueIsAuditor; set { _explicitNullValueIsAuditor = value; AdditionalData?.Remove("is_auditor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_auditor"); else _explicitNullProperties?.Remove("is_auditor"); } }
         private bool? _explicitNullValueIsAuditor = default!;
@@ -386,15 +372,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The namespace_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
-        private string? _explicitNullValueNamespaceId = default!;
-#nullable restore
-#else
-        public string NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
-        private string _explicitNullValueNamespaceId = default!;
-#endif
+        public long? NamespaceId { get => _explicitNullValueNamespaceId; set { _explicitNullValueNamespaceId = value; AdditionalData?.Remove("namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_id"); else _explicitNullProperties?.Remove("namespace_id"); } }
+        private long? _explicitNullValueNamespaceId = default!;
         /// <summary>The note property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -580,7 +559,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "discord", n => { Discord = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "enterprise_group_associated_at", n => { EnterpriseGroupAssociatedAt = n.GetStringValue(); } },
-                { "enterprise_group_id", n => { EnterpriseGroupId = n.GetStringValue(); } },
+                { "enterprise_group_id", n => { EnterpriseGroupId = n.GetLongValue(); } },
                 { "external", n => { External = n.GetBoolValue(); } },
                 { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetIntValue(); } },
                 { "followers", n => { Followers = n.GetStringValue(); } },
@@ -588,7 +567,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "github", n => { Github = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "identities", n => { Identities = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "is_admin", n => { IsAdmin = n.GetStringValue(); } },
+                { "is_admin", n => { IsAdmin = n.GetBoolValue(); } },
                 { "is_auditor", n => { IsAuditor = n.GetBoolValue(); } },
                 { "is_followed", n => { IsFollowed = n.GetStringValue(); } },
                 { "job_title", n => { JobTitle = n.GetStringValue(); } },
@@ -599,7 +578,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "namespace_id", n => { NamespaceId = n.GetStringValue(); } },
+                { "namespace_id", n => { NamespaceId = n.GetLongValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "organization", n => { Organization = n.GetStringValue(); } },
                 { "preferred_language", n => { PreferredLanguage = n.GetStringValue(); } },
@@ -645,7 +624,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("discord", Discord);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("enterprise_group_associated_at", EnterpriseGroupAssociatedAt);
-            writer.WriteStringValue("enterprise_group_id", EnterpriseGroupId);
+            writer.WriteLongValue("enterprise_group_id", EnterpriseGroupId);
             writer.WriteBoolValue("external", External);
             writer.WriteIntValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);
             writer.WriteStringValue("followers", Followers);
@@ -653,7 +632,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("github", Github);
             writer.WriteLongValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>("identities", Identities);
-            writer.WriteStringValue("is_admin", IsAdmin);
+            writer.WriteBoolValue("is_admin", IsAdmin);
             writer.WriteBoolValue("is_auditor", IsAuditor);
             writer.WriteStringValue("is_followed", IsFollowed);
             writer.WriteStringValue("job_title", JobTitle);
@@ -664,7 +643,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("location", Location);
             writer.WriteBoolValue("locked", Locked);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("namespace_id", NamespaceId);
+            writer.WriteLongValue("namespace_id", NamespaceId);
             writer.WriteStringValue("note", Note);
             writer.WriteStringValue("organization", Organization);
             writer.WriteStringValue("preferred_language", PreferredLanguage);

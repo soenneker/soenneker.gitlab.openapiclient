@@ -27,7 +27,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The full property</summary>
+        /// <summary>Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Full { get => _explicitNullValueFull; set { _explicitNullValueFull = value; AdditionalData?.Remove("full"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("full"); else _explicitNullProperties?.Remove("full"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Full { get => _explicitNullValueFull; set { _explicitNullValueFull = value; AdditionalData?.Remove("full"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("full"); else _explicitNullProperties?.Remove("full"); } }
         private string _explicitNullValueFull = default!;
 #endif
-        /// <summary>The relative property</summary>
+        /// <summary>Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Relative { get => _explicitNullValueRelative; set { _explicitNullValueRelative = value; AdditionalData?.Remove("relative"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relative"); else _explicitNullProperties?.Remove("relative"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Relative { get => _explicitNullValueRelative; set { _explicitNullValueRelative = value; AdditionalData?.Remove("relative"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relative"); else _explicitNullProperties?.Remove("relative"); } }
         private string _explicitNullValueRelative = default!;
 #endif
-        /// <summary>The short property</summary>
+        /// <summary>Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Short { get => _explicitNullValueShort; set { _explicitNullValueShort = value; AdditionalData?.Remove("short"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("short"); else _explicitNullProperties?.Remove("short"); } }

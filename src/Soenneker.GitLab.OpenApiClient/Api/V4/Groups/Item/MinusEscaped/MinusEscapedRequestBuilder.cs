@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Debian_distributions;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Packages;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Work_items;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -31,6 +32,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Packages.PackagesRequestBuilder Packages
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Packages.PackagesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The work_items property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Work_items.Work_itemsRequestBuilder Work_items
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Work_items.Work_itemsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.MinusEscapedRequestBuilder"/> and sets the default values.

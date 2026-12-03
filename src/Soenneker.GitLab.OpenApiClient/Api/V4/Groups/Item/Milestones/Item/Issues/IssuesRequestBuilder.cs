@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Milestones.Item.Issu
         {
         }
         /// <summary>
-        /// Lists all issues assigned to a specified group milestone.
+        /// Lists all issues assigned to a specified group milestone. Does not return issues from subgroups.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueBasic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Milestones.Item.Issu
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all issues assigned to a specified group milestone.
+        /// Lists all issues assigned to a specified group milestone. Does not return issues from subgroups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Milestones.Item.Issu
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Milestones.Item.Issues.IssuesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all issues assigned to a specified group milestone.
+        /// Lists all issues assigned to a specified group milestone. Does not return issues from subgroups.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IssuesRequestBuilderGetQueryParameters 

@@ -44,7 +44,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, hides the Closed list.</summary>
         public bool? HideClosedList { get => _explicitNullValueHideClosedList; set { _explicitNullValueHideClosedList = value; AdditionalData?.Remove("hide_closed_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hide_closed_list"); else _explicitNullProperties?.Remove("hide_closed_list"); } }
         private bool? _explicitNullValueHideClosedList = default!;
-        /// <summary>Comma-separated list of label names</summary>
+        /// <summary>Comma-separated list of label names to scope the board to. Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
@@ -54,10 +54,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
         private string _explicitNullValueLabels = default!;
 #endif
-        /// <summary>The ID of a milestone to associate with board</summary>
+        /// <summary>The ID of a milestone to associate with board. Premium and Ultimate only.</summary>
         public int? MilestoneId { get => _explicitNullValueMilestoneId; set { _explicitNullValueMilestoneId = value; AdditionalData?.Remove("milestone_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("milestone_id"); else _explicitNullProperties?.Remove("milestone_id"); } }
         private int? _explicitNullValueMilestoneId = default!;
-        /// <summary>Name of the board.</summary>
+        /// <summary>Name of the board. Maximum 255 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -67,7 +67,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The weight of the board</summary>
+        /// <summary>The weight to scope the board to. Premium and Ultimate only.</summary>
         public int? Weight { get => _explicitNullValueWeight; set { _explicitNullValueWeight = value; AdditionalData?.Remove("weight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("weight"); else _explicitNullProperties?.Remove("weight"); } }
         private int? _explicitNullValueWeight = default!;
         /// <summary>

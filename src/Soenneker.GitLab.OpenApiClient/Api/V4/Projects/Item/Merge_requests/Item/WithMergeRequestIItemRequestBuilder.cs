@@ -323,7 +323,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Ite
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequest>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequest.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a merge request for a specified project.
+        /// Updates a merge request for a specified project. By default, this endpoint has a rate limit of 600 requests every minute for each user, set by the `merge_requests_update_limit` application setting. The limit is shared with other ways of updating merge requests, like GraphQL and the UI. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_update_rate_limit`, disabled by default. The `lock_version` check covers only the title and description. Changes to other attributes, like labels or reviewers, do not cause a conflict. When a request returns `409 Conflict`, label and state changes in the same request might already be applied. Retrieve the merge request again and retry with the new `lock_version`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequest"/></returns>
         /// <param name="body">The request body</param>
@@ -380,7 +380,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests.Ite
             return requestInfo;
         }
         /// <summary>
-        /// Updates a merge request for a specified project.
+        /// Updates a merge request for a specified project. By default, this endpoint has a rate limit of 600 requests every minute for each user, set by the `merge_requests_update_limit` application setting. The limit is shared with other ways of updating merge requests, like GraphQL and the UI. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_update_rate_limit`, disabled by default. The `lock_version` check covers only the title and description. Changes to other attributes, like labels or reviewers, do not cause a conflict. When a request returns `409 Conflict`, label and state changes in the same request might already be applied. Retrieve the merge request again and retry with the new `lock_version`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

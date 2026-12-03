@@ -81,6 +81,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("latest_build_finished_at") is { } nullNodeLatestBuildFinishedAt && nullNodeLatestBuildFinishedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LatestBuildFinishedAt = null;
             if (parseNode.GetChildNode("latest_build_started_at") is null) { _explicitNullValueLatestBuildStartedAt = default!; _explicitNullProperties?.Remove("latest_build_started_at"); }
             else if (parseNode.GetChildNode("latest_build_started_at") is { } nullNodeLatestBuildStartedAt && nullNodeLatestBuildStartedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LatestBuildStartedAt = null;
+            if (parseNode.GetChildNode("lock_version") is null) { _explicitNullValueLockVersion = default!; _explicitNullProperties?.Remove("lock_version"); }
+            else if (parseNode.GetChildNode("lock_version") is { } nullNodeLockVersion && nullNodeLockVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockVersion = null;
             if (parseNode.GetChildNode("merge_after") is null) { _explicitNullValueMergeAfter = default!; _explicitNullProperties?.Remove("merge_after"); }
             else if (parseNode.GetChildNode("merge_after") is { } nullNodeMergeAfter && nullNodeMergeAfter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeAfter = null;
             if (parseNode.GetChildNode("merge_commit_sha") is null) { _explicitNullValueMergeCommitSha = default!; _explicitNullProperties?.Remove("merge_commit_sha"); }
@@ -236,10 +238,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic ClosedBy { get => _explicitNullValueClosedBy; set { _explicitNullValueClosedBy = value; AdditionalData?.Remove("closed_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed_by"); else _explicitNullProperties?.Remove("closed_by"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic _explicitNullValueClosedBy = default!;
 #endif
-        /// <summary>The created_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was created.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>The description property</summary>
+        /// <summary>Description of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -313,10 +315,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiPipeline HeadPipeline { get => _explicitNullValueHeadPipeline; set { _explicitNullValueHeadPipeline = value; AdditionalData?.Remove("head_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("head_pipeline"); else _explicitNullProperties?.Remove("head_pipeline"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiPipeline _explicitNullValueHeadPipeline = default!;
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>ID of the issue or merge request.</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>The iid property</summary>
+        /// <summary>Internal ID of the issue or merge request in the project.</summary>
         public int? Iid { get => _explicitNullValueIid; set { _explicitNullValueIid = value; AdditionalData?.Remove("iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iid"); else _explicitNullProperties?.Remove("iid"); } }
         private int? _explicitNullValueIid = default!;
         /// <summary>If `true`, the merge request was imported.</summary>
@@ -348,6 +350,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Timestamp of when the latest build for the merge request started.</summary>
         public DateTimeOffset? LatestBuildStartedAt { get => _explicitNullValueLatestBuildStartedAt; set { _explicitNullValueLatestBuildStartedAt = value; AdditionalData?.Remove("latest_build_started_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("latest_build_started_at"); else _explicitNullProperties?.Remove("latest_build_started_at"); } }
         private DateTimeOffset? _explicitNullValueLatestBuildStartedAt = default!;
+        /// <summary>Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.</summary>
+        public int? LockVersion { get => _explicitNullValueLockVersion; set { _explicitNullValueLockVersion = value; AdditionalData?.Remove("lock_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_version"); else _explicitNullProperties?.Remove("lock_version"); } }
+        private int? _explicitNullValueLockVersion = default!;
         /// <summary>If set, timestamp after which the merge request can be merged. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/510992) in GitLab 17.8.</summary>
         public DateTimeOffset? MergeAfter { get => _explicitNullValueMergeAfter; set { _explicitNullValueMergeAfter = value; AdditionalData?.Remove("merge_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_after"); else _explicitNullProperties?.Remove("merge_after"); } }
         private DateTimeOffset? _explicitNullValueMergeAfter = default!;
@@ -430,10 +435,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiPipelineBasic Pipeline { get => _explicitNullValuePipeline; set { _explicitNullValuePipeline = value; AdditionalData?.Remove("pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline"); else _explicitNullProperties?.Remove("pipeline"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiPipelineBasic _explicitNullValuePipeline = default!;
 #endif
-        /// <summary>Timestamp of when the merge request was prepared. Set one time, after the diff is created, pipeline creation and the mergeability check are started, Git LFS objects are linked, and notifications are sent. Not updated when more changes are added.</summary>
+        /// <summary>Timestamp of when the merge request was prepared. Set one time, after the diff is created and Git LFS objects are linked. Pipeline creation, the mergeability check, and notifications can still be running in the background when it is set. To check pipeline creation and mergeability, use `detailed_merge_status`, and `head_pipeline` when retrieving a single merge request. Not updated when more changes are added.</summary>
         public DateTimeOffset? PreparedAt { get => _explicitNullValuePreparedAt; set { _explicitNullValuePreparedAt = value; AdditionalData?.Remove("prepared_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prepared_at"); else _explicitNullProperties?.Remove("prepared_at"); } }
         private DateTimeOffset? _explicitNullValuePreparedAt = default!;
-        /// <summary>The project_id property</summary>
+        /// <summary>ID of the project that contains the issue or merge request. For a merge request, the target project.</summary>
         public long? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
         private long? _explicitNullValueProjectId = default!;
         /// <summary>If `true`, a rebase operation is in progress on the source branch. Returned only if `include_rebase_in_progress` is `true`.</summary>
@@ -511,7 +516,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, commits are squashed on merge.</summary>
         public bool? SquashOnMerge { get => _explicitNullValueSquashOnMerge; set { _explicitNullValueSquashOnMerge = value; AdditionalData?.Remove("squash_on_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("squash_on_merge"); else _explicitNullProperties?.Remove("squash_on_merge"); } }
         private bool? _explicitNullValueSquashOnMerge = default!;
-        /// <summary>The state property</summary>
+        /// <summary>State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
@@ -557,7 +562,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssuableTimeStats TimeStats { get => _explicitNullValueTimeStats; set { _explicitNullValueTimeStats = value; AdditionalData?.Remove("time_stats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_stats"); else _explicitNullProperties?.Remove("time_stats"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssuableTimeStats _explicitNullValueTimeStats = default!;
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title of the issue or merge request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -577,7 +582,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string TitleHtml { get => _explicitNullValueTitleHtml; set { _explicitNullValueTitleHtml = value; AdditionalData?.Remove("title_html"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title_html"); else _explicitNullProperties?.Remove("title_html"); } }
         private string _explicitNullValueTitleHtml = default!;
 #endif
-        /// <summary>The updated_at property</summary>
+        /// <summary>Timestamp of when the issue or merge request was last updated.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
         /// <summary>Number of upvotes for the merge request.</summary>
@@ -632,7 +637,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(70)
+            return new Dictionary<string, Action<IParseNode>>(71)
             {
                 { "allow_collaboration", n => { AllowCollaboration = n.GetBoolValue(); } },
                 { "allow_maintainer_to_push", n => { AllowMaintainerToPush = n.GetBoolValue(); } },
@@ -666,6 +671,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "latest_build_finished_at", n => { LatestBuildFinishedAt = n.GetDateTimeOffsetValue(); } },
                 { "latest_build_started_at", n => { LatestBuildStartedAt = n.GetDateTimeOffsetValue(); } },
+                { "lock_version", n => { LockVersion = n.GetIntValue(); } },
                 { "merge_after", n => { MergeAfter = n.GetDateTimeOffsetValue(); } },
                 { "merge_commit_sha", n => { MergeCommitSha = n.GetStringValue(); } },
                 { "merge_error", n => { MergeError = n.GetStringValue(); } },
@@ -745,6 +751,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteDateTimeOffsetValue("latest_build_finished_at", LatestBuildFinishedAt);
             writer.WriteDateTimeOffsetValue("latest_build_started_at", LatestBuildStartedAt);
+            writer.WriteIntValue("lock_version", LockVersion);
             writer.WriteDateTimeOffsetValue("merge_after", MergeAfter);
             writer.WriteStringValue("merge_commit_sha", MergeCommitSha);
             writer.WriteDateTimeOffsetValue("merged_at", MergedAt);

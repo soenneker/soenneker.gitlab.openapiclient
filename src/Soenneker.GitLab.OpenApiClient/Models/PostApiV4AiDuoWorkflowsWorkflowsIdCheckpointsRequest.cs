@@ -27,6 +27,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("checkpoint_ns") is { } nullNodeCheckpointNs && nullNodeCheckpointNs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckpointNs = null;
             if (parseNode.GetChildNode("compressed_checkpoint") is null) { _explicitNullValueCompressedCheckpoint = default!; _explicitNullProperties?.Remove("compressed_checkpoint"); }
             else if (parseNode.GetChildNode("compressed_checkpoint") is { } nullNodeCompressedCheckpoint && nullNodeCompressedCheckpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompressedCheckpoint = null;
+            if (parseNode.GetChildNode("consumed_message_ids") is null) { _explicitNullValueConsumedMessageIds = default!; _explicitNullProperties?.Remove("consumed_message_ids"); }
+            else if (parseNode.GetChildNode("consumed_message_ids") is { } nullNodeConsumedMessageIds && nullNodeConsumedMessageIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConsumedMessageIds = null;
             if (parseNode.GetChildNode("current_thread") is null) { _explicitNullValueCurrentThread = default!; _explicitNullProperties?.Remove("current_thread"); }
             else if (parseNode.GetChildNode("current_thread") is { } nullNodeCurrentThread && nullNodeCurrentThread.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentThread = null;
             if (parseNode.GetChildNode("flow_metadata_json") is null) { _explicitNullValueFlowMetadataJson = default!; _explicitNullProperties?.Remove("flow_metadata_json"); }
@@ -92,6 +94,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string CompressedCheckpoint { get => _explicitNullValueCompressedCheckpoint; set { _explicitNullValueCompressedCheckpoint = value; AdditionalData?.Remove("compressed_checkpoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compressed_checkpoint"); else _explicitNullProperties?.Remove("compressed_checkpoint"); } }
         private string _explicitNullValueCompressedCheckpoint = default!;
+#endif
+        /// <summary>The `correlation_id` values of the mailbox messages that this checkpoint contains, at most 100. The checkpoint is stored only if each one is a `queued` or `consumed` mailbox message of the workflow.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ConsumedMessageIds { get => _explicitNullValueConsumedMessageIds; set { _explicitNullValueConsumedMessageIds = value; AdditionalData?.Remove("consumed_message_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("consumed_message_ids"); else _explicitNullProperties?.Remove("consumed_message_ids"); } }
+        private List<string>? _explicitNullValueConsumedMessageIds = default!;
+#nullable restore
+#else
+        public List<string> ConsumedMessageIds { get => _explicitNullValueConsumedMessageIds; set { _explicitNullValueConsumedMessageIds = value; AdditionalData?.Remove("consumed_message_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("consumed_message_ids"); else _explicitNullProperties?.Remove("consumed_message_ids"); } }
+        private List<string> _explicitNullValueConsumedMessageIds = default!;
 #endif
         /// <summary>Hint used to group blobs by thread during checkpoint reconstruction.</summary>
         public int? CurrentThread { get => _explicitNullValueCurrentThread; set { _explicitNullValueCurrentThread = value; AdditionalData?.Remove("current_thread"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_thread"); else _explicitNullProperties?.Remove("current_thread"); } }
@@ -170,13 +182,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "channel_blobs", n => { ChannelBlobs = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestChannelBlobsItem>(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestChannelBlobsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "channel_keys", n => { ChannelKeys = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "checkpoint", n => { Checkpoint = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestCheckpointProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestCheckpointProperty.CreateFromDiscriminatorValue); } },
                 { "checkpoint_ns", n => { CheckpointNs = n.GetStringValue(); } },
                 { "compressed_checkpoint", n => { CompressedCheckpoint = n.GetStringValue(); } },
+                { "consumed_message_ids", n => { ConsumedMessageIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "current_thread", n => { CurrentThread = n.GetIntValue(); } },
                 { "flow_metadata_json", n => { FlowMetadataJson = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestMetadataProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestMetadataProperty.CreateFromDiscriminatorValue); } },
@@ -197,6 +210,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestCheckpointProperty>("checkpoint", Checkpoint);
             writer.WriteStringValue("checkpoint_ns", CheckpointNs);
             writer.WriteStringValue("compressed_checkpoint", CompressedCheckpoint);
+            writer.WriteCollectionOfPrimitiveValues<string>("consumed_message_ids", ConsumedMessageIds);
             writer.WriteIntValue("current_thread", CurrentThread);
             writer.WriteStringValue("flow_metadata_json", FlowMetadataJson);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AiDuoWorkflowsWorkflowsIdCheckpointsRequestMetadataProperty>("metadata", Metadata);

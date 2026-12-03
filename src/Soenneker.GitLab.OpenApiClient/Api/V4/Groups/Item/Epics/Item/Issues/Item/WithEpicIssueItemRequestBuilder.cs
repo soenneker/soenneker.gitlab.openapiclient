@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues.It
         {
         }
         /// <summary>
-        /// Removes an issue from the epic. Does not delete the issue.
+        /// Removes an issue from the epic. Does not delete the issue. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpicIssueLink"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues.It
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpicIssueLink>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpicIssueLink.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic.
+        /// Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic. Each request adds one child item. This endpoint shares a rate limit of 300 child items added every minute for each user with the other ways of adding child items. An administrator can change this limit with the `work_item_hierarchy_add_children_limit` application setting. When the limit is reached, `429 Too Many Requests` is returned. The rate limit is behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpicIssueLink"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -91,7 +91,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues.It
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Removes an issue from the epic. Does not delete the issue.
+        /// Removes an issue from the epic. Does not delete the issue. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -110,7 +110,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item.Issues.It
             return requestInfo;
         }
         /// <summary>
-        /// Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic.
+        /// Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic. Each request adds one child item. This endpoint shares a rate limit of 300 child items added every minute for each user with the other ways of adding child items. An administrator can change this limit with the `work_item_hierarchy_add_children_limit` application setting. When the limit is reached, `429 Too Many Requests` is returned. The rate limit is behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. The `assignee` field in the response is deprecated. Use `assignees` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

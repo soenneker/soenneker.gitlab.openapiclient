@@ -52,15 +52,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueCreatedAt = default!;
 #endif
         /// <summary>The merge_request_iid property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
-        private string? _explicitNullValueMergeRequestIid = default!;
-#nullable restore
-#else
-        public string MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
-        private string _explicitNullValueMergeRequestIid = default!;
-#endif
+        public int? MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
+        private int? _explicitNullValueMergeRequestIid = default!;
         /// <summary>The merge_request_path property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,7 +101,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "author", n => { Author = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntityAuthorEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntityAuthorEntity.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
-                { "merge_request_iid", n => { MergeRequestIid = n.GetStringValue(); } },
+                { "merge_request_iid", n => { MergeRequestIid = n.GetIntValue(); } },
                 { "merge_request_path", n => { MergeRequestPath = n.GetStringValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
             };
@@ -122,7 +115,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntityAuthorEntity>("author", Author);
             writer.WriteStringValue("created_at", CreatedAt);
-            writer.WriteStringValue("merge_request_iid", MergeRequestIid);
+            writer.WriteIntValue("merge_request_iid", MergeRequestIid);
             writer.WriteStringValue("merge_request_path", MergeRequestPath);
             writer.WriteStringValue("state", State);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

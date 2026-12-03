@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
     /// <summary>
-    /// AI-related settings
+    /// AI-related settings for the group. All attributes are optional.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PutApiV4GroupsIdRequestAiSettingsAttributes : IAdditionalDataHolder, IParsable

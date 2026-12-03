@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
         {
         }
         /// <summary>
-        /// Lists all merge requests associated with a specified commit.
+        /// Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMergeRequestBasic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all merge requests associated with a specified commit.
+        /// Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Commits.Item.Merge_requests.Merge_requestsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all merge requests associated with a specified commit.
+        /// Lists all merge requests associated with a specified commit. A merge request is associated with a commit when the commit is in the latest diff version of the merge request, when the commit is the merge commit or squash commit of the merge request, or when GitLab created the commit by rebasing the merge request before the merge. The response can include more than one merge request and does not identify which one first introduced the commit. To return only merged merge requests, set `state` to `merged`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Merge_requestsRequestBuilderGetQueryParameters 

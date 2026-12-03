@@ -40,95 +40,32 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The job_artifacts_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? JobArtifactsSize { get => _explicitNullValueJobArtifactsSize; set { _explicitNullValueJobArtifactsSize = value; AdditionalData?.Remove("job_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_artifacts_size"); else _explicitNullProperties?.Remove("job_artifacts_size"); } }
-        private string? _explicitNullValueJobArtifactsSize = default!;
-#nullable restore
-#else
-        public string JobArtifactsSize { get => _explicitNullValueJobArtifactsSize; set { _explicitNullValueJobArtifactsSize = value; AdditionalData?.Remove("job_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_artifacts_size"); else _explicitNullProperties?.Remove("job_artifacts_size"); } }
-        private string _explicitNullValueJobArtifactsSize = default!;
-#endif
+        public int? JobArtifactsSize { get => _explicitNullValueJobArtifactsSize; set { _explicitNullValueJobArtifactsSize = value; AdditionalData?.Remove("job_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_artifacts_size"); else _explicitNullProperties?.Remove("job_artifacts_size"); } }
+        private int? _explicitNullValueJobArtifactsSize = default!;
         /// <summary>The lfs_objects_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LfsObjectsSize { get => _explicitNullValueLfsObjectsSize; set { _explicitNullValueLfsObjectsSize = value; AdditionalData?.Remove("lfs_objects_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lfs_objects_size"); else _explicitNullProperties?.Remove("lfs_objects_size"); } }
-        private string? _explicitNullValueLfsObjectsSize = default!;
-#nullable restore
-#else
-        public string LfsObjectsSize { get => _explicitNullValueLfsObjectsSize; set { _explicitNullValueLfsObjectsSize = value; AdditionalData?.Remove("lfs_objects_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lfs_objects_size"); else _explicitNullProperties?.Remove("lfs_objects_size"); } }
-        private string _explicitNullValueLfsObjectsSize = default!;
-#endif
+        public int? LfsObjectsSize { get => _explicitNullValueLfsObjectsSize; set { _explicitNullValueLfsObjectsSize = value; AdditionalData?.Remove("lfs_objects_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lfs_objects_size"); else _explicitNullProperties?.Remove("lfs_objects_size"); } }
+        private int? _explicitNullValueLfsObjectsSize = default!;
         /// <summary>The packages_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PackagesSize { get => _explicitNullValuePackagesSize; set { _explicitNullValuePackagesSize = value; AdditionalData?.Remove("packages_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages_size"); else _explicitNullProperties?.Remove("packages_size"); } }
-        private string? _explicitNullValuePackagesSize = default!;
-#nullable restore
-#else
-        public string PackagesSize { get => _explicitNullValuePackagesSize; set { _explicitNullValuePackagesSize = value; AdditionalData?.Remove("packages_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages_size"); else _explicitNullProperties?.Remove("packages_size"); } }
-        private string _explicitNullValuePackagesSize = default!;
-#endif
+        public int? PackagesSize { get => _explicitNullValuePackagesSize; set { _explicitNullValuePackagesSize = value; AdditionalData?.Remove("packages_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packages_size"); else _explicitNullProperties?.Remove("packages_size"); } }
+        private int? _explicitNullValuePackagesSize = default!;
         /// <summary>The pipeline_artifacts_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PipelineArtifactsSize { get => _explicitNullValuePipelineArtifactsSize; set { _explicitNullValuePipelineArtifactsSize = value; AdditionalData?.Remove("pipeline_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_artifacts_size"); else _explicitNullProperties?.Remove("pipeline_artifacts_size"); } }
-        private string? _explicitNullValuePipelineArtifactsSize = default!;
-#nullable restore
-#else
-        public string PipelineArtifactsSize { get => _explicitNullValuePipelineArtifactsSize; set { _explicitNullValuePipelineArtifactsSize = value; AdditionalData?.Remove("pipeline_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_artifacts_size"); else _explicitNullProperties?.Remove("pipeline_artifacts_size"); } }
-        private string _explicitNullValuePipelineArtifactsSize = default!;
-#endif
+        public int? PipelineArtifactsSize { get => _explicitNullValuePipelineArtifactsSize; set { _explicitNullValuePipelineArtifactsSize = value; AdditionalData?.Remove("pipeline_artifacts_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_artifacts_size"); else _explicitNullProperties?.Remove("pipeline_artifacts_size"); } }
+        private int? _explicitNullValuePipelineArtifactsSize = default!;
         /// <summary>The repository_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RepositorySize { get => _explicitNullValueRepositorySize; set { _explicitNullValueRepositorySize = value; AdditionalData?.Remove("repository_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_size"); else _explicitNullProperties?.Remove("repository_size"); } }
-        private string? _explicitNullValueRepositorySize = default!;
-#nullable restore
-#else
-        public string RepositorySize { get => _explicitNullValueRepositorySize; set { _explicitNullValueRepositorySize = value; AdditionalData?.Remove("repository_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_size"); else _explicitNullProperties?.Remove("repository_size"); } }
-        private string _explicitNullValueRepositorySize = default!;
-#endif
+        public int? RepositorySize { get => _explicitNullValueRepositorySize; set { _explicitNullValueRepositorySize = value; AdditionalData?.Remove("repository_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_size"); else _explicitNullProperties?.Remove("repository_size"); } }
+        private int? _explicitNullValueRepositorySize = default!;
         /// <summary>The snippets_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SnippetsSize { get => _explicitNullValueSnippetsSize; set { _explicitNullValueSnippetsSize = value; AdditionalData?.Remove("snippets_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippets_size"); else _explicitNullProperties?.Remove("snippets_size"); } }
-        private string? _explicitNullValueSnippetsSize = default!;
-#nullable restore
-#else
-        public string SnippetsSize { get => _explicitNullValueSnippetsSize; set { _explicitNullValueSnippetsSize = value; AdditionalData?.Remove("snippets_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippets_size"); else _explicitNullProperties?.Remove("snippets_size"); } }
-        private string _explicitNullValueSnippetsSize = default!;
-#endif
+        public int? SnippetsSize { get => _explicitNullValueSnippetsSize; set { _explicitNullValueSnippetsSize = value; AdditionalData?.Remove("snippets_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippets_size"); else _explicitNullProperties?.Remove("snippets_size"); } }
+        private int? _explicitNullValueSnippetsSize = default!;
         /// <summary>The storage_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? StorageSize { get => _explicitNullValueStorageSize; set { _explicitNullValueStorageSize = value; AdditionalData?.Remove("storage_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_size"); else _explicitNullProperties?.Remove("storage_size"); } }
-        private string? _explicitNullValueStorageSize = default!;
-#nullable restore
-#else
-        public string StorageSize { get => _explicitNullValueStorageSize; set { _explicitNullValueStorageSize = value; AdditionalData?.Remove("storage_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_size"); else _explicitNullProperties?.Remove("storage_size"); } }
-        private string _explicitNullValueStorageSize = default!;
-#endif
+        public int? StorageSize { get => _explicitNullValueStorageSize; set { _explicitNullValueStorageSize = value; AdditionalData?.Remove("storage_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storage_size"); else _explicitNullProperties?.Remove("storage_size"); } }
+        private int? _explicitNullValueStorageSize = default!;
         /// <summary>The uploads_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UploadsSize { get => _explicitNullValueUploadsSize; set { _explicitNullValueUploadsSize = value; AdditionalData?.Remove("uploads_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uploads_size"); else _explicitNullProperties?.Remove("uploads_size"); } }
-        private string? _explicitNullValueUploadsSize = default!;
-#nullable restore
-#else
-        public string UploadsSize { get => _explicitNullValueUploadsSize; set { _explicitNullValueUploadsSize = value; AdditionalData?.Remove("uploads_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uploads_size"); else _explicitNullProperties?.Remove("uploads_size"); } }
-        private string _explicitNullValueUploadsSize = default!;
-#endif
+        public int? UploadsSize { get => _explicitNullValueUploadsSize; set { _explicitNullValueUploadsSize = value; AdditionalData?.Remove("uploads_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uploads_size"); else _explicitNullProperties?.Remove("uploads_size"); } }
+        private int? _explicitNullValueUploadsSize = default!;
         /// <summary>The wiki_size property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WikiSize { get => _explicitNullValueWikiSize; set { _explicitNullValueWikiSize = value; AdditionalData?.Remove("wiki_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_size"); else _explicitNullProperties?.Remove("wiki_size"); } }
-        private string? _explicitNullValueWikiSize = default!;
-#nullable restore
-#else
-        public string WikiSize { get => _explicitNullValueWikiSize; set { _explicitNullValueWikiSize = value; AdditionalData?.Remove("wiki_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_size"); else _explicitNullProperties?.Remove("wiki_size"); } }
-        private string _explicitNullValueWikiSize = default!;
-#endif
+        public int? WikiSize { get => _explicitNullValueWikiSize; set { _explicitNullValueWikiSize = value; AdditionalData?.Remove("wiki_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_size"); else _explicitNullProperties?.Remove("wiki_size"); } }
+        private int? _explicitNullValueWikiSize = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailStatistics"/> and sets the default values.
         /// </summary>
@@ -154,15 +91,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(9)
             {
-                { "job_artifacts_size", n => { JobArtifactsSize = n.GetStringValue(); } },
-                { "lfs_objects_size", n => { LfsObjectsSize = n.GetStringValue(); } },
-                { "packages_size", n => { PackagesSize = n.GetStringValue(); } },
-                { "pipeline_artifacts_size", n => { PipelineArtifactsSize = n.GetStringValue(); } },
-                { "repository_size", n => { RepositorySize = n.GetStringValue(); } },
-                { "snippets_size", n => { SnippetsSize = n.GetStringValue(); } },
-                { "storage_size", n => { StorageSize = n.GetStringValue(); } },
-                { "uploads_size", n => { UploadsSize = n.GetStringValue(); } },
-                { "wiki_size", n => { WikiSize = n.GetStringValue(); } },
+                { "job_artifacts_size", n => { JobArtifactsSize = n.GetIntValue(); } },
+                { "lfs_objects_size", n => { LfsObjectsSize = n.GetIntValue(); } },
+                { "packages_size", n => { PackagesSize = n.GetIntValue(); } },
+                { "pipeline_artifacts_size", n => { PipelineArtifactsSize = n.GetIntValue(); } },
+                { "repository_size", n => { RepositorySize = n.GetIntValue(); } },
+                { "snippets_size", n => { SnippetsSize = n.GetIntValue(); } },
+                { "storage_size", n => { StorageSize = n.GetIntValue(); } },
+                { "uploads_size", n => { UploadsSize = n.GetIntValue(); } },
+                { "wiki_size", n => { WikiSize = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -172,15 +109,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("job_artifacts_size", JobArtifactsSize);
-            writer.WriteStringValue("lfs_objects_size", LfsObjectsSize);
-            writer.WriteStringValue("packages_size", PackagesSize);
-            writer.WriteStringValue("pipeline_artifacts_size", PipelineArtifactsSize);
-            writer.WriteStringValue("repository_size", RepositorySize);
-            writer.WriteStringValue("snippets_size", SnippetsSize);
-            writer.WriteStringValue("storage_size", StorageSize);
-            writer.WriteStringValue("uploads_size", UploadsSize);
-            writer.WriteStringValue("wiki_size", WikiSize);
+            writer.WriteIntValue("job_artifacts_size", JobArtifactsSize);
+            writer.WriteIntValue("lfs_objects_size", LfsObjectsSize);
+            writer.WriteIntValue("packages_size", PackagesSize);
+            writer.WriteIntValue("pipeline_artifacts_size", PipelineArtifactsSize);
+            writer.WriteIntValue("repository_size", RepositorySize);
+            writer.WriteIntValue("snippets_size", SnippetsSize);
+            writer.WriteIntValue("storage_size", StorageSize);
+            writer.WriteIntValue("uploads_size", UploadsSize);
+            writer.WriteIntValue("wiki_size", WikiSize);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

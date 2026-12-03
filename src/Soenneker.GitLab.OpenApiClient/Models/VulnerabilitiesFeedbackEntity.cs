@@ -132,15 +132,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueFindingUuid = default!;
 #endif
         /// <summary>The id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string? _explicitNullValueId = default!;
-#nullable restore
-#else
-        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string _explicitNullValueId = default!;
-#endif
+        public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private long? _explicitNullValueId = default!;
         /// <summary>The issue_iid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,15 +155,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueIssueUrl = default!;
 #endif
         /// <summary>The merge_request_iid property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
-        private string? _explicitNullValueMergeRequestIid = default!;
-#nullable restore
-#else
-        public string MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
-        private string _explicitNullValueMergeRequestIid = default!;
-#endif
+        public int? MergeRequestIid { get => _explicitNullValueMergeRequestIid; set { _explicitNullValueMergeRequestIid = value; AdditionalData?.Remove("merge_request_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_iid"); else _explicitNullProperties?.Remove("merge_request_iid"); } }
+        private int? _explicitNullValueMergeRequestIid = default!;
         /// <summary>The merge_request_path property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -192,15 +178,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntityPipeline _explicitNullValuePipeline = default!;
 #endif
         /// <summary>The project_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
-        private string? _explicitNullValueProjectId = default!;
-#nullable restore
-#else
-        public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
-        private string _explicitNullValueProjectId = default!;
-#endif
+        public long? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
+        private long? _explicitNullValueProjectId = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity"/> and sets the default values.
         /// </summary>
@@ -234,13 +213,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "dismissal_reason", n => { DismissalReason = n.GetStringValue(); } },
                 { "feedback_type", n => { FeedbackType = n.GetStringValue(); } },
                 { "finding_uuid", n => { FindingUuid = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetLongValue(); } },
                 { "issue_iid", n => { IssueIid = n.GetStringValue(); } },
                 { "issue_url", n => { IssueUrl = n.GetStringValue(); } },
-                { "merge_request_iid", n => { MergeRequestIid = n.GetStringValue(); } },
+                { "merge_request_iid", n => { MergeRequestIid = n.GetIntValue(); } },
                 { "merge_request_path", n => { MergeRequestPath = n.GetStringValue(); } },
                 { "pipeline", n => { Pipeline = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntityPipeline>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntityPipeline.CreateFromDiscriminatorValue); } },
-                { "project_id", n => { ProjectId = n.GetStringValue(); } },
+                { "project_id", n => { ProjectId = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -258,13 +237,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("dismissal_reason", DismissalReason);
             writer.WriteStringValue("feedback_type", FeedbackType);
             writer.WriteStringValue("finding_uuid", FindingUuid);
-            writer.WriteStringValue("id", Id);
+            writer.WriteLongValue("id", Id);
             writer.WriteStringValue("issue_iid", IssueIid);
             writer.WriteStringValue("issue_url", IssueUrl);
-            writer.WriteStringValue("merge_request_iid", MergeRequestIid);
+            writer.WriteIntValue("merge_request_iid", MergeRequestIid);
             writer.WriteStringValue("merge_request_path", MergeRequestPath);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntityPipeline>("pipeline", Pipeline);
-            writer.WriteStringValue("project_id", ProjectId);
+            writer.WriteLongValue("project_id", ProjectId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

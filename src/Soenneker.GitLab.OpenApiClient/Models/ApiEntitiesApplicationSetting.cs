@@ -33,8 +33,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ai_audit_events_storage_enabled") is { } nullNodeAiAuditEventsStorageEnabled && nullNodeAiAuditEventsStorageEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiAuditEventsStorageEnabled = null;
             if (parseNode.GetChildNode("ai_audit_events_streaming_enabled") is null) { _explicitNullValueAiAuditEventsStreamingEnabled = default!; _explicitNullProperties?.Remove("ai_audit_events_streaming_enabled"); }
             else if (parseNode.GetChildNode("ai_audit_events_streaming_enabled") is { } nullNodeAiAuditEventsStreamingEnabled && nullNodeAiAuditEventsStreamingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiAuditEventsStreamingEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_dap_dashboard_enabled") is null) { _explicitNullValueAiGovernanceDapDashboardEnabled = default!; _explicitNullProperties?.Remove("ai_governance_dap_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_dap_dashboard_enabled") is { } nullNodeAiGovernanceDapDashboardEnabled && nullNodeAiGovernanceDapDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceDapDashboardEnabled = null;
             if (parseNode.GetChildNode("ai_governance_enabled") is null) { _explicitNullValueAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("ai_governance_enabled"); }
             else if (parseNode.GetChildNode("ai_governance_enabled") is { } nullNodeAiGovernanceEnabled && nullNodeAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_external_agents_dashboard_enabled") is null) { _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = default!; _explicitNullProperties?.Remove("ai_governance_external_agents_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_external_agents_dashboard_enabled") is { } nullNodeAiGovernanceExternalAgentsDashboardEnabled && nullNodeAiGovernanceExternalAgentsDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceExternalAgentsDashboardEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_mcp_auditing_enabled") is null) { _explicitNullValueAiGovernanceMcpAuditingEnabled = default!; _explicitNullProperties?.Remove("ai_governance_mcp_auditing_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_mcp_auditing_enabled") is { } nullNodeAiGovernanceMcpAuditingEnabled && nullNodeAiGovernanceMcpAuditingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceMcpAuditingEnabled = null;
             if (parseNode.GetChildNode("akismet_api_key") is null) { _explicitNullValueAkismetApiKey = default!; _explicitNullProperties?.Remove("akismet_api_key"); }
             else if (parseNode.GetChildNode("akismet_api_key") is { } nullNodeAkismetApiKey && nullNodeAkismetApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AkismetApiKey = null;
             if (parseNode.GetChildNode("akismet_enabled") is null) { _explicitNullValueAkismetEnabled = default!; _explicitNullProperties?.Remove("akismet_enabled"); }
@@ -807,8 +813,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("local_markdown_version") is { } nullNodeLocalMarkdownVersion && nullNodeLocalMarkdownVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalMarkdownVersion = null;
             if (parseNode.GetChildNode("lock_ai_audit_events_storage_enabled") is null) { _explicitNullValueLockAiAuditEventsStorageEnabled = default!; _explicitNullProperties?.Remove("lock_ai_audit_events_storage_enabled"); }
             else if (parseNode.GetChildNode("lock_ai_audit_events_storage_enabled") is { } nullNodeLockAiAuditEventsStorageEnabled && nullNodeLockAiAuditEventsStorageEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiAuditEventsStorageEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_dap_dashboard_enabled") is null) { _explicitNullValueLockAiGovernanceDapDashboardEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_dap_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_dap_dashboard_enabled") is { } nullNodeLockAiGovernanceDapDashboardEnabled && nullNodeLockAiGovernanceDapDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceDapDashboardEnabled = null;
             if (parseNode.GetChildNode("lock_ai_governance_enabled") is null) { _explicitNullValueLockAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_enabled"); }
             else if (parseNode.GetChildNode("lock_ai_governance_enabled") is { } nullNodeLockAiGovernanceEnabled && nullNodeLockAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_external_agents_dashboard_enabled") is null) { _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_external_agents_dashboard_enabled") is { } nullNodeLockAiGovernanceExternalAgentsDashboardEnabled && nullNodeLockAiGovernanceExternalAgentsDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceExternalAgentsDashboardEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_mcp_auditing_enabled") is null) { _explicitNullValueLockAiGovernanceMcpAuditingEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_mcp_auditing_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_mcp_auditing_enabled") is { } nullNodeLockAiGovernanceMcpAuditingEnabled && nullNodeLockAiGovernanceMcpAuditingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceMcpAuditingEnabled = null;
             if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is null) { _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!; _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); }
             else if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is { } nullNodeLockBuiltInProjectTemplatesEnabled && nullNodeLockBuiltInProjectTemplatesEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockBuiltInProjectTemplatesEnabled = null;
             if (parseNode.GetChildNode("lock_duo_code_suggestions_enabled") is null) { _explicitNullValueLockDuoCodeSuggestionsEnabled = default!; _explicitNullProperties?.Remove("lock_duo_code_suggestions_enabled"); }
@@ -1011,6 +1023,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("pages_extra_deployments_default_expiry_seconds") is { } nullNodePagesExtraDeploymentsDefaultExpirySeconds && nullNodePagesExtraDeploymentsDefaultExpirySeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PagesExtraDeploymentsDefaultExpirySeconds = null;
             if (parseNode.GetChildNode("pages_unique_domain_default_enabled") is null) { _explicitNullValuePagesUniqueDomainDefaultEnabled = default!; _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); }
             else if (parseNode.GetChildNode("pages_unique_domain_default_enabled") is { } nullNodePagesUniqueDomainDefaultEnabled && nullNodePagesUniqueDomainDefaultEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PagesUniqueDomainDefaultEnabled = null;
+            if (parseNode.GetChildNode("participant_walk_seconds_limit") is null) { _explicitNullValueParticipantWalkSecondsLimit = default!; _explicitNullProperties?.Remove("participant_walk_seconds_limit"); }
+            else if (parseNode.GetChildNode("participant_walk_seconds_limit") is { } nullNodeParticipantWalkSecondsLimit && nullNodeParticipantWalkSecondsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParticipantWalkSecondsLimit = null;
             if (parseNode.GetChildNode("password_authentication_enabled") is null) { _explicitNullValuePasswordAuthenticationEnabled = default!; _explicitNullProperties?.Remove("password_authentication_enabled"); }
             else if (parseNode.GetChildNode("password_authentication_enabled") is { } nullNodePasswordAuthenticationEnabled && nullNodePasswordAuthenticationEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PasswordAuthenticationEnabled = null;
             if (parseNode.GetChildNode("password_authentication_enabled_for_git") is null) { _explicitNullValuePasswordAuthenticationEnabledForGit = default!; _explicitNullProperties?.Remove("password_authentication_enabled_for_git"); }
@@ -1693,9 +1707,18 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The ai_audit_events_streaming_enabled property</summary>
         public bool? AiAuditEventsStreamingEnabled { get => _explicitNullValueAiAuditEventsStreamingEnabled; set { _explicitNullValueAiAuditEventsStreamingEnabled = value; AdditionalData?.Remove("ai_audit_events_streaming_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_audit_events_streaming_enabled"); else _explicitNullProperties?.Remove("ai_audit_events_streaming_enabled"); } }
         private bool? _explicitNullValueAiAuditEventsStreamingEnabled = default!;
+        /// <summary>The ai_governance_dap_dashboard_enabled property</summary>
+        public bool? AiGovernanceDapDashboardEnabled { get => _explicitNullValueAiGovernanceDapDashboardEnabled; set { _explicitNullValueAiGovernanceDapDashboardEnabled = value; AdditionalData?.Remove("ai_governance_dap_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_dap_dashboard_enabled"); else _explicitNullProperties?.Remove("ai_governance_dap_dashboard_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceDapDashboardEnabled = default!;
         /// <summary>The ai_governance_enabled property</summary>
         public bool? AiGovernanceEnabled { get => _explicitNullValueAiGovernanceEnabled; set { _explicitNullValueAiGovernanceEnabled = value; AdditionalData?.Remove("ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_enabled"); else _explicitNullProperties?.Remove("ai_governance_enabled"); } }
         private bool? _explicitNullValueAiGovernanceEnabled = default!;
+        /// <summary>The ai_governance_external_agents_dashboard_enabled property</summary>
+        public bool? AiGovernanceExternalAgentsDashboardEnabled { get => _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled; set { _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = value; AdditionalData?.Remove("ai_governance_external_agents_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_external_agents_dashboard_enabled"); else _explicitNullProperties?.Remove("ai_governance_external_agents_dashboard_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = default!;
+        /// <summary>The ai_governance_mcp_auditing_enabled property</summary>
+        public bool? AiGovernanceMcpAuditingEnabled { get => _explicitNullValueAiGovernanceMcpAuditingEnabled; set { _explicitNullValueAiGovernanceMcpAuditingEnabled = value; AdditionalData?.Remove("ai_governance_mcp_auditing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_mcp_auditing_enabled"); else _explicitNullProperties?.Remove("ai_governance_mcp_auditing_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceMcpAuditingEnabled = default!;
         /// <summary>The akismet_api_key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5472,9 +5495,18 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The lock_ai_audit_events_storage_enabled property</summary>
         public bool? LockAiAuditEventsStorageEnabled { get => _explicitNullValueLockAiAuditEventsStorageEnabled; set { _explicitNullValueLockAiAuditEventsStorageEnabled = value; AdditionalData?.Remove("lock_ai_audit_events_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_audit_events_storage_enabled"); else _explicitNullProperties?.Remove("lock_ai_audit_events_storage_enabled"); } }
         private bool? _explicitNullValueLockAiAuditEventsStorageEnabled = default!;
+        /// <summary>The lock_ai_governance_dap_dashboard_enabled property</summary>
+        public bool? LockAiGovernanceDapDashboardEnabled { get => _explicitNullValueLockAiGovernanceDapDashboardEnabled; set { _explicitNullValueLockAiGovernanceDapDashboardEnabled = value; AdditionalData?.Remove("lock_ai_governance_dap_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_dap_dashboard_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_dap_dashboard_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceDapDashboardEnabled = default!;
         /// <summary>The lock_ai_governance_enabled property</summary>
         public bool? LockAiGovernanceEnabled { get => _explicitNullValueLockAiGovernanceEnabled; set { _explicitNullValueLockAiGovernanceEnabled = value; AdditionalData?.Remove("lock_ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_enabled"); } }
         private bool? _explicitNullValueLockAiGovernanceEnabled = default!;
+        /// <summary>The lock_ai_governance_external_agents_dashboard_enabled property</summary>
+        public bool? LockAiGovernanceExternalAgentsDashboardEnabled { get => _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled; set { _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = value; AdditionalData?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_external_agents_dashboard_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = default!;
+        /// <summary>The lock_ai_governance_mcp_auditing_enabled property</summary>
+        public bool? LockAiGovernanceMcpAuditingEnabled { get => _explicitNullValueLockAiGovernanceMcpAuditingEnabled; set { _explicitNullValueLockAiGovernanceMcpAuditingEnabled = value; AdditionalData?.Remove("lock_ai_governance_mcp_auditing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_mcp_auditing_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_mcp_auditing_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceMcpAuditingEnabled = default!;
         /// <summary>The lock_built_in_project_templates_enabled property</summary>
         public bool? LockBuiltInProjectTemplatesEnabled { get => _explicitNullValueLockBuiltInProjectTemplatesEnabled; set { _explicitNullValueLockBuiltInProjectTemplatesEnabled = value; AdditionalData?.Remove("lock_built_in_project_templates_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_built_in_project_templates_enabled"); else _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); } }
         private bool? _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!;
@@ -6435,6 +6467,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string PagesUniqueDomainDefaultEnabled { get => _explicitNullValuePagesUniqueDomainDefaultEnabled; set { _explicitNullValuePagesUniqueDomainDefaultEnabled = value; AdditionalData?.Remove("pages_unique_domain_default_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_unique_domain_default_enabled"); else _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); } }
         private string _explicitNullValuePagesUniqueDomainDefaultEnabled = default!;
+#endif
+        /// <summary>The participant_walk_seconds_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ParticipantWalkSecondsLimit { get => _explicitNullValueParticipantWalkSecondsLimit; set { _explicitNullValueParticipantWalkSecondsLimit = value; AdditionalData?.Remove("participant_walk_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_walk_seconds_limit"); else _explicitNullProperties?.Remove("participant_walk_seconds_limit"); } }
+        private string? _explicitNullValueParticipantWalkSecondsLimit = default!;
+#nullable restore
+#else
+        public string ParticipantWalkSecondsLimit { get => _explicitNullValueParticipantWalkSecondsLimit; set { _explicitNullValueParticipantWalkSecondsLimit = value; AdditionalData?.Remove("participant_walk_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_walk_seconds_limit"); else _explicitNullProperties?.Remove("participant_walk_seconds_limit"); } }
+        private string _explicitNullValueParticipantWalkSecondsLimit = default!;
 #endif
         /// <summary>The password_authentication_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -9512,7 +9554,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(803)
+            return new Dictionary<string, Action<IParseNode>>(810)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -9522,7 +9564,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ai_action_api_rate_limit", n => { AiActionApiRateLimit = n.GetStringValue(); } },
                 { "ai_audit_events_storage_enabled", n => { AiAuditEventsStorageEnabled = n.GetBoolValue(); } },
                 { "ai_audit_events_streaming_enabled", n => { AiAuditEventsStreamingEnabled = n.GetBoolValue(); } },
+                { "ai_governance_dap_dashboard_enabled", n => { AiGovernanceDapDashboardEnabled = n.GetBoolValue(); } },
                 { "ai_governance_enabled", n => { AiGovernanceEnabled = n.GetBoolValue(); } },
+                { "ai_governance_external_agents_dashboard_enabled", n => { AiGovernanceExternalAgentsDashboardEnabled = n.GetBoolValue(); } },
+                { "ai_governance_mcp_auditing_enabled", n => { AiGovernanceMcpAuditingEnabled = n.GetBoolValue(); } },
                 { "akismet_api_key", n => { AkismetApiKey = n.GetStringValue(); } },
                 { "akismet_enabled", n => { AkismetEnabled = n.GetStringValue(); } },
                 { "allow_account_deletion", n => { AllowAccountDeletion = n.GetStringValue(); } },
@@ -9909,7 +9954,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "label_delete_limit", n => { LabelDeleteLimit = n.GetStringValue(); } },
                 { "local_markdown_version", n => { LocalMarkdownVersion = n.GetStringValue(); } },
                 { "lock_ai_audit_events_storage_enabled", n => { LockAiAuditEventsStorageEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_dap_dashboard_enabled", n => { LockAiGovernanceDapDashboardEnabled = n.GetBoolValue(); } },
                 { "lock_ai_governance_enabled", n => { LockAiGovernanceEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_external_agents_dashboard_enabled", n => { LockAiGovernanceExternalAgentsDashboardEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_mcp_auditing_enabled", n => { LockAiGovernanceMcpAuditingEnabled = n.GetBoolValue(); } },
                 { "lock_built_in_project_templates_enabled", n => { LockBuiltInProjectTemplatesEnabled = n.GetBoolValue(); } },
                 { "lock_duo_code_suggestions_enabled", n => { LockDuoCodeSuggestionsEnabled = n.GetBoolValue(); } },
                 { "lock_duo_custom_agents_enabled", n => { LockDuoCustomAgentsEnabled = n.GetBoolValue(); } },
@@ -10011,6 +10059,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "pages_domain_verify_limit", n => { PagesDomainVerifyLimit = n.GetStringValue(); } },
                 { "pages_extra_deployments_default_expiry_seconds", n => { PagesExtraDeploymentsDefaultExpirySeconds = n.GetStringValue(); } },
                 { "pages_unique_domain_default_enabled", n => { PagesUniqueDomainDefaultEnabled = n.GetStringValue(); } },
+                { "participant_walk_seconds_limit", n => { ParticipantWalkSecondsLimit = n.GetStringValue(); } },
                 { "password_authentication_enabled", n => { PasswordAuthenticationEnabled = n.GetStringValue(); } },
                 { "password_authentication_enabled_for_git", n => { PasswordAuthenticationEnabledForGit = n.GetStringValue(); } },
                 { "password_authentication_enabled_for_web", n => { PasswordAuthenticationEnabledForWeb = n.GetStringValue(); } },
@@ -10334,7 +10383,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("ai_action_api_rate_limit", AiActionApiRateLimit);
             writer.WriteBoolValue("ai_audit_events_storage_enabled", AiAuditEventsStorageEnabled);
             writer.WriteBoolValue("ai_audit_events_streaming_enabled", AiAuditEventsStreamingEnabled);
+            writer.WriteBoolValue("ai_governance_dap_dashboard_enabled", AiGovernanceDapDashboardEnabled);
             writer.WriteBoolValue("ai_governance_enabled", AiGovernanceEnabled);
+            writer.WriteBoolValue("ai_governance_external_agents_dashboard_enabled", AiGovernanceExternalAgentsDashboardEnabled);
+            writer.WriteBoolValue("ai_governance_mcp_auditing_enabled", AiGovernanceMcpAuditingEnabled);
             writer.WriteStringValue("akismet_api_key", AkismetApiKey);
             writer.WriteStringValue("akismet_enabled", AkismetEnabled);
             writer.WriteStringValue("allow_account_deletion", AllowAccountDeletion);
@@ -10721,7 +10773,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("label_delete_limit", LabelDeleteLimit);
             writer.WriteStringValue("local_markdown_version", LocalMarkdownVersion);
             writer.WriteBoolValue("lock_ai_audit_events_storage_enabled", LockAiAuditEventsStorageEnabled);
+            writer.WriteBoolValue("lock_ai_governance_dap_dashboard_enabled", LockAiGovernanceDapDashboardEnabled);
             writer.WriteBoolValue("lock_ai_governance_enabled", LockAiGovernanceEnabled);
+            writer.WriteBoolValue("lock_ai_governance_external_agents_dashboard_enabled", LockAiGovernanceExternalAgentsDashboardEnabled);
+            writer.WriteBoolValue("lock_ai_governance_mcp_auditing_enabled", LockAiGovernanceMcpAuditingEnabled);
             writer.WriteBoolValue("lock_built_in_project_templates_enabled", LockBuiltInProjectTemplatesEnabled);
             writer.WriteBoolValue("lock_duo_code_suggestions_enabled", LockDuoCodeSuggestionsEnabled);
             writer.WriteBoolValue("lock_duo_custom_agents_enabled", LockDuoCustomAgentsEnabled);
@@ -10823,6 +10878,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("pages_domain_verify_limit", PagesDomainVerifyLimit);
             writer.WriteStringValue("pages_extra_deployments_default_expiry_seconds", PagesExtraDeploymentsDefaultExpirySeconds);
             writer.WriteStringValue("pages_unique_domain_default_enabled", PagesUniqueDomainDefaultEnabled);
+            writer.WriteStringValue("participant_walk_seconds_limit", ParticipantWalkSecondsLimit);
             writer.WriteStringValue("password_authentication_enabled", PasswordAuthenticationEnabled);
             writer.WriteStringValue("password_authentication_enabled_for_git", PasswordAuthenticationEnabledForGit);
             writer.WriteStringValue("password_authentication_enabled_for_web", PasswordAuthenticationEnabledForWeb);

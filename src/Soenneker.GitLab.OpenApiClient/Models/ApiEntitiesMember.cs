@@ -169,15 +169,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
         /// <summary>The is_using_seat property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsUsingSeat { get => _explicitNullValueIsUsingSeat; set { _explicitNullValueIsUsingSeat = value; AdditionalData?.Remove("is_using_seat"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_using_seat"); else _explicitNullProperties?.Remove("is_using_seat"); } }
-        private string? _explicitNullValueIsUsingSeat = default!;
-#nullable restore
-#else
-        public string IsUsingSeat { get => _explicitNullValueIsUsingSeat; set { _explicitNullValueIsUsingSeat = value; AdditionalData?.Remove("is_using_seat"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_using_seat"); else _explicitNullProperties?.Remove("is_using_seat"); } }
-        private string _explicitNullValueIsUsingSeat = default!;
-#endif
+        public bool? IsUsingSeat { get => _explicitNullValueIsUsingSeat; set { _explicitNullValueIsUsingSeat = value; AdditionalData?.Remove("is_using_seat"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_using_seat"); else _explicitNullProperties?.Remove("is_using_seat"); } }
+        private bool? _explicitNullValueIsUsingSeat = default!;
         /// <summary>If `true`, the user account is locked, and the user cannot sign in until the lock expires or an administrator unlocks the account.</summary>
         public bool? Locked { get => _explicitNullValueLocked; set { _explicitNullValueLocked = value; AdditionalData?.Remove("locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked"); else _explicitNullProperties?.Remove("locked"); } }
         private bool? _explicitNullValueLocked = default!;
@@ -212,15 +205,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueName = default!;
 #endif
         /// <summary>The override property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Override { get => _explicitNullValueOverride; set { _explicitNullValueOverride = value; AdditionalData?.Remove("override"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("override"); else _explicitNullProperties?.Remove("override"); } }
-        private string? _explicitNullValueOverride = default!;
-#nullable restore
-#else
-        public string Override { get => _explicitNullValueOverride; set { _explicitNullValueOverride = value; AdditionalData?.Remove("override"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("override"); else _explicitNullProperties?.Remove("override"); } }
-        private string _explicitNullValueOverride = default!;
-#endif
+        public bool? Override { get => _explicitNullValueOverride; set { _explicitNullValueOverride = value; AdditionalData?.Remove("override"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("override"); else _explicitNullProperties?.Remove("override"); } }
+        private bool? _explicitNullValueOverride = default!;
         /// <summary>Public email address of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -300,12 +286,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "group_saml_identity", n => { GroupSamlIdentity = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity.CreateFromDiscriminatorValue); } },
                 { "group_scim_identity", n => { GroupScimIdentity = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetLongValue(); } },
-                { "is_using_seat", n => { IsUsingSeat = n.GetStringValue(); } },
+                { "is_using_seat", n => { IsUsingSeat = n.GetBoolValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
                 { "member_role", n => { MemberRole = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMemberRole>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMemberRole.CreateFromDiscriminatorValue); } },
                 { "membership_state", n => { MembershipState = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "override", n => { Override = n.GetStringValue(); } },
+                { "override", n => { Override = n.GetBoolValue(); } },
                 { "public_email", n => { PublicEmail = n.GetStringValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
                 { "two_factor_enabled", n => { TwoFactorEnabled = n.GetBoolValue(); } },
@@ -331,12 +317,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>("group_saml_identity", GroupSamlIdentity);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity>("group_scim_identity", GroupScimIdentity);
             writer.WriteLongValue("id", Id);
-            writer.WriteStringValue("is_using_seat", IsUsingSeat);
+            writer.WriteBoolValue("is_using_seat", IsUsingSeat);
             writer.WriteBoolValue("locked", Locked);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMemberRole>("member_role", MemberRole);
             writer.WriteStringValue("membership_state", MembershipState);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("override", Override);
+            writer.WriteBoolValue("override", Override);
             writer.WriteStringValue("public_email", PublicEmail);
             writer.WriteStringValue("state", State);
             writer.WriteBoolValue("two_factor_enabled", TwoFactorEnabled);

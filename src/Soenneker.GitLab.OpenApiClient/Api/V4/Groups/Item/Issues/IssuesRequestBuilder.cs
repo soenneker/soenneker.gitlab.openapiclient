@@ -130,7 +130,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             /// <summary>Return issues associated with the epic with the given ID. `None` returns issues that are not associated with an epic. `Any` returns issues that are associated with an epic. Premium and Ultimate only.</summary>
             [QueryParameter("epic_id")]
             public int? EpicId { get; set; }
-            /// <summary>The health status of the issue. Must be one of: on_track, needs_attention, at_risk, none, any</summary>
+            /// <summary>The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only.</summary>
             [QueryParameter("health_status")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4GroupsIdIssuesHealthStatusParameter? HealthStatus { get; set; }
             /// <summary>Return only the issues having the given `iid`.</summary>
@@ -169,7 +169,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             [QueryParameter("iteration_title")]
             public string IterationTitle { get; set; }
 #endif
-            /// <summary>Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.</summary>
+            /// <summary>Comma-separated list of label names. Issues must have all labels to be returned. `None` lists all issues with no labels. `Any` lists all issues with at least one label. `No+Label` (deprecated) lists all issues with no labels. Predefined names are case-insensitive.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("labels")]
@@ -205,7 +205,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             /// <summary>If `true`, returns only issues from non-archived projects. If `false`, returns issues from both archived and non-archived projects.</summary>
             [QueryParameter("non_archived")]
             public bool? NonArchived { get; set; }
-            /// <summary>Return issues that do not match the specified parameters.</summary>
+            /// <summary>Return issues that do not match the specified parameters. Accepts `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`, `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`, and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not")]
@@ -299,7 +299,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             /// <summary>Number of items to list per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Return issues for the given scope.</summary>
+            /// <summary>Return issues for the given scope. Default is `all`.</summary>
             [QueryParameter("scope")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4GroupsIdIssuesScopeParameter? Scope { get; set; }
             /// <summary>Search issues against their `title` and `description`.</summary>
@@ -324,7 +324,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             /// <summary>Return issues updated on or before the specified time.</summary>
             [QueryParameter("updated_before")]
             public DateTimeOffset? UpdatedBefore { get; set; }
-            /// <summary>The weight of the issue</summary>
+            /// <summary>Return issues with the specified weight. `None` returns issues with no weight assigned. `Any` returns issues with a weight assigned. Premium and Ultimate only.</summary>
             [QueryParameter("weight")]
             public int? Weight { get; set; }
             /// <summary>If `true`, the response returns more details for each label in the labels field: `name`, `color`, `description`, `description_html`, `text_color`.</summary>

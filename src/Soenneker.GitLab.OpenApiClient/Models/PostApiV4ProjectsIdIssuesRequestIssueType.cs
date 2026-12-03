@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket</summary>
+    /// <summary>The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostApiV4ProjectsIdIssuesRequestIssueType
     {

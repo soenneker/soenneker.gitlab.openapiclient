@@ -21,6 +21,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("cargo_max_file_size") is { } nullNodeCargoMaxFileSize && nullNodeCargoMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CargoMaxFileSize = null;
             if (parseNode.GetChildNode("ci_active_jobs") is null) { _explicitNullValueCiActiveJobs = default!; _explicitNullProperties?.Remove("ci_active_jobs"); }
             else if (parseNode.GetChildNode("ci_active_jobs") is { } nullNodeCiActiveJobs && nullNodeCiActiveJobs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiActiveJobs = null;
+            if (parseNode.GetChildNode("ci_group_variables_count") is null) { _explicitNullValueCiGroupVariablesCount = default!; _explicitNullProperties?.Remove("ci_group_variables_count"); }
+            else if (parseNode.GetChildNode("ci_group_variables_count") is { } nullNodeCiGroupVariablesCount && nullNodeCiGroupVariablesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiGroupVariablesCount = null;
             if (parseNode.GetChildNode("ci_instance_level_variables") is null) { _explicitNullValueCiInstanceLevelVariables = default!; _explicitNullProperties?.Remove("ci_instance_level_variables"); }
             else if (parseNode.GetChildNode("ci_instance_level_variables") is { } nullNodeCiInstanceLevelVariables && nullNodeCiInstanceLevelVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiInstanceLevelVariables = null;
             if (parseNode.GetChildNode("ci_job_variables_count") is null) { _explicitNullValueCiJobVariablesCount = default!; _explicitNullProperties?.Remove("ci_job_variables_count"); }
@@ -35,6 +37,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_pipeline_variables_count") is { } nullNodeCiPipelineVariablesCount && nullNodeCiPipelineVariablesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineVariablesCount = null;
             if (parseNode.GetChildNode("ci_project_subscriptions") is null) { _explicitNullValueCiProjectSubscriptions = default!; _explicitNullProperties?.Remove("ci_project_subscriptions"); }
             else if (parseNode.GetChildNode("ci_project_subscriptions") is { } nullNodeCiProjectSubscriptions && nullNodeCiProjectSubscriptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiProjectSubscriptions = null;
+            if (parseNode.GetChildNode("ci_project_variables_count") is null) { _explicitNullValueCiProjectVariablesCount = default!; _explicitNullProperties?.Remove("ci_project_variables_count"); }
+            else if (parseNode.GetChildNode("ci_project_variables_count") is { } nullNodeCiProjectVariablesCount && nullNodeCiProjectVariablesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiProjectVariablesCount = null;
             if (parseNode.GetChildNode("ci_registered_group_runners") is null) { _explicitNullValueCiRegisteredGroupRunners = default!; _explicitNullProperties?.Remove("ci_registered_group_runners"); }
             else if (parseNode.GetChildNode("ci_registered_group_runners") is { } nullNodeCiRegisteredGroupRunners && nullNodeCiRegisteredGroupRunners.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiRegisteredGroupRunners = null;
             if (parseNode.GetChildNode("ci_registered_project_runners") is null) { _explicitNullValueCiRegisteredProjectRunners = default!; _explicitNullProperties?.Remove("ci_registered_project_runners"); }
@@ -105,6 +109,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Total number of jobs in currently active pipelines.</summary>
         public int? CiActiveJobs { get => _explicitNullValueCiActiveJobs; set { _explicitNullValueCiActiveJobs = value; AdditionalData?.Remove("ci_active_jobs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_active_jobs"); else _explicitNullProperties?.Remove("ci_active_jobs"); } }
         private int? _explicitNullValueCiActiveJobs = default!;
+        /// <summary>Maximum number of CI/CD variables in a group. Default is `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613419) in GitLab 19.7.</summary>
+        public int? CiGroupVariablesCount { get => _explicitNullValueCiGroupVariablesCount; set { _explicitNullValueCiGroupVariablesCount = value; AdditionalData?.Remove("ci_group_variables_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_group_variables_count"); else _explicitNullProperties?.Remove("ci_group_variables_count"); } }
+        private int? _explicitNullValueCiGroupVariablesCount = default!;
         /// <summary>Maximum number of instance-level CI/CD variables that can be defined.</summary>
         public int? CiInstanceLevelVariables { get => _explicitNullValueCiInstanceLevelVariables; set { _explicitNullValueCiInstanceLevelVariables = value; AdditionalData?.Remove("ci_instance_level_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_instance_level_variables"); else _explicitNullProperties?.Remove("ci_instance_level_variables"); } }
         private int? _explicitNullValueCiInstanceLevelVariables = default!;
@@ -126,6 +133,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of pipeline subscriptions to and from a project.</summary>
         public int? CiProjectSubscriptions { get => _explicitNullValueCiProjectSubscriptions; set { _explicitNullValueCiProjectSubscriptions = value; AdditionalData?.Remove("ci_project_subscriptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_project_subscriptions"); else _explicitNullProperties?.Remove("ci_project_subscriptions"); } }
         private int? _explicitNullValueCiProjectSubscriptions = default!;
+        /// <summary>Maximum number of CI/CD variables in a project. Default is `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7.</summary>
+        public int? CiProjectVariablesCount { get => _explicitNullValueCiProjectVariablesCount; set { _explicitNullValueCiProjectVariablesCount = value; AdditionalData?.Remove("ci_project_variables_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_project_variables_count"); else _explicitNullProperties?.Remove("ci_project_variables_count"); } }
+        private int? _explicitNullValueCiProjectVariablesCount = default!;
         /// <summary>Maximum number of runners created or active in a group during the past seven days.</summary>
         public int? CiRegisteredGroupRunners { get => _explicitNullValueCiRegisteredGroupRunners; set { _explicitNullValueCiRegisteredGroupRunners = value; AdditionalData?.Remove("ci_registered_group_runners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_registered_group_runners"); else _explicitNullProperties?.Remove("ci_registered_group_runners"); } }
         private int? _explicitNullValueCiRegisteredGroupRunners = default!;
@@ -239,10 +249,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(39)
+            return new Dictionary<string, Action<IParseNode>>(41)
             {
                 { "cargo_max_file_size", n => { CargoMaxFileSize = n.GetIntValue(); } },
                 { "ci_active_jobs", n => { CiActiveJobs = n.GetIntValue(); } },
+                { "ci_group_variables_count", n => { CiGroupVariablesCount = n.GetIntValue(); } },
                 { "ci_instance_level_variables", n => { CiInstanceLevelVariables = n.GetIntValue(); } },
                 { "ci_job_variables_count", n => { CiJobVariablesCount = n.GetIntValue(); } },
                 { "ci_needs_size_limit", n => { CiNeedsSizeLimit = n.GetIntValue(); } },
@@ -250,6 +261,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_pipeline_size", n => { CiPipelineSize = n.GetIntValue(); } },
                 { "ci_pipeline_variables_count", n => { CiPipelineVariablesCount = n.GetIntValue(); } },
                 { "ci_project_subscriptions", n => { CiProjectSubscriptions = n.GetIntValue(); } },
+                { "ci_project_variables_count", n => { CiProjectVariablesCount = n.GetIntValue(); } },
                 { "ci_registered_group_runners", n => { CiRegisteredGroupRunners = n.GetIntValue(); } },
                 { "ci_registered_project_runners", n => { CiRegisteredProjectRunners = n.GetIntValue(); } },
                 { "ci_variable_file_value_size", n => { CiVariableFileValueSize = n.GetIntValue(); } },
@@ -291,6 +303,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("cargo_max_file_size", CargoMaxFileSize);
             writer.WriteIntValue("ci_active_jobs", CiActiveJobs);
+            writer.WriteIntValue("ci_group_variables_count", CiGroupVariablesCount);
             writer.WriteIntValue("ci_instance_level_variables", CiInstanceLevelVariables);
             writer.WriteIntValue("ci_job_variables_count", CiJobVariablesCount);
             writer.WriteIntValue("ci_needs_size_limit", CiNeedsSizeLimit);
@@ -298,6 +311,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("ci_pipeline_size", CiPipelineSize);
             writer.WriteIntValue("ci_pipeline_variables_count", CiPipelineVariablesCount);
             writer.WriteIntValue("ci_project_subscriptions", CiProjectSubscriptions);
+            writer.WriteIntValue("ci_project_variables_count", CiProjectVariablesCount);
             writer.WriteIntValue("ci_registered_group_runners", CiRegisteredGroupRunners);
             writer.WriteIntValue("ci_registered_project_runners", CiRegisteredProjectRunners);
             writer.WriteIntValue("ci_variable_file_value_size", CiVariableFileValueSize);

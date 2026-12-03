@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>The access level of the user in the organization.</summary>
+    /// <summary>The access level of the user in the organization, either `default` or `owner`. Users with the `owner` access level are organization administrators.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PutApiV4OrganizationsIdUsersUserIdRequestAccessLevel
     {

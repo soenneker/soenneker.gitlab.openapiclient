@@ -35,6 +35,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("discussion_locked") is { } nullNodeDiscussionLocked && nullNodeDiscussionLocked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscussionLocked = null;
             if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
             else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
+            if (parseNode.GetChildNode("lock_version") is null) { _explicitNullValueLockVersion = default!; _explicitNullProperties?.Remove("lock_version"); }
+            else if (parseNode.GetChildNode("lock_version") is { } nullNodeLockVersion && nullNodeLockVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockVersion = null;
             if (parseNode.GetChildNode("merge_after") is null) { _explicitNullValueMergeAfter = default!; _explicitNullProperties?.Remove("merge_after"); }
             else if (parseNode.GetChildNode("merge_after") is { } nullNodeMergeAfter && nullNodeMergeAfter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeAfter = null;
             if (parseNode.GetChildNode("milestone") is null) { _explicitNullValueMilestone = default!; _explicitNullProperties?.Remove("milestone"); }
@@ -114,6 +116,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<string> Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; AdditionalData?.Remove("labels"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
         private List<string> _explicitNullValueLabels = default!;
 #endif
+        /// <summary>The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.</summary>
+        public int? LockVersion { get => _explicitNullValueLockVersion; set { _explicitNullValueLockVersion = value; AdditionalData?.Remove("lock_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_version"); else _explicitNullProperties?.Remove("lock_version"); } }
+        private int? _explicitNullValueLockVersion = default!;
         /// <summary>Date after which the merge request can be merged. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/510992) in GitLab 17.8. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.</summary>
         public DateTimeOffset? MergeAfter { get => _explicitNullValueMergeAfter; set { _explicitNullValueMergeAfter = value; AdditionalData?.Remove("merge_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_after"); else _explicitNullProperties?.Remove("merge_after"); } }
         private DateTimeOffset? _explicitNullValueMergeAfter = default!;
@@ -202,7 +207,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "add_labels", n => { AddLabels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "allow_collaboration", n => { AllowCollaboration = n.GetBoolValue(); } },
@@ -213,6 +218,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "discussion_locked", n => { DiscussionLocked = n.GetBoolValue(); } },
                 { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "lock_version", n => { LockVersion = n.GetIntValue(); } },
                 { "merge_after", n => { MergeAfter = n.GetDateTimeOffsetValue(); } },
                 { "milestone", n => { Milestone = n.GetStringValue(); } },
                 { "milestone_id", n => { MilestoneId = n.GetIntValue(); } },
@@ -241,6 +247,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("discussion_locked", DiscussionLocked);
             writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
+            writer.WriteIntValue("lock_version", LockVersion);
             writer.WriteDateTimeOffsetValue("merge_after", MergeAfter);
             writer.WriteStringValue("milestone", Milestone);
             writer.WriteIntValue("milestone_id", MilestoneId);

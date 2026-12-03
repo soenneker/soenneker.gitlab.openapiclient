@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Protected_branches
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Protects a specified repository branch or several project repository branches using a wildcard protected branch. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).
+        /// Protects a specified repository branch or several project repository branches using a wildcard protected branch. By default, GitLab protects a project&apos;s default branch when the branch is created, based on the initial default branch protection settings. To change an existing protection, update the protected branch instead. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProtectedBranch"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Protected_branches
             return requestInfo;
         }
         /// <summary>
-        /// Protects a specified repository branch or several project repository branches using a wildcard protected branch. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).
+        /// Protects a specified repository branch or several project repository branches using a wildcard protected branch. By default, GitLab protects a project&apos;s default branch when the branch is created, based on the initial default branch protection settings. To change an existing protection, update the protected branch instead. You can set multiple access levels for `allowed_to_push` and `allowed_to_merge`. The most permissive access level determines who can perform the action. Do not include `id` in the `allowed_to_push`, `allowed_to_merge`, or `allowed_to_unprotect` arrays. An `id` that does not match an existing record returns `404 Not Found`. Unlike the UI, the API does not clear other access levels when an element sets `access_level` to `0` (No access).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

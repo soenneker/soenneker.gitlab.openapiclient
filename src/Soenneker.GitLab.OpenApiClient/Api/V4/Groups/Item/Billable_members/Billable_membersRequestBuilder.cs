@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Billable_members
         {
         }
         /// <summary>
-        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group.
+        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group. By default, this endpoint is rate-limited to 500 requests every minute, 2,500 every hour, and 20,000 every day for each user in each top-level group. The limit is shared with other requests that calculate billable users. Administrators can change the limits with the `billed_users_scan_per_minute_limit`, `billed_users_scan_per_hour_limit`, and `billed_users_scan_per_day_limit` application settings. Exceeding the limit returns `429 Too Many Requests` when the `enforce_billed_users_scan_rate_limits` feature flag is enabled. The flag is disabled by default, and requests over the limit are then logged but not blocked.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMember&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Billable_members
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group.
+        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group. By default, this endpoint is rate-limited to 500 requests every minute, 2,500 every hour, and 20,000 every day for each user in each top-level group. The limit is shared with other requests that calculate billable users. Administrators can change the limits with the `billed_users_scan_per_minute_limit`, `billed_users_scan_per_hour_limit`, and `billed_users_scan_per_day_limit` application settings. Exceeding the limit returns `429 Too Many Requests` when the `enforce_billed_users_scan_rate_limits` feature flag is enabled. The flag is disabled by default, and requests over the limit are then logged but not blocked.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,7 +94,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Billable_members
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Billable_members.Billable_membersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group.
+        /// Lists all billable members of a specified top-level group. Includes members in any subgroups or projects. You must have the Owner role for the group. By default, this endpoint is rate-limited to 500 requests every minute, 2,500 every hour, and 20,000 every day for each user in each top-level group. The limit is shared with other requests that calculate billable users. Administrators can change the limits with the `billed_users_scan_per_minute_limit`, `billed_users_scan_per_hour_limit`, and `billed_users_scan_per_day_limit` application settings. Exceeding the limit returns `429 Too Many Requests` when the `enforce_billed_users_scan_rate_limits` feature flag is enabled. The flag is disabled by default, and requests over the limit are then logged but not blocked.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Billable_membersRequestBuilderGetQueryParameters 

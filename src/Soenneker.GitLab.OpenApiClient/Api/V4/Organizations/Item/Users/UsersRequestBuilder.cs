@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users
         {
         }
         /// <summary>
-        /// Lists the users of an organization. Uses keyset pagination. This feature was introduced in GitLab 19.6.
+        /// Lists the users of an organization. Uses keyset pagination. You must be an instance or organization administrator. When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint. The flag is disabled by default. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Adds a user to an organization, optionally as an owner. This feature was introduced in GitLab 19.6.
+        /// Adds a user to an organization, optionally as an owner. You must be an instance or organization administrator. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser"/></returns>
         /// <param name="body">The request body</param>
@@ -86,7 +86,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesOrganizationsOrganizationUser.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the users of an organization. Uses keyset pagination. This feature was introduced in GitLab 19.6.
+        /// Lists the users of an organization. Uses keyset pagination. You must be an instance or organization administrator. When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint. The flag is disabled by default. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users
             return requestInfo;
         }
         /// <summary>
-        /// Adds a user to an organization, optionally as an owner. This feature was introduced in GitLab 19.6.
+        /// Adds a user to an organization, optionally as an owner. You must be an instance or organization administrator. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Organizations.Item.Users.UsersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the users of an organization. Uses keyset pagination. This feature was introduced in GitLab 19.6.
+        /// Lists the users of an organization. Uses keyset pagination. You must be an instance or organization administrator. When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint. The flag is disabled by default. This feature was introduced in GitLab 19.6.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UsersRequestBuilderGetQueryParameters 

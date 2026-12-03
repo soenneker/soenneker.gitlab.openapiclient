@@ -68,6 +68,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_request_approval
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_requests;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Merge_trains;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Milestones;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Mirror;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Ml;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Notification_settings;
@@ -464,6 +465,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Minus_RequestBuilder Minus
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Minus_RequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The minusEscaped property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.MinusEscapedRequestBuilder MinusEscaped
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.MinusEscapedRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The mirror property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Mirror.MirrorRequestBuilder Mirror

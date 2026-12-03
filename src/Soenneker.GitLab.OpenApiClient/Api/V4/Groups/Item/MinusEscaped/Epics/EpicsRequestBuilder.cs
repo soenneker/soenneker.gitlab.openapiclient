@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
         {
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,7 +94,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics.EpicsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.
+        /// Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EpicsRequestBuilderGetQueryParameters 
@@ -147,7 +147,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
             [QueryParameter("my_reaction_emoji")]
             public string MyReactionEmoji { get; set; }
 #endif
-            /// <summary>Return epics that do not match the specified parameters.</summary>
+            /// <summary>Return epics that do not match the specified parameters. Accepts `author_id`, `author_username`, and `labels`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not")]

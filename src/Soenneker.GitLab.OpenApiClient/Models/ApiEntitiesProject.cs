@@ -400,15 +400,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
         private bool? _explicitNullValueAutoDevopsEnabled = default!;
         /// <summary>The auto_duo_code_review_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
-        private string? _explicitNullValueAutoDuoCodeReviewEnabled = default!;
-#nullable restore
-#else
-        public string AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
-        private string _explicitNullValueAutoDuoCodeReviewEnabled = default!;
-#endif
+        public bool? AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
+        private bool? _explicitNullValueAutoDuoCodeReviewEnabled = default!;
         /// <summary>If `true`, the source branch is automatically rebased before merge. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/623568) in GitLab 19.4.</summary>
         public bool? AutomaticRebaseEnabled { get => _explicitNullValueAutomaticRebaseEnabled; set { _explicitNullValueAutomaticRebaseEnabled = value; AdditionalData?.Remove("automatic_rebase_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_rebase_enabled"); else _explicitNullProperties?.Remove("automatic_rebase_enabled"); } }
         private bool? _explicitNullValueAutomaticRebaseEnabled = default!;
@@ -608,15 +601,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDescriptionHtml = default!;
 #endif
         /// <summary>The duo_code_review_decisions_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
-        private string? _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
-#nullable restore
-#else
-        public string DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
-        private string _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
-#endif
+        public bool? DuoCodeReviewDecisionsEnabled { get => _explicitNullValueDuoCodeReviewDecisionsEnabled; set { _explicitNullValueDuoCodeReviewDecisionsEnabled = value; AdditionalData?.Remove("duo_code_review_decisions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_decisions_enabled"); else _explicitNullProperties?.Remove("duo_code_review_decisions_enabled"); } }
+        private bool? _explicitNullValueDuoCodeReviewDecisionsEnabled = default!;
         /// <summary>The duo_code_review_default_level property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -631,15 +617,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? DuoCodeReviewLevelAllowed { get => _explicitNullValueDuoCodeReviewLevelAllowed; set { _explicitNullValueDuoCodeReviewLevelAllowed = value; AdditionalData?.Remove("duo_code_review_level_allowed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_code_review_level_allowed"); else _explicitNullProperties?.Remove("duo_code_review_level_allowed"); } }
         private bool? _explicitNullValueDuoCodeReviewLevelAllowed = default!;
         /// <summary>The duo_dependency_bump_breaking_changes_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoDependencyBumpBreakingChangesEnabled { get => _explicitNullValueDuoDependencyBumpBreakingChangesEnabled; set { _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = value; AdditionalData?.Remove("duo_dependency_bump_breaking_changes_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_dependency_bump_breaking_changes_enabled"); else _explicitNullProperties?.Remove("duo_dependency_bump_breaking_changes_enabled"); } }
-        private string? _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = default!;
-#nullable restore
-#else
-        public string DuoDependencyBumpBreakingChangesEnabled { get => _explicitNullValueDuoDependencyBumpBreakingChangesEnabled; set { _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = value; AdditionalData?.Remove("duo_dependency_bump_breaking_changes_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_dependency_bump_breaking_changes_enabled"); else _explicitNullProperties?.Remove("duo_dependency_bump_breaking_changes_enabled"); } }
-        private string _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = default!;
-#endif
+        public bool? DuoDependencyBumpBreakingChangesEnabled { get => _explicitNullValueDuoDependencyBumpBreakingChangesEnabled; set { _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = value; AdditionalData?.Remove("duo_dependency_bump_breaking_changes_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_dependency_bump_breaking_changes_enabled"); else _explicitNullProperties?.Remove("duo_dependency_bump_breaking_changes_enabled"); } }
+        private bool? _explicitNullValueDuoDependencyBumpBreakingChangesEnabled = default!;
         /// <summary>If `true`, GitLab Duo foundational flows are enabled. Premium and Ultimate only.</summary>
         public bool? DuoFoundationalFlowsEnabled { get => _explicitNullValueDuoFoundationalFlowsEnabled; set { _explicitNullValueDuoFoundationalFlowsEnabled = value; AdditionalData?.Remove("duo_foundational_flows_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_foundational_flows_enabled"); else _explicitNullProperties?.Remove("duo_foundational_flows_enabled"); } }
         private bool? _explicitNullValueDuoFoundationalFlowsEnabled = default!;
@@ -656,15 +635,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? DuoScheduledAutomationsEnabled { get => _explicitNullValueDuoScheduledAutomationsEnabled; set { _explicitNullValueDuoScheduledAutomationsEnabled = value; AdditionalData?.Remove("duo_scheduled_automations_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_scheduled_automations_enabled"); else _explicitNullProperties?.Remove("duo_scheduled_automations_enabled"); } }
         private bool? _explicitNullValueDuoScheduledAutomationsEnabled = default!;
         /// <summary>The duo_secret_detection_fp_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoSecretDetectionFpEnabled { get => _explicitNullValueDuoSecretDetectionFpEnabled; set { _explicitNullValueDuoSecretDetectionFpEnabled = value; AdditionalData?.Remove("duo_secret_detection_fp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_secret_detection_fp_enabled"); else _explicitNullProperties?.Remove("duo_secret_detection_fp_enabled"); } }
-        private string? _explicitNullValueDuoSecretDetectionFpEnabled = default!;
-#nullable restore
-#else
-        public string DuoSecretDetectionFpEnabled { get => _explicitNullValueDuoSecretDetectionFpEnabled; set { _explicitNullValueDuoSecretDetectionFpEnabled = value; AdditionalData?.Remove("duo_secret_detection_fp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_secret_detection_fp_enabled"); else _explicitNullProperties?.Remove("duo_secret_detection_fp_enabled"); } }
-        private string _explicitNullValueDuoSecretDetectionFpEnabled = default!;
-#endif
+        public bool? DuoSecretDetectionFpEnabled { get => _explicitNullValueDuoSecretDetectionFpEnabled; set { _explicitNullValueDuoSecretDetectionFpEnabled = value; AdditionalData?.Remove("duo_secret_detection_fp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_secret_detection_fp_enabled"); else _explicitNullProperties?.Remove("duo_secret_detection_fp_enabled"); } }
+        private bool? _explicitNullValueDuoSecretDetectionFpEnabled = default!;
         /// <summary>Deprecated. Use `emails_enabled` instead. If `true`, emails are disabled for the project.</summary>
         public bool? EmailsDisabled { get => _explicitNullValueEmailsDisabled; set { _explicitNullValueEmailsDisabled = value; AdditionalData?.Remove("emails_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails_disabled"); else _explicitNullProperties?.Remove("emails_disabled"); } }
         private bool? _explicitNullValueEmailsDisabled = default!;
@@ -1453,7 +1425,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "auto_cancel_pending_pipelines", n => { AutoCancelPendingPipelines = n.GetStringValue(); } },
                 { "auto_devops_deploy_strategy", n => { AutoDevopsDeployStrategy = n.GetStringValue(); } },
                 { "auto_devops_enabled", n => { AutoDevopsEnabled = n.GetBoolValue(); } },
-                { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetStringValue(); } },
+                { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetBoolValue(); } },
                 { "autoclose_referenced_issues", n => { AutocloseReferencedIssues = n.GetBoolValue(); } },
                 { "automatic_rebase_enabled", n => { AutomaticRebaseEnabled = n.GetBoolValue(); } },
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
@@ -1486,16 +1458,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "default_branch", n => { DefaultBranch = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "description_html", n => { DescriptionHtml = n.GetStringValue(); } },
-                { "duo_code_review_decisions_enabled", n => { DuoCodeReviewDecisionsEnabled = n.GetStringValue(); } },
+                { "duo_code_review_decisions_enabled", n => { DuoCodeReviewDecisionsEnabled = n.GetBoolValue(); } },
                 { "duo_code_review_default_level", n => { DuoCodeReviewDefaultLevel = n.GetStringValue(); } },
                 { "duo_code_review_level_allowed", n => { DuoCodeReviewLevelAllowed = n.GetBoolValue(); } },
-                { "duo_dependency_bump_breaking_changes_enabled", n => { DuoDependencyBumpBreakingChangesEnabled = n.GetStringValue(); } },
+                { "duo_dependency_bump_breaking_changes_enabled", n => { DuoDependencyBumpBreakingChangesEnabled = n.GetBoolValue(); } },
                 { "duo_foundational_flows_enabled", n => { DuoFoundationalFlowsEnabled = n.GetBoolValue(); } },
                 { "duo_remote_flows_enabled", n => { DuoRemoteFlowsEnabled = n.GetBoolValue(); } },
                 { "duo_sast_fp_detection_enabled", n => { DuoSastFpDetectionEnabled = n.GetBoolValue(); } },
                 { "duo_sast_vr_workflow_enabled", n => { DuoSastVrWorkflowEnabled = n.GetBoolValue(); } },
                 { "duo_scheduled_automations_enabled", n => { DuoScheduledAutomationsEnabled = n.GetBoolValue(); } },
-                { "duo_secret_detection_fp_enabled", n => { DuoSecretDetectionFpEnabled = n.GetStringValue(); } },
+                { "duo_secret_detection_fp_enabled", n => { DuoSecretDetectionFpEnabled = n.GetBoolValue(); } },
                 { "emails_disabled", n => { EmailsDisabled = n.GetBoolValue(); } },
                 { "emails_enabled", n => { EmailsEnabled = n.GetBoolValue(); } },
                 { "empty_repo", n => { EmptyRepo = n.GetBoolValue(); } },
@@ -1628,7 +1600,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("autoclose_referenced_issues", AutocloseReferencedIssues);
             writer.WriteStringValue("auto_devops_deploy_strategy", AutoDevopsDeployStrategy);
             writer.WriteBoolValue("auto_devops_enabled", AutoDevopsEnabled);
-            writer.WriteStringValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
+            writer.WriteBoolValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
             writer.WriteBoolValue("automatic_rebase_enabled", AutomaticRebaseEnabled);
             writer.WriteStringValue("avatar_url", AvatarUrl);
             writer.WriteStringValue("build_git_strategy", BuildGitStrategy);
@@ -1660,16 +1632,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("default_branch", DefaultBranch);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("description_html", DescriptionHtml);
-            writer.WriteStringValue("duo_code_review_decisions_enabled", DuoCodeReviewDecisionsEnabled);
+            writer.WriteBoolValue("duo_code_review_decisions_enabled", DuoCodeReviewDecisionsEnabled);
             writer.WriteStringValue("duo_code_review_default_level", DuoCodeReviewDefaultLevel);
             writer.WriteBoolValue("duo_code_review_level_allowed", DuoCodeReviewLevelAllowed);
-            writer.WriteStringValue("duo_dependency_bump_breaking_changes_enabled", DuoDependencyBumpBreakingChangesEnabled);
+            writer.WriteBoolValue("duo_dependency_bump_breaking_changes_enabled", DuoDependencyBumpBreakingChangesEnabled);
             writer.WriteBoolValue("duo_foundational_flows_enabled", DuoFoundationalFlowsEnabled);
             writer.WriteBoolValue("duo_remote_flows_enabled", DuoRemoteFlowsEnabled);
             writer.WriteBoolValue("duo_sast_fp_detection_enabled", DuoSastFpDetectionEnabled);
             writer.WriteBoolValue("duo_sast_vr_workflow_enabled", DuoSastVrWorkflowEnabled);
             writer.WriteBoolValue("duo_scheduled_automations_enabled", DuoScheduledAutomationsEnabled);
-            writer.WriteStringValue("duo_secret_detection_fp_enabled", DuoSecretDetectionFpEnabled);
+            writer.WriteBoolValue("duo_secret_detection_fp_enabled", DuoSecretDetectionFpEnabled);
             writer.WriteBoolValue("emails_disabled", EmailsDisabled);
             writer.WriteBoolValue("emails_enabled", EmailsEnabled);
             writer.WriteBoolValue("empty_repo", EmptyRepo);

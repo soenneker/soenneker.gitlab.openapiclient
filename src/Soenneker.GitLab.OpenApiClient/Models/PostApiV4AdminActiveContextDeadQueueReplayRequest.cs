@@ -17,21 +17,26 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("queue") is null) { _explicitNullValueQueue = default!; _explicitNullProperties?.Remove("queue"); }
-            else if (parseNode.GetChildNode("queue") is { } nullNodeQueue && nullNodeQueue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Queue = null;
+            if (parseNode.GetChildNode("source_queue") is null) { _explicitNullValueSourceQueue = default!; _explicitNullProperties?.Remove("source_queue"); }
+            else if (parseNode.GetChildNode("source_queue") is { } nullNodeSourceQueue && nullNodeSourceQueue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceQueue = null;
+            if (parseNode.GetChildNode("target_queue") is null) { _explicitNullValueTargetQueue = default!; _explicitNullProperties?.Remove("target_queue"); }
+            else if (parseNode.GetChildNode("target_queue") is { } nullNodeTargetQueue && nullNodeTargetQueue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetQueue = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of the target queue, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.</summary>
+        /// <summary>Name of the source queue to take the items from: `dead_queue` or `retry_queue`.</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue? SourceQueue { get => _explicitNullValueSourceQueue; set { _explicitNullValueSourceQueue = value; AdditionalData?.Remove("source_queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_queue"); else _explicitNullProperties?.Remove("source_queue"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue? _explicitNullValueSourceQueue = default!;
+        /// <summary>Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Queue { get => _explicitNullValueQueue; set { _explicitNullValueQueue = value; AdditionalData?.Remove("queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue"); else _explicitNullProperties?.Remove("queue"); } }
-        private string? _explicitNullValueQueue = default!;
+        public string? TargetQueue { get => _explicitNullValueTargetQueue; set { _explicitNullValueTargetQueue = value; AdditionalData?.Remove("target_queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_queue"); else _explicitNullProperties?.Remove("target_queue"); } }
+        private string? _explicitNullValueTargetQueue = default!;
 #nullable restore
 #else
-        public string Queue { get => _explicitNullValueQueue; set { _explicitNullValueQueue = value; AdditionalData?.Remove("queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue"); else _explicitNullProperties?.Remove("queue"); } }
-        private string _explicitNullValueQueue = default!;
+        public string TargetQueue { get => _explicitNullValueTargetQueue; set { _explicitNullValueTargetQueue = value; AdditionalData?.Remove("target_queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_queue"); else _explicitNullProperties?.Remove("target_queue"); } }
+        private string _explicitNullValueTargetQueue = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequest"/> and sets the default values.
@@ -58,7 +63,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "queue", n => { Queue = n.GetStringValue(); } },
+                { "source_queue", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSourceQueue = default; _explicitNullProperties?.Remove("source_queue"); AdditionalData["source_queue"] = unknown; } else { SourceQueue = parsed; AdditionalData.Remove("source_queue"); } } },
+                { "target_queue", n => { TargetQueue = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -68,7 +74,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("queue", Queue);
+            writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue>("source_queue", SourceQueue);
+            writer.WriteStringValue("target_queue", TargetQueue);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
