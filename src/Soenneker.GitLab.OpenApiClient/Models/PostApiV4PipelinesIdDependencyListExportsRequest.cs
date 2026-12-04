@@ -33,7 +33,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, sends an email notification to the requesting user when the export completes.</summary>
         public bool? SendEmail { get => _explicitNullValueSendEmail; set { _explicitNullValueSendEmail = value; AdditionalData?.Remove("send_email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("send_email"); else _explicitNullProperties?.Remove("send_email"); } }
         private bool? _explicitNullValueSendEmail = default!;
-        /// <summary>For sbom, export the component group and name as separate fields</summary>
+        /// <summary>If `true`, exports the CycloneDX component `group` and `name` as separate fields. Applies to `cyclonedx_1_6_json` project exports and `sbom` pipeline exports. Group exports do not support this parameter. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273648) in GitLab 19.7.</summary>
         public bool? SeparateComponentGroupAndName { get => _explicitNullValueSeparateComponentGroupAndName; set { _explicitNullValueSeparateComponentGroupAndName = value; AdditionalData?.Remove("separate_component_group_and_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("separate_component_group_and_name"); else _explicitNullProperties?.Remove("separate_component_group_and_name"); } }
         private bool? _explicitNullValueSeparateComponentGroupAndName = default!;
         /// <summary>

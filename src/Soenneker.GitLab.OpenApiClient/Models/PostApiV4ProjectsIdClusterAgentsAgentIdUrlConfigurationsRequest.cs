@@ -71,7 +71,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string TlsHost { get => _explicitNullValueTlsHost; set { _explicitNullValueTlsHost = value; AdditionalData?.Remove("tls_host"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tls_host"); else _explicitNullProperties?.Remove("tls_host"); } }
         private string _explicitNullValueTlsHost = default!;
 #endif
-        /// <summary>Agent URL for this URL configuration.</summary>
+        /// <summary>Agent URL for this URL configuration. Must use the `grpc` or `grpcs` scheme and must not resolve to `localhost` or the local network, unless an administrator allows local requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }

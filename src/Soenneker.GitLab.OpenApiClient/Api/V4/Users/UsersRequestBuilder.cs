@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Users
         {
         }
         /// <summary>
-        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored.
+        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored. The response does not include the `current_sign_in_ip` and `last_sign_in_ip` fields. To get them, use `GET /users/:id`.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Users
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserWithAdmin>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserWithAdmin.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored.
+        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored. The response does not include the `current_sign_in_ip` and `last_sign_in_ip` fields. To get them, use `GET /users/:id`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -136,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Users
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Users.UsersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored.
+        /// Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the `created_after`, `created_before`, `two_factor`, and `without_projects` parameters. For other users, these parameters are ignored. The response does not include the `current_sign_in_ip` and `last_sign_in_ip` fields. To get them, use `GET /users/:id`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UsersRequestBuilderGetQueryParameters 

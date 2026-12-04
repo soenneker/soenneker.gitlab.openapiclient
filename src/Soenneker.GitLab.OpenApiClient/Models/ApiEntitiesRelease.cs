@@ -182,7 +182,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The upcoming_release property</summary>
         public bool? UpcomingRelease { get => _explicitNullValueUpcomingRelease; set { _explicitNullValueUpcomingRelease = value; AdditionalData?.Remove("upcoming_release"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upcoming_release"); else _explicitNullProperties?.Remove("upcoming_release"); } }
         private bool? _explicitNullValueUpcomingRelease = default!;
-        /// <summary>The warnings property</summary>
+        /// <summary>Warnings about the release, such as release evidence that would exceed the size limit. Only present when there are warnings. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269740) in GitLab 19.6.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }

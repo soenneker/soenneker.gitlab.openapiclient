@@ -60,15 +60,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueMachines = default!;
 #endif
         /// <summary>The version property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
-        private string? _explicitNullValueVersion = default!;
-#nullable restore
-#else
-        public string Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
-        private string _explicitNullValueVersion = default!;
-#endif
+        public int? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private int? _explicitNullValueVersion = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiVsCodeSettingsEntitiesVsCodeSetting"/> and sets the default values.
         /// </summary>
@@ -97,7 +90,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "machineId", n => { MachineId = n.GetStringValue(); } },
                 { "machines", n => { Machines = n.GetStringValue(); } },
-                { "version", n => { Version = n.GetStringValue(); } },
+                { "version", n => { Version = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -110,7 +103,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("content", Content);
             writer.WriteStringValue("machineId", MachineId);
             writer.WriteStringValue("machines", Machines);
-            writer.WriteStringValue("version", Version);
+            writer.WriteIntValue("version", Version);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

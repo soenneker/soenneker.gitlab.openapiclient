@@ -104,15 +104,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The ai_resolution_enabled property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AiResolutionEnabled { get => _explicitNullValueAiResolutionEnabled; set { _explicitNullValueAiResolutionEnabled = value; AdditionalData?.Remove("ai_resolution_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_resolution_enabled"); else _explicitNullProperties?.Remove("ai_resolution_enabled"); } }
-        private string? _explicitNullValueAiResolutionEnabled = default!;
-#nullable restore
-#else
-        public string AiResolutionEnabled { get => _explicitNullValueAiResolutionEnabled; set { _explicitNullValueAiResolutionEnabled = value; AdditionalData?.Remove("ai_resolution_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_resolution_enabled"); else _explicitNullProperties?.Remove("ai_resolution_enabled"); } }
-        private string _explicitNullValueAiResolutionEnabled = default!;
-#endif
+        public bool? AiResolutionEnabled { get => _explicitNullValueAiResolutionEnabled; set { _explicitNullValueAiResolutionEnabled = value; AdditionalData?.Remove("ai_resolution_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_resolution_enabled"); else _explicitNullProperties?.Remove("ai_resolution_enabled"); } }
+        private bool? _explicitNullValueAiResolutionEnabled = default!;
         /// <summary>The assets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -254,15 +247,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntity> _explicitNullValueExternalIssueLinks = default!;
 #endif
         /// <summary>The false_positive property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FalsePositive { get => _explicitNullValueFalsePositive; set { _explicitNullValueFalsePositive = value; AdditionalData?.Remove("false_positive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("false_positive"); else _explicitNullProperties?.Remove("false_positive"); } }
-        private string? _explicitNullValueFalsePositive = default!;
-#nullable restore
-#else
-        public string FalsePositive { get => _explicitNullValueFalsePositive; set { _explicitNullValueFalsePositive = value; AdditionalData?.Remove("false_positive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("false_positive"); else _explicitNullProperties?.Remove("false_positive"); } }
-        private string _explicitNullValueFalsePositive = default!;
-#endif
+        public bool? FalsePositive { get => _explicitNullValueFalsePositive; set { _explicitNullValueFalsePositive = value; AdditionalData?.Remove("false_positive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("false_positive"); else _explicitNullProperties?.Remove("false_positive"); } }
+        private bool? _explicitNullValueFalsePositive = default!;
         /// <summary>The found_by_pipeline property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -274,15 +260,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityFoundByPipeline _explicitNullValueFoundByPipeline = default!;
 #endif
         /// <summary>The id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string? _explicitNullValueId = default!;
-#nullable restore
-#else
-        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
-        private string _explicitNullValueId = default!;
-#endif
+        public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private long? _explicitNullValueId = default!;
         /// <summary>The identifiers property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -334,15 +313,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueLocation = default!;
 #endif
         /// <summary>The matches_auto_dismiss_policy property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MatchesAutoDismissPolicy { get => _explicitNullValueMatchesAutoDismissPolicy; set { _explicitNullValueMatchesAutoDismissPolicy = value; AdditionalData?.Remove("matches_auto_dismiss_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("matches_auto_dismiss_policy"); else _explicitNullProperties?.Remove("matches_auto_dismiss_policy"); } }
-        private string? _explicitNullValueMatchesAutoDismissPolicy = default!;
-#nullable restore
-#else
-        public string MatchesAutoDismissPolicy { get => _explicitNullValueMatchesAutoDismissPolicy; set { _explicitNullValueMatchesAutoDismissPolicy = value; AdditionalData?.Remove("matches_auto_dismiss_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("matches_auto_dismiss_policy"); else _explicitNullProperties?.Remove("matches_auto_dismiss_policy"); } }
-        private string _explicitNullValueMatchesAutoDismissPolicy = default!;
-#endif
+        public bool? MatchesAutoDismissPolicy { get => _explicitNullValueMatchesAutoDismissPolicy; set { _explicitNullValueMatchesAutoDismissPolicy = value; AdditionalData?.Remove("matches_auto_dismiss_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("matches_auto_dismiss_policy"); else _explicitNullProperties?.Remove("matches_auto_dismiss_policy"); } }
+        private bool? _explicitNullValueMatchesAutoDismissPolicy = default!;
         /// <summary>The merge_request_feedback property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -494,15 +466,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty> _explicitNullValueSupportingMessages = default!;
 #endif
         /// <summary>The unverified property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Unverified { get => _explicitNullValueUnverified; set { _explicitNullValueUnverified = value; AdditionalData?.Remove("unverified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unverified"); else _explicitNullProperties?.Remove("unverified"); } }
-        private string? _explicitNullValueUnverified = default!;
-#nullable restore
-#else
-        public string Unverified { get => _explicitNullValueUnverified; set { _explicitNullValueUnverified = value; AdditionalData?.Remove("unverified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unverified"); else _explicitNullProperties?.Remove("unverified"); } }
-        private string _explicitNullValueUnverified = default!;
-#endif
+        public bool? Unverified { get => _explicitNullValueUnverified; set { _explicitNullValueUnverified = value; AdditionalData?.Remove("unverified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unverified"); else _explicitNullProperties?.Remove("unverified"); } }
+        private bool? _explicitNullValueUnverified = default!;
         /// <summary>The uuid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -538,7 +503,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(41)
             {
-                { "ai_resolution_enabled", n => { AiResolutionEnabled = n.GetStringValue(); } },
+                { "ai_resolution_enabled", n => { AiResolutionEnabled = n.GetBoolValue(); } },
                 { "assets", n => { Assets = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "auto_severity_override", n => { AutoSeverityOverride = n.GetStringValue(); } },
                 { "blob_path", n => { BlobPath = n.GetStringValue(); } },
@@ -553,15 +518,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "evidence", n => { Evidence = n.GetStringValue(); } },
                 { "evidence_source", n => { EvidenceSource = n.GetStringValue(); } },
                 { "external_issue_links", n => { ExternalIssueLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntity.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "false_positive", n => { FalsePositive = n.GetStringValue(); } },
+                { "false_positive", n => { FalsePositive = n.GetBoolValue(); } },
                 { "found_by_pipeline", n => { FoundByPipeline = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityFoundByPipeline>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityFoundByPipeline.CreateFromDiscriminatorValue); } },
-                { "id", n => { Id = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetLongValue(); } },
                 { "identifiers", n => { Identifiers = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIdentifierEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIdentifierEntity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "issue_feedback", n => { IssueFeedback = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity.CreateFromDiscriminatorValue); } },
                 { "issue_links", n => { IssueLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIssueLinkEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIssueLinkEntity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityLinksItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityLinksItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
-                { "matches_auto_dismiss_policy", n => { MatchesAutoDismissPolicy = n.GetStringValue(); } },
+                { "matches_auto_dismiss_policy", n => { MatchesAutoDismissPolicy = n.GetBoolValue(); } },
                 { "merge_request_feedback", n => { MergeRequestFeedback = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity.CreateFromDiscriminatorValue); } },
                 { "merge_request_links", n => { MergeRequestLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -577,7 +542,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "state", n => { State = n.GetStringValue(); } },
                 { "state_transitions", n => { StateTransitions = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "supporting_messages", n => { SupportingMessages = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "unverified", n => { Unverified = n.GetStringValue(); } },
+                { "unverified", n => { Unverified = n.GetBoolValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
             };
         }
@@ -588,7 +553,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("ai_resolution_enabled", AiResolutionEnabled);
+            writer.WriteBoolValue("ai_resolution_enabled", AiResolutionEnabled);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityAssetsItemProperty>("assets", Assets);
             writer.WriteStringValue("auto_severity_override", AutoSeverityOverride);
             writer.WriteStringValue("blob_path", BlobPath);
@@ -603,15 +568,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("evidence", Evidence);
             writer.WriteStringValue("evidence_source", EvidenceSource);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntity>("external_issue_links", ExternalIssueLinks);
-            writer.WriteStringValue("false_positive", FalsePositive);
+            writer.WriteBoolValue("false_positive", FalsePositive);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityFoundByPipeline>("found_by_pipeline", FoundByPipeline);
-            writer.WriteStringValue("id", Id);
+            writer.WriteLongValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIdentifierEntity>("identifiers", Identifiers);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity>("issue_feedback", IssueFeedback);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesIssueLinkEntity>("issue_links", IssueLinks);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntityLinksItemProperty>("links", Links);
             writer.WriteStringValue("location", Location);
-            writer.WriteStringValue("matches_auto_dismiss_policy", MatchesAutoDismissPolicy);
+            writer.WriteBoolValue("matches_auto_dismiss_policy", MatchesAutoDismissPolicy);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFeedbackEntity>("merge_request_feedback", MergeRequestFeedback);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesMergeRequestLinkEntity>("merge_request_links", MergeRequestLinks);
             writer.WriteStringValue("name", Name);
@@ -627,7 +592,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("state", State);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesStateTransitionEntity>("state_transitions", StateTransitions);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesFindingEntitySupportingMessagesItemProperty>("supporting_messages", SupportingMessages);
-            writer.WriteStringValue("unverified", Unverified);
+            writer.WriteBoolValue("unverified", Unverified);
             writer.WriteStringValue("uuid", Uuid);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -211,25 +211,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ExtraSharedRunnersMinutesLimit { get => _explicitNullValueExtraSharedRunnersMinutesLimit; set { _explicitNullValueExtraSharedRunnersMinutesLimit = value; AdditionalData?.Remove("extra_shared_runners_minutes_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extra_shared_runners_minutes_limit"); else _explicitNullProperties?.Remove("extra_shared_runners_minutes_limit"); } }
         private int? _explicitNullValueExtraSharedRunnersMinutesLimit = default!;
         /// <summary>The followers property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Followers { get => _explicitNullValueFollowers; set { _explicitNullValueFollowers = value; AdditionalData?.Remove("followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followers"); else _explicitNullProperties?.Remove("followers"); } }
-        private string? _explicitNullValueFollowers = default!;
-#nullable restore
-#else
-        public string Followers { get => _explicitNullValueFollowers; set { _explicitNullValueFollowers = value; AdditionalData?.Remove("followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followers"); else _explicitNullProperties?.Remove("followers"); } }
-        private string _explicitNullValueFollowers = default!;
-#endif
+        public int? Followers { get => _explicitNullValueFollowers; set { _explicitNullValueFollowers = value; AdditionalData?.Remove("followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followers"); else _explicitNullProperties?.Remove("followers"); } }
+        private int? _explicitNullValueFollowers = default!;
         /// <summary>The following property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Following { get => _explicitNullValueFollowing; set { _explicitNullValueFollowing = value; AdditionalData?.Remove("following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("following"); else _explicitNullProperties?.Remove("following"); } }
-        private string? _explicitNullValueFollowing = default!;
-#nullable restore
-#else
-        public string Following { get => _explicitNullValueFollowing; set { _explicitNullValueFollowing = value; AdditionalData?.Remove("following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("following"); else _explicitNullProperties?.Remove("following"); } }
-        private string _explicitNullValueFollowing = default!;
-#endif
+        public int? Following { get => _explicitNullValueFollowing; set { _explicitNullValueFollowing = value; AdditionalData?.Remove("following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("following"); else _explicitNullProperties?.Remove("following"); } }
+        private int? _explicitNullValueFollowing = default!;
         /// <summary>GitHub username of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -254,15 +240,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity> _explicitNullValueIdentities = default!;
 #endif
         /// <summary>The is_followed property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsFollowed { get => _explicitNullValueIsFollowed; set { _explicitNullValueIsFollowed = value; AdditionalData?.Remove("is_followed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_followed"); else _explicitNullProperties?.Remove("is_followed"); } }
-        private string? _explicitNullValueIsFollowed = default!;
-#nullable restore
-#else
-        public string IsFollowed { get => _explicitNullValueIsFollowed; set { _explicitNullValueIsFollowed = value; AdditionalData?.Remove("is_followed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_followed"); else _explicitNullProperties?.Remove("is_followed"); } }
-        private string _explicitNullValueIsFollowed = default!;
-#endif
+        public bool? IsFollowed { get => _explicitNullValueIsFollowed; set { _explicitNullValueIsFollowed = value; AdditionalData?.Remove("is_followed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_followed"); else _explicitNullProperties?.Remove("is_followed"); } }
+        private bool? _explicitNullValueIsFollowed = default!;
         /// <summary>Job title of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -488,12 +467,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "external", n => { External = n.GetBoolValue(); } },
                 { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetIntValue(); } },
-                { "followers", n => { Followers = n.GetStringValue(); } },
-                { "following", n => { Following = n.GetStringValue(); } },
+                { "followers", n => { Followers = n.GetIntValue(); } },
+                { "following", n => { Following = n.GetIntValue(); } },
                 { "github", n => { Github = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "identities", n => { Identities = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "is_followed", n => { IsFollowed = n.GetStringValue(); } },
+                { "is_followed", n => { IsFollowed = n.GetBoolValue(); } },
                 { "job_title", n => { JobTitle = n.GetStringValue(); } },
                 { "last_activity_on", n => { LastActivityOn = n.GetDateTimeOffsetValue(); } },
                 { "last_sign_in_at", n => { LastSignInAt = n.GetDateTimeOffsetValue(); } },
@@ -543,12 +522,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("email", Email);
             writer.WriteBoolValue("external", External);
             writer.WriteIntValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);
-            writer.WriteStringValue("followers", Followers);
-            writer.WriteStringValue("following", Following);
+            writer.WriteIntValue("followers", Followers);
+            writer.WriteIntValue("following", Following);
             writer.WriteStringValue("github", Github);
             writer.WriteLongValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>("identities", Identities);
-            writer.WriteStringValue("is_followed", IsFollowed);
+            writer.WriteBoolValue("is_followed", IsFollowed);
             writer.WriteStringValue("job_title", JobTitle);
             writer.WriteDateTimeOffsetValue("last_activity_on", LastActivityOn);
             writer.WriteDateTimeOffsetValue("last_sign_in_at", LastSignInAt);

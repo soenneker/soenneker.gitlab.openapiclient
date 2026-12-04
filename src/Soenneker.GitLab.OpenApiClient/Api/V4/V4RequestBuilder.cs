@@ -13,6 +13,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Avatar;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Broadcast_messages;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Bulk_imports;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Chat;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Ci;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Code_suggestions;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Container_registry_event;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Databases;
@@ -154,6 +155,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Chat.ChatRequestBuilder Chat
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Chat.ChatRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ci property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Ci.CiRequestBuilder Ci
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Ci.CiRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The code_suggestions property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Code_suggestions.Code_suggestionsRequestBuilder Code_suggestions

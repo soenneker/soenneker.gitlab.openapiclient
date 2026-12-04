@@ -60,15 +60,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueReasonPhrase = default!;
 #endif
         /// <summary>The status_code property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? StatusCode { get => _explicitNullValueStatusCode; set { _explicitNullValueStatusCode = value; AdditionalData?.Remove("status_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_code"); else _explicitNullProperties?.Remove("status_code"); } }
-        private string? _explicitNullValueStatusCode = default!;
-#nullable restore
-#else
-        public string StatusCode { get => _explicitNullValueStatusCode; set { _explicitNullValueStatusCode = value; AdditionalData?.Remove("status_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_code"); else _explicitNullProperties?.Remove("status_code"); } }
-        private string _explicitNullValueStatusCode = default!;
-#endif
+        public int? StatusCode { get => _explicitNullValueStatusCode; set { _explicitNullValueStatusCode = value; AdditionalData?.Remove("status_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_code"); else _explicitNullProperties?.Remove("status_code"); } }
+        private int? _explicitNullValueStatusCode = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesResponseEntity"/> and sets the default values.
         /// </summary>
@@ -97,7 +90,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "headers", n => { Headers = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesResponseEntityHeadersItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesResponseEntityHeadersItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reason_phrase", n => { ReasonPhrase = n.GetStringValue(); } },
-                { "status_code", n => { StatusCode = n.GetStringValue(); } },
+                { "status_code", n => { StatusCode = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -110,7 +103,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("body", Body);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesResponseEntityHeadersItemProperty>("headers", Headers);
             writer.WriteStringValue("reason_phrase", ReasonPhrase);
-            writer.WriteStringValue("status_code", StatusCode);
+            writer.WriteIntValue("status_code", StatusCode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

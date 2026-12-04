@@ -28,12 +28,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The events property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
-        private string? _explicitNullValueEvents = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty? Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty? _explicitNullValueEvents = default!;
 #nullable restore
 #else
-        public string Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
-        private string _explicitNullValueEvents = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty _explicitNullValueEvents = default!;
 #endif
         /// <summary>Notification level.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingLevel? Level { get => _explicitNullValueLevel; set { _explicitNullValueLevel = value; AdditionalData?.Remove("level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("level"); else _explicitNullProperties?.Remove("level"); } }
@@ -63,7 +63,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "events", n => { Events = n.GetStringValue(); } },
+                { "events", n => { Events = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty.CreateFromDiscriminatorValue); } },
                 { "level", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingLevel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLevel = default; _explicitNullProperties?.Remove("level"); AdditionalData["level"] = unknown; } else { Level = parsed; AdditionalData.Remove("level"); } } },
             };
         }
@@ -74,7 +74,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("events", Events);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingEventsProperty>("events", Events);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNotificationSettingLevel>("level", Level);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

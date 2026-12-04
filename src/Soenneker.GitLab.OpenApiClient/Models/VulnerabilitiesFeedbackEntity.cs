@@ -135,15 +135,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
         /// <summary>The issue_iid property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
-        private string? _explicitNullValueIssueIid = default!;
-#nullable restore
-#else
-        public string IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
-        private string _explicitNullValueIssueIid = default!;
-#endif
+        public int? IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
+        private int? _explicitNullValueIssueIid = default!;
         /// <summary>The issue_url property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -214,7 +207,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "feedback_type", n => { FeedbackType = n.GetStringValue(); } },
                 { "finding_uuid", n => { FindingUuid = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
-                { "issue_iid", n => { IssueIid = n.GetStringValue(); } },
+                { "issue_iid", n => { IssueIid = n.GetIntValue(); } },
                 { "issue_url", n => { IssueUrl = n.GetStringValue(); } },
                 { "merge_request_iid", n => { MergeRequestIid = n.GetIntValue(); } },
                 { "merge_request_path", n => { MergeRequestPath = n.GetStringValue(); } },
@@ -238,7 +231,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("feedback_type", FeedbackType);
             writer.WriteStringValue("finding_uuid", FindingUuid);
             writer.WriteLongValue("id", Id);
-            writer.WriteStringValue("issue_iid", IssueIid);
+            writer.WriteIntValue("issue_iid", IssueIid);
             writer.WriteStringValue("issue_url", IssueUrl);
             writer.WriteIntValue("merge_request_iid", MergeRequestIid);
             writer.WriteStringValue("merge_request_path", MergeRequestPath);

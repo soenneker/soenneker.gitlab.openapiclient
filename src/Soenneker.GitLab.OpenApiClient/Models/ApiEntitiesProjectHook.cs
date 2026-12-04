@@ -51,6 +51,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("issues_events") is { } nullNodeIssuesEvents && nullNodeIssuesEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IssuesEvents = null;
             if (parseNode.GetChildNode("job_events") is null) { _explicitNullValueJobEvents = default!; _explicitNullProperties?.Remove("job_events"); }
             else if (parseNode.GetChildNode("job_events") is { } nullNodeJobEvents && nullNodeJobEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobEvents = null;
+            if (parseNode.GetChildNode("log_failed_deliveries") is null) { _explicitNullValueLogFailedDeliveries = default!; _explicitNullProperties?.Remove("log_failed_deliveries"); }
+            else if (parseNode.GetChildNode("log_failed_deliveries") is { } nullNodeLogFailedDeliveries && nullNodeLogFailedDeliveries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogFailedDeliveries = null;
+            if (parseNode.GetChildNode("log_successful_deliveries") is null) { _explicitNullValueLogSuccessfulDeliveries = default!; _explicitNullProperties?.Remove("log_successful_deliveries"); }
+            else if (parseNode.GetChildNode("log_successful_deliveries") is { } nullNodeLogSuccessfulDeliveries && nullNodeLogSuccessfulDeliveries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogSuccessfulDeliveries = null;
             if (parseNode.GetChildNode("merge_requests_events") is null) { _explicitNullValueMergeRequestsEvents = default!; _explicitNullProperties?.Remove("merge_requests_events"); }
             else if (parseNode.GetChildNode("merge_requests_events") is { } nullNodeMergeRequestsEvents && nullNodeMergeRequestsEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestsEvents = null;
             if (parseNode.GetChildNode("milestone_events") is null) { _explicitNullValueMilestoneEvents = default!; _explicitNullProperties?.Remove("milestone_events"); }
@@ -181,6 +185,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The job_events property</summary>
         public bool? JobEvents { get => _explicitNullValueJobEvents; set { _explicitNullValueJobEvents = value; AdditionalData?.Remove("job_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_events"); else _explicitNullProperties?.Remove("job_events"); } }
         private bool? _explicitNullValueJobEvents = default!;
+        /// <summary>Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.</summary>
+        public bool? LogFailedDeliveries { get => _explicitNullValueLogFailedDeliveries; set { _explicitNullValueLogFailedDeliveries = value; AdditionalData?.Remove("log_failed_deliveries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_failed_deliveries"); else _explicitNullProperties?.Remove("log_failed_deliveries"); } }
+        private bool? _explicitNullValueLogFailedDeliveries = default!;
+        /// <summary>Whether successful deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.</summary>
+        public bool? LogSuccessfulDeliveries { get => _explicitNullValueLogSuccessfulDeliveries; set { _explicitNullValueLogSuccessfulDeliveries = value; AdditionalData?.Remove("log_successful_deliveries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_successful_deliveries"); else _explicitNullProperties?.Remove("log_successful_deliveries"); } }
+        private bool? _explicitNullValueLogSuccessfulDeliveries = default!;
         /// <summary>The merge_requests_events property</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
@@ -292,7 +302,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(37)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "alert_status", n => { AlertStatus = n.GetStringValue(); } },
                 { "branch_filter_strategy", n => { BranchFilterStrategy = n.GetStringValue(); } },
@@ -311,6 +321,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "issues_events", n => { IssuesEvents = n.GetBoolValue(); } },
                 { "job_events", n => { JobEvents = n.GetBoolValue(); } },
+                { "log_failed_deliveries", n => { LogFailedDeliveries = n.GetBoolValue(); } },
+                { "log_successful_deliveries", n => { LogSuccessfulDeliveries = n.GetBoolValue(); } },
                 { "merge_requests_events", n => { MergeRequestsEvents = n.GetBoolValue(); } },
                 { "milestone_events", n => { MilestoneEvents = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -357,6 +369,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteLongValue("id", Id);
             writer.WriteBoolValue("issues_events", IssuesEvents);
             writer.WriteBoolValue("job_events", JobEvents);
+            writer.WriteBoolValue("log_failed_deliveries", LogFailedDeliveries);
+            writer.WriteBoolValue("log_successful_deliveries", LogSuccessfulDeliveries);
             writer.WriteBoolValue("merge_requests_events", MergeRequestsEvents);
             writer.WriteBoolValue("milestone_events", MilestoneEvents);
             writer.WriteStringValue("name", Name);

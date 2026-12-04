@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Attestations.Signi
         {
         }
         /// <summary>
-        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. This feature was introduced in GitLab 19.6.
+        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. GitLab never returns the CA private key. To verify LOCAL_CA attestations, trust all returned certificates, including inactive ones. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSupplyChainSigningCertificate&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Attestations.Signi
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. This feature was introduced in GitLab 19.6.
+        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. GitLab never returns the CA private key. To verify LOCAL_CA attestations, trust all returned certificates, including inactive ones. This feature was introduced in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Attestations.Signi
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Attestations.Signing_certificates.Signing_certificatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. This feature was introduced in GitLab 19.6.
+        /// Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. GitLab never returns the CA private key. To verify LOCAL_CA attestations, trust all returned certificates, including inactive ones. This feature was introduced in GitLab 19.6.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Signing_certificatesRequestBuilderGetQueryParameters 

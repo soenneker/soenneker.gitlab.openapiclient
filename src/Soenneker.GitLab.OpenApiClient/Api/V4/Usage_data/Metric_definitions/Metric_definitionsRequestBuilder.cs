@@ -33,7 +33,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Usage_data.Metric_definitions
         {
         }
         /// <summary>
-        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.
+        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing. This endpoint has a rate limit of 30 requests per minute for each IP address. Until the `rate_limit_metric_definitions` feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default. Caches can store responses for up to one hour, so after an upgrade, the export might not include new metric definitions right away.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Usage_data.Metric_definitions
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.
+        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing. This endpoint has a rate limit of 30 requests per minute for each IP address. Until the `rate_limit_metric_definitions` feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default. Caches can store responses for up to one hour, so after an upgrade, the export might not include new metric definitions right away.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -79,7 +79,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Usage_data.Metric_definitions
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Usage_data.Metric_definitions.Metric_definitionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.
+        /// Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing. This endpoint has a rate limit of 30 requests per minute for each IP address. Until the `rate_limit_metric_definitions` feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default. Caches can store responses for up to one hour, so after an upgrade, the export might not include new metric definitions right away.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Metric_definitionsRequestBuilderGetQueryParameters 

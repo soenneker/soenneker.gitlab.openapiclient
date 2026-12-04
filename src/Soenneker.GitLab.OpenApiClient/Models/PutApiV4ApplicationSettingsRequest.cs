@@ -1187,6 +1187,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("remember_me_enabled") is { } nullNodeRememberMeEnabled && nullNodeRememberMeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RememberMeEnabled = null;
             if (parseNode.GetChildNode("repository_checks_enabled") is null) { _explicitNullValueRepositoryChecksEnabled = default!; _explicitNullProperties?.Remove("repository_checks_enabled"); }
             else if (parseNode.GetChildNode("repository_checks_enabled") is { } nullNodeRepositoryChecksEnabled && nullNodeRepositoryChecksEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryChecksEnabled = null;
+            if (parseNode.GetChildNode("repository_read_request_limit") is null) { _explicitNullValueRepositoryReadRequestLimit = default!; _explicitNullProperties?.Remove("repository_read_request_limit"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit") is { } nullNodeRepositoryReadRequestLimit && nullNodeRepositoryReadRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimit = null;
+            if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated") is null) { _explicitNullValueRepositoryReadRequestLimitUnauthenticated = default!; _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated") is { } nullNodeRepositoryReadRequestLimitUnauthenticated && nullNodeRepositoryReadRequestLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimitUnauthenticated = null;
+            if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated_per_namespace") is null) { _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = default!; _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated_per_namespace") is { } nullNodeRepositoryReadRequestLimitUnauthenticatedPerNamespace && nullNodeRepositoryReadRequestLimitUnauthenticatedPerNamespace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimitUnauthenticatedPerNamespace = null;
             if (parseNode.GetChildNode("repository_size_limit") is null) { _explicitNullValueRepositorySizeLimit = default!; _explicitNullProperties?.Remove("repository_size_limit"); }
             else if (parseNode.GetChildNode("repository_size_limit") is { } nullNodeRepositorySizeLimit && nullNodeRepositorySizeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositorySizeLimit = null;
             if (parseNode.GetChildNode("repository_storages_weighted") is null) { _explicitNullValueRepositoryStoragesWeighted = default!; _explicitNullProperties?.Remove("repository_storages_weighted"); }
@@ -3020,7 +3026,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string DuoTokenUsageTrackingEnabled { get => _explicitNullValueDuoTokenUsageTrackingEnabled; set { _explicitNullValueDuoTokenUsageTrackingEnabled = value; AdditionalData?.Remove("duo_token_usage_tracking_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_token_usage_tracking_enabled"); else _explicitNullProperties?.Remove("duo_token_usage_tracking_enabled"); } }
         private string _explicitNullValueDuoTokenUsageTrackingEnabled = default!;
 #endif
-        /// <summary>If `true`, users can attach files to GitLab Duo Chat messages. Defaults to `false`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481) in GitLab 19.6.</summary>
+        /// <summary>If `true`, users can attach files to GitLab Duo Chat messages. Defaults to `true`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481) in GitLab 19.6.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DuoWorkflowFileAttachmentsEnabled { get => _explicitNullValueDuoWorkflowFileAttachmentsEnabled; set { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = value; AdditionalData?.Remove("duo_workflow_file_attachments_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_workflow_file_attachments_enabled"); else _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); } }
@@ -5277,7 +5283,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string PagesUniqueDomainDefaultEnabled { get => _explicitNullValuePagesUniqueDomainDefaultEnabled; set { _explicitNullValuePagesUniqueDomainDefaultEnabled = value; AdditionalData?.Remove("pages_unique_domain_default_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_unique_domain_default_enabled"); else _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); } }
         private string _explicitNullValuePagesUniqueDomainDefaultEnabled = default!;
 #endif
-        /// <summary>Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `60`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.</summary>
+        /// <summary>Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `120`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.</summary>
         public int? ParticipantWalkSecondsLimit { get => _explicitNullValueParticipantWalkSecondsLimit; set { _explicitNullValueParticipantWalkSecondsLimit = value; AdditionalData?.Remove("participant_walk_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_walk_seconds_limit"); else _explicitNullProperties?.Remove("participant_walk_seconds_limit"); } }
         private int? _explicitNullValueParticipantWalkSecondsLimit = default!;
         /// <summary>Flag indicating if password authentication is enabled for the web interface. Mutually exclusive with `password_authentication_enabled_for_web`, `signin_enabled`.</summary>
@@ -5865,6 +5871,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, GitLab periodically runs `git fsck` in all project and wiki repositories to look for silent disk corruption issues.</summary>
         public bool? RepositoryChecksEnabled { get => _explicitNullValueRepositoryChecksEnabled; set { _explicitNullValueRepositoryChecksEnabled = value; AdditionalData?.Remove("repository_checks_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_checks_enabled"); else _explicitNullProperties?.Remove("repository_checks_enabled"); } }
         private bool? _explicitNullValueRepositoryChecksEnabled = default!;
+        /// <summary>Maximum number of repository read requests per minute for each user (default is `0`). Set to `0` to disable throttling. Requests over the limit are logged but not rejected unless the `enforce_repository_read_rate_limit` feature flag is enabled.</summary>
+        public int? RepositoryReadRequestLimit { get => _explicitNullValueRepositoryReadRequestLimit; set { _explicitNullValueRepositoryReadRequestLimit = value; AdditionalData?.Remove("repository_read_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit"); else _explicitNullProperties?.Remove("repository_read_request_limit"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimit = default!;
+        /// <summary>Maximum number of unauthenticated repository read requests per minute for each IP address (default is `0`). Set to `0` to disable throttling. Requests over the limit are logged but not rejected unless the `enforce_repository_read_rate_limit` feature flag is enabled.</summary>
+        public int? RepositoryReadRequestLimitUnauthenticated { get => _explicitNullValueRepositoryReadRequestLimitUnauthenticated; set { _explicitNullValueRepositoryReadRequestLimitUnauthenticated = value; AdditionalData?.Remove("repository_read_request_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit_unauthenticated"); else _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimitUnauthenticated = default!;
+        /// <summary>Maximum number of unauthenticated repository read requests per minute for each top-level namespace (default is `0`). Set to `0` to disable throttling. Requests over the limit are logged but not rejected unless the `enforce_repository_read_rate_limit` feature flag is enabled.</summary>
+        public int? RepositoryReadRequestLimitUnauthenticatedPerNamespace { get => _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace; set { _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = value; AdditionalData?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit_unauthenticated_per_namespace"); else _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = default!;
         /// <summary>Size limit per repository (MB). Premium and Ultimate only.</summary>
         public int? RepositorySizeLimit { get => _explicitNullValueRepositorySizeLimit; set { _explicitNullValueRepositorySizeLimit = value; AdditionalData?.Remove("repository_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_size_limit"); else _explicitNullProperties?.Remove("repository_size_limit"); } }
         private int? _explicitNullValueRepositorySizeLimit = default!;
@@ -7778,7 +7793,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(809)
+            return new Dictionary<string, Action<IParseNode>>(812)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -8365,6 +8380,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "release_writes_limit_per_user", n => { ReleaseWritesLimitPerUser = n.GetIntValue(); } },
                 { "remember_me_enabled", n => { RememberMeEnabled = n.GetStringValue(); } },
                 { "repository_checks_enabled", n => { RepositoryChecksEnabled = n.GetBoolValue(); } },
+                { "repository_read_request_limit", n => { RepositoryReadRequestLimit = n.GetIntValue(); } },
+                { "repository_read_request_limit_unauthenticated", n => { RepositoryReadRequestLimitUnauthenticated = n.GetIntValue(); } },
+                { "repository_read_request_limit_unauthenticated_per_namespace", n => { RepositoryReadRequestLimitUnauthenticatedPerNamespace = n.GetIntValue(); } },
                 { "repository_size_limit", n => { RepositorySizeLimit = n.GetIntValue(); } },
                 { "repository_storages_weighted", n => { RepositoryStoragesWeighted = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty.CreateFromDiscriminatorValue); } },
                 { "require_admin_approval_after_user_signup", n => { RequireAdminApprovalAfterUserSignup = n.GetBoolValue(); } },
@@ -9183,6 +9201,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("release_writes_limit_per_user", ReleaseWritesLimitPerUser);
             writer.WriteStringValue("remember_me_enabled", RememberMeEnabled);
             writer.WriteBoolValue("repository_checks_enabled", RepositoryChecksEnabled);
+            writer.WriteIntValue("repository_read_request_limit", RepositoryReadRequestLimit);
+            writer.WriteIntValue("repository_read_request_limit_unauthenticated", RepositoryReadRequestLimitUnauthenticated);
+            writer.WriteIntValue("repository_read_request_limit_unauthenticated_per_namespace", RepositoryReadRequestLimitUnauthenticatedPerNamespace);
             writer.WriteIntValue("repository_size_limit", RepositorySizeLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty>("repository_storages_weighted", RepositoryStoragesWeighted);
             writer.WriteBoolValue("require_admin_approval_after_user_signup", RequireAdminApprovalAfterUserSignup);

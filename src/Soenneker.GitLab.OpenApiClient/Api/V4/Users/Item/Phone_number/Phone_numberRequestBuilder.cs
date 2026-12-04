@@ -33,7 +33,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Users.Item.Phone_number
         {
         }
         /// <summary>
-        /// Deletes the phone number a user provided for identity verification. Administrators only.
+        /// Deletes the phone number a user provided for identity verification. If phone number verification is required, the user must verify a phone number again. This action creates a `phone_number_validation_deleted` audit event. Administrators only. GitLab.com only. This feature was introduced in GitLab 19.7.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -50,7 +50,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Users.Item.Phone_number
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the phone number a user provided for identity verification. Administrators only.
+        /// Deletes the phone number a user provided for identity verification. If phone number verification is required, the user must verify a phone number again. This action creates a `phone_number_validation_deleted` audit event. Administrators only. GitLab.com only. This feature was introduced in GitLab 19.7.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

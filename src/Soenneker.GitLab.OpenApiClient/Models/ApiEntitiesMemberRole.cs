@@ -63,6 +63,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("destroy_package") is null) { _explicitNullValueDestroyPackage = default!; _explicitNullProperties?.Remove("destroy_package"); }
             else if (parseNode.GetChildNode("destroy_package") is { } nullNodeDestroyPackage && nullNodeDestroyPackage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DestroyPackage = null;
+            if (parseNode.GetChildNode("dismiss_vulnerability") is null) { _explicitNullValueDismissVulnerability = default!; _explicitNullProperties?.Remove("dismiss_vulnerability"); }
+            else if (parseNode.GetChildNode("dismiss_vulnerability") is { } nullNodeDismissVulnerability && nullNodeDismissVulnerability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DismissVulnerability = null;
             if (parseNode.GetChildNode("group_id") is null) { _explicitNullValueGroupId = default!; _explicitNullProperties?.Remove("group_id"); }
             else if (parseNode.GetChildNode("group_id") is { } nullNodeGroupId && nullNodeGroupId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupId = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -123,6 +125,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("update_sec_ai_workflow_settings") is { } nullNodeUpdateSecAiWorkflowSettings && nullNodeUpdateSecAiWorkflowSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateSecAiWorkflowSettings = null;
             if (parseNode.GetChildNode("update_security_scan_profiles") is null) { _explicitNullValueUpdateSecurityScanProfiles = default!; _explicitNullProperties?.Remove("update_security_scan_profiles"); }
             else if (parseNode.GetChildNode("update_security_scan_profiles") is { } nullNodeUpdateSecurityScanProfiles && nullNodeUpdateSecurityScanProfiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateSecurityScanProfiles = null;
+            if (parseNode.GetChildNode("update_vulnerability_severity") is null) { _explicitNullValueUpdateVulnerabilitySeverity = default!; _explicitNullProperties?.Remove("update_vulnerability_severity"); }
+            else if (parseNode.GetChildNode("update_vulnerability_severity") is { } nullNodeUpdateVulnerabilitySeverity && nullNodeUpdateVulnerabilitySeverity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateVulnerabilitySeverity = null;
+            if (parseNode.GetChildNode("update_vulnerability_status") is null) { _explicitNullValueUpdateVulnerabilityStatus = default!; _explicitNullProperties?.Remove("update_vulnerability_status"); }
+            else if (parseNode.GetChildNode("update_vulnerability_status") is { } nullNodeUpdateVulnerabilityStatus && nullNodeUpdateVulnerabilityStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateVulnerabilityStatus = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -203,6 +209,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The destroy_package property</summary>
         public bool? DestroyPackage { get => _explicitNullValueDestroyPackage; set { _explicitNullValueDestroyPackage = value; AdditionalData?.Remove("destroy_package"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destroy_package"); else _explicitNullProperties?.Remove("destroy_package"); } }
         private bool? _explicitNullValueDestroyPackage = default!;
+        /// <summary>The dismiss_vulnerability property</summary>
+        public bool? DismissVulnerability { get => _explicitNullValueDismissVulnerability; set { _explicitNullValueDismissVulnerability = value; AdditionalData?.Remove("dismiss_vulnerability"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dismiss_vulnerability"); else _explicitNullProperties?.Remove("dismiss_vulnerability"); } }
+        private bool? _explicitNullValueDismissVulnerability = default!;
         /// <summary>The group_id property</summary>
         public long? GroupId { get => _explicitNullValueGroupId; set { _explicitNullValueGroupId = value; AdditionalData?.Remove("group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_id"); else _explicitNullProperties?.Remove("group_id"); } }
         private long? _explicitNullValueGroupId = default!;
@@ -300,6 +309,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The update_security_scan_profiles property</summary>
         public bool? UpdateSecurityScanProfiles { get => _explicitNullValueUpdateSecurityScanProfiles; set { _explicitNullValueUpdateSecurityScanProfiles = value; AdditionalData?.Remove("update_security_scan_profiles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_security_scan_profiles"); else _explicitNullProperties?.Remove("update_security_scan_profiles"); } }
         private bool? _explicitNullValueUpdateSecurityScanProfiles = default!;
+        /// <summary>The update_vulnerability_severity property</summary>
+        public bool? UpdateVulnerabilitySeverity { get => _explicitNullValueUpdateVulnerabilitySeverity; set { _explicitNullValueUpdateVulnerabilitySeverity = value; AdditionalData?.Remove("update_vulnerability_severity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_vulnerability_severity"); else _explicitNullProperties?.Remove("update_vulnerability_severity"); } }
+        private bool? _explicitNullValueUpdateVulnerabilitySeverity = default!;
+        /// <summary>The update_vulnerability_status property</summary>
+        public bool? UpdateVulnerabilityStatus { get => _explicitNullValueUpdateVulnerabilityStatus; set { _explicitNullValueUpdateVulnerabilityStatus = value; AdditionalData?.Remove("update_vulnerability_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_vulnerability_status"); else _explicitNullProperties?.Remove("update_vulnerability_status"); } }
+        private bool? _explicitNullValueUpdateVulnerabilityStatus = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMemberRole"/> and sets the default values.
         /// </summary>
@@ -327,6 +342,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             CreateSecurityScanProfiles = false;
             DeleteSecurityScanProfiles = false;
             DestroyPackage = false;
+            DismissVulnerability = false;
             ManageDeployTokens = false;
             ManageGroupAccessTokens = false;
             ManageMergeRequestSettings = false;
@@ -354,6 +370,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             RemoveProject = false;
             UpdateSecAiWorkflowSettings = false;
             UpdateSecurityScanProfiles = false;
+            UpdateVulnerabilitySeverity = false;
+            UpdateVulnerabilityStatus = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -371,7 +389,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(53)
+            return new Dictionary<string, Action<IParseNode>>(56)
             {
                 { "admin_ai_catalog_item", n => { AdminAiCatalogItem = n.GetBoolValue(); } },
                 { "admin_ai_catalog_item_consumer", n => { AdminAiCatalogItemConsumer = n.GetBoolValue(); } },
@@ -396,6 +414,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "delete_security_scan_profiles", n => { DeleteSecurityScanProfiles = n.GetBoolValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "destroy_package", n => { DestroyPackage = n.GetBoolValue(); } },
+                { "dismiss_vulnerability", n => { DismissVulnerability = n.GetBoolValue(); } },
                 { "group_id", n => { GroupId = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "manage_deploy_tokens", n => { ManageDeployTokens = n.GetBoolValue(); } },
@@ -426,6 +445,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "remove_project", n => { RemoveProject = n.GetBoolValue(); } },
                 { "update_sec_ai_workflow_settings", n => { UpdateSecAiWorkflowSettings = n.GetBoolValue(); } },
                 { "update_security_scan_profiles", n => { UpdateSecurityScanProfiles = n.GetBoolValue(); } },
+                { "update_vulnerability_severity", n => { UpdateVulnerabilitySeverity = n.GetBoolValue(); } },
+                { "update_vulnerability_status", n => { UpdateVulnerabilityStatus = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -458,6 +479,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("delete_security_scan_profiles", DeleteSecurityScanProfiles);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("destroy_package", DestroyPackage);
+            writer.WriteBoolValue("dismiss_vulnerability", DismissVulnerability);
             writer.WriteLongValue("group_id", GroupId);
             writer.WriteLongValue("id", Id);
             writer.WriteBoolValue("manage_deploy_tokens", ManageDeployTokens);
@@ -488,6 +510,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("remove_project", RemoveProject);
             writer.WriteBoolValue("update_sec_ai_workflow_settings", UpdateSecAiWorkflowSettings);
             writer.WriteBoolValue("update_security_scan_profiles", UpdateSecurityScanProfiles);
+            writer.WriteBoolValue("update_vulnerability_severity", UpdateVulnerabilitySeverity);
+            writer.WriteBoolValue("update_vulnerability_status", UpdateVulnerabilityStatus);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

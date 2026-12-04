@@ -52,12 +52,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The external_issue_details property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ExternalIssueDetails { get => _explicitNullValueExternalIssueDetails; set { _explicitNullValueExternalIssueDetails = value; AdditionalData?.Remove("external_issue_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_issue_details"); else _explicitNullProperties?.Remove("external_issue_details"); } }
-        private string? _explicitNullValueExternalIssueDetails = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty? ExternalIssueDetails { get => _explicitNullValueExternalIssueDetails; set { _explicitNullValueExternalIssueDetails = value; AdditionalData?.Remove("external_issue_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_issue_details"); else _explicitNullProperties?.Remove("external_issue_details"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty? _explicitNullValueExternalIssueDetails = default!;
 #nullable restore
 #else
-        public string ExternalIssueDetails { get => _explicitNullValueExternalIssueDetails; set { _explicitNullValueExternalIssueDetails = value; AdditionalData?.Remove("external_issue_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_issue_details"); else _explicitNullProperties?.Remove("external_issue_details"); } }
-        private string _explicitNullValueExternalIssueDetails = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty ExternalIssueDetails { get => _explicitNullValueExternalIssueDetails; set { _explicitNullValueExternalIssueDetails = value; AdditionalData?.Remove("external_issue_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_issue_details"); else _explicitNullProperties?.Remove("external_issue_details"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty _explicitNullValueExternalIssueDetails = default!;
 #endif
         /// <summary>The updated_at property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -96,7 +96,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "author", n => { Author = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.UserEntity>(global::Soenneker.GitLab.OpenApiClient.Models.UserEntity.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
-                { "external_issue_details", n => { ExternalIssueDetails = n.GetStringValue(); } },
+                { "external_issue_details", n => { ExternalIssueDetails = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
             };
         }
@@ -109,7 +109,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.UserEntity>("author", Author);
             writer.WriteStringValue("created_at", CreatedAt);
-            writer.WriteStringValue("external_issue_details", ExternalIssueDetails);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty>("external_issue_details", ExternalIssueDetails);
             writer.WriteStringValue("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

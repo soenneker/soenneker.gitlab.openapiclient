@@ -19,7 +19,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications
     public partial class ApplicationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.GitLab.OpenApiClient.api.v4.groups.item.applications.item collection</summary>
-        /// <param name="position">ID of the application. Differs from the `application_id` in the response.</param>
+        /// <param name="position">ID of the application. Differs from the `application_id` field in the response, which is the OAuth client ID.</param>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications.Item.WithApplicationItemRequestBuilder"/></returns>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications.Item.WithApplicationItemRequestBuilder this[int position]
         {
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates an OAuth application owned by the specified group. This feature was introduced in GitLab 19.6
+        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationWithSecret"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications
             return requestInfo;
         }
         /// <summary>
-        /// Creates an OAuth application owned by the specified group. This feature was introduced in GitLab 19.6
+        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -86,10 +86,10 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Pipelines.Item.Var
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VariablesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Page number of results to retrieve.</summary>
+            /// <summary>Page number of results to retrieve. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989) in GitLab 19.7.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Number of items to list per page.</summary>
+            /// <summary>Number of items to list per page. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989) in GitLab 19.7.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
         }

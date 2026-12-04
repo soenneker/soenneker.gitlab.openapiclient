@@ -68,13 +68,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         DueDate,
         #pragma warning restore CS1591
-        [EnumMember(Value = "weight")]
-        #pragma warning disable CS1591
-        Weight,
-        #pragma warning restore CS1591
         [EnumMember(Value = "status")]
         #pragma warning disable CS1591
         Status,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "weight")]
+        #pragma warning disable CS1591
+        Weight,
         #pragma warning restore CS1591
     }
 }

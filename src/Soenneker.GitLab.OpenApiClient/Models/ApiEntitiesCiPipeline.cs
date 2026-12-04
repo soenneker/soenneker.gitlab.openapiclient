@@ -68,7 +68,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The archived property</summary>
         public bool? Archived { get => _explicitNullValueArchived; set { _explicitNullValueArchived = value; AdditionalData?.Remove("archived"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("archived"); else _explicitNullProperties?.Remove("archived"); } }
         private bool? _explicitNullValueArchived = default!;
-        /// <summary>The before_sha property</summary>
+        /// <summary>SHA of the commit before the pipeline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BeforeSha { get => _explicitNullValueBeforeSha; set { _explicitNullValueBeforeSha = value; AdditionalData?.Remove("before_sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("before_sha"); else _explicitNullProperties?.Remove("before_sha"); } }
@@ -78,13 +78,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string BeforeSha { get => _explicitNullValueBeforeSha; set { _explicitNullValueBeforeSha = value; AdditionalData?.Remove("before_sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("before_sha"); else _explicitNullProperties?.Remove("before_sha"); } }
         private string _explicitNullValueBeforeSha = default!;
 #endif
-        /// <summary>The committed_at property</summary>
+        /// <summary>Timestamp when the commit was made.</summary>
         public DateTimeOffset? CommittedAt { get => _explicitNullValueCommittedAt; set { _explicitNullValueCommittedAt = value; AdditionalData?.Remove("committed_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("committed_at"); else _explicitNullProperties?.Remove("committed_at"); } }
         private DateTimeOffset? _explicitNullValueCommittedAt = default!;
-        /// <summary>The coverage property</summary>
+        /// <summary>Test coverage percentage.</summary>
         public float? Coverage { get => _explicitNullValueCoverage; set { _explicitNullValueCoverage = value; AdditionalData?.Remove("coverage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("coverage"); else _explicitNullProperties?.Remove("coverage"); } }
         private float? _explicitNullValueCoverage = default!;
-        /// <summary>The created_at property</summary>
+        /// <summary>Timestamp when the pipeline was created.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
         /// <summary>The detailed_status property</summary>
@@ -100,7 +100,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Time spent running in seconds</summary>
         public int? Duration { get => _explicitNullValueDuration; set { _explicitNullValueDuration = value; AdditionalData?.Remove("duration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duration"); else _explicitNullProperties?.Remove("duration"); } }
         private int? _explicitNullValueDuration = default!;
-        /// <summary>The finished_at property</summary>
+        /// <summary>Timestamp when the pipeline finished.</summary>
         public DateTimeOffset? FinishedAt { get => _explicitNullValueFinishedAt; set { _explicitNullValueFinishedAt = value; AdditionalData?.Remove("finished_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("finished_at"); else _explicitNullProperties?.Remove("finished_at"); } }
         private DateTimeOffset? _explicitNullValueFinishedAt = default!;
         /// <summary>ID of the pipeline.</summary>
@@ -145,7 +145,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private string _explicitNullValueSource = default!;
 #endif
-        /// <summary>The started_at property</summary>
+        /// <summary>Timestamp when the pipeline started running.</summary>
         public DateTimeOffset? StartedAt { get => _explicitNullValueStartedAt; set { _explicitNullValueStartedAt = value; AdditionalData?.Remove("started_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("started_at"); else _explicitNullProperties?.Remove("started_at"); } }
         private DateTimeOffset? _explicitNullValueStartedAt = default!;
         /// <summary>Status of the pipeline.</summary>
@@ -158,10 +158,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
-        /// <summary>The tag property</summary>
+        /// <summary>If `true`, the pipeline runs on a Git tag.</summary>
         public bool? Tag { get => _explicitNullValueTag; set { _explicitNullValueTag = value; AdditionalData?.Remove("tag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag"); else _explicitNullProperties?.Remove("tag"); } }
         private bool? _explicitNullValueTag = default!;
-        /// <summary>The updated_at property</summary>
+        /// <summary>Timestamp when the pipeline was last updated.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
         /// <summary>The user property</summary>
@@ -184,7 +184,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string WebUrl { get => _explicitNullValueWebUrl; set { _explicitNullValueWebUrl = value; AdditionalData?.Remove("web_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_url"); else _explicitNullProperties?.Remove("web_url"); } }
         private string _explicitNullValueWebUrl = default!;
 #endif
-        /// <summary>The yaml_errors property</summary>
+        /// <summary>YAML configuration errors of the pipeline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? YamlErrors { get => _explicitNullValueYamlErrors; set { _explicitNullValueYamlErrors = value; AdditionalData?.Remove("yaml_errors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("yaml_errors"); else _explicitNullProperties?.Remove("yaml_errors"); } }

@@ -36,15 +36,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Notification level of the current user.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NotificationLevel { get => _explicitNullValueNotificationLevel; set { _explicitNullValueNotificationLevel = value; AdditionalData?.Remove("notification_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notification_level"); else _explicitNullProperties?.Remove("notification_level"); } }
-        private string? _explicitNullValueNotificationLevel = default!;
-#nullable restore
-#else
-        public string NotificationLevel { get => _explicitNullValueNotificationLevel; set { _explicitNullValueNotificationLevel = value; AdditionalData?.Remove("notification_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notification_level"); else _explicitNullProperties?.Remove("notification_level"); } }
-        private string _explicitNullValueNotificationLevel = default!;
-#endif
+        public int? NotificationLevel { get => _explicitNullValueNotificationLevel; set { _explicitNullValueNotificationLevel = value; AdditionalData?.Remove("notification_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notification_level"); else _explicitNullProperties?.Remove("notification_level"); } }
+        private int? _explicitNullValueNotificationLevel = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectAccess"/> and sets the default values.
         /// </summary>
@@ -71,7 +64,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "access_level", n => { AccessLevel = n.GetStringValue(); } },
-                { "notification_level", n => { NotificationLevel = n.GetStringValue(); } },
+                { "notification_level", n => { NotificationLevel = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -82,7 +75,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("access_level", AccessLevel);
-            writer.WriteStringValue("notification_level", NotificationLevel);
+            writer.WriteIntValue("notification_level", NotificationLevel);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

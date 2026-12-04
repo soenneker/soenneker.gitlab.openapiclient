@@ -69,15 +69,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueMachineType = default!;
 #endif
         /// <summary>The num_nodes property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NumNodes { get => _explicitNullValueNumNodes; set { _explicitNullValueNumNodes = value; AdditionalData?.Remove("num_nodes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("num_nodes"); else _explicitNullProperties?.Remove("num_nodes"); } }
-        private string? _explicitNullValueNumNodes = default!;
-#nullable restore
-#else
-        public string NumNodes { get => _explicitNullValueNumNodes; set { _explicitNullValueNumNodes = value; AdditionalData?.Remove("num_nodes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("num_nodes"); else _explicitNullProperties?.Remove("num_nodes"); } }
-        private string _explicitNullValueNumNodes = default!;
-#endif
+        public int? NumNodes { get => _explicitNullValueNumNodes; set { _explicitNullValueNumNodes = value; AdditionalData?.Remove("num_nodes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("num_nodes"); else _explicitNullProperties?.Remove("num_nodes"); } }
+        private int? _explicitNullValueNumNodes = default!;
         /// <summary>The status_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,7 +120,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
                 { "gcp_project_id", n => { GcpProjectId = n.GetStringValue(); } },
                 { "machine_type", n => { MachineType = n.GetStringValue(); } },
-                { "num_nodes", n => { NumNodes = n.GetStringValue(); } },
+                { "num_nodes", n => { NumNodes = n.GetIntValue(); } },
                 { "status_name", n => { StatusName = n.GetStringValue(); } },
                 { "zone", n => { Zone = n.GetStringValue(); } },
             };
@@ -143,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("endpoint", Endpoint);
             writer.WriteStringValue("gcp_project_id", GcpProjectId);
             writer.WriteStringValue("machine_type", MachineType);
-            writer.WriteStringValue("num_nodes", NumNodes);
+            writer.WriteIntValue("num_nodes", NumNodes);
             writer.WriteStringValue("status_name", StatusName);
             writer.WriteStringValue("zone", Zone);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

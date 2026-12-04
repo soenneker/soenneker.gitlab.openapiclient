@@ -9,7 +9,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class ApiEntitiesHook : IAdditionalDataHolder, IParsable
+    public partial class ApiEntitiesSystemHook : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -35,6 +35,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_ssl_verification") is { } nullNodeEnableSslVerification && nullNodeEnableSslVerification.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableSslVerification = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("log_failed_deliveries") is null) { _explicitNullValueLogFailedDeliveries = default!; _explicitNullProperties?.Remove("log_failed_deliveries"); }
+            else if (parseNode.GetChildNode("log_failed_deliveries") is { } nullNodeLogFailedDeliveries && nullNodeLogFailedDeliveries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogFailedDeliveries = null;
+            if (parseNode.GetChildNode("log_successful_deliveries") is null) { _explicitNullValueLogSuccessfulDeliveries = default!; _explicitNullProperties?.Remove("log_successful_deliveries"); }
+            else if (parseNode.GetChildNode("log_successful_deliveries") is { } nullNodeLogSuccessfulDeliveries && nullNodeLogSuccessfulDeliveries.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogSuccessfulDeliveries = null;
             if (parseNode.GetChildNode("merge_requests_events") is null) { _explicitNullValueMergeRequestsEvents = default!; _explicitNullProperties?.Remove("merge_requests_events"); }
             else if (parseNode.GetChildNode("merge_requests_events") is { } nullNodeMergeRequestsEvents && nullNodeMergeRequestsEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestsEvents = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
@@ -87,12 +91,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The custom_headers property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty>? CustomHeaders { get => _explicitNullValueCustomHeaders; set { _explicitNullValueCustomHeaders = value; AdditionalData?.Remove("custom_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_headers"); else _explicitNullProperties?.Remove("custom_headers"); } }
-        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty>? _explicitNullValueCustomHeaders = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty>? CustomHeaders { get => _explicitNullValueCustomHeaders; set { _explicitNullValueCustomHeaders = value; AdditionalData?.Remove("custom_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_headers"); else _explicitNullProperties?.Remove("custom_headers"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty>? _explicitNullValueCustomHeaders = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty> CustomHeaders { get => _explicitNullValueCustomHeaders; set { _explicitNullValueCustomHeaders = value; AdditionalData?.Remove("custom_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_headers"); else _explicitNullProperties?.Remove("custom_headers"); } }
-        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty> _explicitNullValueCustomHeaders = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty> CustomHeaders { get => _explicitNullValueCustomHeaders; set { _explicitNullValueCustomHeaders = value; AdditionalData?.Remove("custom_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_headers"); else _explicitNullProperties?.Remove("custom_headers"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty> _explicitNullValueCustomHeaders = default!;
 #endif
         /// <summary>The custom_webhook_template property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,6 +127,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The id property</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
+        /// <summary>Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.</summary>
+        public bool? LogFailedDeliveries { get => _explicitNullValueLogFailedDeliveries; set { _explicitNullValueLogFailedDeliveries = value; AdditionalData?.Remove("log_failed_deliveries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_failed_deliveries"); else _explicitNullProperties?.Remove("log_failed_deliveries"); } }
+        private bool? _explicitNullValueLogFailedDeliveries = default!;
+        /// <summary>Whether successful deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.</summary>
+        public bool? LogSuccessfulDeliveries { get => _explicitNullValueLogSuccessfulDeliveries; set { _explicitNullValueLogSuccessfulDeliveries = value; AdditionalData?.Remove("log_successful_deliveries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_successful_deliveries"); else _explicitNullProperties?.Remove("log_successful_deliveries"); } }
+        private bool? _explicitNullValueLogSuccessfulDeliveries = default!;
         /// <summary>The merge_requests_events property</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
@@ -177,29 +187,29 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The url_variables property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty>? UrlVariables { get => _explicitNullValueUrlVariables; set { _explicitNullValueUrlVariables = value; AdditionalData?.Remove("url_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url_variables"); else _explicitNullProperties?.Remove("url_variables"); } }
-        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty>? _explicitNullValueUrlVariables = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty>? UrlVariables { get => _explicitNullValueUrlVariables; set { _explicitNullValueUrlVariables = value; AdditionalData?.Remove("url_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url_variables"); else _explicitNullProperties?.Remove("url_variables"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty>? _explicitNullValueUrlVariables = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty> UrlVariables { get => _explicitNullValueUrlVariables; set { _explicitNullValueUrlVariables = value; AdditionalData?.Remove("url_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url_variables"); else _explicitNullProperties?.Remove("url_variables"); } }
-        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty> _explicitNullValueUrlVariables = default!;
+        public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty> UrlVariables { get => _explicitNullValueUrlVariables; set { _explicitNullValueUrlVariables = value; AdditionalData?.Remove("url_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url_variables"); else _explicitNullProperties?.Remove("url_variables"); } }
+        private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty> _explicitNullValueUrlVariables = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHook"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHook"/> and sets the default values.
         /// </summary>
-        public ApiEntitiesHook()
+        public ApiEntitiesSystemHook()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHook"/></returns>
+        /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHook"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHook CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHook CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHook(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHook(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -207,17 +217,19 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "alert_status", n => { AlertStatus = n.GetStringValue(); } },
                 { "branch_filter_strategy", n => { BranchFilterStrategy = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
-                { "custom_headers", n => { CustomHeaders = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "custom_headers", n => { CustomHeaders = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "custom_webhook_template", n => { CustomWebhookTemplate = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "disabled_until", n => { DisabledUntil = n.GetDateTimeOffsetValue(); } },
                 { "enable_ssl_verification", n => { EnableSslVerification = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
+                { "log_failed_deliveries", n => { LogFailedDeliveries = n.GetBoolValue(); } },
+                { "log_successful_deliveries", n => { LogSuccessfulDeliveries = n.GetBoolValue(); } },
                 { "merge_requests_events", n => { MergeRequestsEvents = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetIntValue(); } },
@@ -228,7 +240,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "tag_push_events", n => { TagPushEvents = n.GetBoolValue(); } },
                 { "token_present", n => { TokenPresent = n.GetBoolValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
-                { "url_variables", n => { UrlVariables = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "url_variables", n => { UrlVariables = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -241,12 +253,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("alert_status", AlertStatus);
             writer.WriteStringValue("branch_filter_strategy", BranchFilterStrategy);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookCustomHeadersItemProperty>("custom_headers", CustomHeaders);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookCustomHeadersItemProperty>("custom_headers", CustomHeaders);
             writer.WriteStringValue("custom_webhook_template", CustomWebhookTemplate);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("disabled_until", DisabledUntil);
             writer.WriteBoolValue("enable_ssl_verification", EnableSslVerification);
             writer.WriteLongValue("id", Id);
+            writer.WriteBoolValue("log_failed_deliveries", LogFailedDeliveries);
+            writer.WriteBoolValue("log_successful_deliveries", LogSuccessfulDeliveries);
             writer.WriteBoolValue("merge_requests_events", MergeRequestsEvents);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("organization_id", OrganizationId);
@@ -257,7 +271,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("tag_push_events", TagPushEvents);
             writer.WriteBoolValue("token_present", TokenPresent);
             writer.WriteStringValue("url", Url);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesHookUrlVariablesItemProperty>("url_variables", UrlVariables);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesSystemHookUrlVariablesItemProperty>("url_variables", UrlVariables);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

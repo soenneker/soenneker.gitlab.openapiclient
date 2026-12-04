@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Applications
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The granular_scopes parameter requires the granular_oauth_tokens feature flag.
+        /// Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The `granular_scopes` parameter is behind a feature flag named `granular_oauth_tokens`, disabled by default. The `granular_scopes` parameter was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631825) in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationWithSecret"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Applications
             return requestInfo;
         }
         /// <summary>
-        /// Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The granular_scopes parameter requires the granular_oauth_tokens feature flag.
+        /// Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The `granular_scopes` parameter is behind a feature flag named `granular_oauth_tokens`, disabled by default. The `granular_scopes` parameter was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631825) in GitLab 19.6.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

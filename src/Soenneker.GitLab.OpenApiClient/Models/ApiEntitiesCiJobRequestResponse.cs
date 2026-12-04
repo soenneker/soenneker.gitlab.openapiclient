@@ -171,7 +171,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo JobInfo { get => _explicitNullValueJobInfo; set { _explicitNullValueJobInfo = value; AdditionalData?.Remove("job_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_info"); else _explicitNullProperties?.Remove("job_info"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestJobInfo _explicitNullValueJobInfo = default!;
 #endif
-        /// <summary>Token issued for this job. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.</summary>
+        /// <summary>Token the runner sends in the `Job-Scoped-Runner-Token` header to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JobScopedRunnerToken { get => _explicitNullValueJobScopedRunnerToken; set { _explicitNullValueJobScopedRunnerToken = value; AdditionalData?.Remove("job_scoped_runner_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_scoped_runner_token"); else _explicitNullProperties?.Remove("job_scoped_runner_token"); } }

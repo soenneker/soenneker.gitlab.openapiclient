@@ -857,7 +857,7 @@
           "GitLab Duo"
         ],
         "summary": "Generate a Chat response",
-        "description": "Generates a response for a GitLab Duo Chat question. Requests to this endpoint are proxied to the AI Gateway. This feature was introduced in GitLab 16.7.",
+        "description": "Generates a response for a GitLab Duo Chat question. Requests to this endpoint are proxied to the AI Gateway. The endpoint is behind a feature flag named \u0060access_rest_chat\u0060, disabled by default. This feature was introduced in GitLab 16.7.",
         "operationId": "PostApiV4ChatCompletions",
         "requestBody": {
           "content": {
@@ -1110,7 +1110,7 @@
           "Search"
         ],
         "summary": "Search project code using natural language",
-        "description": "Introduced in GitLab 18.11.\n\nSearches indexed project code using semantic (meaning-based) similarity rather than\nkeyword matching. Use this when you do not know the exact symbol or file name, or\nto discover how a behavior is implemented across the codebase.\n\nPrimary use cases:\n- When you do not know the exact symbol or file path\n- To see how a behavior or feature is implemented across the codebase\n- To discover related implementations (clients, jobs, workers)\n\nHow to use:\n- Provide a concise, specific query with concrete keywords\n- Use directory_path to narrow scope (e.g. \u0022app/services/\u0022)\n- Prefer precise intent over broad terms\n\nResults are grouped by file. Each file includes merged line ranges with content\nand a relevance score (0.0-1.0). The response includes an overall confidence\nlevel (high/medium/low/unknown) based on score distribution. Results are\nfiltered by Duo context exclusion settings.\n\nRequires semantic code search to be enabled and indexed for the project namespace.\n",
+        "description": "Introduced in GitLab 18.11.\n\nSearches indexed project code using semantic (meaning-based) similarity rather than\nkeyword matching. Use this when you do not know the exact symbol or file name, or\nto discover how a behavior is implemented across the codebase.\n\nPrimary use cases:\n- When you do not know the exact symbol or file path\n- To see how a behavior or feature is implemented across the codebase\n- To discover related implementations (clients, jobs, workers)\n\nHow to use:\n- Provide a concise, specific query with concrete keywords\n- Use directory_path to narrow scope (e.g. \u0022app/services/\u0022)\n- Prefer precise intent over broad terms\n\nResults are grouped by file. Each file includes merged line ranges with content\nand a relevance score (0.0-1.0). The response includes an overall confidence\nlevel (high/medium/low/unknown) based on score distribution. Results are\nfiltered by Duo context exclusion settings.\n\nRequires semantic code search to be enabled and indexed for the project namespace.\n\nIf the project is not indexed, no search results are returned. Instead, the response\nhas a status code and a \u0060message\u0060 that describes the reason, for example\n\u0060Project \u002712\u0027 has no embeddings - initial indexing has been started, try again in a few minutes\u0060.\nThe \u0060202\u0060, \u0060429\u0060, and \u0060500\u0060 responses for a project that is not indexed are behind a\nfeature flag named \u0060semantic_search_update_no_embeddings_status_codes\u0060, disabled by\ndefault. When the flag is disabled, all of these cases return \u0060422\u0060.\n",
         "operationId": "GetApiV4ProjectsIdDashSearchSemantic",
         "parameters": [
           {
@@ -2259,6 +2259,9 @@
           },
           "404": {
             "description": "Not found"
+          },
+          "503": {
+            "description": "Service unavailable"
           }
         }
       }
@@ -2270,7 +2273,7 @@
           "Internal operations"
         ],
         "summary": "Get the AI Catalog item a workflow runs, with its sub-items",
-        "description": "Returns the saved AI Catalog item this session runs and its resolved subagents. A subagent the user cannot use has an error instead of a definition. When a setting turns subagents off, sub_items is empty and sub_items_skipped_reason says which setting.",
+        "description": "Returns the saved AI Catalog item this session runs and its resolved subagents. A subagent the user cannot use has an error instead of a definition. When a setting turns subagents off, sub_items is empty and sub_items_skipped_reason says which setting. With \u0060requested_schema=2\u0060, returns schema 2, in which every sub-item has a \u0060source\u0060. With \u0060workspace_agents=true\u0060 as well, returns instead only the workspace agents, as \u0060item.sub_items\u0060: the \u0060.agents/agents/\u0060 files on the default branch of the project the session runs in.",
         "operationId": "GetApiV4AiDuoWorkflowsWorkflowsIdCatalogItems",
         "parameters": [
           {
@@ -2282,20 +2285,40 @@
               "type": "integer"
             },
             "example": 1
+          },
+          {
+            "name": "requested_schema",
+            "in": "query",
+            "description": "The schema of the response. In schema 2, every sub-item has a \u0060source\u0060.",
+            "schema": {
+              "$ref": "#/components/schemas/GetApiV4AiDuoWorkflowsWorkflowsIdCatalogItemsRequestedSchemaParameter"
+            },
+            "example": 2
+          },
+          {
+            "name": "workspace_agents",
+            "in": "query",
+            "description": "If \u0060true\u0060, returns only the workspace agents. Needs \u0060requested_schema=2\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "nullable": true
+            },
+            "example": true
           }
         ],
         "responses": {
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "requested_schema is not valid, or is not 2 with workspace_agents"
+          },
           "404": {
             "description": "The flow was not found or the user cannot read it"
           },
           "422": {
             "description": "Workflow does not run a saved AI Catalog item"
-          },
-          "400": {
-            "description": "Bad Request"
           }
         }
       }
@@ -3017,7 +3040,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Create a flow",
-        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default.",
+        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflows",
         "requestBody": {
           "content": {
@@ -4073,7 +4096,7 @@
           "Dependency management"
         ],
         "summary": "Download dependency list export",
-        "description": "Downloads a dependency list export. In CycloneDX exports, a component with an SPDX license expression, for example \u0060MIT AND Zlib\u0060, has the full expression in \u0060licenses[].license.name\u0060, and that entry has no \u0060id\u0060 field.",
+        "description": "Downloads a dependency list export. In CycloneDX exports, a component with an SPDX license expression, for example \u0060MIT AND Zlib\u0060, has the full expression in \u0060licenses[].license.name\u0060, and that entry has no \u0060id\u0060 field. For namespaced package types such as Maven and npm, the component group is part of \u0060name\u0060, in the form \u0060\u003Cgroup\u003E/\u003Cname\u003E\u0060. To export \u0060group\u0060 and \u0060name\u0060 as separate fields, create the export with \u0060separate_component_group_and_name\u0060 set to \u0060true\u0060. This option applies to the \u0060sbom\u0060 and \u0060cyclonedx_1_6_json\u0060 export formats.",
         "operationId": "GetApiV4DependencyListExportsExportIdDownload",
         "parameters": [
           {
@@ -10953,7 +10976,7 @@
           "Hooks"
         ],
         "summary": "Update a URL variable",
-        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to include the \u0060{key}\u0060 placeholder.",
+        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in\nthe existing webhook URL with the placeholder. To use the variable, also update the webhook URL to\ninclude the \u0060{key}\u0060 placeholder.\n\nTo create a webhook that uses a URL variable, create the webhook with both the \u0060url\u0060 attribute,\nincluding the \u0060{key}\u0060 placeholder, and the \u0060url_variables\u0060 attribute. To add URL variables to an\nexisting webhook that has none, update the webhook with the same attributes.\n\nWhen an update changes the resulting URL, including the value of a URL variable the URL references,\nGitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL\nvariables, even the ones in the request. In this case, if the URL still contains a placeholder, the\nrequest returns \u0060422 Unprocessable Entity\u0060.\n\nTo change the URL or a URL variable value of a webhook that has URL variables:\n\n1. Update the webhook with a \u0060url\u0060 that has no placeholders.\n1. Update the webhook with the new \u0060url\u0060 and a \u0060url_variables\u0060 entry for each placeholder. If the\n   webhook uses a secret token, include the \u0060token\u0060 attribute, because changing the URL resets it.\n1. If the webhook uses custom headers, update the webhook with the \u0060custom_headers\u0060 attribute to set\n   them again.\n",
         "operationId": "PutApiV4GroupsIdHooksHookIdUrlVariablesKey",
         "parameters": [
           {
@@ -24381,7 +24404,7 @@
           "Users"
         ],
         "summary": "List all users",
-        "description": "Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the \u0060created_after\u0060, \u0060created_before\u0060, \u0060two_factor\u0060, and \u0060without_projects\u0060 parameters. For other users, these parameters are ignored.",
+        "description": "Lists all users on the instance. This endpoint supports keyset pagination. By default, offset pagination is limited to 50,000 results. Use keyset pagination to retrieve more. Only administrators and auditors can use the \u0060created_after\u0060, \u0060created_before\u0060, \u0060two_factor\u0060, and \u0060without_projects\u0060 parameters. For other users, these parameters are ignored. The response does not include the \u0060current_sign_in_ip\u0060 and \u0060last_sign_in_ip\u0060 fields. To get them, use \u0060GET /users/:id\u0060.",
         "operationId": "GetApiV4Users",
         "parameters": [
           {
@@ -27233,7 +27256,7 @@
           "Users"
         ],
         "summary": "Update your user preferences",
-        "description": "Updates your user preferences.",
+        "description": "Updates your user preferences. At least one attribute is required.",
         "operationId": "PutApiV4UserPreferences",
         "requestBody": {
           "content": {
@@ -27596,7 +27619,7 @@
           "Users"
         ],
         "summary": "Delete the phone number of a user",
-        "description": "Deletes the phone number a user provided for identity verification. Administrators only.",
+        "description": "Deletes the phone number a user provided for identity verification. If phone number verification is required, the user must verify a phone number again. This action creates a \u0060phone_number_validation_deleted\u0060 audit event. Administrators only. GitLab.com only. This feature was introduced in GitLab 19.7.",
         "operationId": "DeleteApiV4UsersIdPhoneNumber",
         "parameters": [
           {
@@ -53710,7 +53733,7 @@
           "Usage data"
         ],
         "summary": "List all Service Ping SQL queries",
-        "description": "Lists all raw SQL queries used to compute Service Ping. Administrators only.",
+        "description": "Lists all raw SQL queries used to compute Service Ping. Administrators only. This feature was introduced in GitLab 13.11 with a feature flag named \u0060usage_data_queries_api\u0060, disabled by default, and made generally available in GitLab 19.5.",
         "operationId": "GetApiV4UsageDataQueries",
         "responses": {
           "200": {
@@ -53734,7 +53757,7 @@
           "Usage data"
         ],
         "summary": "List all non-SQL metrics",
-        "description": "Lists all non-SQL metrics data used in the Service ping. Administrators only.",
+        "description": "Lists all non-SQL metrics data used in the Service ping. Administrators only. This feature was introduced in GitLab 13.11 with a feature flag named \u0060usage_data_non_sql_metrics\u0060, disabled by default, and made generally available in GitLab 19.5.",
         "operationId": "GetApiV4UsageDataNonSqlMetrics",
         "responses": {
           "200": {
@@ -53866,7 +53889,7 @@
           "Metrics"
         ],
         "summary": "Download metric definitions",
-        "description": "Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.",
+        "description": "Downloads all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing. This endpoint has a rate limit of 30 requests per minute for each IP address. Until the \u0060rate_limit_metric_definitions\u0060 feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default. Caches can store responses for up to one hour, so after an upgrade, the export might not include new metric definitions right away.",
         "operationId": "GetApiV4UsageDataMetricDefinitions",
         "parameters": [
           {
@@ -56261,7 +56284,7 @@
           "Hooks"
         ],
         "summary": "Update a URL variable",
-        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to include the \u0060{key}\u0060 placeholder.",
+        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in\nthe existing webhook URL with the placeholder. To use the variable, also update the webhook URL to\ninclude the \u0060{key}\u0060 placeholder.\n\nTo create a webhook that uses a URL variable, create the webhook with both the \u0060url\u0060 attribute,\nincluding the \u0060{key}\u0060 placeholder, and the \u0060url_variables\u0060 attribute. To add URL variables to an\nexisting webhook that has none, update the webhook with the same attributes.\n\nWhen an update changes the resulting URL, including the value of a URL variable the URL references,\nGitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL\nvariables, even the ones in the request. In this case, if the URL still contains a placeholder, the\nrequest returns \u0060422 Unprocessable Entity\u0060.\n\nTo change the URL or a URL variable value of a webhook that has URL variables:\n\n1. Update the webhook with a \u0060url\u0060 that has no placeholders.\n1. Update the webhook with the new \u0060url\u0060 and a \u0060url_variables\u0060 entry for each placeholder. If the\n   webhook uses a secret token, include the \u0060token\u0060 attribute, because changing the URL resets it.\n1. If the webhook uses custom headers, update the webhook with the \u0060custom_headers\u0060 attribute to set\n   them again.\n",
         "operationId": "PutApiV4HooksHookIdUrlVariablesKey",
         "parameters": [
           {
@@ -56506,7 +56529,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesHook"
+                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
                 }
               }
             }
@@ -56528,7 +56551,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesHook"
+                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
                 }
               }
             },
@@ -56562,7 +56585,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesHook"
+                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
                 }
               }
             }
@@ -56608,7 +56631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesHook"
+                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
                 }
               }
             }
@@ -56678,7 +56701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesHook"
+                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
                 }
               }
             }
@@ -56761,7 +56784,7 @@
           "Attestations"
         ],
         "summary": "List all signing certificates for a project",
-        "description": "Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. This feature was introduced in GitLab 19.6.",
+        "description": "Lists the unexpired certificate authority (CA) certificates of a project. GitLab uses these CAs to issue the certificates that sign attestations with the LOCAL_CA attestation method. GitLab never returns the CA private key. To verify LOCAL_CA attestations, trust all returned certificates, including inactive ones. This feature was introduced in GitLab 19.6.",
         "operationId": "GetApiV4ProjectsIdAttestationsSigningCertificates",
         "parameters": [
           {
@@ -62297,7 +62320,7 @@
           "Releases"
         ],
         "summary": "Create a release",
-        "description": "Creates a release. Developer level access to the project is required to create a release. Release creates and updates are rate limited per project (\u0060release_writes_limit_per_project\u0060 application setting) and per user (\u0060release_writes_limit_per_user\u0060 application setting). Requests over a limit are blocked when its feature flag (\u0060rate_limit_release_writes_per_project\u0060 or \u0060rate_limit_release_writes_per_user\u0060) is enabled, and only logged otherwise. When the \u0060release_evidence_size_limit\u0060 feature flag is enabled, the response includes \u0060warnings\u0060 if the release evidence would exceed the \u0060release_evidence_max_size_bytes\u0060 application setting even without its issues.",
+        "description": "Creates a release. Developer level access to the project is required to create a release. Release creates and updates are rate limited per project (\u0060release_writes_limit_per_project\u0060 application setting) and per user (\u0060release_writes_limit_per_user\u0060 application setting). Requests over a limit are blocked when its feature flag (\u0060rate_limit_release_writes_per_project\u0060 or \u0060rate_limit_release_writes_per_user\u0060) is enabled, and only logged otherwise. When the \u0060release_evidence_size_limit\u0060 feature flag is enabled, the response includes \u0060warnings\u0060 if the release evidence would exceed the \u0060release_evidence_max_size_bytes\u0060 application setting even without its issues. The release is still created. For an upcoming release, the warning says that no evidence is collected on the release date if the release still exceeds the limit then. The \u0060release_evidence_size_limit\u0060 feature flag is disabled by default.",
         "operationId": "PostApiV4ProjectsIdReleases",
         "parameters": [
           {
@@ -62729,7 +62752,7 @@
           "Releases"
         ],
         "summary": "Generate release evidence",
-        "description": "Generates an evidence for an existing release. Requests are rate limited per user (\u0060release_evidence_collections_limit_per_user\u0060 application setting). Requests over the limit are blocked when the \u0060rate_limit_release_evidence_collections_per_user\u0060 feature flag is enabled, and only logged otherwise. When the \u0060release_evidence_size_limit\u0060 feature flag is enabled, returns \u0060422\u0060 if the evidence would exceed the \u0060release_evidence_max_size_bytes\u0060 application setting.",
+        "description": "Generates an evidence for an existing release. Requests are rate limited per user (\u0060release_evidence_collections_limit_per_user\u0060 application setting). Requests over the limit are blocked when the \u0060rate_limit_release_evidence_collections_per_user\u0060 feature flag is enabled, and only logged otherwise. When the \u0060release_evidence_size_limit\u0060 feature flag is enabled, returns \u0060422\u0060 if the evidence would exceed the \u0060release_evidence_max_size_bytes\u0060 application setting. The \u0060release_evidence_size_limit\u0060 feature flag is disabled by default.",
         "operationId": "PostApiV4ProjectsIdReleasesTagNameEvidence",
         "parameters": [
           {
@@ -69918,7 +69941,7 @@
           "Hooks"
         ],
         "summary": "Update a URL variable",
-        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to include the \u0060{key}\u0060 placeholder.",
+        "description": "Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in\nthe existing webhook URL with the placeholder. To use the variable, also update the webhook URL to\ninclude the \u0060{key}\u0060 placeholder.\n\nTo create a webhook that uses a URL variable, create the webhook with both the \u0060url\u0060 attribute,\nincluding the \u0060{key}\u0060 placeholder, and the \u0060url_variables\u0060 attribute. To add URL variables to an\nexisting webhook that has none, update the webhook with the same attributes.\n\nWhen an update changes the resulting URL, including the value of a URL variable the URL references,\nGitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL\nvariables, even the ones in the request. In this case, if the URL still contains a placeholder, the\nrequest returns \u0060422 Unprocessable Entity\u0060.\n\nTo change the URL or a URL variable value of a webhook that has URL variables:\n\n1. Update the webhook with a \u0060url\u0060 that has no placeholders.\n1. Update the webhook with the new \u0060url\u0060 and a \u0060url_variables\u0060 entry for each placeholder. If the\n   webhook uses a secret token, include the \u0060token\u0060 attribute, because changing the URL resets it.\n1. If the webhook uses custom headers, update the webhook with the \u0060custom_headers\u0060 attribute to set\n   them again.\n",
         "operationId": "PutApiV4ProjectsIdHooksHookIdUrlVariablesKey",
         "parameters": [
           {
@@ -102007,7 +102030,7 @@
           "Project import"
         ],
         "summary": "Restore GitHub updates with a new personal access token",
-        "description": "Reconnects a project that was imported from GitHub with a personal access token and with continuous sync, after GitHub updates were disconnected because the token was revoked or expired. The new token replaces the stored one. It must be able to read the GitHub repository the project was imported from. If the token cannot manage repository webhooks, GitHub updates are restored without a webhook and the response has a \u0060warning\u0060. Changes are then checked on a schedule. This endpoint shares a rate limit with starting imports. Requires the Maintainer role for the project.",
+        "description": "Reconnects a project that was imported from GitHub with a personal access token and with continuous sync, after GitHub updates were disconnected because the token was revoked or expired. The new token replaces the stored one. It must be able to read the GitHub repository the project was imported from. If the token cannot manage repository webhooks, GitHub updates are restored without a webhook and the response has a \u0060warning\u0060. Changes are then checked on a schedule. GitLab records a \u0060github_updates_restored\u0060 audit event for the project. This endpoint shares a rate limit with starting imports from the UI and with file-based project imports. By default, the limit is six requests per minute for each user, and administrators can change it. Requires the Maintainer role for the project. This endpoint is not behind a feature flag, but it applies only to projects with GitHub updates, which depend on the \u0060github_continuous_import\u0060 feature flag. The flag is disabled by default. This feature was introduced in GitLab 19.7.",
         "operationId": "PostApiV4ProjectsIdImportGithubSyncRestore",
         "parameters": [
           {
@@ -104406,7 +104429,7 @@
           "Group applications"
         ],
         "summary": "Create a group application",
-        "description": "Creates an OAuth application owned by the specified group. This feature was introduced in GitLab 19.6",
+        "description": "Creates an OAuth application owned by the specified group. The \u0060secret\u0060 value is returned only when the application is created. This feature was introduced in GitLab 19.6",
         "operationId": "PostApiV4GroupsIdApplications",
         "parameters": [
           {
@@ -104552,7 +104575,7 @@
           {
             "name": "applicationId",
             "in": "path",
-            "description": "ID of the application. Differs from the \u0060application_id\u0060 in the response.",
+            "description": "ID of the application. Differs from the \u0060application_id\u0060 field in the response, which is the OAuth client ID.",
             "required": true,
             "schema": {
               "type": "integer"
@@ -104604,7 +104627,7 @@
           {
             "name": "applicationId",
             "in": "path",
-            "description": "ID of the application. Differs from the \u0060application_id\u0060 in the response.",
+            "description": "ID of the application. Differs from the \u0060application_id\u0060 field in the response, which is the OAuth client ID.",
             "required": true,
             "schema": {
               "type": "integer"
@@ -104665,7 +104688,7 @@
           {
             "name": "applicationId",
             "in": "path",
-            "description": "ID of the application. Differs from the \u0060application_id\u0060 in the response.",
+            "description": "ID of the application. Differs from the \u0060application_id\u0060 field in the response, which is the OAuth client ID.",
             "required": true,
             "schema": {
               "type": "integer"
@@ -106350,7 +106373,7 @@
         ],
         "requestBody": {
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryFilesFilePathRequest"
               }
@@ -106401,7 +106424,7 @@
         ],
         "requestBody": {
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PutApiV4ProjectsIdRepositoryFilesFilePathRequest"
               }
@@ -108266,7 +108289,7 @@
           "Environments"
         ],
         "summary": "Delete an environment",
-        "description": "Deletes an environment from a project. The environment must be stopped first. When the \u0060environment_delete_in_batches\u0060 feature flag is enabled, a large environment is deleted over several requests: each request returns \u0060409\u0060 until the environment is gone, and the rows deleted count toward a per-user rate limit (\u0060environment_delete_rows_limit_per_user\u0060 application setting). Until the \u0060rate_limit_environment_delete_rows\u0060 feature flag is enabled, requests over this limit are logged but not blocked.",
+        "description": "Deletes an environment from a project. The environment must be stopped first. When the \u0060environment_delete_in_batches\u0060 feature flag is enabled, a large environment is deleted over several requests: each request returns \u0060409\u0060 until the environment is gone, and the rows deleted count toward a per-user rate limit (\u0060environment_delete_rows_limit_per_user\u0060 application setting). Until the \u0060rate_limit_environment_delete_rows\u0060 feature flag is enabled, requests over this limit are logged but not blocked. The \u0060environment_delete_in_batches\u0060 feature flag is disabled by default.",
         "operationId": "DeleteApiV4ProjectsIdEnvironmentsEnvironmentId",
         "parameters": [
           {
@@ -118807,7 +118830,7 @@
         ],
         "requestBody": {
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryCommitsRequest"
               }
@@ -123321,7 +123344,7 @@
           {
             "name": "page",
             "in": "query",
-            "description": "Page number of results to retrieve.",
+            "description": "Page number of results to retrieve. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989) in GitLab 19.7.",
             "schema": {
               "type": "integer",
               "nullable": true
@@ -123331,7 +123354,7 @@
           {
             "name": "per_page",
             "in": "query",
-            "description": "Number of items to list per page.",
+            "description": "Number of items to list per page. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989) in GitLab 19.7.",
             "schema": {
               "type": "integer",
               "nullable": true
@@ -124447,7 +124470,7 @@
           "Runners"
         ],
         "summary": "List all managers for a runner",
-        "description": "List all managers for a specified runner. Each request counts the runner\u0027s managers toward a per-user rate limit (\u0060runner_manager_list_limit_per_user\u0060 application setting). Until the \u0060ci_rate_limit_rest_runner_manager_list\u0060 feature flag is enabled, requests over this limit are logged but not blocked.",
+        "description": "List all managers for a specified runner. Each request counts the runner\u0027s managers toward a per-user rate limit (\u0060runner_manager_list_limit_per_user\u0060 application setting). Until the \u0060ci_rate_limit_rest_runner_manager_list\u0060 feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default.",
         "operationId": "GetApiV4RunnersIdManagers",
         "parameters": [
           {
@@ -125513,8 +125536,7 @@
                 "$ref": "#/components/schemas/PutApiV4JobsIdRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -130384,6 +130406,220 @@
         }
       }
     },
+    "/api/v4/ci/catalog/bundled_components": {
+      "get": {
+        "tags": [
+          "CI catalog"
+        ],
+        "summary": "List bundled CI/CD catalog components",
+        "description": "Lists the bundled components of GitLab-maintained catalog resources, so that customer cells can sync them. Uses keyset pagination.",
+        "operationId": "GetApiV4CiCatalogBundledComponents",
+        "parameters": [
+          {
+            "name": "pagination",
+            "in": "query",
+            "description": "Pagination method. Only \u0060keyset\u0060 is supported.",
+            "schema": {
+              "$ref": "#/components/schemas/KeysetPagination"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor for obtaining the next set of records.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "description": "Sort results by the specified field.",
+            "schema": {
+              "$ref": "#/components/schemas/IdOrderBy"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort results in ascending order.",
+            "schema": {
+              "$ref": "#/components/schemas/AscSort"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items to list per page.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20,
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4CiCatalogBundledComponents200ResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    },
+    "/api/v4/ci/catalog/bundled_components/version": {
+      "get": {
+        "tags": [
+          "CI catalog"
+        ],
+        "summary": "Get a bundled CI/CD catalog version",
+        "description": "Gets the metadata and readme of one version of a GitLab-maintained catalog resource.",
+        "operationId": "GetApiV4CiCatalogBundledComponentsVersion",
+        "parameters": [
+          {
+            "name": "server_fqdn",
+            "in": "query",
+            "description": "Host name of the server that published the version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "full_path",
+            "in": "query",
+            "description": "Full path of the catalog resource project.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "semver",
+            "in": "query",
+            "description": "Semantic version, for example \u00601.2.0\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesCiCatalogBundledVersion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    },
+    "/api/v4/ci/catalog/bundled_components/component": {
+      "get": {
+        "tags": [
+          "CI catalog"
+        ],
+        "summary": "Get a bundled CI/CD catalog component",
+        "description": "Gets one bundled component of a GitLab-maintained catalog resource, with its content.",
+        "operationId": "GetApiV4CiCatalogBundledComponentsComponent",
+        "parameters": [
+          {
+            "name": "server_fqdn",
+            "in": "query",
+            "description": "Host name of the server that published the component.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "full_path",
+            "in": "query",
+            "description": "Full path of the catalog resource project.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "semver",
+            "in": "query",
+            "description": "Semantic version, for example \u00601.2.0\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Name of the component.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesCiCatalogBundledComponentContent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    },
     "/api/v4/bulk_imports": {
       "post": {
         "tags": [
@@ -134545,7 +134781,7 @@
           "Applications"
         ],
         "summary": "Create a new application",
-        "description": "Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the \u0060granular\u0060 scope to its \u0060scopes\u0060. The granular_scopes parameter requires the granular_oauth_tokens feature flag.",
+        "description": "Creates an application. Declaring granular scopes records the fine-grained permissions of the application, as a set of access levels and permissions. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. While an application has granular scopes, GitLab adds the \u0060granular\u0060 scope to its \u0060scopes\u0060. The \u0060granular_scopes\u0060 parameter is behind a feature flag named \u0060granular_oauth_tokens\u0060, disabled by default. The \u0060granular_scopes\u0060 parameter was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631825) in GitLab 19.6.",
         "operationId": "PostApiV4Applications",
         "requestBody": {
           "content": {
@@ -135106,7 +135342,7 @@
           "Access tokens"
         ],
         "summary": "Get information about a token.",
-        "description": "This feature was introduced in GitLab 17.5.",
+        "description": "Retrieves information about a specified token. Supported token types are personal access tokens, impersonation tokens, deploy tokens, feed tokens, OAuth application secrets, cluster agent tokens, runner authentication tokens, pipeline trigger tokens, CI/CD job tokens, feature flags client tokens, GitLab session cookies, incoming email tokens, and SCIM access tokens. This feature was introduced in GitLab 17.5.",
         "operationId": "PostApiV4AdminToken",
         "requestBody": {
           "content": {
@@ -135144,13 +135380,13 @@
           "Access tokens"
         ],
         "summary": "Revoke a token.",
-        "description": "This feature was introduced in GitLab 17.7.",
+        "description": "Revokes, resets, or deletes a specified token based on the token type. Personal access tokens, impersonation tokens, project access tokens, group access tokens, deploy tokens, cluster agent tokens, and pipeline trigger tokens are revoked. Revoking pipeline trigger tokens is behind a feature flag named \u0060token_api_expire_pipeline_triggers\u0060, disabled by default. SCIM access tokens, feed tokens, runner authentication tokens, OAuth application secrets, incoming email tokens, and feature flags client tokens are reset. GitLab session cookies are deleted. This feature was introduced in GitLab 17.7.",
         "operationId": "DeleteApiV4AdminToken",
         "parameters": [
           {
             "name": "token",
             "in": "query",
-            "description": "The token to revoke. To avoid exposing the token in the URL, send it in the JSON request body instead of as a query parameter.",
+            "description": "The token to revoke. Personal, project, and group access tokens must begin with \u0060glpat\u0060 or the current custom prefix. To avoid exposing the token in the URL, send it in the JSON request body instead of as a query parameter.",
             "required": true,
             "schema": {
               "type": "string",
@@ -137023,7 +137259,7 @@
           "Usage data"
         ],
         "summary": "Track an internal GitLab event",
-        "description": "Tracks a GitLab internal event. This action increments Service Ping counters in Redis and is optionally sent to Snowplow. To track multiple events in one request, send an array of events to the \u0060/track_events\u0060 endpoint. The \u0060/track_event\u0060 and \u0060/track_events\u0060 endpoints share a rate limit of 200 events per minute for each user. Each event counts toward the limit, so a \u0060/track_events\u0060 request counts one unit for each event in the array. The rate limit is behind a feature flag named \u0060rate_limit_track_internal_events\u0060. Disabled by default. Requires a personal access token with the \u0060api\u0060 or \u0060ai_workflows\u0060 scope.",
+        "description": "Tracks a GitLab internal event. This action increments Service Ping counters in Redis and is optionally sent to Snowplow. To track multiple events in one request, send an array of events to the \u0060/track_events\u0060 endpoint. The \u0060/track_event\u0060 and \u0060/track_events\u0060 endpoints share a rate limit of 200 events per minute for each user. Each event counts toward the limit, so a \u0060/track_events\u0060 request counts one unit for each event in the array. The rate limit is behind a feature flag named \u0060rate_limit_track_internal_events\u0060. Disabled by default. A request that contains at least one AI usage event returns \u0060429 Too Many Requests\u0060 when any write buffer for AI usage events reaches 80% of its capacity. The response has a \u0060Retry-After\u0060 header of 180 seconds. No event in the request is recorded, so the whole request can be resent after the delay. Requests without AI usage events are not affected. This rejection is behind a feature flag named \u0060ai_usage_events_buffer_admission\u0060, disabled by default. Requires a personal access token with the \u0060api\u0060 or \u0060ai_workflows\u0060 scope.",
         "operationId": "PostApiV4UsageDataTrackEvent",
         "requestBody": {
           "content": {
@@ -137883,13 +138119,13 @@
             "type": "string"
           },
           "followers": {
-            "type": "string"
+            "type": "integer"
           },
           "following": {
-            "type": "string"
+            "type": "integer"
           },
           "is_followed": {
-            "type": "string"
+            "type": "boolean"
           },
           "local_time": {
             "type": "string"
@@ -138682,7 +138918,8 @@
             "type": "string"
           },
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "name": {
             "type": "string"
@@ -138928,7 +139165,7 @@
             "type": "integer"
           },
           "default_branch_protection_defaults": {
-            "type": "string"
+            "$ref": "#/components/schemas/ApiEntitiesGroupDefaultBranchProtectionDefaultsProperty"
           },
           "avatar_url": {
             "type": "string"
@@ -139450,7 +139687,8 @@
             "format": "int64"
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "Title of the vulnerability."
           },
           "description": {
             "type": "string"
@@ -139459,7 +139697,8 @@
             "type": "string"
           },
           "severity": {
-            "type": "string"
+            "type": "string",
+            "description": "Severity of the vulnerability."
           },
           "report_type": {
             "type": "string"
@@ -139713,7 +139952,7 @@
             "type": "string"
           },
           "is_vulnerability_scanner": {
-            "type": "string"
+            "type": "boolean"
           }
         }
       },
@@ -139840,7 +140079,7 @@
             "type": "string"
           },
           "show_status": {
-            "type": "string"
+            "type": "boolean"
           },
           "availability": {
             "type": "string"
@@ -139884,7 +140123,7 @@
             "$ref": "#/components/schemas/VulnerabilitiesFeedbackEntityPipeline"
           },
           "issue_iid": {
-            "type": "string"
+            "type": "integer"
           },
           "issue_url": {
             "type": "string"
@@ -139936,7 +140175,7 @@
         "type": "object",
         "properties": {
           "issue_iid": {
-            "type": "string"
+            "type": "integer"
           },
           "issue_url": {
             "type": "string"
@@ -139956,7 +140195,7 @@
         "type": "object",
         "properties": {
           "external_issue_details": {
-            "type": "string"
+            "$ref": "#/components/schemas/VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty"
           },
           "author": {
             "$ref": "#/components/schemas/UserEntity"
@@ -140026,7 +140265,7 @@
             "type": "string"
           },
           "show_status": {
-            "type": "string"
+            "type": "boolean"
           },
           "availability": {
             "type": "string"
@@ -140100,7 +140339,7 @@
             "type": "string"
           },
           "status_code": {
-            "type": "string"
+            "type": "integer"
           },
           "body": {
             "type": "string"
@@ -140111,7 +140350,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "report_type": {
             "type": "string"
@@ -140126,7 +140366,7 @@
             "$ref": "#/components/schemas/VulnerabilitiesScannerEntity"
           },
           "unverified": {
-            "type": "string"
+            "type": "boolean"
           },
           "identifiers": {
             "type": "array",
@@ -140141,7 +140381,7 @@
             "type": "string"
           },
           "false_positive": {
-            "type": "string"
+            "type": "boolean"
           },
           "create_vulnerability_feedback_issue_path": {
             "type": "string"
@@ -140253,10 +140493,11 @@
             "$ref": "#/components/schemas/VulnerabilitiesFindingEntityFoundByPipeline"
           },
           "ai_resolution_enabled": {
-            "type": "string"
+            "type": "boolean"
           },
           "matches_auto_dismiss_policy": {
-            "type": "string"
+            "type": "boolean",
+            "nullable": true
           },
           "auto_severity_override": {
             "type": "string"
@@ -141186,6 +141427,16 @@
           },
           "duo_flow_callback_enabled": {
             "type": "boolean"
+          },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "Whether successful deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
           }
         }
       },
@@ -141312,6 +141563,18 @@
             "default": false
           },
           "remove_group": {
+            "type": "boolean",
+            "default": false
+          },
+          "dismiss_vulnerability": {
+            "type": "boolean",
+            "default": false
+          },
+          "update_vulnerability_severity": {
+            "type": "boolean",
+            "default": false
+          },
+          "update_vulnerability_status": {
             "type": "boolean",
             "default": false
           },
@@ -148060,11 +148323,13 @@
           },
           "created_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline was created.",
             "format": "date-time",
             "example": "2015-12-24T15:51:21.880Z"
           },
           "updated_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline was last updated.",
             "format": "date-time",
             "example": "2015-12-24T17:54:31.198Z"
           },
@@ -148075,14 +148340,17 @@
           },
           "before_sha": {
             "type": "string",
+            "description": "SHA of the commit before the pipeline.",
             "example": "a91957a858320c0e17f3a0eca7cfacbff50ea29a"
           },
           "tag": {
             "type": "boolean",
+            "description": "If \u0060true\u0060, the pipeline runs on a Git tag.",
             "example": false
           },
           "yaml_errors": {
             "type": "string",
+            "description": "YAML configuration errors of the pipeline.",
             "example": "widgets:build: needs \u0027widgets:test\u0027"
           },
           "user": {
@@ -148090,16 +148358,19 @@
           },
           "started_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline started running.",
             "format": "date-time",
             "example": "2015-12-24T17:54:30.733Z"
           },
           "finished_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline finished.",
             "format": "date-time",
             "example": "2015-12-24T17:54:31.198Z"
           },
           "committed_at": {
             "type": "string",
+            "description": "Timestamp when the commit was made.",
             "format": "date-time",
             "example": "2015-12-24T15:51:21.880Z"
           },
@@ -148115,6 +148386,7 @@
           },
           "coverage": {
             "type": "number",
+            "description": "Test coverage percentage.",
             "format": "float",
             "example": 98.29
           },
@@ -149796,7 +150068,7 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
+            "type": "integer"
           },
           "machineId": {
             "type": "string"
@@ -149810,7 +150082,8 @@
             "type": "string"
           },
           "created": {
-            "type": "string"
+            "type": "integer",
+            "nullable": true
           }
         }
       },
@@ -149933,13 +150206,13 @@
             "type": "string"
           },
           "followers": {
-            "type": "string"
+            "type": "integer"
           },
           "following": {
-            "type": "string"
+            "type": "integer"
           },
           "is_followed": {
-            "type": "string"
+            "type": "boolean"
           },
           "local_time": {
             "type": "string"
@@ -150081,13 +150354,13 @@
             "type": "string"
           },
           "followers": {
-            "type": "string"
+            "type": "integer"
           },
           "following": {
-            "type": "string"
+            "type": "integer"
           },
           "is_followed": {
-            "type": "string"
+            "type": "boolean"
           },
           "local_time": {
             "type": "string"
@@ -150199,13 +150472,13 @@
             "type": "string"
           },
           "followers": {
-            "type": "string"
+            "type": "integer"
           },
           "following": {
-            "type": "string"
+            "type": "integer"
           },
           "is_followed": {
-            "type": "string"
+            "type": "boolean"
           },
           "local_time": {
             "type": "string"
@@ -150801,23 +151074,28 @@
         "properties": {
           "id": {
             "type": "integer",
+            "description": "ID of the application.",
             "format": "int64",
             "example": 1
           },
           "application_id": {
             "type": "string",
+            "description": "OAuth client ID of the application. Differs from \u0060id\u0060.",
             "example": "5832fc6e14300a0d962240a8144466eef4ee93ef0d218477e55f11cf12fc3737"
           },
           "application_name": {
             "type": "string",
+            "description": "Name of the application.",
             "example": "MyApplication"
           },
           "callback_url": {
             "type": "string",
+            "description": "Redirect URI of the application.",
             "example": "https://redirect.uri"
           },
           "confidential": {
             "type": "boolean",
+            "description": "If \u0060true\u0060, the application can securely store client credentials.",
             "example": true
           },
           "scopes": {
@@ -150825,6 +151103,7 @@
             "items": {
               "description": "Fallback array item schema"
             },
+            "description": "Scopes available to the application.",
             "example": [
               "api",
               "read_user"
@@ -150839,6 +151118,7 @@
           },
           "secret": {
             "type": "string",
+            "description": "Client secret of the application. Returned only when the application is created or its secret is renewed.",
             "example": "ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34"
           },
           "warnings": {
@@ -150858,23 +151138,28 @@
         "properties": {
           "id": {
             "type": "integer",
+            "description": "ID of the application.",
             "format": "int64",
             "example": 1
           },
           "application_id": {
             "type": "string",
+            "description": "OAuth client ID of the application. Differs from \u0060id\u0060.",
             "example": "5832fc6e14300a0d962240a8144466eef4ee93ef0d218477e55f11cf12fc3737"
           },
           "application_name": {
             "type": "string",
+            "description": "Name of the application.",
             "example": "MyApplication"
           },
           "callback_url": {
             "type": "string",
+            "description": "Redirect URI of the application.",
             "example": "https://redirect.uri"
           },
           "confidential": {
             "type": "boolean",
+            "description": "If \u0060true\u0060, the application can securely store client credentials.",
             "example": true
           },
           "scopes": {
@@ -150882,6 +151167,7 @@
             "items": {
               "description": "Fallback array item schema"
             },
+            "description": "Scopes available to the application.",
             "example": [
               "api",
               "read_user"
@@ -152515,6 +152801,15 @@
           },
           "release_writes_limit_per_user": {
             "type": "string"
+          },
+          "repository_read_request_limit": {
+            "type": "integer"
+          },
+          "repository_read_request_limit_unauthenticated": {
+            "type": "integer"
+          },
+          "repository_read_request_limit_unauthenticated_per_namespace": {
+            "type": "integer"
           },
           "project_import_limit": {
             "type": "string"
@@ -154160,7 +154455,7 @@
             "$ref": "#/components/schemas/ApiEntitiesGlobalNotificationSettingLevel"
           },
           "events": {
-            "type": "string"
+            "$ref": "#/components/schemas/ApiEntitiesGlobalNotificationSettingEventsProperty"
           },
           "notification_email": {
             "type": "string",
@@ -154176,7 +154471,7 @@
             "$ref": "#/components/schemas/ApiEntitiesNotificationSettingLevel"
           },
           "events": {
-            "type": "string"
+            "$ref": "#/components/schemas/ApiEntitiesNotificationSettingEventsProperty"
           }
         }
       },
@@ -156234,7 +156529,7 @@
           }
         }
       },
-      "ApiEntitiesHook": {
+      "ApiEntitiesSystemHook": {
         "type": "object",
         "properties": {
           "id": {
@@ -156292,7 +156587,7 @@
           "url_variables": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ApiEntitiesHookUrlVariablesItemProperty"
+              "$ref": "#/components/schemas/ApiEntitiesSystemHookUrlVariablesItemProperty"
             },
             "example": [
               {
@@ -156315,7 +156610,7 @@
           "custom_headers": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ApiEntitiesHookCustomHeadersItemProperty"
+              "$ref": "#/components/schemas/ApiEntitiesSystemHookCustomHeadersItemProperty"
             },
             "example": [
               {
@@ -156332,6 +156627,16 @@
             "type": "boolean",
             "description": "Whether an HMAC signing token is configured. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.",
             "example": false
+          },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "Whether successful deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
           }
         }
       },
@@ -156351,7 +156656,7 @@
           },
           "active": {
             "type": "boolean",
-            "description": "If true, GitLab uses this CA to issue certificates for new attestations",
+            "description": "If true, GitLab uses this CA to issue certificates for new attestations. A project has at most one active certificate.",
             "example": true
           },
           "expires_at": {
@@ -157887,6 +158192,7 @@
             "items": {
               "type": "string"
             },
+            "description": "Warnings about the release, such as release evidence that would exceed the size limit. Only present when there are warnings. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269740) in GitLab 19.6.",
             "example": [
               "No evidence was collected for this release."
             ]
@@ -158016,8 +158322,9 @@
             "description": "Access level of the current user."
           },
           "notification_level": {
-            "type": "string",
-            "description": "Notification level of the current user."
+            "type": "integer",
+            "description": "Notification level of the current user.",
+            "nullable": true
           }
         }
       },
@@ -158029,8 +158336,9 @@
             "description": "Access level of the current user."
           },
           "notification_level": {
-            "type": "string",
-            "description": "Notification level of the current user."
+            "type": "integer",
+            "description": "Notification level of the current user.",
+            "nullable": true
           }
         }
       },
@@ -161380,7 +161688,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "version": {
             "type": "string"
@@ -161805,6 +162114,16 @@
           },
           "duo_flow_callback_enabled": {
             "type": "boolean"
+          },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "Whether successful deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.",
+            "example": true
           }
         }
       },
@@ -162293,7 +162612,7 @@
             "type": "string"
           },
           "num_nodes": {
-            "type": "string"
+            "type": "integer"
           },
           "endpoint": {
             "type": "string"
@@ -163479,7 +163798,7 @@
           },
           "plan": {
             "type": "string",
-            "description": "Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. \u0060free\u0060 on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. \u0060null\u0060 where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.",
+            "description": "Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. \u0060free\u0060 on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. \u0060null\u0060 where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256936) in GitLab 19.6.",
             "nullable": true,
             "example": "ultimate"
           }
@@ -164046,7 +164365,7 @@
             "type": "string"
           },
           "show_status": {
-            "type": "string"
+            "type": "boolean"
           },
           "availability": {
             "type": "string"
@@ -167702,11 +168021,13 @@
           },
           "created_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline was created.",
             "format": "date-time",
             "example": "2015-12-24T15:51:21.880Z"
           },
           "updated_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline was last updated.",
             "format": "date-time",
             "example": "2015-12-24T17:54:31.198Z"
           },
@@ -167717,14 +168038,17 @@
           },
           "before_sha": {
             "type": "string",
+            "description": "SHA of the commit before the pipeline.",
             "example": "a91957a858320c0e17f3a0eca7cfacbff50ea29a"
           },
           "tag": {
             "type": "boolean",
+            "description": "If \u0060true\u0060, the pipeline runs on a Git tag.",
             "example": false
           },
           "yaml_errors": {
             "type": "string",
+            "description": "YAML configuration errors of the pipeline.",
             "example": "widgets:build: needs \u0027widgets:test\u0027"
           },
           "user": {
@@ -167732,16 +168056,19 @@
           },
           "started_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline started running.",
             "format": "date-time",
             "example": "2015-12-24T17:54:30.733Z"
           },
           "finished_at": {
             "type": "string",
+            "description": "Timestamp when the pipeline finished.",
             "format": "date-time",
             "example": "2015-12-24T17:54:31.198Z"
           },
           "committed_at": {
             "type": "string",
+            "description": "Timestamp when the commit was made.",
             "format": "date-time",
             "example": "2015-12-24T15:51:21.880Z"
           },
@@ -167757,6 +168084,7 @@
           },
           "coverage": {
             "type": "number",
+            "description": "Test coverage percentage.",
             "format": "float",
             "example": 98.29
           },
@@ -168766,7 +169094,7 @@
           },
           "job_scoped_runner_token": {
             "type": "string",
-            "description": "Token issued for this job. Absent unless the runner supports \u0060job_scoped_runner_token\u0060 and the \u0060ci_job_scoped_runner_token\u0060 feature flag is enabled for the runner."
+            "description": "Token the runner sends in the \u0060Job-Scoped-Runner-Token\u0060 header to update the job and its trace. Absent unless the runner supports \u0060job_scoped_runner_token\u0060 and the \u0060ci_job_scoped_runner_token\u0060 feature flag is enabled for the runner."
           },
           "allow_git_fetch": {
             "type": "boolean"
@@ -169190,7 +169518,7 @@
             "type": "integer"
           },
           "default_branch_protection_defaults": {
-            "type": "string"
+            "$ref": "#/components/schemas/ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty"
           },
           "avatar_url": {
             "type": "string"
@@ -169500,6 +169828,97 @@
           "catalog_url": {
             "type": "string",
             "example": "https://gitlab.example.com/explore/catalog/my-namespace/my-component-project"
+          }
+        }
+      },
+      "ApiEntitiesCiCatalogBundledComponent": {
+        "type": "object",
+        "properties": {
+          "server_fqdn": {
+            "type": "string",
+            "example": "gitlab.com"
+          },
+          "full_path": {
+            "type": "string",
+            "example": "components/sast"
+          },
+          "semver": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "name": {
+            "type": "string",
+            "example": "sast"
+          },
+          "file_sha256": {
+            "type": "string",
+            "example": "ed7002b439e9ac845f22357d822bac1444730fbdb6016d3ec9432297b9ec9f73"
+          }
+        }
+      },
+      "ApiEntitiesCiCatalogBundledVersion": {
+        "type": "object",
+        "properties": {
+          "server_fqdn": {
+            "type": "string",
+            "example": "gitlab.com"
+          },
+          "full_path": {
+            "type": "string",
+            "example": "components/sast"
+          },
+          "name": {
+            "type": "string",
+            "example": "SAST"
+          },
+          "description": {
+            "type": "string",
+            "example": "Static analysis"
+          },
+          "semver": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "released_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-11-18T12:00:00Z"
+          },
+          "readme": {
+            "type": "string",
+            "example": "# SAST"
+          }
+        }
+      },
+      "ApiEntitiesCiCatalogBundledComponentContent": {
+        "type": "object",
+        "properties": {
+          "server_fqdn": {
+            "type": "string",
+            "example": "gitlab.com"
+          },
+          "full_path": {
+            "type": "string",
+            "example": "components/sast"
+          },
+          "semver": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "name": {
+            "type": "string",
+            "example": "sast"
+          },
+          "file_sha256": {
+            "type": "string",
+            "example": "ed7002b439e9ac845f22357d822bac1444730fbdb6016d3ec9432297b9ec9f73"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/ApiEntitiesCiCatalogBundledComponentContentSpecProperty"
+          },
+          "content": {
+            "type": "string",
+            "example": "{\u0022format_version\u0022:1}"
           }
         }
       },
@@ -171316,7 +171735,7 @@
           },
           "separate_component_group_and_name": {
             "type": "boolean",
-            "description": "For cyclonedx_1_6_json, export the component group and name as separate fields",
+            "description": "If \u0060true\u0060, exports the CycloneDX component \u0060group\u0060 and \u0060name\u0060 as separate fields. Applies to \u0060cyclonedx_1_6_json\u0060 project exports and \u0060sbom\u0060 pipeline exports. Group exports do not support this parameter. Default is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273648) in GitLab 19.7.",
             "default": false,
             "nullable": true
           }
@@ -171350,7 +171769,7 @@
           },
           "separate_component_group_and_name": {
             "type": "boolean",
-            "description": "For sbom, export the component group and name as separate fields",
+            "description": "If \u0060true\u0060, exports the CycloneDX component \u0060group\u0060 and \u0060name\u0060 as separate fields. Applies to \u0060cyclonedx_1_6_json\u0060 project exports and \u0060sbom\u0060 pipeline exports. Group exports do not support this parameter. Default is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273648) in GitLab 19.7.",
             "default": false,
             "nullable": true
           }
@@ -172232,6 +172651,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the group webhook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the webhook\u0027s recent events. Defaults to \u0060false\u0060 for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the webhook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "token": {
             "type": "string",
             "description": "Secret token used to validate received payloads. Not returned in the response, and changing the webhook URL resets it.",
@@ -172260,7 +172687,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiV4GroupsIdHooksRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -172401,6 +172828,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the group webhook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the webhook\u0027s recent events. Defaults to \u0060false\u0060 for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the webhook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "token": {
             "type": "string",
             "description": "Secret token used to validate received payloads. Not returned in the response, and changing the webhook URL resets it.",
@@ -172429,7 +172864,7 @@
             "items": {
               "$ref": "#/components/schemas/PutApiV4GroupsIdHooksHookIdRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -172570,6 +173005,24 @@
           "remove_group": {
             "type": "boolean",
             "description": "Ability to delete or restore a subgroup. This ability does not allow deleting top-level groups. Review the retention period settings to prevent accidental deletion.",
+            "default": false,
+            "nullable": true
+          },
+          "dismiss_vulnerability": {
+            "type": "boolean",
+            "description": "Dismiss vulnerabilities, with an optional comment and dismissal reason. Also requires the \u0060read_vulnerability\u0060 permission.",
+            "default": false,
+            "nullable": true
+          },
+          "update_vulnerability_severity": {
+            "type": "boolean",
+            "description": "Change the severity of vulnerabilities, with a required comment. Also requires the \u0060read_vulnerability\u0060 permission.",
+            "default": false,
+            "nullable": true
+          },
+          "update_vulnerability_status": {
+            "type": "boolean",
+            "description": "Confirm, resolve, or revert vulnerabilities to Needs triage. Does not include dismissing vulnerabilities. Also requires the \u0060read_vulnerability\u0060 permission.",
             "default": false,
             "nullable": true
           },
@@ -172879,6 +173332,24 @@
           "remove_group": {
             "type": "boolean",
             "description": "Ability to delete or restore a subgroup. This ability does not allow deleting top-level groups. Review the retention period settings to prevent accidental deletion.",
+            "default": false,
+            "nullable": true
+          },
+          "dismiss_vulnerability": {
+            "type": "boolean",
+            "description": "Dismiss vulnerabilities, with an optional comment and dismissal reason. Also requires the \u0060read_vulnerability\u0060 permission.",
+            "default": false,
+            "nullable": true
+          },
+          "update_vulnerability_severity": {
+            "type": "boolean",
+            "description": "Change the severity of vulnerabilities, with a required comment. Also requires the \u0060read_vulnerability\u0060 permission.",
+            "default": false,
+            "nullable": true
+          },
+          "update_vulnerability_status": {
+            "type": "boolean",
+            "description": "Confirm, resolve, or revert vulnerabilities to Needs triage. Does not include dismissing vulnerabilities. Also requires the \u0060read_vulnerability\u0060 permission.",
             "default": false,
             "nullable": true
           },
@@ -175032,7 +175503,7 @@
         "properties": {
           "url": {
             "type": "string",
-            "description": "Agent URL for this URL configuration.",
+            "description": "Agent URL for this URL configuration. Must use the \u0060grpc\u0060 or \u0060grpcs\u0060 scheme and must not resolve to \u0060localhost\u0060 or the local network, unless an administrator allows local requests.",
             "nullable": true
           },
           "client_cert": {
@@ -176397,7 +176868,7 @@
           },
           "policy_advanced_editor": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, enables the advanced editor. At least one of \u0060view_diffs_file_by_file\u0060, \u0060show_whitespace_in_diffs\u0060, \u0060pass_user_identities_to_ci_jwt\u0060, \u0060policy_advanced_editor\u0060, \u0060emoji_skin_tone\u0060, \u0060mobile_push_working_hours_enabled\u0060, \u0060mobile_push_working_hours_start\u0060, \u0060mobile_push_working_hours_end\u0060, \u0060mobile_push_working_days\u0060, \u0060mobile_push_working_hours_time_zone\u0060 must be provided.",
+            "description": "If \u0060true\u0060, enables the advanced policy editor. At least one of \u0060view_diffs_file_by_file\u0060, \u0060show_whitespace_in_diffs\u0060, \u0060pass_user_identities_to_ci_jwt\u0060, \u0060policy_advanced_editor\u0060, \u0060emoji_skin_tone\u0060, \u0060mobile_push_working_hours_enabled\u0060, \u0060mobile_push_working_hours_start\u0060, \u0060mobile_push_working_hours_end\u0060, \u0060mobile_push_working_days\u0060, \u0060mobile_push_working_hours_time_zone\u0060 must be provided.",
             "nullable": true
           },
           "emoji_skin_tone": {
@@ -177100,7 +177571,7 @@
           },
           "participant_walk_seconds_limit": {
             "type": "integer",
-            "description": "Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.",
+            "description": "Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: \u0060120\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.",
             "nullable": true
           },
           "password_authentication_enabled": {
@@ -177385,6 +177856,21 @@
           "release_writes_limit_per_user": {
             "type": "integer",
             "description": "Maximum number of release create and update requests a user can make per minute. Set to \u00600\u0060 to disable the limit.",
+            "nullable": true
+          },
+          "repository_read_request_limit": {
+            "type": "integer",
+            "description": "Maximum number of repository read requests per minute for each user (default is \u00600\u0060). Set to \u00600\u0060 to disable throttling. Requests over the limit are logged but not rejected unless the \u0060enforce_repository_read_rate_limit\u0060 feature flag is enabled.",
+            "nullable": true
+          },
+          "repository_read_request_limit_unauthenticated": {
+            "type": "integer",
+            "description": "Maximum number of unauthenticated repository read requests per minute for each IP address (default is \u00600\u0060). Set to \u00600\u0060 to disable throttling. Requests over the limit are logged but not rejected unless the \u0060enforce_repository_read_rate_limit\u0060 feature flag is enabled.",
+            "nullable": true
+          },
+          "repository_read_request_limit_unauthenticated_per_namespace": {
+            "type": "integer",
+            "description": "Maximum number of unauthenticated repository read requests per minute for each top-level namespace (default is \u00600\u0060). Set to \u00600\u0060 to disable throttling. Requests over the limit are logged but not rejected unless the \u0060enforce_repository_read_rate_limit\u0060 feature flag is enabled.",
             "nullable": true
           },
           "wiki_page_max_content_bytes": {
@@ -179695,7 +180181,7 @@
           },
           "duo_workflow_file_attachments_enabled": {
             "type": "string",
-            "description": "If \u0060true\u0060, users can attach files to GitLab Duo Chat messages. Defaults to \u0060false\u0060. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481) in GitLab 19.6.",
+            "description": "If \u0060true\u0060, users can attach files to GitLab Duo Chat messages. Defaults to \u0060true\u0060. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481) in GitLab 19.6.",
             "nullable": true
           },
           "elasticsearch_client_adapter": {
@@ -183474,6 +183960,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the hook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the hook\u0027s recent events. Defaults to \u0060false\u0060 for new hooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the hook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "push_events_branch_filter": {
             "type": "string",
             "description": "Filter push events by branch name.",
@@ -183492,7 +183986,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiV4HooksRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -183558,6 +184052,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the hook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the hook\u0027s recent events. Defaults to \u0060false\u0060 for new hooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the hook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "push_events_branch_filter": {
             "type": "string",
             "description": "Filter push events by branch name.",
@@ -183576,7 +184078,7 @@
             "items": {
               "$ref": "#/components/schemas/PutApiV4HooksHookIdRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -186591,6 +187093,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the webhook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the webhook\u0027s recent events. Defaults to \u0060false\u0060 for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the webhook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "token": {
             "type": "string",
             "description": "Secret token used to validate received payloads. Not returned in the response, and changing the webhook URL resets it.",
@@ -186629,7 +187139,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiV4ProjectsIdHooksRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -186750,6 +187260,14 @@
             "description": "If \u0060true\u0060, verifies the SSL certificate when the webhook is triggered.",
             "nullable": true
           },
+          "log_successful_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records successful deliveries in the webhook\u0027s recent events. Defaults to \u0060false\u0060 for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
+          "log_failed_deliveries": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, records failed deliveries in the webhook\u0027s recent events. Defaults to \u0060true\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7."
+          },
           "token": {
             "type": "string",
             "description": "Secret token used to validate received payloads. Not returned in the response, and changing the webhook URL resets it.",
@@ -186788,7 +187306,7 @@
             "items": {
               "$ref": "#/components/schemas/PutApiV4ProjectsIdHooksHookIdRequestUrlVariablesItem"
             },
-            "description": "URL variables for interpolation.",
+            "description": "URL variables for the hook. Each item has a \u0060key\u0060 and a \u0060value\u0060. Reference a variable in \u0060url\u0060 with \u0060{key}\u0060. On update, merged with the existing URL variables. If the hook has URL variables and an update changes the resulting URL, GitLab clears all URL variables, even the ones in the request.",
             "nullable": true
           },
           "custom_headers": {
@@ -198424,28 +198942,101 @@
       },
       "PostApiV4ProjectsIdRepositoryFilesFilePathRequest": {
         "required": [
-          "file"
+          "branch",
+          "commit_message",
+          "content"
         ],
         "type": "object",
         "properties": {
-          "file": {
+          "branch": {
             "type": "string",
-            "description": "The file content to be created (generated by Multipart middleware)",
-            "format": "binary",
+            "description": "Name of the branch to commit into. To create a new branch, also provide \u0060start_branch\u0060.",
+            "nullable": true
+          },
+          "commit_message": {
+            "type": "string",
+            "description": "Commit message.",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "description": "File\u0027s content.",
+            "nullable": true
+          },
+          "author_email": {
+            "type": "string",
+            "description": "Email address of the commit author.",
+            "nullable": true
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Name of the commit author.",
+            "nullable": true
+          },
+          "encoding": {
+            "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding"
+          },
+          "execute_filemode": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, enables the \u0060execute\u0060 flag on the file. If \u0060false\u0060, disables it.",
+            "nullable": true
+          },
+          "start_branch": {
+            "type": "string",
+            "description": "Name of the base branch to create the branch from.",
             "nullable": true
           }
         }
       },
       "PutApiV4ProjectsIdRepositoryFilesFilePathRequest": {
         "required": [
-          "file"
+          "branch",
+          "commit_message",
+          "content"
         ],
         "type": "object",
         "properties": {
-          "file": {
+          "branch": {
             "type": "string",
-            "description": "The file content to be updated (generated by Multipart middleware)",
-            "format": "binary",
+            "description": "Name of the branch to commit into. To create a new branch, also provide \u0060start_branch\u0060.",
+            "nullable": true
+          },
+          "commit_message": {
+            "type": "string",
+            "description": "Commit message.",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "description": "File\u0027s content.",
+            "nullable": true
+          },
+          "author_email": {
+            "type": "string",
+            "description": "Email address of the commit author.",
+            "nullable": true
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Name of the commit author.",
+            "nullable": true
+          },
+          "encoding": {
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding"
+          },
+          "execute_filemode": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, enables the \u0060execute\u0060 flag on the file. If \u0060false\u0060, disables it.",
+            "nullable": true
+          },
+          "start_branch": {
+            "type": "string",
+            "description": "Name of the base branch to create the branch from.",
+            "nullable": true
+          },
+          "last_commit_id": {
+            "type": "string",
+            "description": "Last known file commit ID.",
             "nullable": true
           }
         }
@@ -199224,14 +199815,68 @@
       },
       "PostApiV4ProjectsIdRepositoryCommitsRequest": {
         "required": [
-          "file"
+          "branch",
+          "commit_message"
         ],
         "type": "object",
         "properties": {
-          "file": {
+          "branch": {
             "type": "string",
-            "description": "The commit content to be created (generated by Multipart middleware)",
-            "format": "binary",
+            "description": "Name of the branch to commit into. To create a new branch, also provide either \u0060start_branch\u0060 or \u0060start_sha\u0060, and optionally \u0060start_project\u0060.",
+            "nullable": true
+          },
+          "commit_message": {
+            "type": "string",
+            "description": "Commit message.",
+            "nullable": true
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryCommitsRequestActionsItem"
+            },
+            "description": "Actions to commit as a batch. Required unless \u0060allow_empty\u0060 is \u0060true\u0060.",
+            "nullable": true
+          },
+          "allow_empty": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, creates an empty commit when no actions are given.",
+            "default": false,
+            "nullable": true
+          },
+          "author_email": {
+            "type": "string",
+            "description": "Email address of the commit author.",
+            "nullable": true
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Name of the commit author.",
+            "nullable": true
+          },
+          "force": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, overwrites \u0060branch\u0060 with a new commit based on \u0060start_branch\u0060 or \u0060start_sha\u0060, replacing its existing history.",
+            "default": false,
+            "nullable": true
+          },
+          "start_branch": {
+            "type": "string",
+            "description": "Name of the branch to use as the parent of the new commit. Defaults to \u0060branch\u0060 when \u0060start_sha\u0060 is not given. Mutually exclusive with \u0060start_sha\u0060.",
+            "nullable": true
+          },
+          "start_project": {
+            "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryCommitsRequestStartProject"
+          },
+          "start_sha": {
+            "type": "string",
+            "description": "Full 40-character SHA of the commit to use as the parent of the new commit. Mutually exclusive with \u0060start_branch\u0060.",
+            "nullable": true
+          },
+          "stats": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, includes commit statistics in the response.",
+            "default": true,
             "nullable": true
           }
         }
@@ -199904,14 +200549,11 @@
         }
       },
       "PutApiV4JobsIdRequest": {
-        "required": [
-          "token"
-        ],
         "type": "object",
         "properties": {
           "token": {
             "type": "string",
-            "description": "Authentication token of the job.",
+            "description": "Authentication token of the job. Required unless the \u0060Job-Scoped-Runner-Token\u0060 header is sent.",
             "nullable": true
           },
           "state": {
@@ -201268,7 +201910,7 @@
         "properties": {
           "token": {
             "type": "string",
-            "description": "The token that information is requested about.",
+            "description": "The token that information is requested about. Personal, project, and group access tokens must begin with \u0060glpat\u0060 or the current custom prefix.",
             "nullable": true
           }
         }
@@ -202089,6 +202731,19 @@
         ],
         "description": "Value to set for the feature flag. Use \u0060true\u0060 or \u0060false\u0060 to enable or disable it, or an integer for the percentage of time it should be enabled."
       },
+      "PostApiV4ProjectsIdRepositoryCommitsRequestStartProject": {
+        "oneOf": [
+          {
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "description": "ID or URL-encoded path of the project to use as the source of \u0060start_branch\u0060 or \u0060start_sha\u0060. Defaults to \u0060id\u0060."
+      },
       "PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue": {
         "oneOf": [
           {
@@ -202197,7 +202852,8 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           "path": {
             "type": "string"
@@ -202889,7 +203545,7 @@
           },
           "externalK8sProxyUrl": {
             "type": "string",
-            "description": "URL the Kubernetes tooling uses to communicate with the KAS Kubernetes API proxy. \u0060null\u0060 if \u0060kas.enabled\u0060 is \u0060false\u0060.",
+            "description": "URL the Kubernetes tooling uses to communicate with the KAS Kubernetes API proxy. \u0060null\u0060 if \u0060kas.enabled\u0060 is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/172373) in GitLab 17.6.",
             "example": "https://gitlab.example.com:8150/k8s-proxy"
           },
           "version": {
@@ -203877,7 +204533,7 @@
             "nullable": true
           }
         },
-        "description": "Filters to apply to the vulnerability export.",
+        "description": "Filters to apply to a CSV export. Supported keys: \u0060cluster_agent_id\u0060, \u0060has_issues\u0060, \u0060has_merge_request\u0060, \u0060has_remediations\u0060, \u0060has_resolution\u0060, \u0060image\u0060, \u0060project_id\u0060, \u0060report_type\u0060, \u0060scanner\u0060, \u0060scanner_id\u0060, \u0060severity\u0060, and \u0060state\u0060. Ignored for PDF exports. Group and instance exports do not support filters.",
         "nullable": true
       },
       "PostApiV4SecurityGroupsIdVulnerabilityExportsRequestReportData": {
@@ -207444,6 +208100,46 @@
         },
         "description": "Position of a diff note. If omitted when creating, creates a regular discussion note. If omitted when updating, the existing position is kept.",
         "nullable": true
+      },
+      "PostApiV4ProjectsIdRepositoryCommitsRequestActionsItem": {
+        "required": [
+          "action",
+          "file_path"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemAction"
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Full path to the file, for example \u0060lib/class.rb\u0060.",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "description": "File content. Required for \u0060update\u0060. A \u0060create\u0060 without \u0060content\u0060 creates an empty file. A \u0060move\u0060 without \u0060content\u0060 keeps the existing content.",
+            "nullable": true
+          },
+          "encoding": {
+            "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemEncoding"
+          },
+          "execute_filemode": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, enables the execute flag on the file. If \u0060false\u0060, disables it. Required for \u0060chmod\u0060. For \u0060create\u0060, \u0060true\u0060 creates an executable file.",
+            "nullable": true
+          },
+          "last_commit_id": {
+            "type": "string",
+            "description": "Last known file commit ID. Only used by \u0060update\u0060, \u0060move\u0060, \u0060delete\u0060, and \u0060chmod\u0060.",
+            "nullable": true
+          },
+          "previous_path": {
+            "type": "string",
+            "description": "Original full path of the file being moved, for example \u0060lib/class1.rb\u0060. Required for \u0060move\u0060.",
+            "nullable": true
+          }
+        }
       },
       "PutApiV4ProjectsIdVariablesKeyRequestFilter": {
         "type": "object",
@@ -212841,7 +213537,7 @@
       "GetApiV4Hooks200ResponseSchema": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ApiEntitiesHook"
+          "$ref": "#/components/schemas/ApiEntitiesSystemHook"
         }
       },
       "GetApiV4ProjectsIdAttestationsSigningCertificates200ResponseSchema": {
@@ -213961,6 +214657,12 @@
           "$ref": "#/components/schemas/ApiEntitiesCiJobArtifactEntry"
         }
       },
+      "GetApiV4CiCatalogBundledComponents200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesCiCatalogBundledComponent"
+        }
+      },
       "GetApiV4BulkImports200ResponseSchema": {
         "type": "array",
         "items": {
@@ -214242,10 +214944,16 @@
       "ApiEntitiesAnalyticsCodeReviewMergeRequestDiffStatsProperty": {
         "type": "object"
       },
+      "ApiEntitiesGroupDefaultBranchProtectionDefaultsProperty": {
+        "type": "object"
+      },
       "ApiEntitiesGroupDuoNamespaceAccessRulesItemProperty": {
         "type": "object"
       },
       "ApiEntitiesVulnerabilityFindingProperty": {
+        "type": "object"
+      },
+      "VulnerabilitiesExternalIssueLinkEntityExternalIssueDetailsProperty": {
         "type": "object"
       },
       "VulnerabilitiesRequestEntityHeadersItemProperty": {
@@ -214394,6 +215102,12 @@
       "ApiEntitiesApplicationSettingRepositoryStoragesWeightedProperty": {
         "type": "object"
       },
+      "ApiEntitiesGlobalNotificationSettingEventsProperty": {
+        "type": "object"
+      },
+      "ApiEntitiesNotificationSettingEventsProperty": {
+        "type": "object"
+      },
       "ApiEntitiesNotePositionProperty": {
         "type": "object",
         "description": "Position of the note in the diff. Returned only for diff notes."
@@ -214440,10 +215154,10 @@
       "ApiEntitiesTagSignatureSignatureProperty": {
         "type": "object"
       },
-      "ApiEntitiesHookUrlVariablesItemProperty": {
+      "ApiEntitiesSystemHookUrlVariablesItemProperty": {
         "type": "object"
       },
-      "ApiEntitiesHookCustomHeadersItemProperty": {
+      "ApiEntitiesSystemHookCustomHeadersItemProperty": {
         "type": "object"
       },
       "ApiEntitiesCommitDetailTrailersProperty": {
@@ -214717,11 +215431,24 @@
       "ApiEntitiesClustersAgentsAuthorizationsCiAccessConfigurationProperty": {
         "type": "object"
       },
+      "ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty": {
+        "type": "object"
+      },
       "ApiEntitiesGroupDetailDuoNamespaceAccessRulesItemProperty": {
         "type": "object"
       },
       "ApiEntitiesGroupDetailSharedWithGroupsItemProperty": {
         "type": "object"
+      },
+      "ApiEntitiesCiCatalogBundledComponentContentSpecProperty": {
+        "type": "object",
+        "example": {
+          "inputs": {
+            "stage": {
+              "default": "test"
+            }
+          }
+        }
       },
       "ApiEntitiesBulkImportsEntityStatsProperty": {
         "type": "object"
@@ -224612,6 +225339,52 @@
           ]
         }
       },
+      "PostApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding": {
+        "enum": [
+          "text",
+          "base64"
+        ],
+        "type": "string",
+        "description": "Encoding of \u0060content\u0060.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "PostApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "base64",
+              "name": "Base64"
+            }
+          ]
+        }
+      },
+      "PutApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding": {
+        "enum": [
+          "text",
+          "base64"
+        ],
+        "type": "string",
+        "description": "Encoding of \u0060content\u0060.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "PutApiV4ProjectsIdRepositoryFilesFilePathRequestEncoding",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "base64",
+              "name": "Base64"
+            }
+          ]
+        }
+      },
       "PostApiV4FeaturesNameRequestKey": {
         "enum": [
           "percentage_of_actors",
@@ -229872,6 +230645,67 @@
           ]
         }
       },
+      "PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemAction": {
+        "minLength": 1,
+        "enum": [
+          "create",
+          "delete",
+          "move",
+          "update",
+          "chmod"
+        ],
+        "type": "string",
+        "description": "Action to perform.",
+        "x-ms-enum": {
+          "name": "PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "create",
+              "name": "Create"
+            },
+            {
+              "value": "delete",
+              "name": "Delete"
+            },
+            {
+              "value": "move",
+              "name": "Move"
+            },
+            {
+              "value": "update",
+              "name": "Update"
+            },
+            {
+              "value": "chmod",
+              "name": "Chmod"
+            }
+          ]
+        }
+      },
+      "PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemEncoding": {
+        "enum": [
+          "text",
+          "base64"
+        ],
+        "type": "string",
+        "description": "Encoding of \u0060content\u0060.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "PostApiV4ProjectsIdRepositoryCommitsRequestActionsItemEncoding",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "base64",
+              "name": "Base64"
+            }
+          ]
+        }
+      },
       "PostApiV4ProjectsIdPipelineRequestVariablesItemVariableType": {
         "enum": [
           "env_var",
@@ -230779,6 +231613,15 @@
             }
           ]
         }
+      },
+      "GetApiV4AiDuoWorkflowsWorkflowsIdCatalogItemsRequestedSchemaParameter": {
+        "enum": [
+          1,
+          2
+        ],
+        "type": "integer",
+        "default": 1,
+        "nullable": true
       },
       "MailboxMessageEventType": {
         "enum": [
@@ -234887,8 +235730,8 @@
           "milestone_due",
           "start_date",
           "due_date",
-          "weight",
-          "status"
+          "status",
+          "weight"
         ],
         "type": "string",
         "nullable": true,
@@ -234957,12 +235800,12 @@
               "name": "DueDate"
             },
             {
-              "value": "weight",
-              "name": "Weight"
-            },
-            {
               "value": "status",
               "name": "Status"
+            },
+            {
+              "value": "weight",
+              "name": "Weight"
             }
           ]
         }
@@ -235490,8 +236333,8 @@
           "milestone_due",
           "start_date",
           "due_date",
-          "weight",
-          "status"
+          "status",
+          "weight"
         ],
         "type": "string",
         "nullable": true,
@@ -235560,12 +236403,12 @@
               "name": "DueDate"
             },
             {
-              "value": "weight",
-              "name": "Weight"
-            },
-            {
               "value": "status",
               "name": "Status"
+            },
+            {
+              "value": "weight",
+              "name": "Weight"
             }
           ]
         }
@@ -236093,8 +236936,8 @@
           "milestone_due",
           "start_date",
           "due_date",
-          "weight",
-          "status"
+          "status",
+          "weight"
         ],
         "type": "string",
         "nullable": true,
@@ -236163,12 +237006,12 @@
               "name": "DueDate"
             },
             {
-              "value": "weight",
-              "name": "Weight"
-            },
-            {
               "value": "status",
               "name": "Status"
+            },
+            {
+              "value": "weight",
+              "name": "Weight"
             }
           ]
         }
@@ -246078,6 +246921,23 @@
           ]
         }
       },
+      "AscSort": {
+        "enum": [
+          "asc"
+        ],
+        "type": "string",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "AscSort",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            }
+          ]
+        }
+      },
       "GetApiV4BulkImportsSortParameter": {
         "enum": [
           "asc",
@@ -246673,7 +247533,7 @@
     },
     {
       "name": "Access tokens",
-      "description": "Use this API to interact with access tokens including:\n\n- [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/).\n- [Group access tokens](https://docs.gitlab.com/user/group/settings/group_access_tokens/).\n- [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/).\n- [Impersonation tokens](https://docs.gitlab.com/api/rest/authentication/#impersonation-tokens).\n\nTo self-rotate a group or project access token, authenticate with that token and use the \u0060self\u0060\nkeyword in the request URL, for example \u0060POST /projects/:id/access_tokens/self/rotate\u0060. The token\nmust have the \u0060api\u0060 or \u0060self_rotate\u0060 scope.\n\nWhen you rotate a token, GitLab links the new token to the previous one. These connected tokens form\na token family. If a rotation request authenticates with a token that was already revoked, all active\ntokens in the same token family are revoked.",
+      "description": "Use this API to interact with access tokens including:\n\n- [Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/).\n- [Group access tokens](https://docs.gitlab.com/user/group/settings/group_access_tokens/).\n- [Project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/).\n- [Impersonation tokens](https://docs.gitlab.com/api/rest/authentication/#impersonation-tokens).\n\nTo self-rotate a group or project access token, authenticate with that token and use the \u0060self\u0060\nkeyword in the request URL, for example \u0060POST /projects/:id/access_tokens/self/rotate\u0060. The token\nmust have the \u0060api\u0060 or \u0060self_rotate\u0060 scope.\n\nWhen you rotate a token, GitLab links the new token to the previous one. These connected tokens form\na token family. If a rotation request authenticates with a token that was already revoked, all active\ntokens in the same token family are revoked.\n\nThe \u0060/admin/token\u0060 endpoints require administrator access to the instance. In requests to these\nendpoints, personal, project, and group access tokens must begin with \u0060glpat\u0060 or the current custom\nprefix. A token that begins with a previous custom prefix fails.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/personal_access_tokens/"
       },
@@ -246862,7 +247722,7 @@
     },
     {
       "name": "CI triggers",
-      "description": "Use this API to [trigger pipelines](https://docs.gitlab.com/ci/triggers/).",
+      "description": "Use this API to [trigger pipelines](https://docs.gitlab.com/ci/triggers/).\n\nCreating, updating, and deleting pipeline trigger tokens share a rate limit for each user\n(\u0060pipeline_trigger_management_limit_per_user\u0060 application setting). The rate limit is behind a\nfeature flag named \u0060rate_limit_pipeline_trigger_management\u0060, disabled by default.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/pipeline_triggers/"
       },
@@ -246886,7 +247746,7 @@
     },
     {
       "name": "Clusters",
-      "description": "\u003E [!warning]\n\u003E These certificate-based cluster endpoints were [deprecated](https://gitlab.com/groups/gitlab-org/configure/-/work_items/8)\n\u003E in GitLab 14.5.\n\nUse this API to manage and discover the certificate-based Kubernetes clusters of an\n[instance](https://docs.gitlab.com/user/instance/clusters/), a\n[group](https://docs.gitlab.com/user/group/clusters/), or a\n[project](https://docs.gitlab.com/user/project/clusters/). Connecting a cluster to a group or an\ninstance lets you use the same cluster across multiple projects.\n\nInstance endpoints require administrator access. Group and project endpoints require the Maintainer\nor Owner role.",
+      "description": "\u003E [!warning]\n\u003E These certificate-based cluster endpoints were [deprecated](https://gitlab.com/groups/gitlab-org/configure/-/work_items/8)\n\u003E in GitLab 14.5.\n\nUse this API to manage and discover the certificate-based Kubernetes clusters of an\n[instance](https://docs.gitlab.com/user/instance/clusters/), a\n[group](https://docs.gitlab.com/user/group/clusters/), or a\n[project](https://docs.gitlab.com/user/project/clusters/). Connecting a cluster to a group or an\ninstance lets you use the same cluster across multiple projects.\n\nInstance endpoints require administrator access. Group and project endpoints require the Maintainer\nor Owner role.\n\nTo delete a cluster returned by the discovery endpoint, use the group or project cluster delete\nendpoint for its type. Pass the cluster \u0060id\u0060 as \u0060cluster_id\u0060, and the URL-encoded group or project\npath as \u0060id\u0060. The path is the key the cluster is listed under in the discovery response, for example\n\u0060my-clusters-group/project1-with-cluster\u0060.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/instance_clusters/"
       },
@@ -247141,7 +248001,11 @@
     },
     {
       "name": "Group applications",
-      "description": "Operations related to group applications."
+      "description": "Use this API to manage OAuth applications owned by a group.\n\nThe \u0060/groups/:id/applications\u0060 endpoints require the Owner role for the group.",
+      "externalDocs": {
+        "url": "https://docs.gitlab.com/api/group_applications/"
+      },
+      "x-displayName": "Group applications"
     },
     {
       "name": "Group credentials inventory",
@@ -247169,7 +248033,7 @@
     },
     {
       "name": "Hooks",
-      "description": "Use this API to manage the hooks that GitLab uses to notify external services about events:\n\n- [Project webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/) are limited to a single project.\n- [Group webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/#group-webhooks) apply to all projects and subgroups in a group.\n- [System hooks](https://docs.gitlab.com/administration/system_hooks/) apply to the entire instance.\n\nYou can also test a hook, inspect its event log, resend an event, and manage its custom headers and\nURL variables.\n\nManaging project webhooks requires administrator access or the Maintainer or Owner role for the\nproject. Managing group webhooks requires administrator access or the Owner role for the group.\nManaging system hooks requires administrator access.\n\nEach system hook belongs to one organization, and the \u0060organization_id\u0060 attribute shows which one.\nSystem hook endpoints work only with the hooks of the current organization:\n\n- Lists return only hooks in the current organization.\n- New hooks are created in the current organization.\n- Requests for a hook in another organization return \u0060404 Not Found\u0060. These requests include\n  retrieving, updating, deleting, and testing the hook and managing its URL variables and custom\n  headers.",
+      "description": "Use this API to manage the hooks that GitLab uses to notify external services about events:\n\n- [Project webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/) are limited to a single project.\n- [Group webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/#group-webhooks) apply to all projects and subgroups in a group.\n- [System hooks](https://docs.gitlab.com/administration/system_hooks/) apply to the entire instance.\n\nYou can also test a hook, inspect its event log, resend an event, and manage its custom headers and\nURL variables.\n\nManaging project webhooks requires administrator access or the Maintainer or Owner role for the\nproject. Managing group webhooks requires administrator access or the Owner role for the group.\nManaging system hooks requires administrator access. Organization administrators who are not\ninstance administrators cannot use the system hook endpoints. They can manage system hooks in the\nOrganization Admin area.\n\nEach system hook belongs to one organization, and the \u0060organization_id\u0060 attribute shows which one.\nSystem hook endpoints work only with the hooks of the current organization:\n\n- Lists return only hooks in the current organization.\n- New hooks are created in the current organization.\n- Requests for a hook in another organization return \u0060404 Not Found\u0060. These requests include\n  retrieving, updating, deleting, and testing the hook and managing its URL variables and custom\n  headers.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/group_webhooks/"
       },
@@ -247540,7 +248404,7 @@
     },
     {
       "name": "Pipeline schedules",
-      "description": "Use this API to interact with [pipeline schedules](https://docs.gitlab.com/ci/pipelines/schedules/).\n\nThe API cannot automatically expand a short \u0060ref\u0060 to a full \u0060ref\u0060 when:\n\n- Both a branch and a tag exist with the same name as the short \u0060ref\u0060.\n- No branch or tag exists with that name.\n\nTo resolve this issue, provide the full \u0060ref\u0060, for example \u0060refs/heads/main\u0060 or \u0060refs/tags/main\u0060.",
+      "description": "Use this API to interact with [pipeline schedules](https://docs.gitlab.com/ci/pipelines/schedules/).\n\nThe API cannot automatically expand a short \u0060ref\u0060 to a full \u0060ref\u0060 when:\n\n- Both a branch and a tag exist with the same name as the short \u0060ref\u0060.\n- No branch or tag exists with that name.\n\nTo resolve this issue, provide the full \u0060ref\u0060, for example \u0060refs/heads/main\u0060 or \u0060refs/tags/main\u0060.\n\nCreating, updating, and deleting pipeline schedules, and taking ownership of them, share a rate\nlimit for each user (\u0060pipeline_schedule_management_limit_per_user\u0060 application setting). The rate\nlimit is behind a feature flag named \u0060rate_limit_pipeline_schedule_management\u0060, disabled by default.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/pipeline_schedules/"
       },
@@ -247592,7 +248456,7 @@
     },
     {
       "name": "Project import",
-      "description": "Use this API to [import repositories from external sources](https://docs.gitlab.com/user/import/)\nand to [migrate a project](https://docs.gitlab.com/user/project/settings/import_export/) between\nGitLab instances.\n\nIf you first migrate the parent group structure with the\n[group import and export API](https://docs.gitlab.com/api/group_import_export/), you can preserve\nrelationships that span the group, such as connections between project issues and group epics.\nAfter an import, use the [project-level CI/CD variables API](https://docs.gitlab.com/api/project_level_variables/)\nto restore CI/CD variables. You must still migrate your\n[container registry](https://docs.gitlab.com/user/packages/container_registry/) over a series of\nDocker pulls and pushes, and re-run any CI/CD pipelines to retrieve build artifacts.\n\nThe project relations export endpoints are used by the destination instance during\n[group migration by direct transfer](https://docs.gitlab.com/user/group/import/) to migrate a\nproject structure, and you don\u0027t usually need to call them yourself. In this context, a relation is\nan exportable item such as a merge request, including any related items such as a label.\n\n\u003E [!note]\n\u003E User contribution mapping is not supported when you import projects to a\n\u003E [personal namespace](https://docs.gitlab.com/user/namespace/#types-of-namespaces). All\n\u003E contributions are assigned to the personal namespace owner and cannot be reassigned.",
+      "description": "Use this API to [import repositories from external sources](https://docs.gitlab.com/user/import/)\nand to [migrate a project](https://docs.gitlab.com/user/project/settings/import_export/) between\nGitLab instances.\n\nIf you first migrate the parent group structure with the\n[group import and export API](https://docs.gitlab.com/api/group_import_export/), you can preserve\nrelationships that span the group, such as connections between project issues and group epics.\nAfter an import, use the [project-level CI/CD variables API](https://docs.gitlab.com/api/project_level_variables/)\nto restore CI/CD variables. You must still migrate your\n[container registry](https://docs.gitlab.com/user/packages/container_registry/) over a series of\nDocker pulls and pushes, and re-run any CI/CD pipelines to retrieve build artifacts.\n\nThe project relations export endpoints are used by the destination instance during\n[group migration by direct transfer](https://docs.gitlab.com/user/group/import/) to migrate a\nproject structure, and you don\u0027t usually need to call them yourself. In this context, a relation is\nan exportable item such as a merge request, including any related items such as a label.\n\n\u003E [!note]\n\u003E User contribution mapping is not supported when you import projects to a\n\u003E [personal namespace](https://docs.gitlab.com/user/namespace/#types-of-namespaces). All\n\u003E contributions are assigned to the personal namespace owner and cannot be reassigned.\n\nWhen you import from GitHub with \u0060continuous_sync\u0060, GitLab keeps using the personal access token\nafter the import to update the project. The token cannot be refreshed, so updates stop when it\nexpires. Use a token with no expiration, or a long one. The token must also be able to create a\nwebhook on the GitHub repository, so that GitHub can send changes to GitLab:\n\n- A classic token with the \u0060repo\u0060 or \u0060admin:repo_hook\u0060 scope.\n- A fine-grained token with read and write access to webhooks. The GitHub importer supports only\n  classic tokens, so other import stages might fail with a fine-grained token. For a repository in\n  an organization, set the organization as the resource owner of the token. Otherwise, GitHub\n  returns \u0060404\u0060 for every request.\n\nIf GitHub does not allow GitLab to create the webhook, the import still succeeds, and the project\nstays connected to GitHub without a webhook. The import response and the import status do not\nreport the missing webhook. To check, view the webhooks in the GitHub repository settings. Changes\nthen reach GitLab when GitLab checks GitHub, about every\n30 minutes, and in the final update when updates are stopped.\n\nIf GitHub keeps rejecting the token, for example because it expired or was revoked, GitLab\ndisconnects the project from GitHub. To reconnect it, restore GitHub updates with a new token. The\nnew token can belong to a different GitHub account, but it must read the same GitHub repository.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/project_import_export/"
       },
@@ -247946,7 +248810,7 @@
     },
     {
       "name": "Work items",
-      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E These endpoints are available for testing, but not ready for production use.\n\u003E While the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.",
+      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E These endpoints are available for testing, but not ready for production use.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/user/work_items/"
       },
@@ -248040,10 +248904,16 @@
     "ApiEntitiesAnalyticsCodeReviewMergeRequestDiffStats": {
       "type": "object"
     },
+    "ApiEntitiesGroupDefaultBranchProtectionDefaults": {
+      "type": "object"
+    },
     "ApiEntitiesGroupDuoNamespaceAccessRulesItem": {
       "type": "object"
     },
     "ApiEntitiesVulnerabilityFinding": {
+      "type": "object"
+    },
+    "VulnerabilitiesExternalIssueLinkEntityExternalIssueDetails": {
       "type": "object"
     },
     "VulnerabilitiesRequestEntityHeadersItem": {
@@ -248192,6 +249062,12 @@
     "ApiEntitiesApplicationSettingRepositoryStoragesWeighted": {
       "type": "object"
     },
+    "ApiEntitiesGlobalNotificationSettingEvents": {
+      "type": "object"
+    },
+    "ApiEntitiesNotificationSettingEvents": {
+      "type": "object"
+    },
     "ApiEntitiesNotePosition": {
       "type": "object",
       "description": "Position of the note in the diff. Returned only for diff notes."
@@ -248238,10 +249114,10 @@
     "ApiEntitiesTagSignatureSignature": {
       "type": "object"
     },
-    "ApiEntitiesHookUrlVariablesItem": {
+    "ApiEntitiesSystemHookUrlVariablesItem": {
       "type": "object"
     },
-    "ApiEntitiesHookCustomHeadersItem": {
+    "ApiEntitiesSystemHookCustomHeadersItem": {
       "type": "object"
     },
     "ApiEntitiesCommitDetailTrailers": {
@@ -248515,11 +249391,24 @@
     "ApiEntitiesClustersAgentsAuthorizationsCiAccessConfiguration": {
       "type": "object"
     },
+    "ApiEntitiesGroupDetailDefaultBranchProtectionDefaults": {
+      "type": "object"
+    },
     "ApiEntitiesGroupDetailDuoNamespaceAccessRulesItem": {
       "type": "object"
     },
     "ApiEntitiesGroupDetailSharedWithGroupsItem": {
       "type": "object"
+    },
+    "ApiEntitiesCiCatalogBundledComponentContentSpec": {
+      "type": "object",
+      "example": {
+        "inputs": {
+          "stage": {
+            "default": "test"
+          }
+        }
+      }
     },
     "ApiEntitiesBulkImportsEntityStats": {
       "type": "object"
@@ -250186,7 +251075,7 @@
     "GetApiV4Hooks200Response": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/ApiEntitiesHook"
+        "$ref": "#/components/schemas/ApiEntitiesSystemHook"
       }
     },
     "GetApiV4ProjectsIdAttestationsSigningCertificates200Response": {
@@ -251325,6 +252214,12 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ApiEntitiesCiJobArtifactEntry"
+      }
+    },
+    "GetApiV4CiCatalogBundledComponents200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesCiCatalogBundledComponent"
       }
     },
     "GetApiV4BulkImports200Response": {

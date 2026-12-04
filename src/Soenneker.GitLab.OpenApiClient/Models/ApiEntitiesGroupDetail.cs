@@ -289,12 +289,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The default_branch_protection_defaults property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DefaultBranchProtectionDefaults { get => _explicitNullValueDefaultBranchProtectionDefaults; set { _explicitNullValueDefaultBranchProtectionDefaults = value; AdditionalData?.Remove("default_branch_protection_defaults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_branch_protection_defaults"); else _explicitNullProperties?.Remove("default_branch_protection_defaults"); } }
-        private string? _explicitNullValueDefaultBranchProtectionDefaults = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty? DefaultBranchProtectionDefaults { get => _explicitNullValueDefaultBranchProtectionDefaults; set { _explicitNullValueDefaultBranchProtectionDefaults = value; AdditionalData?.Remove("default_branch_protection_defaults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_branch_protection_defaults"); else _explicitNullProperties?.Remove("default_branch_protection_defaults"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty? _explicitNullValueDefaultBranchProtectionDefaults = default!;
 #nullable restore
 #else
-        public string DefaultBranchProtectionDefaults { get => _explicitNullValueDefaultBranchProtectionDefaults; set { _explicitNullValueDefaultBranchProtectionDefaults = value; AdditionalData?.Remove("default_branch_protection_defaults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_branch_protection_defaults"); else _explicitNullProperties?.Remove("default_branch_protection_defaults"); } }
-        private string _explicitNullValueDefaultBranchProtectionDefaults = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty DefaultBranchProtectionDefaults { get => _explicitNullValueDefaultBranchProtectionDefaults; set { _explicitNullValueDefaultBranchProtectionDefaults = value; AdditionalData?.Remove("default_branch_protection_defaults"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_branch_protection_defaults"); else _explicitNullProperties?.Remove("default_branch_protection_defaults"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty _explicitNullValueDefaultBranchProtectionDefaults = default!;
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -758,7 +758,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "custom_attributes", n => { CustomAttributes = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "default_branch", n => { DefaultBranch = n.GetStringValue(); } },
                 { "default_branch_protection", n => { DefaultBranchProtection = n.GetIntValue(); } },
-                { "default_branch_protection_defaults", n => { DefaultBranchProtectionDefaults = n.GetStringValue(); } },
+                { "default_branch_protection_defaults", n => { DefaultBranchProtectionDefaults = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "duo_code_review_decisions_enabled", n => { DuoCodeReviewDecisionsEnabled = n.GetBoolValue(); } },
                 { "duo_code_review_default_level", n => { DuoCodeReviewDefaultLevel = n.GetStringValue(); } },
@@ -856,7 +856,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>("custom_attributes", CustomAttributes);
             writer.WriteStringValue("default_branch", DefaultBranch);
             writer.WriteIntValue("default_branch_protection", DefaultBranchProtection);
-            writer.WriteStringValue("default_branch_protection_defaults", DefaultBranchProtectionDefaults);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetailDefaultBranchProtectionDefaultsProperty>("default_branch_protection_defaults", DefaultBranchProtectionDefaults);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("duo_code_review_decisions_enabled", DuoCodeReviewDecisionsEnabled);
             writer.WriteStringValue("duo_code_review_default_level", DuoCodeReviewDefaultLevel);

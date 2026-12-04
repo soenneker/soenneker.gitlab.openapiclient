@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token
         {
         }
         /// <summary>
-        /// This feature was introduced in GitLab 17.7.
+        /// Revokes, resets, or deletes a specified token based on the token type. Personal access tokens, impersonation tokens, project access tokens, group access tokens, deploy tokens, cluster agent tokens, and pipeline trigger tokens are revoked. Revoking pipeline trigger tokens is behind a feature flag named `token_api_expire_pipeline_triggers`, disabled by default. SCIM access tokens, feed tokens, runner authentication tokens, OAuth application secrets, incoming email tokens, and feature flags client tokens are reset. GitLab session cookies are deleted. This feature was introduced in GitLab 17.7.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -51,7 +51,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This feature was introduced in GitLab 17.5.
+        /// Retrieves information about a specified token. Supported token types are personal access tokens, impersonation tokens, deploy tokens, feed tokens, OAuth application secrets, cluster agent tokens, runner authentication tokens, pipeline trigger tokens, CI/CD job tokens, feature flags client tokens, GitLab session cookies, incoming email tokens, and SCIM access tokens. This feature was introduced in GitLab 17.5.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +71,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This feature was introduced in GitLab 17.7.
+        /// Revokes, resets, or deletes a specified token based on the token type. Personal access tokens, impersonation tokens, project access tokens, group access tokens, deploy tokens, cluster agent tokens, and pipeline trigger tokens are revoked. Revoking pipeline trigger tokens is behind a feature flag named `token_api_expire_pipeline_triggers`, disabled by default. SCIM access tokens, feed tokens, runner authentication tokens, OAuth application secrets, incoming email tokens, and feature flags client tokens are reset. GitLab session cookies are deleted. This feature was introduced in GitLab 17.7.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,7 +89,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token
             return requestInfo;
         }
         /// <summary>
-        /// This feature was introduced in GitLab 17.5.
+        /// Retrieves information about a specified token. Supported token types are personal access tokens, impersonation tokens, deploy tokens, feed tokens, OAuth application secrets, cluster agent tokens, runner authentication tokens, pipeline trigger tokens, CI/CD job tokens, feature flags client tokens, GitLab session cookies, incoming email tokens, and SCIM access tokens. This feature was introduced in GitLab 17.5.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -119,12 +119,12 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Token.TokenRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This feature was introduced in GitLab 17.7.
+        /// Revokes, resets, or deletes a specified token based on the token type. Personal access tokens, impersonation tokens, project access tokens, group access tokens, deploy tokens, cluster agent tokens, and pipeline trigger tokens are revoked. Revoking pipeline trigger tokens is behind a feature flag named `token_api_expire_pipeline_triggers`, disabled by default. SCIM access tokens, feed tokens, runner authentication tokens, OAuth application secrets, incoming email tokens, and feature flags client tokens are reset. GitLab session cookies are deleted. This feature was introduced in GitLab 17.7.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TokenRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>The token to revoke. To avoid exposing the token in the URL, send it in the JSON request body instead of as a query parameter.</summary>
+            /// <summary>The token to revoke. Personal, project, and group access tokens must begin with `glpat` or the current custom prefix. To avoid exposing the token in the URL, send it in the JSON request body instead of as a query parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("token")]

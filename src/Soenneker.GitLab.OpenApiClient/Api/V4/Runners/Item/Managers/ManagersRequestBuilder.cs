@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Runners.Item.Managers
         {
         }
         /// <summary>
-        /// List all managers for a specified runner. Each request counts the runner&apos;s managers toward a per-user rate limit (`runner_manager_list_limit_per_user` application setting). Until the `ci_rate_limit_rest_runner_manager_list` feature flag is enabled, requests over this limit are logged but not blocked.
+        /// List all managers for a specified runner. Each request counts the runner&apos;s managers toward a per-user rate limit (`runner_manager_list_limit_per_user` application setting). Until the `ci_rate_limit_rest_runner_manager_list` feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiRunnerManager&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Runners.Item.Managers
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// List all managers for a specified runner. Each request counts the runner&apos;s managers toward a per-user rate limit (`runner_manager_list_limit_per_user` application setting). Until the `ci_rate_limit_rest_runner_manager_list` feature flag is enabled, requests over this limit are logged but not blocked.
+        /// List all managers for a specified runner. Each request counts the runner&apos;s managers toward a per-user rate limit (`runner_manager_list_limit_per_user` application setting). Until the `ci_rate_limit_rest_runner_manager_list` feature flag is enabled, requests over this limit are logged but not blocked. This feature flag is disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -40,15 +40,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueExternalId = default!;
 #endif
         /// <summary>The is_vulnerability_scanner property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsVulnerabilityScanner { get => _explicitNullValueIsVulnerabilityScanner; set { _explicitNullValueIsVulnerabilityScanner = value; AdditionalData?.Remove("is_vulnerability_scanner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_vulnerability_scanner"); else _explicitNullProperties?.Remove("is_vulnerability_scanner"); } }
-        private string? _explicitNullValueIsVulnerabilityScanner = default!;
-#nullable restore
-#else
-        public string IsVulnerabilityScanner { get => _explicitNullValueIsVulnerabilityScanner; set { _explicitNullValueIsVulnerabilityScanner = value; AdditionalData?.Remove("is_vulnerability_scanner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_vulnerability_scanner"); else _explicitNullProperties?.Remove("is_vulnerability_scanner"); } }
-        private string _explicitNullValueIsVulnerabilityScanner = default!;
-#endif
+        public bool? IsVulnerabilityScanner { get => _explicitNullValueIsVulnerabilityScanner; set { _explicitNullValueIsVulnerabilityScanner = value; AdditionalData?.Remove("is_vulnerability_scanner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_vulnerability_scanner"); else _explicitNullProperties?.Remove("is_vulnerability_scanner"); } }
+        private bool? _explicitNullValueIsVulnerabilityScanner = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,7 +88,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
-                { "is_vulnerability_scanner", n => { IsVulnerabilityScanner = n.GetStringValue(); } },
+                { "is_vulnerability_scanner", n => { IsVulnerabilityScanner = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "vendor", n => { Vendor = n.GetStringValue(); } },
             };
@@ -108,7 +101,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("external_id", ExternalId);
-            writer.WriteStringValue("is_vulnerability_scanner", IsVulnerabilityScanner);
+            writer.WriteBoolValue("is_vulnerability_scanner", IsVulnerabilityScanner);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("vendor", Vendor);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

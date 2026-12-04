@@ -1189,6 +1189,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("remember_me_enabled") is { } nullNodeRememberMeEnabled && nullNodeRememberMeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RememberMeEnabled = null;
             if (parseNode.GetChildNode("repository_checks_enabled") is null) { _explicitNullValueRepositoryChecksEnabled = default!; _explicitNullProperties?.Remove("repository_checks_enabled"); }
             else if (parseNode.GetChildNode("repository_checks_enabled") is { } nullNodeRepositoryChecksEnabled && nullNodeRepositoryChecksEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryChecksEnabled = null;
+            if (parseNode.GetChildNode("repository_read_request_limit") is null) { _explicitNullValueRepositoryReadRequestLimit = default!; _explicitNullProperties?.Remove("repository_read_request_limit"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit") is { } nullNodeRepositoryReadRequestLimit && nullNodeRepositoryReadRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimit = null;
+            if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated") is null) { _explicitNullValueRepositoryReadRequestLimitUnauthenticated = default!; _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated") is { } nullNodeRepositoryReadRequestLimitUnauthenticated && nullNodeRepositoryReadRequestLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimitUnauthenticated = null;
+            if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated_per_namespace") is null) { _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = default!; _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); }
+            else if (parseNode.GetChildNode("repository_read_request_limit_unauthenticated_per_namespace") is { } nullNodeRepositoryReadRequestLimitUnauthenticatedPerNamespace && nullNodeRepositoryReadRequestLimitUnauthenticatedPerNamespace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryReadRequestLimitUnauthenticatedPerNamespace = null;
             if (parseNode.GetChildNode("repository_size_limit") is null) { _explicitNullValueRepositorySizeLimit = default!; _explicitNullProperties?.Remove("repository_size_limit"); }
             else if (parseNode.GetChildNode("repository_size_limit") is { } nullNodeRepositorySizeLimit && nullNodeRepositorySizeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositorySizeLimit = null;
             if (parseNode.GetChildNode("repository_storages_weighted") is null) { _explicitNullValueRepositoryStoragesWeighted = default!; _explicitNullProperties?.Remove("repository_storages_weighted"); }
@@ -7298,6 +7304,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string RepositoryChecksEnabled { get => _explicitNullValueRepositoryChecksEnabled; set { _explicitNullValueRepositoryChecksEnabled = value; AdditionalData?.Remove("repository_checks_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_checks_enabled"); else _explicitNullProperties?.Remove("repository_checks_enabled"); } }
         private string _explicitNullValueRepositoryChecksEnabled = default!;
 #endif
+        /// <summary>The repository_read_request_limit property</summary>
+        public int? RepositoryReadRequestLimit { get => _explicitNullValueRepositoryReadRequestLimit; set { _explicitNullValueRepositoryReadRequestLimit = value; AdditionalData?.Remove("repository_read_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit"); else _explicitNullProperties?.Remove("repository_read_request_limit"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimit = default!;
+        /// <summary>The repository_read_request_limit_unauthenticated property</summary>
+        public int? RepositoryReadRequestLimitUnauthenticated { get => _explicitNullValueRepositoryReadRequestLimitUnauthenticated; set { _explicitNullValueRepositoryReadRequestLimitUnauthenticated = value; AdditionalData?.Remove("repository_read_request_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit_unauthenticated"); else _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimitUnauthenticated = default!;
+        /// <summary>The repository_read_request_limit_unauthenticated_per_namespace property</summary>
+        public int? RepositoryReadRequestLimitUnauthenticatedPerNamespace { get => _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace; set { _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = value; AdditionalData?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_read_request_limit_unauthenticated_per_namespace"); else _explicitNullProperties?.Remove("repository_read_request_limit_unauthenticated_per_namespace"); } }
+        private int? _explicitNullValueRepositoryReadRequestLimitUnauthenticatedPerNamespace = default!;
         /// <summary>The repository_size_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9554,7 +9569,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(810)
+            return new Dictionary<string, Action<IParseNode>>(813)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -10142,6 +10157,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "release_writes_limit_per_user", n => { ReleaseWritesLimitPerUser = n.GetStringValue(); } },
                 { "remember_me_enabled", n => { RememberMeEnabled = n.GetStringValue(); } },
                 { "repository_checks_enabled", n => { RepositoryChecksEnabled = n.GetStringValue(); } },
+                { "repository_read_request_limit", n => { RepositoryReadRequestLimit = n.GetIntValue(); } },
+                { "repository_read_request_limit_unauthenticated", n => { RepositoryReadRequestLimitUnauthenticated = n.GetIntValue(); } },
+                { "repository_read_request_limit_unauthenticated_per_namespace", n => { RepositoryReadRequestLimitUnauthenticatedPerNamespace = n.GetIntValue(); } },
                 { "repository_size_limit", n => { RepositorySizeLimit = n.GetStringValue(); } },
                 { "repository_storages_weighted", n => { RepositoryStoragesWeighted = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingRepositoryStoragesWeightedProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingRepositoryStoragesWeightedProperty.CreateFromDiscriminatorValue); } },
                 { "require_admin_approval_after_user_signup", n => { RequireAdminApprovalAfterUserSignup = n.GetStringValue(); } },
@@ -10961,6 +10979,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("release_writes_limit_per_user", ReleaseWritesLimitPerUser);
             writer.WriteStringValue("remember_me_enabled", RememberMeEnabled);
             writer.WriteStringValue("repository_checks_enabled", RepositoryChecksEnabled);
+            writer.WriteIntValue("repository_read_request_limit", RepositoryReadRequestLimit);
+            writer.WriteIntValue("repository_read_request_limit_unauthenticated", RepositoryReadRequestLimitUnauthenticated);
+            writer.WriteIntValue("repository_read_request_limit_unauthenticated_per_namespace", RepositoryReadRequestLimitUnauthenticatedPerNamespace);
             writer.WriteStringValue("repository_size_limit", RepositorySizeLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingRepositoryStoragesWeightedProperty>("repository_storages_weighted", RepositoryStoragesWeighted);
             writer.WriteStringValue("require_admin_approval_after_user_signup", RequireAdminApprovalAfterUserSignup);

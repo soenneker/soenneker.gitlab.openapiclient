@@ -143,15 +143,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValuePublicEmail = default!;
 #endif
         /// <summary>The show_status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ShowStatus { get => _explicitNullValueShowStatus; set { _explicitNullValueShowStatus = value; AdditionalData?.Remove("show_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("show_status"); else _explicitNullProperties?.Remove("show_status"); } }
-        private string? _explicitNullValueShowStatus = default!;
-#nullable restore
-#else
-        public string ShowStatus { get => _explicitNullValueShowStatus; set { _explicitNullValueShowStatus = value; AdditionalData?.Remove("show_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("show_status"); else _explicitNullProperties?.Remove("show_status"); } }
-        private string _explicitNullValueShowStatus = default!;
-#endif
+        public bool? ShowStatus { get => _explicitNullValueShowStatus; set { _explicitNullValueShowStatus = value; AdditionalData?.Remove("show_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("show_status"); else _explicitNullProperties?.Remove("show_status"); } }
+        private bool? _explicitNullValueShowStatus = default!;
         /// <summary>State of the user account. Possible values: `active`, `blocked`, `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -228,7 +221,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "public_email", n => { PublicEmail = n.GetStringValue(); } },
-                { "show_status", n => { ShowStatus = n.GetStringValue(); } },
+                { "show_status", n => { ShowStatus = n.GetBoolValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
                 { "status_tooltip_html", n => { StatusTooltipHtml = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
@@ -253,7 +246,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("path", Path);
             writer.WriteStringValue("public_email", PublicEmail);
-            writer.WriteStringValue("show_status", ShowStatus);
+            writer.WriteBoolValue("show_status", ShowStatus);
             writer.WriteStringValue("state", State);
             writer.WriteStringValue("status_tooltip_html", StatusTooltipHtml);
             writer.WriteStringValue("username", Username);

@@ -33,7 +33,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, KAS is enabled.</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
-        /// <summary>URL the Kubernetes tooling uses to communicate with the KAS Kubernetes API proxy. `null` if `kas.enabled` is `false`.</summary>
+        /// <summary>URL the Kubernetes tooling uses to communicate with the KAS Kubernetes API proxy. `null` if `kas.enabled` is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/172373) in GitLab 17.6.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExternalK8sProxyUrl { get => _explicitNullValueExternalK8sProxyUrl; set { _explicitNullValueExternalK8sProxyUrl = value; AdditionalData?.Remove("externalK8sProxyUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalK8sProxyUrl"); else _explicitNullProperties?.Remove("externalK8sProxyUrl"); } }

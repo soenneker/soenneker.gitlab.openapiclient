@@ -52,15 +52,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueCreatedAt = default!;
 #endif
         /// <summary>The issue_iid property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
-        private string? _explicitNullValueIssueIid = default!;
-#nullable restore
-#else
-        public string IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
-        private string _explicitNullValueIssueIid = default!;
-#endif
+        public int? IssueIid { get => _explicitNullValueIssueIid; set { _explicitNullValueIssueIid = value; AdditionalData?.Remove("issue_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_iid"); else _explicitNullProperties?.Remove("issue_iid"); } }
+        private int? _explicitNullValueIssueIid = default!;
         /// <summary>The issue_url property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,7 +101,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "author", n => { Author = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.UserEntity>(global::Soenneker.GitLab.OpenApiClient.Models.UserEntity.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
-                { "issue_iid", n => { IssueIid = n.GetStringValue(); } },
+                { "issue_iid", n => { IssueIid = n.GetIntValue(); } },
                 { "issue_url", n => { IssueUrl = n.GetStringValue(); } },
                 { "link_type", n => { LinkType = n.GetStringValue(); } },
             };
@@ -122,7 +115,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.UserEntity>("author", Author);
             writer.WriteStringValue("created_at", CreatedAt);
-            writer.WriteStringValue("issue_iid", IssueIid);
+            writer.WriteIntValue("issue_iid", IssueIid);
             writer.WriteStringValue("issue_url", IssueUrl);
             writer.WriteStringValue("link_type", LinkType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
