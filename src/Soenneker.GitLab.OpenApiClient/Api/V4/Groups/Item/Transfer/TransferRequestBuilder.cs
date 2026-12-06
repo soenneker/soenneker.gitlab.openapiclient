@@ -36,21 +36,22 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Transfer
         /// <summary>
         /// Transfers a group to another parent group or transforms a subgroup into a top-level group. You must be an administrator or have the Owner role for the group. To transfer the group to a new parent group, you must be able to create subgroups in it. To make a subgroup a top-level group, you must be able to create top-level groups. The transfer runs asynchronously. To confirm it, retrieve the group until its `parent_id` matches the ID of the new parent group, or is `null` for a top-level group. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action.
         /// </summary>
+        /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetail"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdTransferRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetail?> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdTransferRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdTransferRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetail> PostAsync(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdTransferRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetail>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesGroupDetail.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Transfers a group to another parent group or transforms a subgroup into a top-level group. You must be an administrator or have the Owner role for the group. To transfer the group to a new parent group, you must be able to create subgroups in it. To make a subgroup a top-level group, you must be able to create top-level groups. The transfer runs asynchronously. To confirm it, retrieve the group until its `parent_id` matches the ID of the new parent group, or is `null` for a top-level group. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action.
@@ -70,6 +71,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Transfer
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

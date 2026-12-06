@@ -127,6 +127,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("billed_users_scan_per_hour_limit") is { } nullNodeBilledUsersScanPerHourLimit && nullNodeBilledUsersScanPerHourLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BilledUsersScanPerHourLimit = null;
             if (parseNode.GetChildNode("billed_users_scan_per_minute_limit") is null) { _explicitNullValueBilledUsersScanPerMinuteLimit = default!; _explicitNullProperties?.Remove("billed_users_scan_per_minute_limit"); }
             else if (parseNode.GetChildNode("billed_users_scan_per_minute_limit") is { } nullNodeBilledUsersScanPerMinuteLimit && nullNodeBilledUsersScanPerMinuteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BilledUsersScanPerMinuteLimit = null;
+            if (parseNode.GetChildNode("bitbucket_server_import_limit") is null) { _explicitNullValueBitbucketServerImportLimit = default!; _explicitNullProperties?.Remove("bitbucket_server_import_limit"); }
+            else if (parseNode.GetChildNode("bitbucket_server_import_limit") is { } nullNodeBitbucketServerImportLimit && nullNodeBitbucketServerImportLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BitbucketServerImportLimit = null;
             if (parseNode.GetChildNode("block_jwt_for_reclaimed_paths") is null) { _explicitNullValueBlockJwtForReclaimedPaths = default!; _explicitNullProperties?.Remove("block_jwt_for_reclaimed_paths"); }
             else if (parseNode.GetChildNode("block_jwt_for_reclaimed_paths") is { } nullNodeBlockJwtForReclaimedPaths && nullNodeBlockJwtForReclaimedPaths.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockJwtForReclaimedPaths = null;
             if (parseNode.GetChildNode("budget_cap_update_per_day_limit") is null) { _explicitNullValueBudgetCapUpdatePerDayLimit = default!; _explicitNullProperties?.Remove("budget_cap_update_per_day_limit"); }
@@ -597,6 +599,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("gitaly_timeout_fast") is { } nullNodeGitalyTimeoutFast && nullNodeGitalyTimeoutFast.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitalyTimeoutFast = null;
             if (parseNode.GetChildNode("gitaly_timeout_medium") is null) { _explicitNullValueGitalyTimeoutMedium = default!; _explicitNullProperties?.Remove("gitaly_timeout_medium"); }
             else if (parseNode.GetChildNode("gitaly_timeout_medium") is { } nullNodeGitalyTimeoutMedium && nullNodeGitalyTimeoutMedium.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitalyTimeoutMedium = null;
+            if (parseNode.GetChildNode("gitea_import_limit") is null) { _explicitNullValueGiteaImportLimit = default!; _explicitNullProperties?.Remove("gitea_import_limit"); }
+            else if (parseNode.GetChildNode("gitea_import_limit") is { } nullNodeGiteaImportLimit && nullNodeGiteaImportLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GiteaImportLimit = null;
             if (parseNode.GetChildNode("github_gists_import_limit") is null) { _explicitNullValueGithubGistsImportLimit = default!; _explicitNullProperties?.Remove("github_gists_import_limit"); }
             else if (parseNode.GetChildNode("github_gists_import_limit") is { } nullNodeGithubGistsImportLimit && nullNodeGithubGistsImportLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GithubGistsImportLimit = null;
             if (parseNode.GetChildNode("gitlab_dedicated_instance") is null) { _explicitNullValueGitlabDedicatedInstance = default!; _explicitNullProperties?.Remove("gitlab_dedicated_instance"); }
@@ -2048,6 +2052,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of requests that calculate billable users per minute per user per top-level group. Default: `500`. Set to `0` to disable the rate limit.</summary>
         public int? BilledUsersScanPerMinuteLimit { get => _explicitNullValueBilledUsersScanPerMinuteLimit; set { _explicitNullValueBilledUsersScanPerMinuteLimit = value; AdditionalData?.Remove("billed_users_scan_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billed_users_scan_per_minute_limit"); else _explicitNullProperties?.Remove("billed_users_scan_per_minute_limit"); } }
         private int? _explicitNullValueBilledUsersScanPerMinuteLimit = default!;
+        /// <summary>Maximum number of Bitbucket Server repository list requests per minute, per user, when importing. Default: `6`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692) in GitLab 19.7.</summary>
+        public int? BitbucketServerImportLimit { get => _explicitNullValueBitbucketServerImportLimit; set { _explicitNullValueBitbucketServerImportLimit = value; AdditionalData?.Remove("bitbucket_server_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bitbucket_server_import_limit"); else _explicitNullProperties?.Remove("bitbucket_server_import_limit"); } }
+        private int? _explicitNullValueBitbucketServerImportLimit = default!;
         /// <summary>If `true`, blocks CI/CD JWT and OIDC token generation for projects that have reclaimed a previously used namespace path. Default is `true`. Disable only if you accept the authentication bypass risk of namespace path reclamation. GitLab Self-Managed and GitLab Dedicated only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3768,6 +3775,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Medium Gitaly timeout, in seconds. Must be between `gitaly_timeout_fast` and `gitaly_timeout_default`. Set to 0 to disable timeouts.</summary>
         public int? GitalyTimeoutMedium { get => _explicitNullValueGitalyTimeoutMedium; set { _explicitNullValueGitalyTimeoutMedium = value; AdditionalData?.Remove("gitaly_timeout_medium"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitaly_timeout_medium"); else _explicitNullProperties?.Remove("gitaly_timeout_medium"); } }
         private int? _explicitNullValueGitalyTimeoutMedium = default!;
+        /// <summary>Maximum number of Gitea repository list requests per minute, per user, when importing. Default: `6`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692) in GitLab 19.7.</summary>
+        public int? GiteaImportLimit { get => _explicitNullValueGiteaImportLimit; set { _explicitNullValueGiteaImportLimit = value; AdditionalData?.Remove("gitea_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitea_import_limit"); else _explicitNullProperties?.Remove("gitea_import_limit"); } }
+        private int? _explicitNullValueGiteaImportLimit = default!;
         /// <summary>Maximum number of GitHub gists import requests per minute, per user. Default: `6`. Set to `0` to disable the rate limit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7793,7 +7803,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(812)
+            return new Dictionary<string, Action<IParseNode>>(814)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -7850,6 +7860,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "billed_users_scan_per_day_limit", n => { BilledUsersScanPerDayLimit = n.GetIntValue(); } },
                 { "billed_users_scan_per_hour_limit", n => { BilledUsersScanPerHourLimit = n.GetIntValue(); } },
                 { "billed_users_scan_per_minute_limit", n => { BilledUsersScanPerMinuteLimit = n.GetIntValue(); } },
+                { "bitbucket_server_import_limit", n => { BitbucketServerImportLimit = n.GetIntValue(); } },
                 { "block_jwt_for_reclaimed_paths", n => { BlockJwtForReclaimedPaths = n.GetStringValue(); } },
                 { "budget_cap_update_per_day_limit", n => { BudgetCapUpdatePerDayLimit = n.GetIntValue(); } },
                 { "budget_cap_update_per_hour_limit", n => { BudgetCapUpdatePerHourLimit = n.GetIntValue(); } },
@@ -8090,6 +8101,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "gitaly_timeout_default", n => { GitalyTimeoutDefault = n.GetIntValue(); } },
                 { "gitaly_timeout_fast", n => { GitalyTimeoutFast = n.GetIntValue(); } },
                 { "gitaly_timeout_medium", n => { GitalyTimeoutMedium = n.GetIntValue(); } },
+                { "gitea_import_limit", n => { GiteaImportLimit = n.GetIntValue(); } },
                 { "github_gists_import_limit", n => { GithubGistsImportLimit = n.GetStringValue(); } },
                 { "gitlab_dedicated_instance", n => { GitlabDedicatedInstance = n.GetStringValue(); } },
                 { "gitlab_environment_toolkit_instance", n => { GitlabEnvironmentToolkitInstance = n.GetStringValue(); } },
@@ -8671,6 +8683,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("billed_users_scan_per_day_limit", BilledUsersScanPerDayLimit);
             writer.WriteIntValue("billed_users_scan_per_hour_limit", BilledUsersScanPerHourLimit);
             writer.WriteIntValue("billed_users_scan_per_minute_limit", BilledUsersScanPerMinuteLimit);
+            writer.WriteIntValue("bitbucket_server_import_limit", BitbucketServerImportLimit);
             writer.WriteStringValue("block_jwt_for_reclaimed_paths", BlockJwtForReclaimedPaths);
             writer.WriteIntValue("budget_cap_update_per_day_limit", BudgetCapUpdatePerDayLimit);
             writer.WriteIntValue("budget_cap_update_per_hour_limit", BudgetCapUpdatePerHourLimit);
@@ -8906,6 +8919,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("gitaly_timeout_default", GitalyTimeoutDefault);
             writer.WriteIntValue("gitaly_timeout_fast", GitalyTimeoutFast);
             writer.WriteIntValue("gitaly_timeout_medium", GitalyTimeoutMedium);
+            writer.WriteIntValue("gitea_import_limit", GiteaImportLimit);
             writer.WriteStringValue("github_gists_import_limit", GithubGistsImportLimit);
             writer.WriteStringValue("gitlab_dedicated_instance", GitlabDedicatedInstance);
             writer.WriteStringValue("gitlab_environment_toolkit_instance", GitlabEnvironmentToolkitInstance);

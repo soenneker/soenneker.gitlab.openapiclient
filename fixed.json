@@ -3907,7 +3907,14 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -3923,6 +3930,17 @@
           },
           "422": {
             "description": "Unprocessable entity"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         },
         "x-gitlab-tier": "ultimate"
@@ -3965,7 +3983,14 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -3981,6 +4006,17 @@
           },
           "422": {
             "description": "Unprocessable entity"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         },
         "x-gitlab-tier": "ultimate"
@@ -4023,7 +4059,14 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -4039,6 +4082,17 @@
           },
           "422": {
             "description": "Unprocessable entity"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         },
         "x-gitlab-tier": "ultimate"
@@ -4072,7 +4126,24 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesDependencyListExport"
+                }
+              }
+            }
           },
           "401": {
             "description": "Unauthorized"
@@ -10116,7 +10187,14 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesMergeRequestDependency"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -10129,6 +10207,17 @@
           },
           "409": {
             "description": "Conflict"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesMergeRequestDependency"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         }
       }
@@ -10179,7 +10268,14 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesMergeRequestDependency"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -21849,7 +21945,14 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesMlMlflowArtifactsArtifactsList"
+                }
+              }
+            }
           },
           "401": {
             "description": "Unauthorized"
@@ -22700,8 +22803,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -22750,8 +22853,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -22800,8 +22903,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -22850,8 +22953,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -22900,8 +23003,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -23614,8 +23717,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -23664,8 +23767,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -28169,8 +28272,8 @@
         "description": "Marks all pending to-do items for the current user as done. It returns the HTTP status code \u0060204\u0060 with an empty response.",
         "operationId": "PostApiV4TodosMarkAsDone",
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           },
           "401": {
             "description": "Unauthorized"
@@ -32460,8 +32563,8 @@
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad request"
@@ -41942,8 +42045,8 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "No Content"
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad request"
@@ -54018,7 +54121,14 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesUnleashClientFeatureFlags"
+                }
+              }
+            }
           },
           "404": {
             "description": "Not Found"
@@ -54069,7 +54179,14 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesUnleashClientFeatureFlags"
+                }
+              }
+            }
           },
           "404": {
             "description": "Not Found"
@@ -54109,8 +54226,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -54150,8 +54267,8 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "404": {
             "description": "Not Found"
@@ -62638,8 +62755,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "302": {
+            "description": "Found"
           },
           "401": {
             "description": "Unauthorized"
@@ -62680,8 +62797,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "302": {
+            "description": "Found"
           },
           "401": {
             "description": "Unauthorized"
@@ -62731,8 +62848,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "302": {
+            "description": "Found"
           },
           "401": {
             "description": "Unauthorized"
@@ -69469,8 +69586,8 @@
         "description": "This feature was introduced in GitLab 12.9",
         "operationId": "PostApiV4ProjectsImportAuthorize",
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -69746,8 +69863,8 @@
         "description": "Authorizes uploading a project relation import file. This feature was introduced in GitLab 16.11.",
         "operationId": "PostApiV4ProjectsImportRelationAuthorize",
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -74961,7 +75078,14 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesImportOfflineExport"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -74980,6 +75104,17 @@
           },
           "429": {
             "description": "Too many requests"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesImportOfflineExport"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         }
       },
@@ -75126,7 +75261,14 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesImportOfflineExport"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad request"
@@ -79420,8 +79562,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "202": {
+            "description": "Accepted"
           },
           "401": {
             "description": "Unauthorized"
@@ -84238,8 +84380,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
+          "204": {
+            "description": "No Content"
           },
           "400": {
             "description": "Bad request"
@@ -84276,8 +84418,8 @@
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
+          "204": {
+            "description": "No Content"
           },
           "400": {
             "description": "Bad request"
@@ -89960,8 +90102,8 @@
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -91404,8 +91546,8 @@
         "description": "Retrieves options for Slack interactive components",
         "operationId": "PostApiV4IntegrationsSlackOptions",
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -91426,8 +91568,8 @@
         "description": "Processes interaction events from Slack",
         "operationId": "PostApiV4IntegrationsSlackInteractions",
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -94939,8 +95081,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -98422,8 +98564,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -101832,8 +101974,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -102927,8 +103069,8 @@
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "401": {
             "description": "Unauthorized"
@@ -103094,8 +103236,8 @@
         "description": "This feature was introduced in GitLab 12.8",
         "operationId": "PostApiV4GroupsImportAuthorize",
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "403": {
             "description": "Forbidden"
@@ -108602,8 +108744,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "Created"
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad request"
@@ -127553,13 +127695,31 @@
         ],
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesGroupDetail"
+                }
+              }
+            }
           },
           "404": {
             "description": "Not Found"
           },
           "400": {
             "description": "Bad Request"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesGroupDetail"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         }
       }
@@ -128784,13 +128944,31 @@
         },
         "responses": {
           "201": {
-            "description": "Created"
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesGroupDetail"
+                }
+              }
+            }
           },
           "404": {
             "description": "Not Found"
           },
           "400": {
             "description": "Bad Request"
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesGroupDetail"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
           }
         }
       }
@@ -129037,8 +129215,8 @@
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
+          "202": {
+            "description": "Accepted"
           },
           "401": {
             "description": "Unauthorized"
@@ -138226,6 +138404,37 @@
               "$ref": "#/components/schemas/ApiEntitiesScimIdentity"
             },
             "description": "SCIM identities of the user."
+          }
+        }
+      },
+      "ApiEntitiesDependencyListExport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string"
+          },
+          "has_finished": {
+            "type": "boolean"
+          },
+          "export_type": {
+            "type": "string"
+          },
+          "send_email": {
+            "type": "boolean"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "self": {
+            "type": "string"
+          },
+          "download": {
+            "type": "string"
           }
         }
       },
@@ -149750,6 +149959,34 @@
           }
         }
       },
+      "ApiEntitiesMlMlflowArtifactsArtifact": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Artifact path"
+          },
+          "file_size": {
+            "type": "integer",
+            "description": "Artifact size"
+          },
+          "is_dir": {
+            "type": "boolean",
+            "description": "Is directory"
+          }
+        }
+      },
+      "ApiEntitiesMlMlflowArtifactsArtifactsList": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesMlMlflowArtifactsArtifact"
+            }
+          }
+        }
+      },
       "ApiEntitiesMlMlflowKeyValue": {
         "type": "object",
         "properties": {
@@ -153183,6 +153420,12 @@
           "github_gists_import_limit": {
             "type": "string"
           },
+          "bitbucket_server_import_limit": {
+            "type": "string"
+          },
+          "gitea_import_limit": {
+            "type": "string"
+          },
           "ipv6_rate_limit_prefix_length": {
             "type": "string"
           },
@@ -156268,6 +156511,40 @@
             "type": "integer",
             "description": "Number of pending to-do items for the current user.",
             "example": 10
+          }
+        }
+      },
+      "ApiEntitiesUnleashFeature": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "strategies": {
+            "type": "array",
+            "items": {
+              "description": "Fallback array item schema"
+            }
+          }
+        }
+      },
+      "ApiEntitiesUnleashClientFeatureFlags": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesUnleashFeature"
+            }
           }
         }
       },
@@ -178052,6 +178329,16 @@
           "concurrent_bitbucket_server_import_jobs_limit": {
             "type": "integer",
             "description": "Maximum number of simultaneous import jobs for the Bitbucket Server importer. Default is \u0060100\u0060.",
+            "nullable": true
+          },
+          "bitbucket_server_import_limit": {
+            "type": "integer",
+            "description": "Maximum number of Bitbucket Server repository list requests per minute, per user, when importing. Default: \u00606\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692) in GitLab 19.7.",
+            "nullable": true
+          },
+          "gitea_import_limit": {
+            "type": "integer",
+            "description": "Maximum number of Gitea repository list requests per minute, per user, when importing. Default: \u00606\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692) in GitLab 19.7.",
             "nullable": true
           },
           "concurrent_pull_request_import_jobs_limit": {
