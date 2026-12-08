@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues_statistics
         {
         }
         /// <summary>
-        /// Retrieves statistics for issues in a specified project.
+        /// Retrieves statistics for issues in a specified project. The response always includes the number of all, closed, and opened issues that match the filters. The `state` parameter has no effect on this endpoint.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues_statistics
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves statistics for issues in a specified project.
+        /// Retrieves statistics for issues in a specified project. The response always includes the number of all, closed, and opened issues that match the filters. The `state` parameter has no effect on this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -79,7 +79,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues_statistics
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues_statistics.Issues_statisticsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves statistics for issues in a specified project.
+        /// Retrieves statistics for issues in a specified project. The response always includes the number of all, closed, and opened issues that match the filters. The `state` parameter has no effect on this endpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Issues_statisticsRequestBuilderGetQueryParameters 

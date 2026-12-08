@@ -55,7 +55,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ClientSecret { get => _explicitNullValueClientSecret; set { _explicitNullValueClientSecret = value; AdditionalData?.Remove("client_secret"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("client_secret"); else _explicitNullProperties?.Remove("client_secret"); } }
         private string _explicitNullValueClientSecret = default!;
 #endif
-        /// <summary>URL of the Workday report that lists people. Paste the URL exactly as Workday shows it. Must use HTTPS.</summary>
+        /// <summary>Workday report that lists people.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PeopleReportUrl { get => _explicitNullValuePeopleReportUrl; set { _explicitNullValuePeopleReportUrl = value; AdditionalData?.Remove("people_report_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("people_report_url"); else _explicitNullProperties?.Remove("people_report_url"); } }
@@ -75,7 +75,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string RefreshToken { get => _explicitNullValueRefreshToken; set { _explicitNullValueRefreshToken = value; AdditionalData?.Remove("refresh_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refresh_token"); else _explicitNullProperties?.Remove("refresh_token"); } }
         private string _explicitNullValueRefreshToken = default!;
 #endif
-        /// <summary>Token endpoint of the Workday API client. Paste the URL exactly as Workday shows it. Must use HTTPS.</summary>
+        /// <summary>Token endpoint of the Workday API client.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TokenUrl { get => _explicitNullValueTokenUrl; set { _explicitNullValueTokenUrl = value; AdditionalData?.Remove("token_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_url"); else _explicitNullProperties?.Remove("token_url"); } }
@@ -88,7 +88,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Indicates whether to inherit the default settings. Defaults to `false`.</summary>
         public bool? UseInheritedSettings { get => _explicitNullValueUseInheritedSettings; set { _explicitNullValueUseInheritedSettings = value; AdditionalData?.Remove("use_inherited_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_inherited_settings"); else _explicitNullProperties?.Remove("use_inherited_settings"); } }
         private bool? _explicitNullValueUseInheritedSettings = default!;
-        /// <summary>URL of the Workday report that lists workforce units. Paste the URL exactly as Workday shows it. Must use HTTPS.</summary>
+        /// <summary>Workday report that lists supervisory organizations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WorkforceUnitsReportUrl { get => _explicitNullValueWorkforceUnitsReportUrl; set { _explicitNullValueWorkforceUnitsReportUrl = value; AdditionalData?.Remove("workforce_units_report_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workforce_units_report_url"); else _explicitNullProperties?.Remove("workforce_units_report_url"); } }

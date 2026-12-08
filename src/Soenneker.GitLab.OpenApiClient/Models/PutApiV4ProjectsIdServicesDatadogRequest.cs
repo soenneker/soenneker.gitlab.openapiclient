@@ -29,6 +29,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("datadog_ci_visibility") is { } nullNodeDatadogCiVisibility && nullNodeDatadogCiVisibility.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatadogCiVisibility = null;
             if (parseNode.GetChildNode("datadog_env") is null) { _explicitNullValueDatadogEnv = default!; _explicitNullProperties?.Remove("datadog_env"); }
             else if (parseNode.GetChildNode("datadog_env") is { } nullNodeDatadogEnv && nullNodeDatadogEnv.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatadogEnv = null;
+            if (parseNode.GetChildNode("datadog_exclude_pipeline_variables") is null) { _explicitNullValueDatadogExcludePipelineVariables = default!; _explicitNullProperties?.Remove("datadog_exclude_pipeline_variables"); }
+            else if (parseNode.GetChildNode("datadog_exclude_pipeline_variables") is { } nullNodeDatadogExcludePipelineVariables && nullNodeDatadogExcludePipelineVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatadogExcludePipelineVariables = null;
             if (parseNode.GetChildNode("datadog_service") is null) { _explicitNullValueDatadogService = default!; _explicitNullProperties?.Remove("datadog_service"); }
             else if (parseNode.GetChildNode("datadog_service") is { } nullNodeDatadogService && nullNodeDatadogService.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DatadogService = null;
             if (parseNode.GetChildNode("datadog_site") is null) { _explicitNullValueDatadogSite = default!; _explicitNullProperties?.Remove("datadog_site"); }
@@ -94,6 +96,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string DatadogEnv { get => _explicitNullValueDatadogEnv; set { _explicitNullValueDatadogEnv = value; AdditionalData?.Remove("datadog_env"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("datadog_env"); else _explicitNullProperties?.Remove("datadog_env"); } }
         private string _explicitNullValueDatadogEnv = default!;
 #endif
+        /// <summary>Exclude pipeline variables from the pipeline data sent to Datadog.</summary>
+        public bool? DatadogExcludePipelineVariables { get => _explicitNullValueDatadogExcludePipelineVariables; set { _explicitNullValueDatadogExcludePipelineVariables = value; AdditionalData?.Remove("datadog_exclude_pipeline_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("datadog_exclude_pipeline_variables"); else _explicitNullProperties?.Remove("datadog_exclude_pipeline_variables"); } }
+        private bool? _explicitNullValueDatadogExcludePipelineVariables = default!;
         /// <summary>Tag all pipeline data from this GitLab instance in Datadog. Can be used when managing several self-managed deployments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -171,7 +176,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "api_key", n => { ApiKey = n.GetStringValue(); } },
                 { "api_url", n => { ApiUrl = n.GetStringValue(); } },
@@ -179,6 +184,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "build_events", n => { BuildEvents = n.GetBoolValue(); } },
                 { "datadog_ci_visibility", n => { DatadogCiVisibility = n.GetBoolValue(); } },
                 { "datadog_env", n => { DatadogEnv = n.GetStringValue(); } },
+                { "datadog_exclude_pipeline_variables", n => { DatadogExcludePipelineVariables = n.GetBoolValue(); } },
                 { "datadog_service", n => { DatadogService = n.GetStringValue(); } },
                 { "datadog_site", n => { DatadogSite = n.GetStringValue(); } },
                 { "datadog_tags", n => { DatadogTags = n.GetStringValue(); } },
@@ -205,6 +211,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("build_events", BuildEvents);
             writer.WriteBoolValue("datadog_ci_visibility", DatadogCiVisibility);
             writer.WriteStringValue("datadog_env", DatadogEnv);
+            writer.WriteBoolValue("datadog_exclude_pipeline_variables", DatadogExcludePipelineVariables);
             writer.WriteStringValue("datadog_service", DatadogService);
             writer.WriteStringValue("datadog_site", DatadogSite);
             writer.WriteStringValue("datadog_tags", DatadogTags);

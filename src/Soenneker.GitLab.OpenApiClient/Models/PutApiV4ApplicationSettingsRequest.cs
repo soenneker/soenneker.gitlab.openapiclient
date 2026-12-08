@@ -1387,6 +1387,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("terms") is { } nullNodeTerms && nullNodeTerms.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Terms = null;
             if (parseNode.GetChildNode("terraform_state_encryption_enabled") is null) { _explicitNullValueTerraformStateEncryptionEnabled = default!; _explicitNullProperties?.Remove("terraform_state_encryption_enabled"); }
             else if (parseNode.GetChildNode("terraform_state_encryption_enabled") is { } nullNodeTerraformStateEncryptionEnabled && nullNodeTerraformStateEncryptionEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TerraformStateEncryptionEnabled = null;
+            if (parseNode.GetChildNode("third_party_agents_direct_access_limit") is null) { _explicitNullValueThirdPartyAgentsDirectAccessLimit = default!; _explicitNullProperties?.Remove("third_party_agents_direct_access_limit"); }
+            else if (parseNode.GetChildNode("third_party_agents_direct_access_limit") is { } nullNodeThirdPartyAgentsDirectAccessLimit && nullNodeThirdPartyAgentsDirectAccessLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ThirdPartyAgentsDirectAccessLimit = null;
             if (parseNode.GetChildNode("throttle_authenticated_api_enabled") is null) { _explicitNullValueThrottleAuthenticatedApiEnabled = default!; _explicitNullProperties?.Remove("throttle_authenticated_api_enabled"); }
             else if (parseNode.GetChildNode("throttle_authenticated_api_enabled") is { } nullNodeThrottleAuthenticatedApiEnabled && nullNodeThrottleAuthenticatedApiEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ThrottleAuthenticatedApiEnabled = null;
             if (parseNode.GetChildNode("throttle_authenticated_api_period_in_seconds") is null) { _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = default!; _explicitNullProperties?.Remove("throttle_authenticated_api_period_in_seconds"); }
@@ -6574,6 +6576,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Enable encryption for Terraform state files</summary>
         public bool? TerraformStateEncryptionEnabled { get => _explicitNullValueTerraformStateEncryptionEnabled; set { _explicitNullValueTerraformStateEncryptionEnabled = value; AdditionalData?.Remove("terraform_state_encryption_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("terraform_state_encryption_enabled"); else _explicitNullProperties?.Remove("terraform_state_encryption_enabled"); } }
         private bool? _explicitNullValueTerraformStateEncryptionEnabled = default!;
+        /// <summary>Maximum number of requests per minute per user to `POST /ai/third_party_agents/direct_access`. Default: `50`. Set to `0` to disable the rate limit.</summary>
+        public int? ThirdPartyAgentsDirectAccessLimit { get => _explicitNullValueThirdPartyAgentsDirectAccessLimit; set { _explicitNullValueThirdPartyAgentsDirectAccessLimit = value; AdditionalData?.Remove("third_party_agents_direct_access_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("third_party_agents_direct_access_limit"); else _explicitNullProperties?.Remove("third_party_agents_direct_access_limit"); } }
+        private int? _explicitNullValueThirdPartyAgentsDirectAccessLimit = default!;
         /// <summary>If `true`, enables the authenticated API request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_authenticated_api_period_in_seconds` and `throttle_authenticated_api_requests_per_period`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7803,7 +7808,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(814)
+            return new Dictionary<string, Action<IParseNode>>(815)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -8490,6 +8495,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "terminal_max_session_time", n => { TerminalMaxSessionTime = n.GetIntValue(); } },
                 { "terms", n => { Terms = n.GetStringValue(); } },
                 { "terraform_state_encryption_enabled", n => { TerraformStateEncryptionEnabled = n.GetBoolValue(); } },
+                { "third_party_agents_direct_access_limit", n => { ThirdPartyAgentsDirectAccessLimit = n.GetIntValue(); } },
                 { "throttle_authenticated_api_enabled", n => { ThrottleAuthenticatedApiEnabled = n.GetStringValue(); } },
                 { "throttle_authenticated_api_period_in_seconds", n => { ThrottleAuthenticatedApiPeriodInSeconds = n.GetStringValue(); } },
                 { "throttle_authenticated_api_requests_per_period", n => { ThrottleAuthenticatedApiRequestsPerPeriod = n.GetStringValue(); } },
@@ -9313,6 +9319,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("terminal_max_session_time", TerminalMaxSessionTime);
             writer.WriteStringValue("terms", Terms);
             writer.WriteBoolValue("terraform_state_encryption_enabled", TerraformStateEncryptionEnabled);
+            writer.WriteIntValue("third_party_agents_direct_access_limit", ThirdPartyAgentsDirectAccessLimit);
             writer.WriteStringValue("throttle_authenticated_api_enabled", ThrottleAuthenticatedApiEnabled);
             writer.WriteStringValue("throttle_authenticated_api_period_in_seconds", ThrottleAuthenticatedApiPeriodInSeconds);
             writer.WriteStringValue("throttle_authenticated_api_requests_per_period", ThrottleAuthenticatedApiRequestsPerPeriod);

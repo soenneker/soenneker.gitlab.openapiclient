@@ -123,7 +123,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an epic
+        /// Updates an epic. This endpoint has a rate limit of 1,200 requests per minute for each user by default. The limit is shared with other issue, epic, and work item updates in the UI, the REST API, and GraphQL. Administrators can change the limit with the `work_item_update_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `work_item_update_rate_limit`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEpic"/></returns>
         /// <param name="body">The request body</param>
@@ -180,7 +180,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Epics.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates an epic
+        /// Updates an epic. This endpoint has a rate limit of 1,200 requests per minute for each user by default. The limit is shared with other issue, epic, and work item updates in the UI, the REST API, and GraphQL. Administrators can change the limit with the `work_item_update_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `work_item_update_rate_limit`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

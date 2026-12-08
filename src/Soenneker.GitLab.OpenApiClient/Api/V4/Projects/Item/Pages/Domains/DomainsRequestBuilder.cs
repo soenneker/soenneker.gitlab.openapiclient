@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Pages.Domains
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a Pages domain in a specified project. You must have permissions to create Pages domains.
+        /// Creates a Pages domain in a specified project. You must have permissions to create Pages domains. This endpoint has a rate limit of 50 requests per day for each user by default. Administrators can change the limit with the `pages_domain_create_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPagesDomain"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Pages.Domains
             return requestInfo;
         }
         /// <summary>
-        /// Creates a Pages domain in a specified project. You must have permissions to create Pages domains.
+        /// Creates a Pages domain in a specified project. You must have permissions to create Pages domains. This endpoint has a rate limit of 50 requests per day for each user by default. Administrators can change the limit with the `pages_domain_create_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`, disabled by default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

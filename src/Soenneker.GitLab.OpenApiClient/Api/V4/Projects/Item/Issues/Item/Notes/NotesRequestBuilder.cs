@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues.Item.Notes
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a note for an issue.
+        /// Creates a note for an issue. This endpoint does not apply some quick actions, such as `/status`. For these quick actions, `summary` includes an error message.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueNoteWithCommandSummary"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues.Item.Notes
             return requestInfo;
         }
         /// <summary>
-        /// Creates a note for an issue.
+        /// Creates a note for an issue. This endpoint does not apply some quick actions, such as `/status`. For these quick actions, `summary` includes an error message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

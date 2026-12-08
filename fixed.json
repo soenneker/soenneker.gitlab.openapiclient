@@ -16500,7 +16500,7 @@
           "Epics"
         ],
         "summary": "Update an epic",
-        "description": "Updates an epic",
+        "description": "Updates an epic. This endpoint has a rate limit of 1,200 requests per minute for each user by default. The limit is shared with other issue, epic, and work item updates in the UI, the REST API, and GraphQL. Administrators can change the limit with the \u0060work_item_update_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060work_item_update_rate_limit\u0060, disabled by default.",
         "operationId": "PutApiV4GroupsIdDashEpicsEpicIid",
         "parameters": [
           {
@@ -32986,7 +32986,7 @@
           "Notes"
         ],
         "summary": "Create an issue note",
-        "description": "Creates a note for an issue.",
+        "description": "Creates a note for an issue. This endpoint does not apply some quick actions, such as \u0060/status\u0060. For these quick actions, \u0060summary\u0060 includes an error message.",
         "operationId": "PostApiV4ProjectsIdIssuesNoteableIdNotes",
         "parameters": [
           {
@@ -71232,7 +71232,7 @@
           "Events"
         ],
         "summary": "List all visible events for a project",
-        "description": "Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: \u0060commit_count\u0060 is \u00600\u0060, \u0060ref_count\u0060 shows the number of refs pushed, and individual commit attributes are \u0060null\u0060.",
+        "description": "Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: \u0060commit_count\u0060 is \u00600\u0060, \u0060ref_count\u0060 shows the number of refs pushed, and individual commit attributes are \u0060null\u0060.\n\nFor \u0060before\u0060 and \u0060after\u0060, GitLab uses UTC day boundaries when given a date. When given a timestamp, GitLab uses its date and UTC offset and ignores the time of day.\n\nFollow the \u0060rel=\u0022next\u0022\u0060 URL in the \u0060Link\u0060 header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.",
         "operationId": "GetApiV4ProjectsIdEvents",
         "parameters": [
           {
@@ -71271,7 +71271,7 @@
           {
             "name": "before",
             "in": "query",
-            "description": "Return events created before the specified date.",
+            "description": "If defined, returns events created before the start of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -71281,7 +71281,7 @@
           {
             "name": "after",
             "in": "query",
-            "description": "Return events created after the specified date.",
+            "description": "If defined, returns events created after the end of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -73856,7 +73856,7 @@
           "GitLab Pages"
         ],
         "summary": "Create Pages domain",
-        "description": "Creates a Pages domain in a specified project. You must have permissions to create Pages domains.",
+        "description": "Creates a Pages domain in a specified project. You must have permissions to create Pages domains. This endpoint has a rate limit of 50 requests per day for each user by default. Administrators can change the limit with the \u0060pages_domain_create_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060pages_domain_rate_limits\u0060, disabled by default.",
         "operationId": "PostApiV4ProjectsIdPagesDomains",
         "parameters": [
           {
@@ -74086,7 +74086,7 @@
           "GitLab Pages"
         ],
         "summary": "Verify Pages domain",
-        "description": "Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This feature was introduced in GitLab 17.7.",
+        "description": "Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This endpoint has a rate limit of 5 requests per minute for each user by default. Administrators can change the limit with the \u0060pages_domain_verify_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060pages_domain_rate_limits\u0060, disabled by default. This feature was introduced in GitLab 17.7.",
         "operationId": "PutApiV4ProjectsIdPagesDomainsDomainVerify",
         "parameters": [
           {
@@ -85231,7 +85231,7 @@
           "Projects"
         ],
         "summary": "Create an upload",
-        "description": "Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, \u0060full_path\u0060 is the absolute path to the file, and \u0060url\u0060 can be used in Markdown contexts. The link is expanded when the format in \u0060markdown\u0060 is used.",
+        "description": "Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, \u0060full_path\u0060 is the absolute path to the file, and \u0060url\u0060 can be used in Markdown contexts. The link is expanded when the format in \u0060markdown\u0060 is used. You cannot upload files to an archived project or a project pending deletion.",
         "operationId": "PostApiV4ProjectsIdUploads",
         "parameters": [
           {
@@ -86338,7 +86338,7 @@
           "Issues"
         ],
         "summary": "Retrieve issues statistics for the currently authenticated user",
-        "description": "Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the \u0060scope\u0060 attribute to \u0060all\u0060. On GitLab.com, \u0060scope=all\u0060 returns \u0060400 Bad Request\u0060. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named \u0060restrict_global_issues_scope_all\u0060, disabled by default.",
+        "description": "Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the \u0060scope\u0060 attribute to \u0060all\u0060. On GitLab.com, \u0060scope=all\u0060 returns \u0060400 Bad Request\u0060. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named \u0060restrict_global_issues_scope_all\u0060, disabled by default. The response always includes the number of all, closed, and opened issues that match the filters. The \u0060state\u0060 parameter has no effect on this endpoint.",
         "operationId": "GetApiV4IssuesStatistics",
         "parameters": [
           {
@@ -87743,7 +87743,7 @@
           "Groups"
         ],
         "summary": "Retrieve issues statistics for a group",
-        "description": "Retrieves statistics for issues in a specified group.",
+        "description": "Retrieves statistics for issues in a specified group. The response always includes the number of all, closed, and opened issues that match the filters. The \u0060state\u0060 parameter has no effect on this endpoint.",
         "operationId": "GetApiV4GroupsIdIssuesStatistics",
         "parameters": [
           {
@@ -89062,7 +89062,7 @@
           "Projects"
         ],
         "summary": "Retrieve issues statistics for a project",
-        "description": "Retrieves statistics for issues in a specified project.",
+        "description": "Retrieves statistics for issues in a specified project. The response always includes the number of all, closed, and opened issues that match the filters. The \u0060state\u0060 parameter has no effect on this endpoint.",
         "operationId": "GetApiV4ProjectsIdIssuesStatistics",
         "parameters": [
           {
@@ -89520,7 +89520,7 @@
           "Projects"
         ],
         "summary": "Update an issue",
-        "description": "Updates a specified issue for a project. This request is also used to close or reopen an issue using the \u0060state_event\u0060 parameter. At least one of the following parameters is required for the request to be successful: \u0060assignee_id\u0060, \u0060assignee_ids\u0060, \u0060confidential\u0060, \u0060created_at\u0060, \u0060description\u0060, \u0060discussion_locked\u0060, \u0060due_date\u0060, \u0060issue_type\u0060, \u0060labels\u0060, \u0060milestone_id\u0060, \u0060state_event\u0060, \u0060title\u0060.",
+        "description": "Updates a specified issue for a project. This request is also used to close or reopen an issue using the \u0060state_event\u0060 parameter. At least one of the following parameters is required for the request to be successful: \u0060assignee_id\u0060, \u0060assignee_ids\u0060, \u0060confidential\u0060, \u0060created_at\u0060, \u0060description\u0060, \u0060discussion_locked\u0060, \u0060due_date\u0060, \u0060issue_type\u0060, \u0060labels\u0060, \u0060milestone_id\u0060, \u0060state_event\u0060, \u0060title\u0060. The \u0060lock_version\u0060 check covers only the title and description, so changes to other attributes, like labels or assignees, do not cause conflicts. After a \u0060409 Conflict\u0060, label and state changes in the same request might already be applied. This endpoint has a rate limit of 1,200 requests per minute for each user by default. The limit is shared with other issue, epic, and work item updates in the UI, the REST API, and GraphQL. Administrators can change the limit with the \u0060work_item_update_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060work_item_update_rate_limit\u0060, disabled by default.",
         "operationId": "PutApiV4ProjectsIdIssuesIssueIid",
         "parameters": [
           {
@@ -89700,7 +89700,7 @@
           "Projects"
         ],
         "summary": "Move an issue",
-        "description": "Moves a specified issue to a different project. If the target project is the source project or the user has insufficient permissions, an error message with status code \u0060400\u0060 is returned. If a label or milestone with the same name also exists in the target project, it is then assigned to the issue being moved.",
+        "description": "Moves a specified issue to a different project. If the target project is the source project or the user has insufficient permissions, an error message with status code \u0060400\u0060 is returned. If a label or milestone with the same name also exists in the target project, it is then assigned to the issue being moved. This endpoint has a rate limit of 100 requests per minute for each user by default. The limit is shared with cloning issues and with moving and cloning issues in the UI and GraphQL. Administrators can change the limit with the \u0060work_item_move_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060work_item_move_rate_limit_enforce\u0060, disabled by default.",
         "operationId": "PostApiV4ProjectsIdIssuesIssueIidMove",
         "parameters": [
           {
@@ -89776,7 +89776,7 @@
           "Projects"
         ],
         "summary": "Clone an issue",
-        "description": "Clones a specified issue to a project. Copies as much data as possible as long as the target project contains equivalent criteria, such as labels or milestones. If you have insufficient permissions, an error message with status code \u0060400\u0060 is returned.",
+        "description": "Clones a specified issue to a project. Copies as much data as possible as long as the target project contains equivalent criteria, such as labels or milestones. If you have insufficient permissions, an error message with status code \u0060400\u0060 is returned. This endpoint has a rate limit of 100 requests per minute for each user by default. The limit is shared with moving issues and with moving and cloning issues in the UI and GraphQL. Administrators can change the limit with the \u0060work_item_move_limit\u0060 application setting. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060work_item_move_rate_limit_enforce\u0060, disabled by default.",
         "operationId": "PostApiV4ProjectsIdIssuesIssueIidClone",
         "parameters": [
           {
@@ -107651,7 +107651,7 @@
           "Events"
         ],
         "summary": "List all events",
-        "description": "Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a \u0060wiki_page\u0060 object. To return only those events, set \u0060target_type\u0060 to \u0060wiki\u0060. Requires a token with the \u0060read_user\u0060 or \u0060api\u0060 scope.",
+        "description": "Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a \u0060wiki_page\u0060 object. To return only those events, set \u0060target_type\u0060 to \u0060wiki\u0060. Requires a token with the \u0060read_user\u0060 or \u0060api\u0060 scope.\n\nThe \u0060before\u0060 and \u0060after\u0060 parameters use dates in \u0060YYYY-MM-DD\u0060 format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.\n\nFollow the \u0060rel=\u0022next\u0022\u0060 URL in the \u0060Link\u0060 header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.",
         "operationId": "GetApiV4Events",
         "parameters": [
           {
@@ -107706,7 +107706,7 @@
           {
             "name": "before",
             "in": "query",
-            "description": "Return events created before the specified date.",
+            "description": "If defined, returns events created before the start of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -107716,7 +107716,7 @@
           {
             "name": "after",
             "in": "query",
-            "description": "Return events created after the specified date.",
+            "description": "If defined, returns events created after the end of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -107758,7 +107758,7 @@
           "Events"
         ],
         "summary": "Retrieve contribution events for a user",
-        "description": "Retrieves the contribution events for a specified user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. A token used to authenticate must have the \u0060read_user\u0060 or \u0060api\u0060 scope.",
+        "description": "Retrieves the contribution events for a specified user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. A token used to authenticate must have the \u0060read_user\u0060 or \u0060api\u0060 scope.\n\nThe \u0060before\u0060 and \u0060after\u0060 parameters use dates in \u0060YYYY-MM-DD\u0060 format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.\n\nThe contributions calendar groups events by the user\u0027s profile time zone. To retrieve events for a calendar day, find the dates it overlaps in the instance time zone. Set \u0060after\u0060 to the day before the first date and \u0060before\u0060 to the day after the last date. Keep events with a \u0060created_at\u0060 timestamp at or after the start of the calendar day and before the start of the next calendar day.\n\nFollow the \u0060rel=\u0022next\u0022\u0060 URL in the \u0060Link\u0060 header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.",
         "operationId": "GetApiV4UsersIdEvents",
         "parameters": [
           {
@@ -107812,7 +107812,7 @@
           {
             "name": "before",
             "in": "query",
-            "description": "Return events created before the specified date.",
+            "description": "If defined, returns events created before the start of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -107822,7 +107822,7 @@
           {
             "name": "after",
             "in": "query",
-            "description": "Return events created after the specified date.",
+            "description": "If defined, returns events created after the end of the specified day.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -109124,7 +109124,7 @@
           "Draft notes"
         ],
         "summary": "Publish all pending draft notes",
-        "description": "Publishes all pending draft notes for the current user on the specified merge request. Optionally sets the reviewer state and posts a summary note.",
+        "description": "Publishes all pending draft notes for the current user on the specified merge request, or only the ones in \u0060ids\u0060. Optionally sets the reviewer state and posts a summary note.",
         "operationId": "PostApiV4ProjectsIdMergeRequestsMergeRequestIidDraftNotesBulkPublish",
         "parameters": [
           {
@@ -138591,56 +138591,66 @@
         "properties": {
           "id": {
             "type": "integer",
+            "description": "ID of the iteration.",
             "format": "int64",
             "example": 1
           },
           "iid": {
             "type": "integer",
+            "description": "Internal ID of the iteration, unique within its group.",
             "example": 1
           },
           "sequence": {
             "type": "integer",
+            "description": "Position of the iteration in its iteration cadence, ordered by start date and starting at \u00601\u0060. Changes when an iteration in the cadence is added, deleted, or has its dates changed.",
             "example": 1
           },
           "group_id": {
             "type": "integer",
+            "description": "ID of the group the iteration belongs to. Projects do not have their own iterations.",
             "format": "int64",
             "example": 1
           },
           "title": {
             "type": "string",
+            "description": "Title of the iteration. Null if the iteration has no title, for example, if it was created by automatic scheduling in an iteration cadence.",
             "example": "Iteration I"
           },
           "description": {
             "type": "string",
+            "description": "Description of the iteration. Null if the iteration has no description, for example, if it was created by automatic scheduling in an iteration cadence.",
             "example": "Iteration description"
           },
           "state": {
-            "type": "integer",
-            "example": 1
+            "$ref": "#/components/schemas/ApiEntitiesIterationState"
           },
           "created_at": {
             "type": "string",
+            "description": "Time the iteration was created.",
             "format": "date-time",
             "example": "2022-01-31T15:10:45.080Z"
           },
           "updated_at": {
             "type": "string",
+            "description": "Time the iteration was last updated.",
             "format": "date-time",
             "example": "2022-01-31T15:10:45.080Z"
           },
           "start_date": {
             "type": "string",
+            "description": "First day of the iteration.",
             "format": "date",
             "example": "2022-01-01"
           },
           "due_date": {
             "type": "string",
+            "description": "Last day of the iteration.",
             "format": "date",
             "example": "2022-01-31"
           },
           "web_url": {
             "type": "string",
+            "description": "URL of the iteration.",
             "example": "https://gitlab.example.com/groups/gitlab-org/-/iterations/1"
           }
         }
@@ -154149,6 +154159,9 @@
           "seat_usage_export_limit": {
             "type": "string"
           },
+          "third_party_agents_direct_access_limit": {
+            "type": "string"
+          },
           "duo_workflow_oauth_application_id": {
             "type": "string"
           },
@@ -165688,7 +165701,7 @@
           },
           "lock_version": {
             "type": "integer",
-            "description": "Version of the title and description, incremented when either changes. Pass it as \u0060lock_version\u0060 when updating the issue to detect concurrent title or description edits.",
+            "description": "Version of the title and description, incremented when either changes. Pass it as \u0060lock_version\u0060 when updating the issue to detect concurrent title or description edits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7.",
             "example": 3
           }
         }
@@ -170585,6 +170598,10 @@
           "ci_group_variables_count": {
             "type": "integer",
             "example": 1000
+          },
+          "ci_pipeline_schedule_variables_count": {
+            "type": "integer",
+            "example": 1200
           },
           "ci_registered_group_runners": {
             "type": "integer",
@@ -180144,6 +180161,11 @@
             "description": "Maximum number of seat usage CSV exports per hour per user per top-level group. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit.",
             "nullable": true
           },
+          "third_party_agents_direct_access_limit": {
+            "type": "integer",
+            "description": "Maximum number of requests per minute per user to \u0060POST /ai/third_party_agents/direct_access\u0060. Default: \u006050\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "nullable": true
+          },
           "group_owners_can_manage_default_branch_protection": {
             "type": "boolean",
             "description": "If \u0060true\u0060, allows group owners to manage default branch protection in their groups. If \u0060false\u0060, group owners cannot override the instance default branch protection. GitLab Self-Managed, Premium and Ultimate only.",
@@ -188326,7 +188348,7 @@
           },
           "content_key": {
             "type": "string",
-            "description": "A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app\u0027s notification extension and the alert is generic",
+            "description": "A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app\u0027s notification extension and the alert is generic. Send it only when the response reports \u0060content_key\u0060 as \u0060missing\u0060.",
             "nullable": true
           }
         }
@@ -189943,6 +189965,11 @@
           "archive_trace_events": {
             "type": "boolean",
             "description": "When enabled, job logs are collected by Datadog and displayed along with pipeline execution traces.",
+            "nullable": true
+          },
+          "datadog_exclude_pipeline_variables": {
+            "type": "boolean",
+            "description": "Exclude pipeline variables from the pipeline data sent to Datadog.",
             "nullable": true
           },
           "datadog_service": {
@@ -192469,17 +192496,17 @@
         "properties": {
           "people_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists people. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists people.",
             "nullable": true
           },
           "workforce_units_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists workforce units. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists supervisory organizations.",
             "nullable": true
           },
           "token_url": {
             "type": "string",
-            "description": "Token endpoint of the Workday API client. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Token endpoint of the Workday API client.",
             "nullable": true
           },
           "client_id": {
@@ -192892,6 +192919,11 @@
           "archive_trace_events": {
             "type": "boolean",
             "description": "When enabled, job logs are collected by Datadog and displayed along with pipeline execution traces.",
+            "nullable": true
+          },
+          "datadog_exclude_pipeline_variables": {
+            "type": "boolean",
+            "description": "Exclude pipeline variables from the pipeline data sent to Datadog.",
             "nullable": true
           },
           "datadog_service": {
@@ -195418,17 +195450,17 @@
         "properties": {
           "people_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists people. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists people.",
             "nullable": true
           },
           "workforce_units_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists workforce units. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists supervisory organizations.",
             "nullable": true
           },
           "token_url": {
             "type": "string",
-            "description": "Token endpoint of the Workday API client. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Token endpoint of the Workday API client.",
             "nullable": true
           },
           "client_id": {
@@ -195841,6 +195873,11 @@
           "archive_trace_events": {
             "type": "boolean",
             "description": "When enabled, job logs are collected by Datadog and displayed along with pipeline execution traces.",
+            "nullable": true
+          },
+          "datadog_exclude_pipeline_variables": {
+            "type": "boolean",
+            "description": "Exclude pipeline variables from the pipeline data sent to Datadog.",
             "nullable": true
           },
           "datadog_service": {
@@ -198367,17 +198404,17 @@
         "properties": {
           "people_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists people. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists people.",
             "nullable": true
           },
           "workforce_units_report_url": {
             "type": "string",
-            "description": "URL of the Workday report that lists workforce units. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Workday report that lists supervisory organizations.",
             "nullable": true
           },
           "token_url": {
             "type": "string",
-            "description": "Token endpoint of the Workday API client. Paste the URL exactly as Workday shows it. Must use HTTPS.",
+            "description": "Token endpoint of the Workday API client.",
             "nullable": true
           },
           "client_id": {
@@ -199696,6 +199733,14 @@
             "type": "boolean",
             "description": "If \u0060true\u0060, the summary note is internal.",
             "default": false,
+            "nullable": true
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of the draft notes to publish. If omitted, publishes all pending draft notes. If empty, publishes none.",
             "nullable": true
           }
         }
@@ -202274,6 +202319,11 @@
           "ci_group_variables_count": {
             "type": "integer",
             "description": "Maximum number of CI/CD variables in a group. Default is \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613419) in GitLab 19.7.",
+            "nullable": true
+          },
+          "ci_pipeline_schedule_variables_count": {
+            "type": "integer",
+            "description": "Maximum number of variables in a single pipeline schedule. Default is \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7.",
             "nullable": true
           },
           "ci_registered_group_runners": {
@@ -209425,9 +209475,9 @@
             "$ref": "#/components/schemas/PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
+            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji.",
-            "nullable": true
+            "description": "Name of the emoji."
           }
         },
         "description": "Input for award emoji feature.",
@@ -209540,8 +209590,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060 or \u0060state_event\u0060.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060 or \u0060state_event\u0060. Introduced in GitLab 19.7."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -209784,9 +209839,9 @@
             "$ref": "#/components/schemas/PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
+            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji.",
-            "nullable": true
+            "description": "Name of the emoji."
           }
         },
         "description": "Input for award emoji feature.",
@@ -209899,8 +209954,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060 or \u0060state_event\u0060.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060 or \u0060state_event\u0060. Introduced in GitLab 19.7."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -210143,9 +210203,9 @@
             "$ref": "#/components/schemas/PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
+            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji.",
-            "nullable": true
+            "description": "Name of the emoji."
           }
         },
         "description": "Input for award emoji feature.",
@@ -210258,8 +210318,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060 or \u0060state_event\u0060.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060 or \u0060state_event\u0060. Introduced in GitLab 19.7."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -216192,6 +216257,16 @@
         "description": "Runner\u0027s labels",
         "nullable": true
       },
+      "ApiEntitiesIterationState": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "State of the iteration: \u00601\u0060 (upcoming), \u00602\u0060 (current), or \u00603\u0060 (closed). An upcoming iteration becomes current on its start date, and an upcoming or current iteration closes after its due date.",
+        "example": 1
+      },
       "ApiEntitiesVulnerabilityRelatedIssueType": {
         "enum": [
           "ISSUE",
@@ -217306,7 +217381,7 @@
           "present"
         ],
         "type": "string",
-        "description": "\u0060present\u0060 when a content key younger than 90 days is stored for this device, \u0060missing\u0060 otherwise.",
+        "description": "\u0060present\u0060 when a content key younger than 90 days is stored for this device, \u0060missing\u0060 otherwise. A client sends a new key when it sees \u0060missing\u0060.",
         "example": "missing",
         "x-ms-enum": {
           "name": "ApiEntitiesMobilePushSubscriptionContentKey",
@@ -247861,6 +247936,10 @@
       "description": "Operations related to ai agent sessions."
     },
     {
+      "name": "Ai agent tool call evaluations",
+      "description": "Operations related to ai agent tool call evaluations."
+    },
+    {
       "name": "Alert management",
       "description": "Use this API to interact with metric images for [alerts](https://docs.gitlab.com/operations/incident_management/alerts/).\n\nAdditional endpoints are available with the [GraphQL API](https://docs.gitlab.com/api/graphql/reference/objects/#alertmanagementalert).",
       "externalDocs": {
@@ -247973,7 +248052,7 @@
     {
       "name": "CI catalog",
       "description": "Use this API to publish a release of a component project to the\n[CI/CD catalog](https://docs.gitlab.com/ci/components/).\n\nThis endpoint is intended for CLI tooling and must be authenticated with a\n[job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).",
-      "x-displayName": "CI catalog"
+      "x-displayName": "CI/CD catalog"
     },
     {
       "name": "CI jobs",
@@ -247981,7 +248060,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/jobs/"
       },
-      "x-displayName": "CI jobs"
+      "x-displayName": "CI/CD jobs"
     },
     {
       "name": "CI lint",
@@ -247989,7 +248068,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/lint/"
       },
-      "x-displayName": "CI lint"
+      "x-displayName": "CI/CD lint"
     },
     {
       "name": "CI resource groups",
@@ -247997,7 +248076,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/resource_groups/"
       },
-      "x-displayName": "CI resource groups"
+      "x-displayName": "CI/CD resource groups"
     },
     {
       "name": "CI runners",
@@ -248005,7 +248084,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/runners/"
       },
-      "x-displayName": "CI runners"
+      "x-displayName": "CI/CD runners"
     },
     {
       "name": "CI triggers",
@@ -248013,7 +248092,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/pipeline_triggers/"
       },
-      "x-displayName": "CI triggers"
+      "x-displayName": "CI/CD triggers"
     },
     {
       "name": "CI variables",
@@ -248021,7 +248100,7 @@
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/project_level_variables/"
       },
-      "x-displayName": "CI variables"
+      "x-displayName": "CI/CD variables"
     },
     {
       "name": "Cluster agents",
@@ -248144,7 +248223,7 @@
     },
     {
       "name": "Discussions",
-      "description": "Use this API to manage [discussions](https://docs.gitlab.com/user/discussions/). This includes\n[comments, threads](https://docs.gitlab.com/user/discussions/), and system notes about changes to an object\n(for example, when a milestone changes).\n\nTo manage label notes, use the [resource label events API](https://docs.gitlab.com/api/resource_label_events/).\n\n\u003E [!warning]\n\u003E The epic discussion endpoints are part of the Epics REST API, which was\n\u003E [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/460668) in GitLab 17.0 and is planned\n\u003E for removal in v5 of the API. From GitLab 17.4 to 18.0, if the new look for epics is enabled, or in\n\u003E GitLab 18.1 and later, use the Work Items API instead. This change is a breaking change.\n\nThe API uses these note types:\n\n- Note: a comment on the root of an issue, merge request, commit, or snippet.\n- Discussion: a collection of discussion notes, often called a thread, in an issue, merge request,\n  commit, or snippet.\n- Discussion note: an individual item in a discussion.\n\nGitLab might change a note body before it saves it. For example, it runs and then removes\nquick actions.\n\nTo create a thread on a merge request diff:\n\n1. Get the latest merge request diff version. The latest version is listed first in the versions\n   response.\n1. Use its \u0060base_commit_sha\u0060, \u0060head_commit_sha\u0060, and \u0060start_commit_sha\u0060 as \u0060position[base_sha]\u0060,\n   \u0060position[head_sha]\u0060, and \u0060position[start_sha]\u0060.\n1. Set \u0060position[position_type]\u0060 to \u0060text\u0060.\n1. Set both \u0060position[old_path]\u0060 and \u0060position[new_path]\u0060 to the file path before and after the change.\n1. Set the line:\n   - For an added line, use \u0060position[new_line]\u0060 and do not include \u0060position[old_line]\u0060.\n   - For a removed line, use \u0060position[old_line]\u0060 and do not include \u0060position[new_line]\u0060.\n   - For an unchanged line, include both \u0060position[new_line]\u0060 and \u0060position[old_line]\u0060. They might\n     differ if earlier changes in the file changed the line number.\n\nIncorrect \u0060base_sha\u0060, \u0060head_sha\u0060, or \u0060start_sha\u0060 values can trigger the bug described in\n[issue 296829](https://gitlab.com/gitlab-org/gitlab/-/issues/296829).\n\nA line code has the form \u0060\u003CSHA\u003E_\u003Cold\u003E_\u003Cnew\u003E\u0060, like \u0060adc83b19e793491b1c6ea0fd8b46cd9f32e292fc_5_5\u0060:\n\n- \u0060\u003CSHA\u003E\u0060 is the SHA1 hash of the filename.\n- \u0060\u003Cold\u003E\u0060 is the line number before the change.\n- \u0060\u003Cnew\u003E\u0060 is the line number after the change.",
+      "description": "Use this API to manage [discussions](https://docs.gitlab.com/user/discussions/). This includes\n[comments, threads](https://docs.gitlab.com/user/discussions/), and system notes about changes to an object\n(for example, when a milestone changes).\n\nTo manage label notes, use the [resource label events API](https://docs.gitlab.com/api/resource_label_events/).\n\n\u003E [!warning]\n\u003E The epic discussion endpoints are part of the Epics REST API, which was\n\u003E [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/460668) in GitLab 17.0 and is planned\n\u003E for removal in v5 of the API. From GitLab 17.4 to 18.0, if the new look for epics is enabled, or in\n\u003E GitLab 18.1 and later, use the Work Items API instead. This change is a breaking change.\n\nThe API uses these note types:\n\n- Note: a comment on the root of an issue, merge request, commit, or snippet.\n- Discussion: a collection of discussion notes, often called a thread, in an issue, merge request,\n  commit, or snippet.\n- Discussion note: an individual item in a discussion.\n\nGitLab might change a note body before it saves it. For example, it runs and then removes\nquick actions.\n\nThe Discussions API does not support the \u0060activity_filter\u0060 parameter. To filter comments and\nsystem notes, use the \u0060activity_filter\u0060 parameter of the Notes API.\n\nTo create a thread on a merge request diff:\n\n1. Get the latest merge request diff version. The latest version is listed first in the versions\n   response.\n1. Use its \u0060base_commit_sha\u0060, \u0060head_commit_sha\u0060, and \u0060start_commit_sha\u0060 as \u0060position[base_sha]\u0060,\n   \u0060position[head_sha]\u0060, and \u0060position[start_sha]\u0060.\n1. Set \u0060position[position_type]\u0060 to \u0060text\u0060.\n1. Set both \u0060position[old_path]\u0060 and \u0060position[new_path]\u0060 to the file path before and after the change.\n1. Set the line:\n   - For an added line, use \u0060position[new_line]\u0060 and do not include \u0060position[old_line]\u0060.\n   - For a removed line, use \u0060position[old_line]\u0060 and do not include \u0060position[new_line]\u0060.\n   - For an unchanged line, include both \u0060position[new_line]\u0060 and \u0060position[old_line]\u0060. They might\n     differ if earlier changes in the file changed the line number.\n\nIncorrect \u0060base_sha\u0060, \u0060head_sha\u0060, or \u0060start_sha\u0060 values can trigger the bug described in\n[issue 296829](https://gitlab.com/gitlab-org/gitlab/-/issues/296829).\n\nA line code has the form \u0060\u003CSHA\u003E_\u003Cold\u003E_\u003Cnew\u003E\u0060, like \u0060adc83b19e793491b1c6ea0fd8b46cd9f32e292fc_5_5\u0060:\n\n- \u0060\u003CSHA\u003E\u0060 is the SHA1 hash of the filename.\n- \u0060\u003Cold\u003E\u0060 is the line number before the change.\n- \u0060\u003Cnew\u003E\u0060 is the line number after the change.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/discussions/"
       },
@@ -248248,7 +248327,7 @@
     },
     {
       "name": "GLQL",
-      "description": "Use this API to execute [GitLab Query Language (GLQL)](https://docs.gitlab.com/user/glql/) queries\nprogrammatically. GLQL provides a simplified query language to search and filter\n[GitLab resources](https://docs.gitlab.com/user/glql/#supported-areas) such as issues, merge requests,\nand epics across projects and groups.\n\nThe group or project must allow access to its data. For private groups and projects, you must\nauthenticate with a [personal access token](https://docs.gitlab.com/user/profile/personal_access_tokens/)\nthat has the appropriate permissions.\n\nThe \u0060glql_yaml\u0060 parameter takes a GLQL query with optional YAML configuration. Set the \u0060fields\u0060\nconfiguration option to a comma-separated list of [available GLQL fields](https://docs.gitlab.com/user/glql/fields/).\n\nThe GLQL API rate limits queries based on the SHA-256 hash of the query. Queries that time out are\ntracked. If a query that times out is run too often, it is temporarily blocked, and the API returns\n\u0060429 Too Many Requests\u0060 with the error\n\u0060Query temporarily blocked due to repeated timeouts. Please try again later or narrow your search scope.\u0060\n\n\u0060POST /glql\u0060 returns these status codes:\n\n- \u0060200 OK\u0060: the query ran successfully.\n- \u0060400 Bad Request\u0060: invalid query syntax, configuration that is not YAML key-value pairs, a \u0060query\u0060\n  value that is not a string, missing required parameters, or input that exceeds the size limit.\n  A project or group that does not exist or that you cannot access returns \u0060400\u0060 with the error\n  \u0060Project does not exist or you do not have access to it\u0060 or\n  \u0060Group does not exist or you do not have access to it\u0060. GraphQL bad request errors are passed\n  through to the \u0060error\u0060 field with the \u0060400\u0060 code, when applicable.\n- \u0060401 Unauthorized\u0060: authentication is required or the credentials are invalid.\n- \u0060403 Forbidden\u0060: insufficient permissions or a missing OAuth scope.\n- \u0060429 Too Many Requests\u0060: the query rate limit is exceeded.\n- \u0060500 Internal Server Error\u0060: an unexpected server error. This response uses the \u0060message\u0060 key\n  instead of \u0060error\u0060.\n- \u0060503 Service Unavailable\u0060: the query timed out. Narrow the query scope, for example with more\n  filters or a shorter time range, and try again.\n\nLimits:\n\n- The \u0060glql_yaml\u0060 parameter has a maximum size of 10,000 bytes.\n- A request returns at most 100 results. The default is 100 results.\n- Only forward pagination is supported, with the \u0060after\u0060 attribute set to the \u0060endCursor\u0060 value\n  from a previous response.",
+      "description": "Use this API to execute [GitLab Query Language (GLQL)](https://docs.gitlab.com/user/glql/) queries\nprogrammatically. GLQL provides a simplified query language to search and filter\n[GitLab resources](https://docs.gitlab.com/user/glql/#supported-areas) such as issues, merge requests,\nand epics across projects and groups.\n\nThe group or project must allow access to its data. For private groups and projects, you must\nauthenticate with a [personal access token](https://docs.gitlab.com/user/profile/personal_access_tokens/)\nthat has the appropriate permissions.\n\nThe \u0060glql_yaml\u0060 parameter takes a GLQL query with optional YAML configuration. Set the \u0060fields\u0060\nconfiguration option to a comma-separated list of [available GLQL fields](https://docs.gitlab.com/user/glql/fields/).\n\nThe GLQL API rate limits queries based on the SHA-256 hash of the query. Queries that time out are\ntracked. If a query that times out is run too often, it is temporarily blocked, and the API returns\n\u0060429 Too Many Requests\u0060 with the error\n\u0060Query temporarily blocked due to repeated timeouts. Please try again later or narrow your search scope.\u0060\n\nAdministrators can also limit the database time, across all databases, that GLQL queries use every\n15 minutes, for each query, each user, and each unauthenticated IP address. The limits are set with\nthe \u0060glql_db_seconds_per_query_limit\u0060, \u0060glql_db_seconds_per_user_limit\u0060, and\n\u0060glql_db_seconds_per_ip_limit\u0060 application settings. GitLab Duo Agent Platform flows have their own\nlimit for each user, set by \u0060glql_duo_db_seconds_per_user_limit\u0060. Requests over these limits are\nrejected only when the \u0060enforce_glql_db_time_budgets\u0060 feature flag is enabled. The flag is disabled by\ndefault. These limits are an experiment and might be replaced by a central cost-based rate limit. A rejected request\nreturns \u0060429 Too Many Requests\u0060 with a \u0060Retry-After\u0060 header. The \u0060Retry-After\u0060 header is the full\n15-minute window, so a limit can reset before then.\n\n\u0060POST /glql\u0060 returns these status codes:\n\n- \u0060200 OK\u0060: the query ran successfully.\n- \u0060400 Bad Request\u0060: invalid query syntax, configuration that is not YAML key-value pairs, a \u0060query\u0060\n  value that is not a string, missing required parameters, or input that exceeds the size limit.\n  A project or group that does not exist or that you cannot access returns \u0060400\u0060 with the error\n  \u0060Project does not exist or you do not have access to it\u0060 or\n  \u0060Group does not exist or you do not have access to it\u0060. GraphQL bad request errors are passed\n  through to the \u0060error\u0060 field with the \u0060400\u0060 code, when applicable.\n- \u0060401 Unauthorized\u0060: authentication is required or the credentials are invalid.\n- \u0060403 Forbidden\u0060: insufficient permissions or a missing OAuth scope.\n- \u0060429 Too Many Requests\u0060: the query rate limit is exceeded.\n- \u0060500 Internal Server Error\u0060: an unexpected server error. This response uses the \u0060message\u0060 key\n  instead of \u0060error\u0060.\n- \u0060503 Service Unavailable\u0060: the query timed out. Narrow the query scope, for example with more\n  filters or a shorter time range, and try again.\n\nLimits:\n\n- The \u0060glql_yaml\u0060 parameter has a maximum size of 10,000 bytes.\n- A request returns at most 100 results. The default is 100 results.\n- Only forward pagination is supported, with the \u0060after\u0060 attribute set to the \u0060endCursor\u0060 value\n  from a previous response.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/glql/"
       },
@@ -248312,7 +248391,7 @@
     },
     {
       "name": "Groups",
-      "description": "Use this API to view and manage [groups](https://docs.gitlab.com/user/group/) and the resources they contain, including:\n\n- Group settings, members, and security settings.\n- [Group issues](https://docs.gitlab.com/user/project/issues/) and issue statistics.\n- [Markdown uploads](https://docs.gitlab.com/security/user_file_uploads/) referenced in epics or wiki pages.\n- Bulk [reassignment of placeholder users](https://docs.gitlab.com/user/import/mapping/reassignment/#request-reassignment-by-using-a-csv-file) after an import.\n\nEndpoint responses might vary based on the [permissions](https://docs.gitlab.com/user/permissions/)\nof the authenticated user in the group. If a user isn\u0027t a member of a private group, requests to\nthat group return a \u0060404 Not Found\u0060 status code.\n\nEvery call to the group security settings endpoints must be authenticated.\n\nFor project members, use the [project members API](https://docs.gitlab.com/api/project_members/).\n\nPlaceholder reassignment endpoints require the Owner role for the group. User contribution mapping is\nnot supported when you import projects to a personal namespace. In that case, all contributions are\nassigned to the personal namespace owner and they cannot be reassigned.",
+      "description": "Use this API to view and manage [groups](https://docs.gitlab.com/user/group/) and the resources they contain, including:\n\n- Group settings, members, and security settings.\n- [Group issues](https://docs.gitlab.com/user/project/issues/) and issue statistics.\n- [Markdown uploads](https://docs.gitlab.com/security/user_file_uploads/) referenced in epics or wiki pages.\n- Bulk [reassignment of placeholder users](https://docs.gitlab.com/user/import/mapping/reassignment/#request-reassignment-by-using-a-csv-file) after an import.\n\nEndpoint responses might vary based on the [permissions](https://docs.gitlab.com/user/permissions/)\nof the authenticated user in the group. If a user isn\u0027t a member of a private group, requests to\nthat group return a \u0060404 Not Found\u0060 status code.\n\nEvery call to the group security settings endpoints must be authenticated.\n\nFor project members, use the [project members API](https://docs.gitlab.com/api/project_members/).\n\nPlaceholder reassignment endpoints require the Owner role for the group. User contribution mapping is\nnot supported when you import projects to a personal namespace. In that case, all contributions are\nassigned to the personal namespace owner and they cannot be reassigned.\n\nMarkdown uploads are rate limited for each user. By default, you can upload 10,240 MB of files in a\n24-hour window that starts with your first upload. Uploads to all projects and groups count toward\nthe limit, including uploads in the UI and with the GraphQL API. Administrators can change the limit\nwith the \u0060markdown_upload_limit_megabytes_per_day\u0060 application setting. After you reach the limit,\nyou receive \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named\n\u0060markdown_uploads_rate_limit_enforce\u0060, disabled by default. While the feature flag is disabled,\nuploads over the limit are logged but not blocked.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/groups/"
       },
@@ -248467,7 +248546,7 @@
     },
     {
       "name": "Markdown",
-      "description": "Use this API to render [Markdown](https://docs.gitlab.com/user/markdown/) content as HTML.\n\nAll requests to this API must be [authenticated](https://docs.gitlab.com/api/rest/authentication/).\n\n\u003E [!note]\n\u003E The availability of this feature is controlled by a feature flag.\n\u003E This feature is available for testing, but not ready for production use.",
+      "description": "Use this API to render [Markdown](https://docs.gitlab.com/user/markdown/) content as HTML.\n\nAll requests to this API must be [authenticated](https://docs.gitlab.com/api/rest/authentication/).\nIf you use an access token, it must have the \u0060api\u0060 or \u0060read_api\u0060 scope. If you use a fine-grained\npersonal access token, it must have the **Render** permission for the **Markdown** resource.\n\nRequired authentication is behind a feature flag named \u0060authenticate_markdown_api\u0060, enabled by default.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/markdown/"
       },
@@ -248555,7 +248634,11 @@
     },
     {
       "name": "Mobile push subscriptions",
-      "description": "Operations related to mobile push subscriptions."
+      "description": "Use this API to register mobile devices to receive push notifications for the authenticated user\u0027s\n[to-do items](https://docs.gitlab.com/user/todos/). Every push notification corresponds to a to-do item.\n\nDelivery can be limited to working hours with the \u0060mobile_push_working_hours_*\u0060 user preferences.\nTo-dos created outside the working hours are not sent individually. One summary notification is sent\nto every registered device when the working hours begin.\n\nFor a subscription with a content key, the push payload\u0027s \u0060gitlab\u0060 object is\n\u0060{\u0022version\u0022: 1, \u0022type\u0022: \u0022todo\u0022, \u0022content\u0022: {\u0022alg\u0022: \u0022A256GCM\u0022, \u0022v\u0022: 2, \u0022iat\u0022: \u003Cunix seconds\u003E, \u0022ciphertext\u0022: \u0022\u003Cbase64\u003E\u0022}}\u0060.\n\u0060ciphertext\u0060 is the strict base64 encoding of the 12-byte nonce, the AES-256-GCM ciphertext, and the\n16-byte tag, sealed with the additional authenticated data\n\u0060\u0022gitlab-mobile-push/2\\n\u003Cdevice token, lowercase hex\u003E\\n\u003Ciat\u003E\u0022\u0060. The plaintext is a JSON object with\n\u0060title\u0060, \u0060subtitle\u0060, \u0060body\u0060, \u0060thread_id\u0060, and the \u0060gitlab\u0060 object a \u0060full\u0060 payload carries. The device\nrefuses an envelope whose \u0060iat\u0060 is older than 3900 seconds.\n\nThe content is encrypted between the GitLab instance and the device. The instance holds the plaintext\nand the device\u0027s key, so this is not end-to-end encryption:\n\n- Protected: Apple Push Notification service, any relay between the instance and the device, and\n  device-side logs of the push payload. None of them see to-do content.\n- Not protected: the GitLab instance itself. Anyone with the database and its Active Record\n  encryption secrets can recover every stored \u0060content_key\u0060 and decrypt any captured payload.\n- No forward secrecy: a device uses one key until it is replaced, so a leaked key opens every payload\n  sealed under it.\n\nA device replaces its key whenever a registration answers \u0060content_key\u0060 as \u0060missing\u0060. The instance\nanswers \u0060missing\u0060 when no key is stored and when the stored key is older than 90 days. A key older\nthan 90 days still encrypts pushes until the device replaces it. Re-sending a stored key does not\nrenew it.\n\nTo force every device, or one user\u0027s devices, to register a new key, for example after the\ninstance\u0027s encryption secrets were exposed, administrators run the\n\u0060gitlab:mobile_push:clear_content_keys\u0060 Rake task, with an optional username. Until a device registers\nagain, its notifications use the \u0060full\u0060 or \u0060id_only\u0060 payload.\n\nPushes sealed under the previous key can still be in flight for up to 3900 seconds after a rotation.\nThe device keeps its previous key for that long and tries it when the current key does not open an\nenvelope. After that, an envelope sealed under the previous key shows the generic alert.",
+      "externalDocs": {
+        "url": "https://docs.gitlab.com/api/mobile_push_subscriptions/"
+      },
+      "x-displayName": "Mobile push subscriptions"
     },
     {
       "name": "Namespaces",
@@ -248567,7 +248650,7 @@
     },
     {
       "name": "Notes",
-      "description": "Use this API to manage the comments and system records attached to GitLab content. You can:\n\n- Create and modify comments on issues, merge requests, epics, snippets, commits, and wiki pages.\n- Retrieve [system-generated notes](https://docs.gitlab.com/user/project/system_notes/) about object changes.\n- Control visibility with confidential and internal flags.\n\nNote creation is rate limited for each user. Administrators set the number of \u0060Create\u0060 requests\nallowed each minute with the \u0060notes_create_limit\u0060 application setting. Default is \u0060300\u0060.\n\nWhen you create or update a note on an issue, merge request, epic, or commit, GitLab normalizes the\nbody before it saves it. This applies to notes sent through any API, including the Discussions,\nDraft notes, and Commits APIs. GitLab:\n\n- Runs and then removes any quick actions.\n- Removes carriage return characters (\u0060\\r\u0060).\n- Removes trailing whitespace, including trailing newlines.\n\nAs a result, the \u0060body\u0060 returned by later requests might not match the \u0060body\u0060 you sent. Notes on\nsnippets and wiki pages are saved as sent.\n\n\u003E [!warning]\n\u003E The epic notes endpoints are part of the Epics REST API, which was\n\u003E [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/460668) in GitLab 17.0 and is planned\n\u003E for removal in v5 of the API. From GitLab 17.4 to 18.0, if the new look for epics is enabled, or in\n\u003E GitLab 18.1 and later, use the Work Items API instead. This change is a breaking change.\n\nSome system-generated notes are tracked as separate resource events instead, including\n[label](https://docs.gitlab.com/api/resource_label_events/),\n[state](https://docs.gitlab.com/api/resource_state_events/),\n[milestone](https://docs.gitlab.com/api/resource_milestone_events/),\n[weight](https://docs.gitlab.com/api/resource_weight_events/), and\n[iteration](https://docs.gitlab.com/api/resource_iteration_events/) events.\n\nBy default, \u0060GET\u0060 requests return 20 results at a time, because the results are\n[paginated](https://docs.gitlab.com/api/rest/#pagination).",
+      "description": "Use this API to manage the comments and system records attached to GitLab content. You can:\n\n- Create and modify comments on issues, merge requests, epics, snippets, commits, and wiki pages.\n- Retrieve [system-generated notes](https://docs.gitlab.com/user/project/system_notes/) about object changes.\n- Control visibility with confidential and internal flags.\n\nNotes can be user comments or system notes about changes to an object, for example when the title\nchanges. The \u0060system\u0060 attribute is \u0060true\u0060 for system notes. To return only comments or only system\nnotes, use the \u0060activity_filter\u0060 parameter on list endpoints:\n\n- \u0060all_notes\u0060 (default): Returns all notes.\n- \u0060only_comments\u0060: Returns only user comments.\n- \u0060only_activity\u0060: Returns only system notes.\n\nNote creation is rate limited for each user. Administrators set the number of \u0060Create\u0060 requests\nallowed each minute with the \u0060notes_create_limit\u0060 application setting. Default is \u0060300\u0060.\n\nWhen you create or update a note on an issue, merge request, epic, or commit, GitLab normalizes the\nbody before it saves it. This applies to notes sent through any API, including the Discussions,\nDraft notes, and Commits APIs. GitLab:\n\n- Runs and then removes any quick actions.\n- Removes carriage return characters (\u0060\\r\u0060).\n- Removes trailing whitespace, including trailing newlines.\n\nAs a result, the \u0060body\u0060 returned by later requests might not match the \u0060body\u0060 you sent. Notes on\nsnippets and wiki pages are saved as sent.\n\n\u003E [!warning]\n\u003E The epic notes endpoints are part of the Epics REST API, which was\n\u003E [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/460668) in GitLab 17.0 and is planned\n\u003E for removal in v5 of the API. From GitLab 17.4 to 18.0, if the new look for epics is enabled, or in\n\u003E GitLab 18.1 and later, use the Work Items API instead. This change is a breaking change.\n\nSome system-generated notes are tracked as separate resource events instead, including\n[label](https://docs.gitlab.com/api/resource_label_events/),\n[state](https://docs.gitlab.com/api/resource_state_events/),\n[milestone](https://docs.gitlab.com/api/resource_milestone_events/),\n[weight](https://docs.gitlab.com/api/resource_weight_events/), and\n[iteration](https://docs.gitlab.com/api/resource_iteration_events/) events.\n\nBy default, \u0060GET\u0060 requests return 20 results at a time, because the results are\n[paginated](https://docs.gitlab.com/api/rest/#pagination).",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/notes/"
       },
@@ -248783,7 +248866,7 @@
     },
     {
       "name": "Projects",
-      "description": "Use this API to manage [projects](https://docs.gitlab.com/user/project/) and the resources they contain, including:\n\n- Project settings, visibility, access permissions, and security settings.\n- Archiving, transferring, [forking](https://docs.gitlab.com/user/project/repository/forking_workflow/), and [starring](https://docs.gitlab.com/user/project/working_with_projects/) projects.\n- Project [issues](https://docs.gitlab.com/user/project/issues/), issue statistics, and project statistics.\n- [Markdown uploads](https://docs.gitlab.com/security/user_file_uploads/) referenced in issues, merge requests, snippets, or wiki pages.\n- Protection rules for [container image tags](https://docs.gitlab.com/user/packages/container_registry/protected_container_tags/), container repositories, and [packages](https://docs.gitlab.com/user/packages/package_registry/package_protection_rules/).\n\nIf a user is not a member of a private project, a \u0060GET\u0060 request on that project results in a\n\u0060404\u0060 status code.\n\nTo read the properties of a private project, you need any default role on the project. To edit project\nproperties, you need the Maintainer or Owner role on each project you change.\n\nA project has one of three visibility levels: \u0060private\u0060, \u0060internal\u0060, or \u0060public\u0060. The fields returned in\nresponses vary based on the permissions of the authenticated user.\n\nEach project feature access level setting is defined independently and accepts these values:\n\n- \u0060disabled\u0060: Turns off the feature.\n- \u0060private\u0060: Turns on the feature for project members only.\n- \u0060enabled\u0060: Turns on the feature for everyone with access to the project.\n- \u0060public\u0060: Turns on the feature for everyone. Available only for \u0060pages_access_level\u0060.\n\nIf Pages access control is turned on, private projects accept \u0060disabled\u0060, \u0060private\u0060, and \u0060public\u0060 for\n\u0060pages_access_level\u0060, internal projects accept all four values, and public projects accept \u0060disabled\u0060,\n\u0060private\u0060, and \u0060enabled\u0060. \u0060public\u0060 is also rejected when public access to Pages is turned off for the\ninstance or the group.\n\nNew projects have Service Desk turned on by default. To turn off Service Desk for several projects, update\neach project and set \u0060service_desk_enabled\u0060 to \u0060false\u0060.\n\nTo remove a project avatar, update the project with a blank value for \u0060avatar\u0060.\n\nThe returned \u0060restrict_user_defined_variables\u0060 value is derived from\n\u0060ci_pipeline_variables_minimum_override_role\u0060, which takes priority when you set both. It is \u0060false\u0060 only\nwhen the minimum override role is \u0060developer\u0060. For example, setting \u0060restrict_user_defined_variables\u0060 to\n\u0060true\u0060 and \u0060ci_pipeline_variables_minimum_override_role\u0060 to \u0060developer\u0060 returns\n\u0060restrict_user_defined_variables: false\u0060. Setting \u0060restrict_user_defined_variables\u0060 to \u0060false\u0060 and\n\u0060ci_pipeline_variables_minimum_override_role\u0060 to \u0060maintainer\u0060 returns \u0060restrict_user_defined_variables: true\u0060.\n\nEvery call to the project statistics and project security settings endpoints must be authenticated.\nProject statistics count the number of times the project is cloned or pulled over HTTP. SSH fetches\nare not included.",
+      "description": "Use this API to manage [projects](https://docs.gitlab.com/user/project/) and the resources they contain, including:\n\n- Project settings, visibility, access permissions, and security settings.\n- Archiving, transferring, [forking](https://docs.gitlab.com/user/project/repository/forking_workflow/), and [starring](https://docs.gitlab.com/user/project/working_with_projects/) projects.\n- Project [issues](https://docs.gitlab.com/user/project/issues/), issue statistics, and project statistics.\n- [Markdown uploads](https://docs.gitlab.com/security/user_file_uploads/) referenced in issues, merge requests, snippets, or wiki pages.\n- Protection rules for [container image tags](https://docs.gitlab.com/user/packages/container_registry/protected_container_tags/), container repositories, and [packages](https://docs.gitlab.com/user/packages/package_registry/package_protection_rules/).\n\nIf a user is not a member of a private project, a \u0060GET\u0060 request on that project results in a\n\u0060404\u0060 status code.\n\nTo read the properties of a private project, you need any default role on the project. To edit project\nproperties, you need the Maintainer or Owner role on each project you change.\n\nA project has one of three visibility levels: \u0060private\u0060, \u0060internal\u0060, or \u0060public\u0060. The fields returned in\nresponses vary based on the permissions of the authenticated user.\n\nEach project feature access level setting is defined independently and accepts these values:\n\n- \u0060disabled\u0060: Turns off the feature.\n- \u0060private\u0060: Turns on the feature for project members only.\n- \u0060enabled\u0060: Turns on the feature for everyone with access to the project.\n- \u0060public\u0060: Turns on the feature for everyone. Available only for \u0060pages_access_level\u0060.\n\nIf Pages access control is turned on, private projects accept \u0060disabled\u0060, \u0060private\u0060, and \u0060public\u0060 for\n\u0060pages_access_level\u0060, internal projects accept all four values, and public projects accept \u0060disabled\u0060,\n\u0060private\u0060, and \u0060enabled\u0060. \u0060public\u0060 is also rejected when public access to Pages is turned off for the\ninstance or the group.\n\nNew projects have Service Desk turned on by default. To turn off Service Desk for several projects, update\neach project and set \u0060service_desk_enabled\u0060 to \u0060false\u0060.\n\nTo remove a project avatar, update the project with a blank value for \u0060avatar\u0060.\n\nThe returned \u0060restrict_user_defined_variables\u0060 value is derived from\n\u0060ci_pipeline_variables_minimum_override_role\u0060, which takes priority when you set both. It is \u0060false\u0060 only\nwhen the minimum override role is \u0060developer\u0060. For example, setting \u0060restrict_user_defined_variables\u0060 to\n\u0060true\u0060 and \u0060ci_pipeline_variables_minimum_override_role\u0060 to \u0060developer\u0060 returns\n\u0060restrict_user_defined_variables: false\u0060. Setting \u0060restrict_user_defined_variables\u0060 to \u0060false\u0060 and\n\u0060ci_pipeline_variables_minimum_override_role\u0060 to \u0060maintainer\u0060 returns \u0060restrict_user_defined_variables: true\u0060.\n\nEvery call to the project statistics and project security settings endpoints must be authenticated.\nProject statistics count the number of times the project is cloned or pulled over HTTP. SSH fetches\nare not included.\n\nMarkdown uploads are rate limited for each user. By default, you can upload 10,240 MB of files in a\n24-hour window that starts with your first upload. Uploads to all projects and groups count toward\nthe limit, including uploads in the UI and with the GraphQL API. Administrators can change the limit\nwith the \u0060markdown_upload_limit_megabytes_per_day\u0060 application setting. After you reach the limit,\nyou receive \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named\n\u0060markdown_uploads_rate_limit_enforce\u0060, disabled by default. While the feature flag is disabled,\nuploads over the limit are logged but not blocked.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/projects/"
       },
@@ -249097,7 +249180,7 @@
     },
     {
       "name": "Work items",
-      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E These endpoints are available for testing, but not ready for production use.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.",
+      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E These endpoints are available for testing, but not ready for production use.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## Pagination\n\nCollection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).\n\nSome collections stop paging after about 10,000 records.\nThe last page before that limit still returns the \u0060X-Next-Cursor\u0060 and \u0060Link\u0060 headers.\nThe next request returns \u0060400 Bad Request\u0060 with the message \u0060cursor is past the paging limit\u0060.\nThis error means more records exist past the limit, not that you reached the end of the collection.\nTo read every work item, sort by \u0060created_at\u0060, \u0060updated_at\u0060, \u0060title\u0060, \u0060due_date\u0060, \u0060relative_position\u0060, or \u0060weight\u0060.\n\nThe limit applies to every other work item sort, and to emoji reactions, email participants, closing\nand related merge requests, related branches, linked resources, to-do items, and feature flags.\nNo parameter gets past it.\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.\n- Endpoints with a paging limit\n  [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit\n  that leads to \u0060400 Bad Request\u0060 in GitLab 19.7.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/user/work_items/"
       },

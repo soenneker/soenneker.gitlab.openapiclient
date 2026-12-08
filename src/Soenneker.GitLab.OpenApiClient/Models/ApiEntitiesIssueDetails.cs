@@ -268,7 +268,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetailsLinks Links { get => _explicitNullValueLinks; set { _explicitNullValueLinks = value; AdditionalData?.Remove("_links"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_links"); else _explicitNullProperties?.Remove("_links"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueDetailsLinks _explicitNullValueLinks = default!;
 #endif
-        /// <summary>Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.</summary>
+        /// <summary>Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7.</summary>
         public int? LockVersion { get => _explicitNullValueLockVersion; set { _explicitNullValueLockVersion = value; AdditionalData?.Remove("lock_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_version"); else _explicitNullProperties?.Remove("lock_version"); } }
         private int? _explicitNullValueLockVersion = default!;
         /// <summary>Number of merge requests that close the issue on merge.</summary>

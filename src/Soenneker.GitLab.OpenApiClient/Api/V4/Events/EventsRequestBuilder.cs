@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Events
         {
         }
         /// <summary>
-        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.
+        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.The `before` and `after` parameters use dates in `YYYY-MM-DD` format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEvent&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Events
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.
+        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.The `before` and `after` parameters use dates in `YYYY-MM-DD` format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Events
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.
+        /// Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.The `before` and `after` parameters use dates in `YYYY-MM-DD` format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 
@@ -96,10 +96,10 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Events
             [QueryParameter("action")]
             public string Action { get; set; }
 #endif
-            /// <summary>Return events created after the specified date.</summary>
+            /// <summary>If defined, returns events created after the end of the specified day.</summary>
             [QueryParameter("after")]
             public Date? After { get; set; }
-            /// <summary>Return events created before the specified date.</summary>
+            /// <summary>If defined, returns events created before the start of the specified day.</summary>
             [QueryParameter("before")]
             public Date? Before { get; set; }
             /// <summary>Page number of results to retrieve.</summary>

@@ -31,6 +31,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_needs_size_limit") is { } nullNodeCiNeedsSizeLimit && nullNodeCiNeedsSizeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiNeedsSizeLimit = null;
             if (parseNode.GetChildNode("ci_pipeline_schedules") is null) { _explicitNullValueCiPipelineSchedules = default!; _explicitNullProperties?.Remove("ci_pipeline_schedules"); }
             else if (parseNode.GetChildNode("ci_pipeline_schedules") is { } nullNodeCiPipelineSchedules && nullNodeCiPipelineSchedules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineSchedules = null;
+            if (parseNode.GetChildNode("ci_pipeline_schedule_variables_count") is null) { _explicitNullValueCiPipelineScheduleVariablesCount = default!; _explicitNullProperties?.Remove("ci_pipeline_schedule_variables_count"); }
+            else if (parseNode.GetChildNode("ci_pipeline_schedule_variables_count") is { } nullNodeCiPipelineScheduleVariablesCount && nullNodeCiPipelineScheduleVariablesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineScheduleVariablesCount = null;
             if (parseNode.GetChildNode("ci_pipeline_size") is null) { _explicitNullValueCiPipelineSize = default!; _explicitNullProperties?.Remove("ci_pipeline_size"); }
             else if (parseNode.GetChildNode("ci_pipeline_size") is { } nullNodeCiPipelineSize && nullNodeCiPipelineSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineSize = null;
             if (parseNode.GetChildNode("ci_pipeline_variables_count") is null) { _explicitNullValueCiPipelineVariablesCount = default!; _explicitNullProperties?.Remove("ci_pipeline_variables_count"); }
@@ -124,6 +126,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The ci_pipeline_schedules property</summary>
         public int? CiPipelineSchedules { get => _explicitNullValueCiPipelineSchedules; set { _explicitNullValueCiPipelineSchedules = value; AdditionalData?.Remove("ci_pipeline_schedules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_pipeline_schedules"); else _explicitNullProperties?.Remove("ci_pipeline_schedules"); } }
         private int? _explicitNullValueCiPipelineSchedules = default!;
+        /// <summary>The ci_pipeline_schedule_variables_count property</summary>
+        public int? CiPipelineScheduleVariablesCount { get => _explicitNullValueCiPipelineScheduleVariablesCount; set { _explicitNullValueCiPipelineScheduleVariablesCount = value; AdditionalData?.Remove("ci_pipeline_schedule_variables_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_pipeline_schedule_variables_count"); else _explicitNullProperties?.Remove("ci_pipeline_schedule_variables_count"); } }
+        private int? _explicitNullValueCiPipelineScheduleVariablesCount = default!;
         /// <summary>The ci_pipeline_size property</summary>
         public int? CiPipelineSize { get => _explicitNullValueCiPipelineSize; set { _explicitNullValueCiPipelineSize = value; AdditionalData?.Remove("ci_pipeline_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_pipeline_size"); else _explicitNullProperties?.Remove("ci_pipeline_size"); } }
         private int? _explicitNullValueCiPipelineSize = default!;
@@ -256,7 +261,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(41)
+            return new Dictionary<string, Action<IParseNode>>(42)
             {
                 { "cargo_max_file_size", n => { CargoMaxFileSize = n.GetLongValue(); } },
                 { "ci_active_jobs", n => { CiActiveJobs = n.GetIntValue(); } },
@@ -264,6 +269,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_instance_level_variables", n => { CiInstanceLevelVariables = n.GetIntValue(); } },
                 { "ci_job_variables_count", n => { CiJobVariablesCount = n.GetIntValue(); } },
                 { "ci_needs_size_limit", n => { CiNeedsSizeLimit = n.GetIntValue(); } },
+                { "ci_pipeline_schedule_variables_count", n => { CiPipelineScheduleVariablesCount = n.GetIntValue(); } },
                 { "ci_pipeline_schedules", n => { CiPipelineSchedules = n.GetIntValue(); } },
                 { "ci_pipeline_size", n => { CiPipelineSize = n.GetIntValue(); } },
                 { "ci_pipeline_variables_count", n => { CiPipelineVariablesCount = n.GetIntValue(); } },
@@ -315,6 +321,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("ci_job_variables_count", CiJobVariablesCount);
             writer.WriteIntValue("ci_needs_size_limit", CiNeedsSizeLimit);
             writer.WriteIntValue("ci_pipeline_schedules", CiPipelineSchedules);
+            writer.WriteIntValue("ci_pipeline_schedule_variables_count", CiPipelineScheduleVariablesCount);
             writer.WriteIntValue("ci_pipeline_size", CiPipelineSize);
             writer.WriteIntValue("ci_pipeline_variables_count", CiPipelineVariablesCount);
             writer.WriteIntValue("ci_project_subscriptions", CiProjectSubscriptions);

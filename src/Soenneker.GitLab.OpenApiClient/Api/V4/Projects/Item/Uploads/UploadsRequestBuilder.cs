@@ -72,7 +72,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Uploads
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, `full_path` is the absolute path to the file, and `url` can be used in Markdown contexts. The link is expanded when the format in `markdown` is used.
+        /// Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, `full_path` is the absolute path to the file, and `url` can be used in Markdown contexts. The link is expanded when the format in `markdown` is used. You cannot upload files to an archived project or a project pending deletion.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectUpload"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Uploads
             return requestInfo;
         }
         /// <summary>
-        /// Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, `full_path` is the absolute path to the file, and `url` can be used in Markdown contexts. The link is expanded when the format in `markdown` is used.
+        /// Uploads a file to the specified project to be used in an issue or merge request description, or a comment. In the response, `full_path` is the absolute path to the file, and `url` can be used in Markdown contexts. The link is expanded when the format in `markdown` is used. You cannot upload files to an archived project or a project pending deletion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

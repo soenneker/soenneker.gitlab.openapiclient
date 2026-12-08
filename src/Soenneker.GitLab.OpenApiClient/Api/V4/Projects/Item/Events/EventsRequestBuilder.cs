@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Events
         {
         }
         /// <summary>
-        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.
+        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.For `before` and `after`, GitLab uses UTC day boundaries when given a date. When given a timestamp, GitLab uses its date and UTC offset and ignores the time of day.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesEvent&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Events
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.
+        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.For `before` and `after`, GitLab uses UTC day boundaries when given a date. When given a timestamp, GitLab uses its date and UTC offset and ignores the time of day.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Events
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.
+        /// Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.For `before` and `after`, GitLab uses UTC day boundaries when given a date. When given a timestamp, GitLab uses its date and UTC offset and ignores the time of day.Follow the `rel=&quot;next&quot;` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 
@@ -96,10 +96,10 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Events
             [QueryParameter("action")]
             public string Action { get; set; }
 #endif
-            /// <summary>Return events created after the specified date.</summary>
+            /// <summary>If defined, returns events created after the end of the specified day.</summary>
             [QueryParameter("after")]
             public Date? After { get; set; }
-            /// <summary>Return events created before the specified date.</summary>
+            /// <summary>If defined, returns events created before the start of the specified day.</summary>
             [QueryParameter("before")]
             public Date? Before { get; set; }
             /// <summary>Page number of results to retrieve.</summary>

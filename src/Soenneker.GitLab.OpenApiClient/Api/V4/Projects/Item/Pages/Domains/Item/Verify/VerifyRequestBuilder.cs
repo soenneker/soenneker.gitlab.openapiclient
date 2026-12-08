@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Pages.Domains.Item
         {
         }
         /// <summary>
-        /// Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This feature was introduced in GitLab 17.7.
+        /// Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This endpoint has a rate limit of 5 requests per minute for each user by default. Administrators can change the limit with the `pages_domain_verify_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`, disabled by default. This feature was introduced in GitLab 17.7.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPagesDomain"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Pages.Domains.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPagesDomain>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPagesDomain.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This feature was introduced in GitLab 17.7.
+        /// Verifies a specified Pages domain in a project. You must have permissions to update Pages domains. This endpoint has a rate limit of 5 requests per minute for each user by default. Administrators can change the limit with the `pages_domain_verify_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`, disabled by default. This feature was introduced in GitLab 17.7.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

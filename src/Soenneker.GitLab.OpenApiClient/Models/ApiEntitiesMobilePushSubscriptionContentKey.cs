@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>`present` when a content key younger than 90 days is stored for this device, `missing` otherwise.</summary>
+    /// <summary>`present` when a content key younger than 90 days is stored for this device, `missing` otherwise. A client sends a new key when it sees `missing`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ApiEntitiesMobilePushSubscriptionContentKey
     {

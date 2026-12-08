@@ -27,7 +27,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>`present` when a content key younger than 90 days is stored for this device, `missing` otherwise.</summary>
+        /// <summary>`present` when a content key younger than 90 days is stored for this device, `missing` otherwise. A client sends a new key when it sees `missing`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMobilePushSubscriptionContentKey? ContentKey { get => _explicitNullValueContentKey; set { _explicitNullValueContentKey = value; AdditionalData?.Remove("content_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content_key"); else _explicitNullProperties?.Remove("content_key"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesMobilePushSubscriptionContentKey? _explicitNullValueContentKey = default!;
         /// <summary>Date and time when the subscription was created.</summary>

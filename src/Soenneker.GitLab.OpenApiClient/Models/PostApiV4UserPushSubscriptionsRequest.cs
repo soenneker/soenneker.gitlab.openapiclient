@@ -62,7 +62,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string BundleId { get => _explicitNullValueBundleId; set { _explicitNullValueBundleId = value; AdditionalData?.Remove("bundle_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bundle_id"); else _explicitNullProperties?.Remove("bundle_id"); } }
         private string _explicitNullValueBundleId = default!;
 #endif
-        /// <summary>A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app&apos;s notification extension and the alert is generic</summary>
+        /// <summary>A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app&apos;s notification extension and the alert is generic. Send it only when the response reports `content_key` as `missing`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ContentKey { get => _explicitNullValueContentKey; set { _explicitNullValueContentKey = value; AdditionalData?.Remove("content_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content_key"); else _explicitNullProperties?.Remove("content_key"); } }
