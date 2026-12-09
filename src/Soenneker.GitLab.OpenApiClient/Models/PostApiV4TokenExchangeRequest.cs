@@ -37,7 +37,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Requested token lifetime in seconds. The granted lifetime may be shorter than requested depending on the authentication method used to call this endpoint or the audience. For an audience bound to a resource, it never outlasts the token used to request it.</summary>
         public int? ExpiresIn { get => _explicitNullValueExpiresIn; set { _explicitNullValueExpiresIn = value; AdditionalData?.Remove("expires_in"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_in"); else _explicitNullProperties?.Remove("expires_in"); } }
         private int? _explicitNullValueExpiresIn = default!;
-        /// <summary>ID of the organization to mint the token for. Required for Artifact Registry when the caller belongs to more than one.</summary>
+        /// <summary>ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one.</summary>
         public int? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
         private int? _explicitNullValueOrganizationId = default!;
         /// <summary>Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. Required for gitlab-repositories, ignored for other audiences.</summary>

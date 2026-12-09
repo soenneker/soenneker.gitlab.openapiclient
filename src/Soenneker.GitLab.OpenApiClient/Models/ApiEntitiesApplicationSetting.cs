@@ -927,6 +927,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("mcp_server_enabled") is { } nullNodeMcpServerEnabled && nullNodeMcpServerEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpServerEnabled = null;
             if (parseNode.GetChildNode("members_delete_limit") is null) { _explicitNullValueMembersDeleteLimit = default!; _explicitNullProperties?.Remove("members_delete_limit"); }
             else if (parseNode.GetChildNode("members_delete_limit") is { } nullNodeMembersDeleteLimit && nullNodeMembersDeleteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MembersDeleteLimit = null;
+            if (parseNode.GetChildNode("merge_request_closes_issues_request_limit") is null) { _explicitNullValueMergeRequestClosesIssuesRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_closes_issues_request_limit"); }
+            else if (parseNode.GetChildNode("merge_request_closes_issues_request_limit") is { } nullNodeMergeRequestClosesIssuesRequestLimit && nullNodeMergeRequestClosesIssuesRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestClosesIssuesRequestLimit = null;
             if (parseNode.GetChildNode("merge_request_diff_download_request_limit") is null) { _explicitNullValueMergeRequestDiffDownloadRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_diff_download_request_limit"); }
             else if (parseNode.GetChildNode("merge_request_diff_download_request_limit") is { } nullNodeMergeRequestDiffDownloadRequestLimit && nullNodeMergeRequestDiffDownloadRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestDiffDownloadRequestLimit = null;
             if (parseNode.GetChildNode("merge_request_diff_resources_request_limit") is null) { _explicitNullValueMergeRequestDiffResourcesRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_diff_resources_request_limit"); }
@@ -1591,8 +1593,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("vscode_extension_marketplace_extension_host_domain") is { } nullNodeVscodeExtensionMarketplaceExtensionHostDomain && nullNodeVscodeExtensionMarketplaceExtensionHostDomain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VscodeExtensionMarketplaceExtensionHostDomain = null;
             if (parseNode.GetChildNode("vscode_extension_marketplace_single_origin_fallback_enabled") is null) { _explicitNullValueVscodeExtensionMarketplaceSingleOriginFallbackEnabled = default!; _explicitNullProperties?.Remove("vscode_extension_marketplace_single_origin_fallback_enabled"); }
             else if (parseNode.GetChildNode("vscode_extension_marketplace_single_origin_fallback_enabled") is { } nullNodeVscodeExtensionMarketplaceSingleOriginFallbackEnabled && nullNodeVscodeExtensionMarketplaceSingleOriginFallbackEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VscodeExtensionMarketplaceSingleOriginFallbackEnabled = null;
+            if (parseNode.GetChildNode("vulnerability_bulk_dismiss_per_hour_limit") is null) { _explicitNullValueVulnerabilityBulkDismissPerHourLimit = default!; _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_hour_limit"); }
+            else if (parseNode.GetChildNode("vulnerability_bulk_dismiss_per_hour_limit") is { } nullNodeVulnerabilityBulkDismissPerHourLimit && nullNodeVulnerabilityBulkDismissPerHourLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VulnerabilityBulkDismissPerHourLimit = null;
+            if (parseNode.GetChildNode("vulnerability_bulk_dismiss_per_minute_limit") is null) { _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = default!; _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); }
+            else if (parseNode.GetChildNode("vulnerability_bulk_dismiss_per_minute_limit") is { } nullNodeVulnerabilityBulkDismissPerMinuteLimit && nullNodeVulnerabilityBulkDismissPerMinuteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VulnerabilityBulkDismissPerMinuteLimit = null;
             if (parseNode.GetChildNode("vulnerability_management_policies_per_configuration_limit") is null) { _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = default!; _explicitNullProperties?.Remove("vulnerability_management_policies_per_configuration_limit"); }
             else if (parseNode.GetChildNode("vulnerability_management_policies_per_configuration_limit") is { } nullNodeVulnerabilityManagementPoliciesPerConfigurationLimit && nullNodeVulnerabilityManagementPoliciesPerConfigurationLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VulnerabilityManagementPoliciesPerConfigurationLimit = null;
+            if (parseNode.GetChildNode("vulnerability_severity_override_per_hour_limit") is null) { _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = default!; _explicitNullProperties?.Remove("vulnerability_severity_override_per_hour_limit"); }
+            else if (parseNode.GetChildNode("vulnerability_severity_override_per_hour_limit") is { } nullNodeVulnerabilitySeverityOverridePerHourLimit && nullNodeVulnerabilitySeverityOverridePerHourLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VulnerabilitySeverityOverridePerHourLimit = null;
+            if (parseNode.GetChildNode("vulnerability_severity_override_per_minute_limit") is null) { _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = default!; _explicitNullProperties?.Remove("vulnerability_severity_override_per_minute_limit"); }
+            else if (parseNode.GetChildNode("vulnerability_severity_override_per_minute_limit") is { } nullNodeVulnerabilitySeverityOverridePerMinuteLimit && nullNodeVulnerabilitySeverityOverridePerMinuteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VulnerabilitySeverityOverridePerMinuteLimit = null;
             if (parseNode.GetChildNode("web_hook_event_resend_limit") is null) { _explicitNullValueWebHookEventResendLimit = default!; _explicitNullProperties?.Remove("web_hook_event_resend_limit"); }
             else if (parseNode.GetChildNode("web_hook_event_resend_limit") is { } nullNodeWebHookEventResendLimit && nullNodeWebHookEventResendLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebHookEventResendLimit = null;
             if (parseNode.GetChildNode("web_hook_test_limit") is null) { _explicitNullValueWebHookTestLimit = default!; _explicitNullProperties?.Remove("web_hook_test_limit"); }
@@ -6000,6 +6010,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string MembersDeleteLimit { get => _explicitNullValueMembersDeleteLimit; set { _explicitNullValueMembersDeleteLimit = value; AdditionalData?.Remove("members_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("members_delete_limit"); else _explicitNullProperties?.Remove("members_delete_limit"); } }
         private string _explicitNullValueMembersDeleteLimit = default!;
 #endif
+        /// <summary>The merge_request_closes_issues_request_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MergeRequestClosesIssuesRequestLimit { get => _explicitNullValueMergeRequestClosesIssuesRequestLimit; set { _explicitNullValueMergeRequestClosesIssuesRequestLimit = value; AdditionalData?.Remove("merge_request_closes_issues_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_closes_issues_request_limit"); else _explicitNullProperties?.Remove("merge_request_closes_issues_request_limit"); } }
+        private string? _explicitNullValueMergeRequestClosesIssuesRequestLimit = default!;
+#nullable restore
+#else
+        public string MergeRequestClosesIssuesRequestLimit { get => _explicitNullValueMergeRequestClosesIssuesRequestLimit; set { _explicitNullValueMergeRequestClosesIssuesRequestLimit = value; AdditionalData?.Remove("merge_request_closes_issues_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_closes_issues_request_limit"); else _explicitNullProperties?.Remove("merge_request_closes_issues_request_limit"); } }
+        private string _explicitNullValueMergeRequestClosesIssuesRequestLimit = default!;
+#endif
         /// <summary>The merge_request_diff_download_request_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9292,6 +9312,26 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string VscodeExtensionMarketplaceSingleOriginFallbackEnabled { get => _explicitNullValueVscodeExtensionMarketplaceSingleOriginFallbackEnabled; set { _explicitNullValueVscodeExtensionMarketplaceSingleOriginFallbackEnabled = value; AdditionalData?.Remove("vscode_extension_marketplace_single_origin_fallback_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vscode_extension_marketplace_single_origin_fallback_enabled"); else _explicitNullProperties?.Remove("vscode_extension_marketplace_single_origin_fallback_enabled"); } }
         private string _explicitNullValueVscodeExtensionMarketplaceSingleOriginFallbackEnabled = default!;
 #endif
+        /// <summary>The vulnerability_bulk_dismiss_per_hour_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VulnerabilityBulkDismissPerHourLimit { get => _explicitNullValueVulnerabilityBulkDismissPerHourLimit; set { _explicitNullValueVulnerabilityBulkDismissPerHourLimit = value; AdditionalData?.Remove("vulnerability_bulk_dismiss_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_bulk_dismiss_per_hour_limit"); else _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_hour_limit"); } }
+        private string? _explicitNullValueVulnerabilityBulkDismissPerHourLimit = default!;
+#nullable restore
+#else
+        public string VulnerabilityBulkDismissPerHourLimit { get => _explicitNullValueVulnerabilityBulkDismissPerHourLimit; set { _explicitNullValueVulnerabilityBulkDismissPerHourLimit = value; AdditionalData?.Remove("vulnerability_bulk_dismiss_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_bulk_dismiss_per_hour_limit"); else _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_hour_limit"); } }
+        private string _explicitNullValueVulnerabilityBulkDismissPerHourLimit = default!;
+#endif
+        /// <summary>The vulnerability_bulk_dismiss_per_minute_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VulnerabilityBulkDismissPerMinuteLimit { get => _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit; set { _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = value; AdditionalData?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_bulk_dismiss_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); } }
+        private string? _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = default!;
+#nullable restore
+#else
+        public string VulnerabilityBulkDismissPerMinuteLimit { get => _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit; set { _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = value; AdditionalData?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_bulk_dismiss_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); } }
+        private string _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = default!;
+#endif
         /// <summary>The vulnerability_management_policies_per_configuration_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9301,6 +9341,26 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string VulnerabilityManagementPoliciesPerConfigurationLimit { get => _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit; set { _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("vulnerability_management_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_management_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("vulnerability_management_policies_per_configuration_limit"); } }
         private string _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = default!;
+#endif
+        /// <summary>The vulnerability_severity_override_per_hour_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VulnerabilitySeverityOverridePerHourLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerHourLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_hour_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_hour_limit"); } }
+        private string? _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = default!;
+#nullable restore
+#else
+        public string VulnerabilitySeverityOverridePerHourLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerHourLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_hour_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_hour_limit"); } }
+        private string _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = default!;
+#endif
+        /// <summary>The vulnerability_severity_override_per_minute_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VulnerabilitySeverityOverridePerMinuteLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_minute_limit"); } }
+        private string? _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = default!;
+#nullable restore
+#else
+        public string VulnerabilitySeverityOverridePerMinuteLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_minute_limit"); } }
+        private string _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = default!;
 #endif
         /// <summary>The web_hook_event_resend_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -9605,7 +9665,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(816)
+            return new Dictionary<string, Action<IParseNode>>(821)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -10062,6 +10122,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "max_yaml_size_bytes", n => { MaxYamlSizeBytes = n.GetStringValue(); } },
                 { "mcp_server_enabled", n => { McpServerEnabled = n.GetStringValue(); } },
                 { "members_delete_limit", n => { MembersDeleteLimit = n.GetStringValue(); } },
+                { "merge_request_closes_issues_request_limit", n => { MergeRequestClosesIssuesRequestLimit = n.GetStringValue(); } },
                 { "merge_request_diff_download_request_limit", n => { MergeRequestDiffDownloadRequestLimit = n.GetStringValue(); } },
                 { "merge_request_diff_resources_request_limit", n => { MergeRequestDiffResourcesRequestLimit = n.GetStringValue(); } },
                 { "merge_request_diffs_page_request_limit", n => { MergeRequestDiffsPageRequestLimit = n.GetStringValue(); } },
@@ -10394,7 +10455,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "vscode_extension_marketplace_enabled", n => { VscodeExtensionMarketplaceEnabled = n.GetStringValue(); } },
                 { "vscode_extension_marketplace_extension_host_domain", n => { VscodeExtensionMarketplaceExtensionHostDomain = n.GetStringValue(); } },
                 { "vscode_extension_marketplace_single_origin_fallback_enabled", n => { VscodeExtensionMarketplaceSingleOriginFallbackEnabled = n.GetStringValue(); } },
+                { "vulnerability_bulk_dismiss_per_hour_limit", n => { VulnerabilityBulkDismissPerHourLimit = n.GetStringValue(); } },
+                { "vulnerability_bulk_dismiss_per_minute_limit", n => { VulnerabilityBulkDismissPerMinuteLimit = n.GetStringValue(); } },
                 { "vulnerability_management_policies_per_configuration_limit", n => { VulnerabilityManagementPoliciesPerConfigurationLimit = n.GetStringValue(); } },
+                { "vulnerability_severity_override_per_hour_limit", n => { VulnerabilitySeverityOverridePerHourLimit = n.GetStringValue(); } },
+                { "vulnerability_severity_override_per_minute_limit", n => { VulnerabilitySeverityOverridePerMinuteLimit = n.GetStringValue(); } },
                 { "web_hook_event_resend_limit", n => { WebHookEventResendLimit = n.GetStringValue(); } },
                 { "web_hook_test_limit", n => { WebHookTestLimit = n.GetStringValue(); } },
                 { "whats_new_variant", n => { WhatsNewVariant = n.GetStringValue(); } },
@@ -10887,6 +10952,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("max_yaml_size_bytes", MaxYamlSizeBytes);
             writer.WriteStringValue("mcp_server_enabled", McpServerEnabled);
             writer.WriteStringValue("members_delete_limit", MembersDeleteLimit);
+            writer.WriteStringValue("merge_request_closes_issues_request_limit", MergeRequestClosesIssuesRequestLimit);
             writer.WriteStringValue("merge_request_diff_download_request_limit", MergeRequestDiffDownloadRequestLimit);
             writer.WriteStringValue("merge_request_diff_resources_request_limit", MergeRequestDiffResourcesRequestLimit);
             writer.WriteStringValue("merge_request_diffs_page_request_limit", MergeRequestDiffsPageRequestLimit);
@@ -11219,7 +11285,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("vscode_extension_marketplace_enabled", VscodeExtensionMarketplaceEnabled);
             writer.WriteStringValue("vscode_extension_marketplace_extension_host_domain", VscodeExtensionMarketplaceExtensionHostDomain);
             writer.WriteStringValue("vscode_extension_marketplace_single_origin_fallback_enabled", VscodeExtensionMarketplaceSingleOriginFallbackEnabled);
+            writer.WriteStringValue("vulnerability_bulk_dismiss_per_hour_limit", VulnerabilityBulkDismissPerHourLimit);
+            writer.WriteStringValue("vulnerability_bulk_dismiss_per_minute_limit", VulnerabilityBulkDismissPerMinuteLimit);
             writer.WriteStringValue("vulnerability_management_policies_per_configuration_limit", VulnerabilityManagementPoliciesPerConfigurationLimit);
+            writer.WriteStringValue("vulnerability_severity_override_per_hour_limit", VulnerabilitySeverityOverridePerHourLimit);
+            writer.WriteStringValue("vulnerability_severity_override_per_minute_limit", VulnerabilitySeverityOverridePerMinuteLimit);
             writer.WriteStringValue("web_hook_event_resend_limit", WebHookEventResendLimit);
             writer.WriteStringValue("web_hook_test_limit", WebHookTestLimit);
             writer.WriteStringValue("whats_new_variant", WhatsNewVariant);
