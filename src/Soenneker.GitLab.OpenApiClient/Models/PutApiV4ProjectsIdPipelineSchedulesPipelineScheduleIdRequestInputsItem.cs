@@ -40,15 +40,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Value of the input.</summary>
+        /// <summary>Value of the input. Must be provided when `inputs[destroy]` is left out or has a certain value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue? _explicitNullValueValue = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue _explicitNullValueValue = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItem"/> and sets the default values.
@@ -77,7 +77,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "destroy", n => { Destroy = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue>(global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -89,7 +89,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("destroy", Destroy);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue>("value", Value);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue>("value", Value);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

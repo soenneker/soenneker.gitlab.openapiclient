@@ -35,7 +35,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Audit_events
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Audit_eventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/audit_events?entity_type={entity_type}{&created_after*,created_before*,entity_id*,page*,per_page*}", pathParameters)
+        public Audit_eventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/audit_events{?created_after*,created_before*,entity_id*,entity_type*,page*,per_page*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Audit_events
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Audit_eventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/audit_events?entity_type={entity_type}{&created_after*,created_before*,entity_id*,page*,per_page*}", rawUrl)
+        public Audit_eventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/audit_events{?created_after*,created_before*,entity_id*,entity_type*,page*,per_page*}", rawUrl)
         {
         }
         /// <summary>
@@ -108,7 +108,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Audit_events
             /// <summary>Return audit events for the specified entity ID. Requires the `entity_type` attribute.</summary>
             [QueryParameter("entity_id")]
             public int? EntityId { get; set; }
-            /// <summary>Return audit events for the specified entity type.</summary>
+            /// <summary>Return audit events for the specified entity type. Must be provided when `entity_id` is provided.</summary>
             [QueryParameter("entity_type")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4AuditEventsEntityTypeParameter? EntityType { get; set; }
             /// <summary>Page number of results to retrieve.</summary>

@@ -32,7 +32,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the approval rule the user was suggested for.</summary>
         public int? ApprovalRuleId { get => _explicitNullValueApprovalRuleId; set { _explicitNullValueApprovalRuleId = value; AdditionalData?.Remove("approval_rule_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approval_rule_id"); else _explicitNullProperties?.Remove("approval_rule_id"); } }
         private int? _explicitNullValueApprovalRuleId = default!;
-        /// <summary>Type of the approval rule the user was suggested for.</summary>
+        /// <summary>Type of the approval rule the user was suggested for. Must be provided when `suggestions[approval_rule_id]` has a certain value.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdMergeRequestsMergeRequestIidSuggestedReviewersRequestSuggestionsItemApprovalRuleType? ApprovalRuleType { get => _explicitNullValueApprovalRuleType; set { _explicitNullValueApprovalRuleType = value; AdditionalData?.Remove("approval_rule_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approval_rule_type"); else _explicitNullProperties?.Remove("approval_rule_type"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdMergeRequestsMergeRequestIidSuggestedReviewersRequestSuggestionsItemApprovalRuleType? _explicitNullValueApprovalRuleType = default!;
         /// <summary>Model rationale for the recommendation (maximum 2048 characters).</summary>

@@ -35,7 +35,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EpicsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/-/epics{?author_id*,author_username*,confidential*,created_after*,created_before*,include_ancestor_groups*,include_descendant_groups*,labels,my_reaction_emoji*,not*,not%5Bauthor_id%5D*,not%5Bauthor_username%5D*,not%5Blabels%5D*,order_by*,page*,per_page*,search*,sort*,state*,updated_after*,updated_before*,with_labels_details*}", pathParameters)
+        public EpicsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/-/epics{?author_id*,author_username*,confidential*,created_after*,created_before*,include_ancestor_groups*,include_descendant_groups*,labels,my_reaction_emoji*,not*,not%5Bauthor_id%5D*,not%5Bauthor_username%5D*,not%5Blabels%5D,order_by*,page*,per_page*,search*,sort*,state*,updated_after*,updated_before*,with_labels_details*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.MinusEscaped.Epics
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EpicsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/-/epics{?author_id*,author_username*,confidential*,created_after*,created_before*,include_ancestor_groups*,include_descendant_groups*,labels,my_reaction_emoji*,not*,not%5Bauthor_id%5D*,not%5Bauthor_username%5D*,not%5Blabels%5D*,order_by*,page*,per_page*,search*,sort*,state*,updated_after*,updated_before*,with_labels_details*}", rawUrl)
+        public EpicsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/-/epics{?author_id*,author_username*,confidential*,created_after*,created_before*,include_ancestor_groups*,include_descendant_groups*,labels,my_reaction_emoji*,not*,not%5Bauthor_id%5D*,not%5Bauthor_username%5D*,not%5Blabels%5D,order_by*,page*,per_page*,search*,sort*,state*,updated_after*,updated_before*,with_labels_details*}", rawUrl)
         {
         }
         /// <summary>

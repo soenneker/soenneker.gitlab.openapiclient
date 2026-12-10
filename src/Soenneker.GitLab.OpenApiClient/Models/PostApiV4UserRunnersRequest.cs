@@ -60,7 +60,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>ID of the group to create the runner in. Required if `runner_type` is `group_type`.</summary>
+        /// <summary>ID of the group to create the runner in, for a `group_type` runner. Must be provided when `runner_type` has a certain value.</summary>
         public int? GroupId { get => _explicitNullValueGroupId; set { _explicitNullValueGroupId = value; AdditionalData?.Remove("group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_id"); else _explicitNullProperties?.Remove("group_id"); } }
         private int? _explicitNullValueGroupId = default!;
         /// <summary>Specifies if the runner should be locked for the current project.</summary>
@@ -82,7 +82,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, the runner ignores new jobs.</summary>
         public bool? Paused { get => _explicitNullValuePaused; set { _explicitNullValuePaused = value; AdditionalData?.Remove("paused"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paused"); else _explicitNullProperties?.Remove("paused"); } }
         private bool? _explicitNullValuePaused = default!;
-        /// <summary>ID of the project to create the runner in. Required if `runner_type` is `project_type`.</summary>
+        /// <summary>ID of the project to create the runner in, for a `project_type` runner. Must be provided when `runner_type` has a certain value.</summary>
         public int? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
         private int? _explicitNullValueProjectId = default!;
         /// <summary>Scope of the runner.</summary>

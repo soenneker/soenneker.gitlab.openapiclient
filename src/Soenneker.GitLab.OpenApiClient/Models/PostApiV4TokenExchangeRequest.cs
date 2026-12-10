@@ -40,7 +40,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one.</summary>
         public int? OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
         private int? _explicitNullValueOrganizationId = default!;
-        /// <summary>Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. Required for gitlab-repositories, ignored for other audiences.</summary>
+        /// <summary>Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. For gitlab-gitregister, the full path of the project, such as group/project, also works. Required for gitlab-repositories and gitlab-gitregister, ignored for other audiences.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
@@ -50,7 +50,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Resource { get => _explicitNullValueResource; set { _explicitNullValueResource = value; AdditionalData?.Remove("resource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource"); else _explicitNullProperties?.Remove("resource"); } }
         private string _explicitNullValueResource = default!;
 #endif
-        /// <summary>Space-separated actions to grant on the resource. For gitlab-repositories, read, write, or both. Defaults to read. Ignored for other audiences.</summary>
+        /// <summary>Space-separated actions to grant on the resource. For gitlab-repositories and gitlab-gitregister, read, write, or both. Defaults to read. Ignored for other audiences.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }

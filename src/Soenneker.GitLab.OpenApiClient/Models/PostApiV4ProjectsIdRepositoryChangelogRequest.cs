@@ -35,6 +35,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("to") is { } nullNodeTo && nullNodeTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) To = null;
             if (parseNode.GetChildNode("trailer") is null) { _explicitNullValueTrailer = default!; _explicitNullProperties?.Remove("trailer"); }
             else if (parseNode.GetChildNode("trailer") is { } nullNodeTrailer && nullNodeTrailer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Trailer = null;
+            if (parseNode.GetChildNode("version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("version"); }
+            else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -122,6 +124,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Trailer { get => _explicitNullValueTrailer; set { _explicitNullValueTrailer = value; AdditionalData?.Remove("trailer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trailer"); else _explicitNullProperties?.Remove("trailer"); } }
         private string _explicitNullValueTrailer = default!;
 #endif
+        /// <summary>Version to generate the changelog for. Must follow [semantic versioning](https://semver.org/) format. Can include or omit the `v` prefix: `1.0.0` and `v1.0.0` give the same result.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private string? _explicitNullValueVersion = default!;
+#nullable restore
+#else
+        public string Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private string _explicitNullValueVersion = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdRepositoryChangelogRequest"/> and sets the default values.
         /// </summary>
@@ -147,7 +159,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "branch", n => { Branch = n.GetStringValue(); } },
                 { "config_file", n => { ConfigFile = n.GetStringValue(); } },
@@ -158,6 +170,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "to", n => { To = n.GetStringValue(); } },
                 { "trailer", n => { Trailer = n.GetStringValue(); } },
+                { "version", n => { Version = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -176,6 +189,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("to", To);
             writer.WriteStringValue("trailer", Trailer);
+            writer.WriteStringValue("version", Version);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

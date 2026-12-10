@@ -22,7 +22,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Analytics.Code_review
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Code_reviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/analytics/code_review?project_id={project_id}{&label_name,milestone_title*,not*,not%5Blabel_name%5D*,not%5Bmilestone_title%5D*,page*,per_page*}", pathParameters)
+        public Code_reviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/analytics/code_review?project_id={project_id}{&label_name,milestone_title*,not*,not%5Blabel_name%5D,not%5Bmilestone_title%5D*,page*,per_page*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Analytics.Code_review
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Code_reviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/analytics/code_review?project_id={project_id}{&label_name,milestone_title*,not*,not%5Blabel_name%5D*,not%5Bmilestone_title%5D*,page*,per_page*}", rawUrl)
+        public Code_reviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/analytics/code_review?project_id={project_id}{&label_name,milestone_title*,not*,not%5Blabel_name%5D,not%5Bmilestone_title%5D*,page*,per_page*}", rawUrl)
         {
         }
         /// <summary>

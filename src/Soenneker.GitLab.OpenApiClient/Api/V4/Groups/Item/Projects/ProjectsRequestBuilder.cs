@@ -41,7 +41,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Projects
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProjectsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/projects{?active*,archived*,custom_attributes*,include_ancestor_groups*,include_subgroups*,min_access_level*,order_by*,owned*,page*,per_page*,search*,simple*,sort*,starred*,visibility*,with_custom_attributes*,with_issues_enabled*,with_merge_requests_enabled*,with_security_reports*,with_shared*}", pathParameters)
+        public ProjectsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/projects{?active*,archived*,custom_attributes*,id_after*,id_before*,include_ancestor_groups*,include_subgroups*,min_access_level*,order_by*,owned*,page*,per_page*,search*,simple*,sort*,starred*,visibility*,with_custom_attributes*,with_issues_enabled*,with_merge_requests_enabled*,with_security_reports*,with_shared*}", pathParameters)
         {
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Projects
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProjectsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/projects{?active*,archived*,custom_attributes*,include_ancestor_groups*,include_subgroups*,min_access_level*,order_by*,owned*,page*,per_page*,search*,simple*,sort*,starred*,visibility*,with_custom_attributes*,with_issues_enabled*,with_merge_requests_enabled*,with_security_reports*,with_shared*}", rawUrl)
+        public ProjectsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v4/groups/{id}/projects{?active*,archived*,custom_attributes*,id_after*,id_before*,include_ancestor_groups*,include_subgroups*,min_access_level*,order_by*,owned*,page*,per_page*,search*,simple*,sort*,starred*,visibility*,with_custom_attributes*,with_issues_enabled*,with_merge_requests_enabled*,with_security_reports*,with_shared*}", rawUrl)
         {
         }
         /// <summary>
@@ -121,6 +121,12 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Projects
             [QueryParameter("custom_attributes")]
             public string CustomAttributes { get; set; }
 #endif
+            /// <summary>Return projects with IDs greater than the specified ID.</summary>
+            [QueryParameter("id_after")]
+            public int? IdAfter { get; set; }
+            /// <summary>Return projects with IDs less than the specified ID.</summary>
+            [QueryParameter("id_before")]
+            public int? IdBefore { get; set; }
             /// <summary>If `true`, includes projects in the ancestors of this group.</summary>
             [QueryParameter("include_ancestor_groups")]
             public bool? IncludeAncestorGroups { get; set; }

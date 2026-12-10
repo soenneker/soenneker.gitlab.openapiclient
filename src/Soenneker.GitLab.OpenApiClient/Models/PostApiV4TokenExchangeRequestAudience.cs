@@ -19,5 +19,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         GitlabRepositories,
         #pragma warning restore CS1591
+        [EnumMember(Value = "gitlab-gitregister")]
+        #pragma warning disable CS1591
+        GitlabGitregister,
+        #pragma warning restore CS1591
     }
 }

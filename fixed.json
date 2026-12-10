@@ -650,9 +650,10 @@
           {
             "name": "sbomDigest",
             "in": "path",
+            "description": "ID of the SBOM scan.",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "integer"
             }
           }
         ],
@@ -897,7 +898,7 @@
           "Token exchange"
         ],
         "summary": "Issue a short-lived JWT for a single modular-service audience",
-        "description": "Issues a short-lived RS256 JWT scoped to one modular-service audience (such as Artifact Central). Claims include the requesting user id (sub), organization id, and deployment realm (saas / self-managed). When called with a CI/CD ID token, the claims also carry its build metadata, a target_audience claim in the ID token names the audience, and an ID token older than 15 minutes is refused. Presented to the corresponding backend and verified against the instance JWKS. The response uses the RFC 8693 names. token and access_token have the same value, with access_token preferred where possible. For an audience bound to a resource, such as gitlab-repositories, pass the resource and optionally a scope. The token then stores the grant in authorization_details (RFC 9396). The request is refused unless the caller and the credential allow every requested action. A resource that is missing, not visible to the caller or of the wrong type returns 400 with error set to invalid_target and an error_description (RFC 8693).",
+        "description": "Issues a short-lived RS256 JWT scoped to one modular-service audience (such as Artifact Central). Claims include the requesting user id (sub), organization id, and deployment realm (saas / self-managed). When called with a CI/CD ID token, the claims also carry its build metadata, a target_audience claim in the ID token names the audience, and an ID token older than 15 minutes is refused. Presented to the corresponding backend and verified against the instance JWKS. The response uses the RFC 8693 names. token and access_token have the same value, with access_token preferred where possible. For an audience bound to a resource, such as gitlab-repositories or gitlab-gitregister, pass the resource and optionally a scope. The token then stores the grant in authorization_details (RFC 9396). The request is refused unless the caller and the credential allow every requested action. A resource that is missing, not visible to the caller or of the wrong type returns 400 with error set to invalid_target and an error_description (RFC 8693).",
         "operationId": "PostApiV4TokenExchange",
         "requestBody": {
           "content": {
@@ -6761,6 +6762,7 @@
             "name": "not[label_name]",
             "in": "query",
             "description": "Array of label names to filter by",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -15984,6 +15986,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -16261,6 +16264,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -17091,10 +17095,19 @@
           {
             "name": "epicIssueId",
             "in": "path",
+            "description": "ID of the issue.",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "example": 55
           }
         ],
         "responses": {
@@ -20123,8 +20136,7 @@
           {
             "name": "entity_type",
             "in": "query",
-            "description": "Return audit events for the specified entity type.",
-            "required": true,
+            "description": "Return audit events for the specified entity type. Must be provided when \u0060entity_id\u0060 is provided.",
             "schema": {
               "$ref": "#/components/schemas/GetApiV4AuditEventsEntityTypeParameter"
             }
@@ -41760,8 +41772,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41769,8 +41781,8 @@
             "in": "query",
             "description": "Username of the user who scheduled the jobs.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41778,8 +41790,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41787,8 +41799,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41796,8 +41808,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41805,8 +41817,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41814,8 +41826,8 @@
             "in": "query",
             "description": "Full path of the project where the jobs were scheduled from.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41823,8 +41835,8 @@
             "in": "query",
             "description": "Root namespace of the project.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41832,8 +41844,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41841,8 +41853,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41850,8 +41862,8 @@
             "in": "query",
             "description": "Endpoint or background job that scheduled the job, for example \u0060ProjectsController#create\u0060, \u0060/api/:version/projects/:id\u0060, or \u0060PostReceive\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41859,8 +41871,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41868,8 +41880,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41877,8 +41889,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41886,8 +41898,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41895,8 +41907,8 @@
             "in": "query",
             "description": "Feature category of the background job, for example \u0060team_planning\u0060 or \u0060code_review\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41904,8 +41916,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41913,8 +41925,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41922,8 +41934,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41931,8 +41943,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41940,8 +41952,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41949,8 +41961,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41958,8 +41970,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41967,8 +41979,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41976,8 +41988,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41985,8 +41997,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -41994,8 +42006,8 @@
             "in": "query",
             "description": "Kind of client whose request scheduled the jobs, for example \u0060browser\u0060, \u0060ide\u0060, or \u0060mobile\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -42003,8 +42015,8 @@
             "in": "query",
             "description": "Client whose request scheduled the jobs, for example \u0060vscode\u0060 or \u0060gitlab-mobile-ios\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -42012,8 +42024,8 @@
             "in": "query",
             "description": "Release of the client whose request scheduled the jobs, for example \u00606.21.0\u0060 or \u00601.2.0\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -42021,8 +42033,8 @@
             "in": "query",
             "description": "Subscription plan of the root namespace. GitLab.com only.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -42030,8 +42042,8 @@
             "in": "query",
             "description": "Metadata key to match",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
@@ -42039,8 +42051,8 @@
             "in": "query",
             "description": "Class of the background job worker, for example \u0060PostReceive\u0060 or \u0060MergeWorker\u0060.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           }
         ],
@@ -50838,6 +50850,7 @@
             "name": "not[assignee_usernames]",
             "in": "query",
             "description": "Exclude work items assigned to these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50850,6 +50863,7 @@
             "name": "not[author_username]",
             "in": "query",
             "description": "Exclude work items authored by these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50862,6 +50876,7 @@
             "name": "not[label_name]",
             "in": "query",
             "description": "Exclude work items with these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50903,6 +50918,7 @@
             "name": "not[parent_ids]",
             "in": "query",
             "description": "Exclude work items with these parent IDs.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50915,6 +50931,7 @@
             "name": "not[release_tag]",
             "in": "query",
             "description": "Exclude work items with these release tags.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50927,6 +50944,7 @@
             "name": "not[work_item_type_ids]",
             "in": "query",
             "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50939,6 +50957,7 @@
             "name": "not[work_item_type_names]",
             "in": "query",
             "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50968,6 +50987,7 @@
             "name": "not[health_status_filter]",
             "in": "query",
             "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -50998,6 +51018,7 @@
             "name": "or[assignee_usernames]",
             "in": "query",
             "description": "Filter work items assigned to at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -51010,6 +51031,7 @@
             "name": "or[author_usernames]",
             "in": "query",
             "description": "Filter work items authored by at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -51022,6 +51044,7 @@
             "name": "or[label_names]",
             "in": "query",
             "description": "Filter work items with at least one of these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -51064,13 +51087,8 @@
             "name": "health_status_filter",
             "in": "query",
             "description": "Filter by health status. Values: none, any, on_track, needs_attention, or at_risk. Useful only in Ultimate.",
-            "explode": false,
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameterItem"
-              },
-              "nullable": true
+              "$ref": "#/components/schemas/GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameter"
             }
           },
           {
@@ -51104,8 +51122,7 @@
             "in": "query",
             "description": "ID of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "integer",
-              "nullable": true
+              "type": "integer"
             }
           },
           {
@@ -51113,14 +51130,15 @@
             "in": "query",
             "description": "Name of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
             "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -51133,6 +51151,7 @@
             "name": "custom_field[selected_option_values]",
             "in": "query",
             "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52030,6 +52049,7 @@
             "name": "not[assignee_usernames]",
             "in": "query",
             "description": "Exclude work items assigned to these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52042,6 +52062,7 @@
             "name": "not[author_username]",
             "in": "query",
             "description": "Exclude work items authored by these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52054,6 +52075,7 @@
             "name": "not[label_name]",
             "in": "query",
             "description": "Exclude work items with these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52095,6 +52117,7 @@
             "name": "not[parent_ids]",
             "in": "query",
             "description": "Exclude work items with these parent IDs.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52107,6 +52130,7 @@
             "name": "not[release_tag]",
             "in": "query",
             "description": "Exclude work items with these release tags.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52119,6 +52143,7 @@
             "name": "not[work_item_type_ids]",
             "in": "query",
             "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52131,6 +52156,7 @@
             "name": "not[work_item_type_names]",
             "in": "query",
             "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52160,6 +52186,7 @@
             "name": "not[health_status_filter]",
             "in": "query",
             "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52190,6 +52217,7 @@
             "name": "or[assignee_usernames]",
             "in": "query",
             "description": "Filter work items assigned to at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52202,6 +52230,7 @@
             "name": "or[author_usernames]",
             "in": "query",
             "description": "Filter work items authored by at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52214,6 +52243,7 @@
             "name": "or[label_names]",
             "in": "query",
             "description": "Filter work items with at least one of these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52256,13 +52286,8 @@
             "name": "health_status_filter",
             "in": "query",
             "description": "Filter by health status. Values: none, any, on_track, needs_attention, or at_risk. Useful only in Ultimate.",
-            "explode": false,
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameterItem"
-              },
-              "nullable": true
+              "$ref": "#/components/schemas/GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameter"
             }
           },
           {
@@ -52296,8 +52321,7 @@
             "in": "query",
             "description": "ID of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "integer",
-              "nullable": true
+              "type": "integer"
             }
           },
           {
@@ -52305,14 +52329,15 @@
             "in": "query",
             "description": "Name of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
             "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -52325,6 +52350,7 @@
             "name": "custom_field[selected_option_values]",
             "in": "query",
             "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53194,6 +53220,7 @@
             "name": "not[assignee_usernames]",
             "in": "query",
             "description": "Exclude work items assigned to these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53206,6 +53233,7 @@
             "name": "not[author_username]",
             "in": "query",
             "description": "Exclude work items authored by these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53218,6 +53246,7 @@
             "name": "not[label_name]",
             "in": "query",
             "description": "Exclude work items with these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53259,6 +53288,7 @@
             "name": "not[parent_ids]",
             "in": "query",
             "description": "Exclude work items with these parent IDs.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53271,6 +53301,7 @@
             "name": "not[release_tag]",
             "in": "query",
             "description": "Exclude work items with these release tags.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53283,6 +53314,7 @@
             "name": "not[work_item_type_ids]",
             "in": "query",
             "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53295,6 +53327,7 @@
             "name": "not[work_item_type_names]",
             "in": "query",
             "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53324,6 +53357,7 @@
             "name": "not[health_status_filter]",
             "in": "query",
             "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53354,6 +53388,7 @@
             "name": "or[assignee_usernames]",
             "in": "query",
             "description": "Filter work items assigned to at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53366,6 +53401,7 @@
             "name": "or[author_usernames]",
             "in": "query",
             "description": "Filter work items authored by at least one of these usernames.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53378,6 +53414,7 @@
             "name": "or[label_names]",
             "in": "query",
             "description": "Filter work items with at least one of these labels.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53420,13 +53457,8 @@
             "name": "health_status_filter",
             "in": "query",
             "description": "Filter by health status. Values: none, any, on_track, needs_attention, or at_risk. Useful only in Ultimate.",
-            "explode": false,
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameterItem"
-              },
-              "nullable": true
+              "$ref": "#/components/schemas/GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameter"
             }
           },
           {
@@ -53460,8 +53492,7 @@
             "in": "query",
             "description": "ID of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "integer",
-              "nullable": true
+              "type": "integer"
             }
           },
           {
@@ -53469,14 +53500,15 @@
             "in": "query",
             "description": "Name of the custom field. Exactly one of \u0060custom_field[custom_field_id]\u0060, \u0060custom_field[custom_field_name]\u0060 must be provided.",
             "schema": {
-              "type": "string",
-              "nullable": true
+              "minLength": 1,
+              "type": "string"
             }
           },
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
             "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -53489,6 +53521,7 @@
             "name": "custom_field[selected_option_values]",
             "in": "query",
             "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -61434,7 +61467,8 @@
                 "$ref": "#/components/schemas/PostApiV4ProjectsIdRepositoryChangelogRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -75519,6 +75553,15 @@
               "minLength": 1,
               "type": "string"
             }
+          },
+          {
+            "name": "Symbolchecksum",
+            "in": "header",
+            "description": "The SHA256 checksums of the symbol file",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -76617,6 +76660,15 @@
             "required": true,
             "schema": {
               "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "Symbolchecksum",
+            "in": "header",
+            "description": "The SHA256 checksums of the symbol file",
+            "required": true,
+            "schema": {
               "type": "string"
             }
           }
@@ -80075,6 +80127,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "\u0060\u003CNegated\u003E\u0060 Returns merge requests matching a comma-separated list of labels. \u0060None\u0060 lists all merge requests with no labels. \u0060Any\u0060 lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -80647,6 +80700,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "\u0060\u003CNegated\u003E\u0060 Returns merge requests matching a comma-separated list of labels. \u0060None\u0060 lists all merge requests with no labels. \u0060Any\u0060 lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -81583,6 +81637,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "\u0060\u003CNegated\u003E\u0060 Returns merge requests matching a comma-separated list of labels. \u0060None\u0060 lists all merge requests with no labels. \u0060Any\u0060 lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -86505,6 +86560,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -86534,6 +86590,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -86950,6 +87007,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -86979,6 +87037,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -87482,6 +87541,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -87511,6 +87571,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -87919,6 +87980,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -87948,6 +88010,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -88737,6 +88800,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -88766,6 +88830,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -89245,6 +89310,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "Comma-separated list of label names.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -89274,6 +89340,7 @@
             "name": "not[iids]",
             "in": "query",
             "description": "Internal IDs of issues to exclude.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -109980,6 +110047,7 @@
             "name": "not[labels]",
             "in": "query",
             "description": "\u0060\u003CNegated\u003E\u0060 Returns merge requests matching a comma-separated list of labels. \u0060None\u0060 lists all merge requests with no labels. \u0060Any\u0060 lists all merge requests with at least one label. Predefined names are case-insensitive.",
+            "explode": false,
             "schema": {
               "type": "array",
               "items": {
@@ -112901,8 +112969,7 @@
                 "$ref": "#/components/schemas/PutApiV4ProjectsIdPackagesDebianFileNameAuthorizeRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -128129,6 +128196,24 @@
             }
           },
           {
+            "name": "id_after",
+            "in": "query",
+            "description": "Return projects with IDs greater than the specified ID.",
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            }
+          },
+          {
+            "name": "id_before",
+            "in": "query",
+            "description": "Return projects with IDs less than the specified ID.",
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "description": "Page number of results to retrieve.",
@@ -138457,13 +138542,14 @@
           },
           "access_level_description": {
             "type": "string",
-            "description": "Human-readable description of the access level.",
+            "description": "Human-readable description of the access level. The name of a group or deploy key you cannot view is replaced by a generic label.",
             "example": "Maintainers"
           },
           "deploy_key_id": {
             "type": "integer",
-            "description": "ID of the deploy key with access.",
+            "description": "ID of the deploy key with access, or null if you cannot view the deploy key.",
             "format": "int64",
+            "nullable": true,
             "example": 1
           },
           "user_id": {
@@ -138474,8 +138560,9 @@
           },
           "group_id": {
             "type": "integer",
-            "description": "ID of the group with access. Premium and Ultimate only.",
+            "description": "ID of the group with access, or null if you cannot view the group. Premium and Ultimate only.",
             "format": "int64",
+            "nullable": true,
             "example": 1
           },
           "member_role_id": {
@@ -138841,12 +138928,6 @@
             "description": "Human-readable description of the access level.",
             "example": "Maintainers"
           },
-          "deploy_key_id": {
-            "type": "integer",
-            "description": "ID of the deploy key with access.",
-            "format": "int64",
-            "example": 1
-          },
           "user_id": {
             "type": "integer",
             "description": "ID of the user with access. Premium and Ultimate only.",
@@ -138858,16 +138939,6 @@
             "description": "ID of the group with access. Premium and Ultimate only.",
             "format": "int64",
             "example": 1
-          },
-          "member_role_id": {
-            "type": "integer",
-            "description": "ID of the custom member role with access. Ultimate only.",
-            "format": "int64",
-            "example": 42
-          },
-          "member_role_name": {
-            "type": "string",
-            "example": "Lead Developer"
           },
           "group_inheritance_type": {
             "type": "integer",
@@ -141908,6 +141979,10 @@
             "type": "boolean",
             "default": false
           },
+          "read_container_registry_protection_rule": {
+            "type": "boolean",
+            "default": false
+          },
           "read_crm_contact": {
             "type": "boolean",
             "default": false
@@ -141917,6 +141992,10 @@
             "default": false
           },
           "read_admin_groups": {
+            "type": "boolean",
+            "default": false
+          },
+          "read_package_protection_rule": {
             "type": "boolean",
             "default": false
           },
@@ -153064,6 +153143,12 @@
           "members_delete_limit": {
             "type": "string"
           },
+          "project_value_stream_analytics_limit": {
+            "type": "string"
+          },
+          "value_stream_stage_metrics_limit": {
+            "type": "string"
+          },
           "milestone_destroy_limit": {
             "type": "string"
           },
@@ -155433,9 +155518,9 @@
             "description": "Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.",
             "example": true
           },
-          "admin_parent_link": {
+          "update_work_item_hierarchy": {
             "type": "boolean",
-            "description": "Whether the current user can add or remove the parent and child items of the work item.",
+            "description": "Whether the current user can add, remove, or reorder the parent and child items of the work item.",
             "example": true
           },
           "set_work_item_metadata": {
@@ -171175,9 +171260,9 @@
         "properties": {
           "content": {
             "maxLength": 1000,
-            "minLength": 1,
             "type": "string",
-            "description": "Question sent to Chat."
+            "description": "Question sent to Chat.",
+            "nullable": true
           },
           "resource_type": {
             "$ref": "#/components/schemas/PostApiV4ChatCompletionsRequestResourceType"
@@ -171242,13 +171327,13 @@
           "resource": {
             "maxLength": 255,
             "type": "string",
-            "description": "Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. Required for gitlab-repositories, ignored for other audiences.",
+            "description": "Global ID of the resource the token grants access to, such as gid://gitlab/Project/1. For gitlab-gitregister, the full path of the project, such as group/project, also works. Required for gitlab-repositories and gitlab-gitregister, ignored for other audiences.",
             "nullable": true
           },
           "scope": {
             "maxLength": 255,
             "type": "string",
-            "description": "Space-separated actions to grant on the resource. For gitlab-repositories, read, write, or both. Defaults to read. Ignored for other audiences.",
+            "description": "Space-separated actions to grant on the resource. For gitlab-repositories and gitlab-gitregister, read, write, or both. Defaults to read. Ignored for other audiences.",
             "nullable": true
           }
         }
@@ -173527,6 +173612,12 @@
             "default": false,
             "nullable": true
           },
+          "read_container_registry_protection_rule": {
+            "type": "boolean",
+            "description": "Allows read-only access to container registry repository and tag protection rules, including immutable tag rules.",
+            "default": false,
+            "nullable": true
+          },
           "read_crm_contact": {
             "type": "boolean",
             "description": "Read CRM contact.",
@@ -173542,6 +173633,12 @@
           "read_admin_groups": {
             "type": "boolean",
             "description": "Read group details in the Admin Area.",
+            "default": false,
+            "nullable": true
+          },
+          "read_package_protection_rule": {
+            "type": "boolean",
+            "description": "Allows read-only access to package protection rules in the package registry.",
             "default": false,
             "nullable": true
           },
@@ -173854,6 +173951,12 @@
             "default": false,
             "nullable": true
           },
+          "read_container_registry_protection_rule": {
+            "type": "boolean",
+            "description": "Allows read-only access to container registry repository and tag protection rules, including immutable tag rules.",
+            "default": false,
+            "nullable": true
+          },
           "read_crm_contact": {
             "type": "boolean",
             "description": "Read CRM contact.",
@@ -173869,6 +173972,12 @@
           "read_admin_groups": {
             "type": "boolean",
             "description": "Read group details in the Admin Area.",
+            "default": false,
+            "nullable": true
+          },
+          "read_package_protection_rule": {
+            "type": "boolean",
+            "description": "Allows read-only access to package protection rules in the package registry.",
             "default": false,
             "nullable": true
           },
@@ -176462,6 +176571,11 @@
             "description": "Name of the registered model.",
             "nullable": true
           },
+          "version": {
+            "type": "string",
+            "description": "Version of the model.",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "description": "Description of the model version.",
@@ -177004,7 +177118,7 @@
           },
           "expires_at": {
             "type": "string",
-            "description": "Date when the impersonation token expires. If omitted, the token does not expire, which is accepted only when [token expiry is not enforced](https://docs.gitlab.com/user/profile/personal_access_tokens/#access-token-expiration).",
+            "description": "Date when the impersonation token expires. If omitted and the token requires an expiration date, defaults to the [maximum allowable lifetime limit](https://docs.gitlab.com/user/profile/personal_access_tokens/#access-token-expiration). If not required, the token does not expire.",
             "format": "date",
             "nullable": true
           },
@@ -177462,7 +177576,7 @@
           },
           "akismet_api_key": {
             "type": "string",
-            "description": "API key for Akismet spam protection. Generate API key at http://www.akismet.com",
+            "description": "API key for Akismet spam protection. Generate API key at http://www.akismet.com. Must be provided when \u0060akismet_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "asset_proxy_enabled": {
@@ -177621,7 +177735,7 @@
           },
           "environment_delete_rows_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of deployment, job, and merge request link rows each user can delete with environments every minute.",
+            "description": "Maximum number of deployment, job, and merge request link rows each user can delete with environments every minute. Default: \u006020000\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060rate_limit_environment_delete_rows\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269154) in GitLab 19.6.",
             "nullable": true
           },
           "iframe_rendering_enabled": {
@@ -177634,12 +177748,12 @@
             "items": {
               "type": "string"
             },
-            "description": "IDs of embed providers users can embed content from. Enter multiple entries separated by commas or on separate lines.",
+            "description": "IDs of embed providers users can embed content from. Enter multiple entries separated by commas or on separate lines. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/200864) in GitLab 18.7.",
             "nullable": true
           },
           "iframe_rendering_allowlist_raw": {
             "type": "string",
-            "description": "Raw newline- or comma-separated list of IDs of embed providers users can embed content from.",
+            "description": "Raw newline- or comma-separated list of IDs of embed providers users can embed content from. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/200864) in GitLab 18.7.",
             "nullable": true
           },
           "eks_integration_enabled": {
@@ -177649,17 +177763,17 @@
           },
           "eks_account_id": {
             "type": "string",
-            "description": "Amazon account ID for EKS integration.",
+            "description": "Amazon account ID for EKS integration. Must be provided when \u0060eks_integration_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "eks_access_key_id": {
             "type": "string",
-            "description": "Access key ID for the EKS integration IAM user.",
+            "description": "Access key ID for the EKS integration IAM user. Must be provided when \u0060eks_integration_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "eks_secret_access_key": {
             "type": "string",
-            "description": "Secret access key for the EKS integration IAM user.",
+            "description": "Secret access key for the EKS integration IAM user. Must be provided when \u0060eks_integration_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "email_author_in_body": {
@@ -177680,7 +177794,7 @@
           },
           "gitpod_url": {
             "type": "string",
-            "description": "Ona instance URL for the integration.",
+            "description": "Ona instance URL for the integration. Must be provided when \u0060gitpod_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "gitaly_timeout_default": {
@@ -177710,7 +177824,7 @@
           },
           "graphql_participant_fields_request_limit": {
             "type": "integer",
-            "description": "Maximum number of GraphQL requests per minute for each user, or for each IP address for unauthenticated requests, that resolve the \u0060participants\u0060 and \u0060subscribed\u0060 fields more than 20 times in total. Default: \u0060100\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271502) in GitLab 19.7.",
+            "description": "Maximum number of GraphQL requests per minute for each user, or for each IP address for unauthenticated requests, that resolve the \u0060participants\u0060 and \u0060subscribed\u0060 fields more than 20 times in total. Default: \u0060100\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060graphql_participant_fields_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271502) in GitLab 19.7. This parameter is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "gravatar_enabled": {
@@ -177818,7 +177932,7 @@
           },
           "max_import_record_size": {
             "type": "integer",
-            "description": "Maximum size in MiB of a single record in an import file. Set to \u00600\u0060 for unlimited. Default is \u006050\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631025) in GitLab 19.7.",
+            "description": "Maximum size in MiB of a single record, such as a merge request or issue, in files imported by file export, direct transfer, or offline transfer. Set to \u00600\u0060 for unlimited. Default is \u006050\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631025) in GitLab 19.7.",
             "nullable": true
           },
           "max_import_remote_file_size": {
@@ -177843,7 +177957,7 @@
           },
           "max_refs_per_push": {
             "type": "integer",
-            "description": "Maximum number of refs (branches or tags) a single Git push can update. Set to \u00600\u0060 for unlimited.",
+            "description": "Maximum number of refs (branches or tags) a single Git push can create, update, or delete. Set to \u00600\u0060 for unlimited. Behind a feature flag named \u0060git_push_ref_limit_enforce\u0060, disabled by default. While the flag is disabled, pushes over the limit are logged but not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271573) in GitLab 19.7.",
             "nullable": true
           },
           "max_terraform_state_size_bytes": {
@@ -177858,7 +177972,7 @@
           },
           "merge_request_notes_index_unauthenticated_limit": {
             "type": "integer",
-            "description": "Maximum number of unauthenticated requests to fetch new and changed merge request comments. Requests are counted every minute for each IP address. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. Introduced in GitLab 19.7.",
+            "description": "Maximum number of unauthenticated requests to fetch new and changed merge request comments. Requests are counted every minute for each IP address. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060merge_request_notes_index_unauthenticated_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. Introduced in GitLab 19.7. This parameter is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "merge_requests_create_limit": {
@@ -177873,12 +177987,22 @@
           },
           "merge_requests_rebase_limit": {
             "type": "integer",
-            "description": "Maximum number of merge request rebases per minute for each user. Default: \u006030\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6.",
+            "description": "Maximum number of merge request rebases per minute for each user. Applies to the \u0060PUT /projects/:id/merge_requests/:merge_request_iid/rebase\u0060 endpoint, rebasing from the UI, and the \u0060/rebase\u0060 quick action. Default: \u006030\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060merge_requests_rebase_rate_limit\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6. This parameter is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "merge_requests_read_diffs_limit": {
             "type": "integer",
-            "description": "Maximum number of merge request changes, diffs, raw diffs, and diff version API requests per minute for each user, or for each IP address for unauthenticated requests. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270291) in GitLab 19.7.",
+            "description": "Maximum number of merge request changes, diffs, raw diffs, and diff version API requests per minute for each user, or for each IP address for unauthenticated requests. The endpoints share the limit. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060merge_requests_read_diffs_rate_limit_enforce\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270291) in GitLab 19.7. This parameter is in beta and might be changed or removed without notice.",
+            "nullable": true
+          },
+          "project_value_stream_analytics_limit": {
+            "type": "integer",
+            "description": "Maximum number of project value stream analytics requests per minute for each user and project, or for each IP address and project for unauthenticated requests. Default: \u00600\u0060, which disables the rate limit. On GitLab.com, the limit is \u006060\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568) in GitLab 19.7.",
+            "nullable": true
+          },
+          "value_stream_stage_metrics_limit": {
+            "type": "integer",
+            "description": "Maximum number of value stream stage metrics loaded through GraphQL per minute for each user, or for each IP address for unauthenticated requests. Each stage counts once. Default: \u00600\u0060, which disables the rate limit. On GitLab.com, the limit is \u0060150\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568) in GitLab 19.7.",
             "nullable": true
           },
           "metrics_method_call_threshold": {
@@ -177894,23 +178018,23 @@
           "o11y_provisioner_api_key": {
             "maxLength": 510,
             "type": "string",
-            "description": "API key GitLab sends to the Observability provisioner. GitLab.com only. Not returned in responses.",
+            "description": "API key GitLab sends to the Observability provisioner. GitLab.com only. Not returned in responses. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322) in GitLab 19.6.",
             "nullable": true
           },
           "o11y_provisioner_url": {
             "maxLength": 255,
             "type": "string",
-            "description": "URL of the Observability provisioner API. GitLab.com only.",
+            "description": "URL of the Observability provisioner API. GitLab.com only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322) in GitLab 19.6.",
             "nullable": true
           },
           "pages_domain_create_limit": {
             "type": "integer",
-            "description": "Maximum number of Pages custom domains each user can create per day. Default: \u006050\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.",
+            "description": "Maximum number of Pages custom domains each user can create per day. Default: \u006050\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060pages_domain_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.",
             "nullable": true
           },
           "pages_domain_verify_limit": {
             "type": "integer",
-            "description": "Maximum number of Pages custom domain verification requests per minute for each user. Default: \u00605\u0060. Set to \u00600\u0060 to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.",
+            "description": "Maximum number of Pages custom domain verification requests per minute for each user. Default: \u00605\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060pages_domain_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.",
             "nullable": true
           },
           "participant_walk_seconds_limit": {
@@ -177960,7 +178084,7 @@
           },
           "require_personal_access_token_expiry": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, requires an expiration date on group and project access tokens, and on personal access tokens not owned by service accounts.",
+            "description": "If \u0060true\u0060, requires an expiration date on group and project access tokens, and on personal access tokens not owned by service accounts. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/470192) in GitLab 17.3.",
             "nullable": true
           },
           "kroki_enabled": {
@@ -177970,7 +178094,7 @@
           },
           "kroki_url": {
             "type": "string",
-            "description": "Kroki server URL.",
+            "description": "Kroki server URL. Must be provided when \u0060kroki_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "plantuml_enabled": {
@@ -177980,7 +178104,7 @@
           },
           "plantuml_url": {
             "type": "string",
-            "description": "The PlantUML server URL",
+            "description": "The PlantUML server URL. Must be provided when \u0060plantuml_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "diagramsnet_enabled": {
@@ -177990,7 +178114,7 @@
           },
           "diagramsnet_url": {
             "type": "string",
-            "description": "The Diagrams.net server URL",
+            "description": "The Diagrams.net server URL. Must be provided when \u0060diagramsnet_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "polling_interval_multiplier": {
@@ -178025,12 +178149,12 @@
           },
           "recaptcha_site_key": {
             "type": "string",
-            "description": "Site key for reCAPTCHA. Generate site key at http://www.google.com/recaptcha",
+            "description": "Site key for reCAPTCHA. Generate site key at http://www.google.com/recaptcha. Must be provided when \u0060recaptcha_enabled\u0060 has a certain value, or when \u0060login_recaptcha_protection_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "recaptcha_private_key": {
             "type": "string",
-            "description": "Private key for reCAPTCHA. Generate private key at http://www.google.com/recaptcha",
+            "description": "Private key for reCAPTCHA. Generate private key at http://www.google.com/recaptcha. Must be provided when \u0060recaptcha_enabled\u0060 has a certain value, or when \u0060login_recaptcha_protection_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "login_recaptcha_protection_enabled": {
@@ -178053,7 +178177,7 @@
           },
           "two_factor_grace_period": {
             "type": "integer",
-            "description": "Amount of time, in hours, that users can skip enforced two-factor authentication setup.",
+            "description": "Amount of time, in hours, that users can skip enforced two-factor authentication setup. Must be provided when \u0060require_two_factor_authentication\u0060 has a certain value.",
             "nullable": true
           },
           "restricted_visibility_levels": {
@@ -178081,7 +178205,7 @@
           },
           "shared_runners_text": {
             "type": "string",
-            "description": "Shared runners text ",
+            "description": "Shared runners text. Must be provided when \u0060shared_runners_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "valid_runner_registrars": {
@@ -178109,7 +178233,7 @@
           },
           "sourcegraph_url": {
             "type": "string",
-            "description": "Configured Sourcegraph instance URL.",
+            "description": "Configured Sourcegraph instance URL. Must be provided when \u0060sourcegraph_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "spam_check_endpoint_enabled": {
@@ -178119,7 +178243,7 @@
           },
           "spam_check_endpoint_url": {
             "type": "string",
-            "description": "URL of the external Spamcheck service endpoint. Valid URI schemes are \u0060grpc\u0060 or \u0060tls\u0060. Specifying \u0060tls\u0060 forces communication to be encrypted.",
+            "description": "URL of the external Spamcheck service endpoint. Valid URI schemes are \u0060grpc\u0060 or \u0060tls\u0060. Specifying \u0060tls\u0060 forces communication to be encrypted. Must be provided when \u0060spam_check_endpoint_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "terminal_max_session_time": {
@@ -178149,7 +178273,7 @@
           },
           "mailgun_signing_key": {
             "type": "string",
-            "description": "Mailgun HTTP webhook signing key for receiving events from webhook.",
+            "description": "Mailgun HTTP webhook signing key for receiving events from webhook. Must be provided when \u0060mailgun_events_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "snowplow_enabled": {
@@ -178159,7 +178283,7 @@
           },
           "snowplow_collector_hostname": {
             "type": "string",
-            "description": "The Snowplow collector hostname",
+            "description": "The Snowplow collector hostname. Must be provided when \u0060snowplow_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "snowplow_cookie_domain": {
@@ -178189,17 +178313,17 @@
           },
           "release_evidence_collections_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of release evidence collection requests a user can make per minute. Set to \u00600\u0060 to disable the limit.",
+            "description": "Maximum number of release evidence collection requests a user can make per minute. Default: \u006010\u0060. Set to \u00600\u0060 to disable the limit. Behind a feature flag named \u0060rate_limit_release_evidence_collections_per_user\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269672) in GitLab 19.6.",
             "nullable": true
           },
           "release_writes_limit_per_project": {
             "type": "integer",
-            "description": "Maximum number of release create and update requests per minute for each project. Set to \u00600\u0060 to disable the limit.",
+            "description": "Maximum number of release create and update requests per minute for each project. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the limit. Behind a feature flag named \u0060rate_limit_release_writes_per_project\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269134) in GitLab 19.6.",
             "nullable": true
           },
           "release_writes_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of release create and update requests a user can make per minute. Set to \u00600\u0060 to disable the limit.",
+            "description": "Maximum number of release create and update requests a user can make per minute. Default: \u0060600\u0060. Set to \u00600\u0060 to disable the limit. Behind a feature flag named \u0060rate_limit_release_writes_per_user\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269134) in GitLab 19.6.",
             "nullable": true
           },
           "repository_read_request_limit": {
@@ -178315,12 +178439,12 @@
             "items": {
               "type": "string"
             },
-            "description": "List of Jira domains that can install the GitLab for Jira Cloud app. Applies to the Connect app only. If empty, all domains are allowed.",
+            "description": "List of Jira domains that can install the GitLab for Jira Cloud app. Applies to the Connect app only. If empty, all domains are allowed. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256324) in GitLab 19.6.",
             "nullable": true
           },
           "jira_connect_domain_allowlist_raw": {
             "type": "string",
-            "description": "Raw newline- or comma-separated list of Jira domains that can install the GitLab for Jira Cloud app. Applies to the Connect app only.",
+            "description": "Raw newline- or comma-separated list of Jira domains that can install the GitLab for Jira Cloud app. Applies to the Connect app only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256324) in GitLab 19.6.",
             "nullable": true
           },
           "jira_forge_app_id": {
@@ -178340,7 +178464,7 @@
           },
           "project_export_limit_per_root_namespace": {
             "type": "integer",
-            "description": "Maximum number of project export requests every 10 minutes for each top-level group or personal namespace, across all its projects. Default: 0. Set to \u00600\u0060 for no limit.",
+            "description": "Maximum number of project export requests every 10 minutes for each top-level group or personal namespace, across all its projects. Default: 0. Set to \u00600\u0060 for no limit. Behind a feature flag named \u0060project_export_by_root_namespace_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269619) in GitLab 19.7.",
             "nullable": true
           },
           "project_relations_export_limit": {
@@ -178410,7 +178534,7 @@
           },
           "concurrent_pull_request_import_jobs_limit": {
             "type": "integer",
-            "description": "Maximum number of simultaneous pull request import jobs for the GitHub, Bitbucket Cloud, and Bitbucket Server importers. Default is \u0060200\u0060.",
+            "description": "Maximum number of simultaneous pull request import jobs for the GitHub, Bitbucket Cloud, and Bitbucket Server importers. Default is \u0060200\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251353) in GitLab 19.4.",
             "nullable": true
           },
           "allow_runner_registration_token": {
@@ -178430,42 +178554,42 @@
           },
           "ci_max_runner_managers_per_runner": {
             "type": "integer",
-            "description": "Maximum number of runner managers for each runner. If a runner exceeds this limit, GitLab brings it back to the limit by deleting managers that have not contacted GitLab for at least two hours, starting with the most stale. Applies only when the \u0060log_runner_manager_cap\u0060 or \u0060enforce_runner_manager_cap\u0060 feature flag is enabled. Default: \u0060100000\u0060. To disable the limit, set to \u00600\u0060.",
+            "description": "Maximum number of runner managers for each runner. If a runner exceeds this limit, GitLab brings it back to the limit by deleting managers that have not contacted GitLab for at least two hours, starting with the most stale. Applies only when the \u0060log_runner_manager_cap\u0060 or \u0060enforce_runner_manager_cap\u0060 feature flag is enabled. Default: \u0060100000\u0060. To disable the limit, set to \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.",
             "nullable": true
           },
           "ci_runner_manager_cap_deletions_per_run": {
             "type": "integer",
-            "description": "Maximum number of runner managers deleted by each run of the runner manager cap. Default: \u00601000\u0060.",
+            "description": "Maximum number of runner managers deleted by each run of the runner manager cap. Default: \u00601000\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.",
             "nullable": true
           },
           "ci_runner_manager_cap_cleanup_backlog_limit": {
             "type": "integer",
-            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the runner manager cap stops deleting. Default: \u006010000\u0060.",
+            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the runner manager cap stops deleting. Default: \u006010000\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.",
             "nullable": true
           },
           "ci_runner_manager_creation_ceiling": {
             "type": "integer",
-            "description": "Number of runner managers for each runner at which the runner cannot create new runner managers. Existing runner managers continue to work. Applies only when the \u0060log_runner_manager_cap\u0060 or \u0060enforce_runner_manager_ceiling\u0060 feature flag is enabled. Default: \u0060150000\u0060. To disable the limit, set to \u00600\u0060.",
+            "description": "Number of runner managers for each runner at which the runner cannot create new runner managers. Existing runner managers continue to work. Applies only when the \u0060log_runner_manager_cap\u0060 or \u0060enforce_runner_manager_ceiling\u0060 feature flag is enabled. Default: \u0060150000\u0060. To disable the limit, set to \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268813) in GitLab 19.6.",
             "nullable": true
           },
           "ci_stale_runner_managers_cleanup_deletions_per_run": {
             "type": "integer",
-            "description": "Maximum number of stale runner managers deleted by each run of the stale runner manager cleanup. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u0060500\u0060.",
+            "description": "Maximum number of stale runner managers deleted by each run of the stale runner manager cleanup. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u0060500\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
             "nullable": true
           },
           "ci_stale_runner_managers_cleanup_backlog_limit": {
             "type": "integer",
-            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the stale runner manager cleanup stops deleting. If higher than \u0060ci_runner_manager_cap_cleanup_backlog_limit\u0060, that value is used instead. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u00605000\u0060.",
+            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the stale runner manager cleanup stops deleting. If higher than \u0060ci_runner_manager_cap_cleanup_backlog_limit\u0060, that value is used instead. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u00605000\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
             "nullable": true
           },
           "ci_lint_api_require_authentication": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, \u0060GET /projects/:id/ci/lint\u0060 requires authentication, including for public projects. Default is \u0060false\u0060.",
+            "description": "If \u0060true\u0060, \u0060GET /projects/:id/ci/lint\u0060 requires authentication, including for public projects. Default is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267969) in GitLab 19.6.",
             "nullable": true
           },
           "release_evidence_max_size_bytes": {
             "type": "integer",
-            "description": "Maximum size of a release evidence, in bytes. Applies only when the \u0060release_evidence_size_limit\u0060 feature flag is enabled. Default: \u00602097152\u0060 (2 MiB). To disable the limit, set to \u00600\u0060.",
+            "description": "Maximum size of a release evidence, in bytes. Behind a feature flag named \u0060release_evidence_size_limit\u0060, disabled by default. Default: \u00602097152\u0060 (2 MiB). To disable the limit, set to \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269740) in GitLab 19.6.",
             "nullable": true
           },
           "ci_job_live_trace_enabled": {
@@ -178500,22 +178624,22 @@
           },
           "slack_app_id": {
             "type": "string",
-            "description": "Client ID of the GitLab for Slack app.",
+            "description": "Client ID of the GitLab for Slack app. Must be provided when \u0060slack_app_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "slack_app_secret": {
             "type": "string",
-            "description": "Client secret of the GitLab for Slack app. Used for authenticating OAuth requests from the app.",
+            "description": "Client secret of the GitLab for Slack app. Used for authenticating OAuth requests from the app. Must be provided when \u0060slack_app_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "slack_app_signing_secret": {
             "type": "string",
-            "description": "Signing secret of the GitLab for Slack app. Used for authenticating API requests from the app.",
+            "description": "Signing secret of the GitLab for Slack app. Used for authenticating API requests from the app. Must be provided when \u0060slack_app_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "slack_app_verification_token": {
             "type": "string",
-            "description": "Verification token of the GitLab for Slack app. This method of authentication is deprecated by Slack and used only for authenticating slash commands from the app.",
+            "description": "Verification token of the GitLab for Slack app. This method of authentication is deprecated by Slack and used only for authenticating slash commands from the app. Must be provided when \u0060slack_app_enabled\u0060 has a certain value.",
             "nullable": true
           },
           "namespace_aggregation_schedule_lease_duration_in_seconds": {
@@ -178555,22 +178679,22 @@
           },
           "runner_job_list_project_filtered_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of runner job list requests filtered to the user\u0027s projects allowed per minute for a given user.",
+            "description": "Maximum number of runner job list requests filtered to the user\u0027s projects allowed per minute for a given user. Default: \u0060330\u0060. Behind a feature flag named \u0060ci_rate_limit_rest_runner_job_list_project_filtered\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268997) in GitLab 19.6.",
             "nullable": true
           },
           "runner_manager_list_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of runner managers a user can list per minute.",
+            "description": "Maximum number of runner managers a user can list per minute. Default: \u0060300000\u0060. Behind a feature flag named \u0060ci_rate_limit_rest_runner_manager_list\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269229) in GitLab 19.6.",
             "nullable": true
           },
           "pipeline_schedule_management_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of pipeline schedule changes (create, update, delete, take ownership) allowed per minute for a given user.",
+            "description": "Maximum number of pipeline schedule changes (create, update, delete, take ownership) allowed per minute for a given user. Default: \u0060300\u0060. Behind a feature flag named \u0060rate_limit_pipeline_schedule_management\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267727) in GitLab 19.6.",
             "nullable": true
           },
           "pipeline_trigger_management_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of pipeline trigger token changes (create, update, delete) allowed per minute for a given user.",
+            "description": "Maximum number of pipeline trigger token changes (create, update, delete) allowed per minute for a given user. Default: \u0060300\u0060. Behind a feature flag named \u0060rate_limit_pipeline_trigger_management\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268076) in GitLab 19.6.",
             "nullable": true
           },
           "job_retry_limit_per_user_project": {
@@ -178944,7 +179068,7 @@
           },
           "feature_flag_user_list_write_bytes_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of bytes of feature flag user lists a user can write per minute.",
+            "description": "Maximum number of bytes of feature flag user lists a user can write per minute. Default: \u006016777216\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060rate_limit_feature_flag_user_list_write_bytes\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269126) in GitLab 19.6.",
             "nullable": true
           },
           "first_day_of_week": {
@@ -178954,7 +179078,7 @@
           },
           "git_push_per_project_limit": {
             "type": "integer",
-            "description": "Maximum number of Git pushes every minute to one project, over HTTPS and SSH. Default: \u0060600\u0060. Set to \u00600\u0060 to disable the limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269867) in GitLab 19.6. This attribute is in beta and might be changed or removed without notice.",
+            "description": "Maximum number of Git pushes every minute to one project, over HTTPS and SSH. Default: \u0060600\u0060. Set to \u00600\u0060 to disable the limit. Behind a feature flag named \u0060rate_limit_git_push_per_project\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269867) in GitLab 19.6. This attribute is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "github_gists_import_limit": {
@@ -178984,7 +179108,7 @@
           },
           "gitlab_shell_operation_per_actor_limit": {
             "type": "integer",
-            "description": "Maximum number of Git operations one user or deploy key can perform every minute across all repositories. Default: \u00606000\u0060. Set to \u00600\u0060 to disable the limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267274) in GitLab 19.6. This attribute is in beta and might be changed or removed without notice.",
+            "description": "Maximum number of Git operations one user or deploy key can perform every minute across all repositories. Default: \u00606000\u0060. Set to \u00600\u0060 to disable the limit. Behind a feature flag named \u0060rate_limit_gitlab_shell_operation_per_actor\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267274) in GitLab 19.6. This attribute is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "group_api_limit": {
@@ -179407,7 +179531,7 @@
           },
           "sidekiq_timezone_override": {
             "type": "string",
-            "description": "IANA timezone identifier (for example, \u0060America/Chicago\u0060) applied to all Sidekiq cron jobs. When blank, no override is applied and cron jobs use the Rails application timezone.",
+            "description": "IANA timezone identifier (for example, \u0060America/Chicago\u0060) applied to all Sidekiq cron jobs. When blank, no override is applied and cron jobs use the Rails application timezone. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/244922) in GitLab 19.2.",
             "nullable": true
           },
           "sign_in_restrictions": {
@@ -179877,7 +180001,7 @@
           },
           "elasticsearch_aws_region": {
             "type": "string",
-            "description": "AWS region where the Elasticsearch domain is configured. Premium and Ultimate only.",
+            "description": "AWS region where the Elasticsearch domain is configured. Premium and Ultimate only. Must be provided when \u0060elasticsearch_aws\u0060 has a certain value.",
             "nullable": true
           },
           "elasticsearch_aws_secret_access_key": {
@@ -179907,7 +180031,7 @@
           },
           "elasticsearch_url": {
             "type": "string",
-            "description": "URL to use for connecting to Elasticsearch. Use a comma-separated list or an array to support clustering (for example, \u0060http://localhost:9200, http://localhost:9201\u0060 or \u0060[\u0022http://localhost:9200\u0022, \u0022http://localhost:9201\u0022]\u0060). Premium and Ultimate only.",
+            "description": "URL to use for connecting to Elasticsearch. Use a comma-separated list or an array to support clustering (for example, \u0060http://localhost:9200, http://localhost:9201\u0060 or \u0060[\u0022http://localhost:9200\u0022, \u0022http://localhost:9201\u0022]\u0060). Premium and Ultimate only. Must be provided when \u0060elasticsearch_indexing\u0060 has a certain value.",
             "nullable": true
           },
           "elasticsearch_username": {
@@ -180053,27 +180177,27 @@
           },
           "dast_configuration_show_limit": {
             "type": "integer",
-            "description": "Maximum number of DAST configuration page views per minute for each user. Default: \u00600\u0060, which disables the rate limit.",
+            "description": "Maximum number of DAST configuration page views per minute for each user. Default: \u00600\u0060, which disables the rate limit. GitLab.com uses \u006010\u0060. Ultimate only. Behind a feature flag named \u0060dast_configuration_rate_limit\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
             "nullable": true
           },
           "scanned_resources_artifacts_count_limit": {
             "type": "integer",
-            "description": "Maximum number of DAST and API fuzzing artifacts parsed for the scanned resources CSV and GraphQL fields of a pipeline. Default: \u00600\u0060, which disables the limit.",
+            "description": "Maximum number of DAST and API fuzzing artifacts parsed for the scanned resources CSV and the \u0060scannedResources\u0060 and \u0060scannedResourcesCount\u0060 GraphQL fields of a pipeline. Default: \u00600\u0060, which disables the limit. GitLab.com uses \u0060100\u0060. Ultimate only. Behind feature flags named \u0060scanned_resources_csv_limits\u0060 for the CSV and \u0060scanned_resources_graphql_limits\u0060 for the GraphQL fields, both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
             "nullable": true
           },
           "scanned_resources_artifacts_size_limit_megabytes": {
             "type": "integer",
-            "description": "Maximum total size, in megabytes, of DAST and API fuzzing artifacts parsed for the scanned resources CSV and GraphQL fields of a pipeline. Default: \u00600\u0060, which disables the limit.",
+            "description": "Maximum total size, in megabytes, of DAST and API fuzzing artifacts parsed for the scanned resources CSV and the \u0060scannedResources\u0060 and \u0060scannedResourcesCount\u0060 GraphQL fields of a pipeline. Default: \u00600\u0060, which disables the limit. GitLab.com uses \u006020\u0060. Ultimate only. Behind feature flags named \u0060scanned_resources_csv_limits\u0060 for the CSV and \u0060scanned_resources_graphql_limits\u0060 for the GraphQL fields, both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
             "nullable": true
           },
           "scanned_resources_csv_download_limit": {
             "type": "integer",
-            "description": "Maximum number of scanned resources CSV downloads per minute for each user. Default: \u00600\u0060, which disables the rate limit.",
+            "description": "Maximum number of scanned resources CSV downloads per minute for each user. Default: \u00600\u0060, which disables the rate limit. GitLab.com uses \u00605\u0060. Ultimate only. Behind a feature flag named \u0060scanned_resources_csv_limits\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
             "nullable": true
           },
           "scanned_resources_pipelines_query_limit": {
             "type": "integer",
-            "description": "Maximum number of pipelines per minute for each user whose \u0060scannedResources\u0060 or \u0060scannedResourcesCount\u0060 GraphQL fields are requested. Default: \u00600\u0060, which disables the rate limit.",
+            "description": "Maximum number of pipelines per minute for each user whose \u0060scannedResources\u0060 or \u0060scannedResourcesCount\u0060 GraphQL fields are requested. Default: \u00600\u0060, which disables the rate limit. GitLab.com uses \u006060\u0060. Ultimate only. Behind a feature flag named \u0060scanned_resources_graphql_limits\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
             "nullable": true
           },
           "vulnerability_bulk_dismiss_per_minute_limit": {
@@ -180088,17 +180212,17 @@
           },
           "issues_analytics_limit": {
             "type": "integer",
-            "description": "Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. Premium and Ultimate only. Behind a feature flag named \u0060issues_analytics_rate_limit_enforce\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269532) in GitLab 19.7.",
             "nullable": true
           },
           "preview_billable_user_change_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060gitlabSubscriptionsPreviewBillableUserChange\u0060 GraphQL requests per minute per user. Default: \u00600\u0060, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.",
+            "description": "Maximum number of \u0060gitlabSubscriptionsPreviewBillableUserChange\u0060 GraphQL requests per minute per user. Default: \u00600\u0060, which disables the rate limit. Behind a feature flag named \u0060preview_billable_user_change_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.",
             "nullable": true
           },
           "merge_train_removal_limit_per_user": {
             "type": "integer",
-            "description": "Maximum number of merge requests a user can remove from merge trains per minute. Default: \u006030\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of merge requests a user can remove from merge trains per minute. Default: \u006030\u0060. Set to \u00600\u0060 to disable the rate limit. Premium and Ultimate only. Behind a feature flag named \u0060rate_limit_merge_train_removal\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271196) in GitLab 19.7.",
             "nullable": true
           },
           "vulnerability_severity_override_per_minute_limit": {
@@ -180133,77 +180257,77 @@
           },
           "subscription_usage_per_minute_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per minute per user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per minute per user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_subscription_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "subscription_usage_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per hour per user. Default: \u006010000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per hour per user. Default: \u006010000\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_subscription_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "subscription_usage_per_day_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per day per user. Default: \u006040000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060subscriptionUsage\u0060 and \u0060trialUsage\u0060 GraphQL requests per day per user. Default: \u006040000\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_subscription_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "budget_cap_update_per_minute_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per minute per user. Default: \u0060150\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per minute per user. Default: \u0060150\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_budget_cap_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "budget_cap_update_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per hour per user. Default: \u00601000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per hour per user. Default: \u00601000\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_budget_cap_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "budget_cap_update_per_day_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per day per user. Default: \u006020000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060upsertUserBudgetCapOverrides\u0060 and \u0060upsertFlatUserCap\u0060 GraphQL mutation calls per day per user. Default: \u006020000\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_budget_cap_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.",
             "nullable": true
           },
           "subscriptions_payment_form_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: \u006035\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of payment form requests per hour per authenticated user, or per IP address during identity verification. Default: \u006035\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_subscriptions_payment_form_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269651) in GitLab 19.7.",
             "nullable": true
           },
           "subscriptions_validate_payment_method_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of payment method validation requests per hour per authenticated user, or per IP address during identity verification. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of payment method validation requests per hour per authenticated user, or per IP address during identity verification. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_subscriptions_payment_form_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269651) in GitLab 19.7.",
             "nullable": true
           },
           "credits_usage_per_minute_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per minute per user. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per minute per user. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_credits_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363) in GitLab 19.6.",
             "nullable": true
           },
           "credits_usage_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per hour per user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per hour per user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_credits_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363) in GitLab 19.6.",
             "nullable": true
           },
           "credits_usage_per_day_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per day per user. Default: \u00603000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060creditsUsage\u0060 GraphQL requests per day per user. Default: \u00603000\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_credits_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363) in GitLab 19.6.",
             "nullable": true
           },
           "ci_minutes_usage_projects_per_minute_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060ciMinutesUsage\u0060 GraphQL requests that select \u0060projects\u0060, per minute per user. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060ciMinutesUsage\u0060 GraphQL requests that select \u0060projects\u0060, per minute per user. Default: \u006060\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_ci_minutes_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269636) in GitLab 19.7.",
             "nullable": true
           },
           "ci_minutes_usage_projects_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of \u0060ciMinutesUsage\u0060 GraphQL requests that select \u0060projects\u0060, per hour per user. Default: \u0060600\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of \u0060ciMinutesUsage\u0060 GraphQL requests that select \u0060projects\u0060, per hour per user. Default: \u0060600\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_ci_minutes_usage_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269636) in GitLab 19.7.",
             "nullable": true
           },
           "trial_create_limit": {
             "type": "integer",
-            "description": "Maximum number of trial creation requests per hour per user. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of trial creation requests per hour per user. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_trial_create_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271030) in GitLab 19.7.",
             "nullable": true
           },
           "hand_raise_lead_create_limit": {
             "type": "integer",
-            "description": "Maximum number of hand-raise lead requests per hour per user. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of hand-raise lead requests per hour per user. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit. GitLab.com only. Behind a feature flag named \u0060enforce_hand_raise_lead_rate_limit\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271030) in GitLab 19.7.",
             "nullable": true
           },
           "user_add_on_assignment_bulk_create_limit": {
@@ -180213,22 +180337,22 @@
           },
           "billed_users_scan_per_minute_limit": {
             "type": "integer",
-            "description": "Maximum number of requests that calculate billable users per minute per user per top-level group. Default: \u0060500\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of requests that calculate billable users per minute per user per top-level group. Default: \u0060500\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060enforce_billed_users_scan_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937) in GitLab 19.7.",
             "nullable": true
           },
           "billed_users_scan_per_hour_limit": {
             "type": "integer",
-            "description": "Maximum number of requests that calculate billable users per hour per user per top-level group. Default: \u00602500\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of requests that calculate billable users per hour per user per top-level group. Default: \u00602500\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060enforce_billed_users_scan_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937) in GitLab 19.7.",
             "nullable": true
           },
           "billed_users_scan_per_day_limit": {
             "type": "integer",
-            "description": "Maximum number of requests that calculate billable users per day per user per top-level group. Default: \u006020000\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of requests that calculate billable users per day per user per top-level group. Default: \u006020000\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060enforce_billed_users_scan_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937) in GitLab 19.7.",
             "nullable": true
           },
           "seat_usage_export_limit": {
             "type": "integer",
-            "description": "Maximum number of seat usage CSV exports per hour per user per top-level group. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "description": "Maximum number of seat usage CSV exports per hour per user per top-level group. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060enforce_billed_users_scan_rate_limits\u0060, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937) in GitLab 19.7.",
             "nullable": true
           },
           "third_party_agents_direct_access_limit": {
@@ -180314,7 +180438,7 @@
           },
           "receptive_cluster_agents_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, enables receptive mode for GitLab agents for Kubernetes.",
+            "description": "If \u0060true\u0060, enables receptive mode for GitLab agents for Kubernetes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463427) in GitLab 17.4.",
             "nullable": true
           },
           "auto_duo_code_review_enabled": {
@@ -180329,7 +180453,7 @@
           },
           "duo_code_review_level_allowed": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, allows Standard reviews by GitLab Duo Code Review Flow. Beta.",
+            "description": "If \u0060true\u0060, allows Standard reviews by GitLab Duo Code Review Flow. Default: \u0060true\u0060. Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) in GitLab 19.6 as \u0060duo_code_review_depth_allowed\u0060 and renamed in GitLab 19.7.",
             "nullable": true
           },
           "duo_code_review_default_level": {
@@ -180372,12 +180496,12 @@
           },
           "duo_remote_flows_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, enables GitLab Duo remote flows for the instance.",
+            "description": "If \u0060true\u0060, enables GitLab Duo remote flows for the instance. Defaults to \u0060true\u0060. GitLab Self-Managed, Premium and Ultimate only.",
             "nullable": true
           },
           "lock_duo_remote_flows_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, enforces the GitLab Duo remote flows enabled setting for all subgroups.",
+            "description": "If \u0060true\u0060, enforces the GitLab Duo remote flows enabled setting for all groups and projects. Default is \u0060false\u0060. GitLab Self-Managed, Premium and Ultimate only.",
             "nullable": true
           },
           "duo_scheduled_automations_enabled": {
@@ -180392,12 +180516,12 @@
           },
           "duo_code_suggestions_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, allows GitLab Duo Code Suggestions for the instance. Defaults to \u0060true\u0060. GitLab Self-Managed, Premium and Ultimate only.",
+            "description": "If \u0060true\u0060, allows GitLab Duo Code Suggestions for the instance. Defaults to \u0060true\u0060. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638481) in GitLab 19.7.",
             "nullable": true
           },
           "lock_duo_code_suggestions_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, enforces the Code Suggestions enabled setting for all groups. Always \u0060true\u0060 when \u0060duo_code_suggestions_enabled\u0060 is \u0060false\u0060. Becomes \u0060false\u0060 when \u0060duo_code_suggestions_enabled\u0060 changes to \u0060true\u0060, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.",
+            "description": "If \u0060true\u0060, enforces the Code Suggestions enabled setting for all groups. Default is \u0060false\u0060. Always \u0060true\u0060 when \u0060duo_code_suggestions_enabled\u0060 is \u0060false\u0060. Becomes \u0060false\u0060 when \u0060duo_code_suggestions_enabled\u0060 changes to \u0060true\u0060, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638481) in GitLab 19.7.",
             "nullable": true
           },
           "ai_governance_enabled": {
@@ -183881,9 +184005,7 @@
       },
       "PostApiV4UserRunnersRequest": {
         "required": [
-          "runner_type",
-          "group_id",
-          "project_id"
+          "runner_type"
         ],
         "type": "object",
         "properties": {
@@ -183892,13 +184014,13 @@
           },
           "group_id": {
             "type": "integer",
-            "description": "ID of the group to create the runner in. Required if \u0060runner_type\u0060 is \u0060group_type\u0060.",
+            "description": "ID of the group to create the runner in, for a \u0060group_type\u0060 runner. Must be provided when \u0060runner_type\u0060 has a certain value.",
             "nullable": true,
             "example": 1
           },
           "project_id": {
             "type": "integer",
-            "description": "ID of the project to create the runner in. Required if \u0060runner_type\u0060 is \u0060project_type\u0060.",
+            "description": "ID of the project to create the runner in, for a \u0060project_type\u0060 runner. Must be provided when \u0060runner_type\u0060 has a certain value.",
             "nullable": true,
             "example": 1
           },
@@ -184530,8 +184652,7 @@
       },
       "PostApiV4SnippetsRequest": {
         "required": [
-          "title",
-          "file_name"
+          "title"
         ],
         "type": "object",
         "properties": {
@@ -184563,7 +184684,7 @@
           },
           "file_name": {
             "type": "string",
-            "description": "The name of a snippet file. Deprecated. Use \u0060files\u0060 instead.",
+            "description": "The name of a snippet file. Deprecated. Use \u0060files\u0060 instead. Must be provided when \u0060content\u0060 is provided.",
             "nullable": true
           }
         }
@@ -184758,8 +184879,18 @@
         }
       },
       "PostApiV4ProjectsIdRepositoryChangelogRequest": {
+        "required": [
+          "version"
+        ],
         "type": "object",
         "properties": {
+          "version": {
+            "minLength": 1,
+            "pattern": "(?:(?:(0|[1-9]\\d*))\\.(?:(0|[1-9]\\d*))\\.(?:(0|[1-9]\\d*)))(?:(?:-((?:\\d*[a-zA-Z\\-][0-9a-zA-Z\\-]*|[1-9]\\d*|0)(?:\\.(?:\\d*[a-zA-Z\\-][0-9a-zA-Z\\-]*|[1-9]\\d*|0))*))?(?:\\\u002B([0-9a-zA-Z\\-]\u002B(?:\\.[0-9a-zA-Z\\-]\u002B)*))?)",
+            "type": "string",
+            "description": "Version to generate the changelog for. Must follow [semantic versioning](https://semver.org/) format. Can include or omit the \u0060v\u0060 prefix: \u00601.0.0\u0060 and \u0060v1.0.0\u0060 give the same result.",
+            "example": "1.0.0"
+          },
           "from": {
             "type": "string",
             "description": "First commit in the range of commits, as a SHA, to use for the changelog. This commit is not included in the changelog. If omitted, the most recent stable version tag before \u0060version\u0060 is used. Tags in \u0060X.Y.Z\u0060 or \u0060vX.Y.Z\u0060 format are recognized, and pre-release tags such as \u0060v1.0.0-pre1\u0060 are ignored. If no such tag exists, an error is returned and you must set \u0060from\u0060.",
@@ -185056,7 +185187,8 @@
       "PostApiV4ProjectsIdPackagesPypiRequest": {
         "required": [
           "content",
-          "name"
+          "name",
+          "version"
         ],
         "type": "object",
         "properties": {
@@ -185071,6 +185203,12 @@
             "description": "Name of the package",
             "nullable": true,
             "example": "my.pypi.package"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version of the package",
+            "nullable": true,
+            "example": "1.3.7"
           },
           "requires_python": {
             "type": "string",
@@ -186858,8 +186996,7 @@
       "PostApiV4ProjectsIdSnippetsRequest": {
         "required": [
           "title",
-          "visibility",
-          "file_name"
+          "visibility"
         ],
         "type": "object",
         "properties": {
@@ -186891,7 +187028,7 @@
           },
           "file_name": {
             "type": "string",
-            "description": "The name of a snippet file. Deprecated. Use \u0060files\u0060 instead.",
+            "description": "The name of a snippet file. Deprecated. Use \u0060files\u0060 instead. Must be provided when \u0060content\u0060 is provided.",
             "nullable": true
           }
         }
@@ -187763,6 +187900,13 @@
             "nullable": true,
             "example": "grep.be"
           },
+          "version": {
+            "pattern": "(?:^(?:(?:([0-9]{1,9}):)?([0-9][\u002B.0-9A-Za-z~\\u017F\\u212A]*)(-[\u002B.0-9A-Za-z~\\u017F\\u212A]\u002B){0,14}(?\u003C!-))$)",
+            "type": "string",
+            "description": "Version of the Debian distribution.",
+            "nullable": true,
+            "example": "12"
+          },
           "description": {
             "type": "string",
             "description": "Description of the Debian distribution.",
@@ -187816,6 +187960,13 @@
             "description": "Label of the Debian distribution.",
             "nullable": true,
             "example": "grep.be"
+          },
+          "version": {
+            "pattern": "(?:^(?:(?:([0-9]{1,9}):)?([0-9][\u002B.0-9A-Za-z~\\u017F\\u212A]*)(-[\u002B.0-9A-Za-z~\\u017F\\u212A]\u002B){0,14}(?\u003C!-))$)",
+            "type": "string",
+            "description": "Version of the Debian distribution.",
+            "nullable": true,
+            "example": "12"
           },
           "description": {
             "type": "string",
@@ -198949,6 +199100,13 @@
             "nullable": true,
             "example": "grep.be"
           },
+          "version": {
+            "pattern": "(?:^(?:(?:([0-9]{1,9}):)?([0-9][\u002B.0-9A-Za-z~\\u017F\\u212A]*)(-[\u002B.0-9A-Za-z~\\u017F\\u212A]\u002B){0,14}(?\u003C!-))$)",
+            "type": "string",
+            "description": "Version of the Debian distribution.",
+            "nullable": true,
+            "example": "12"
+          },
           "description": {
             "type": "string",
             "description": "Description of the Debian distribution.",
@@ -199002,6 +199160,13 @@
             "description": "Label of the Debian distribution.",
             "nullable": true,
             "example": "grep.be"
+          },
+          "version": {
+            "pattern": "(?:^(?:(?:([0-9]{1,9}):)?([0-9][\u002B.0-9A-Za-z~\\u017F\\u212A]*)(-[\u002B.0-9A-Za-z~\\u017F\\u212A]\u002B){0,14}(?\u003C!-))$)",
+            "type": "string",
+            "description": "Version of the Debian distribution.",
+            "nullable": true,
+            "example": "12"
           },
           "description": {
             "type": "string",
@@ -199555,6 +199720,11 @@
             "default": true,
             "nullable": true
           },
+          "version": {
+            "type": "string",
+            "description": "The version of the feature flag. Must be \u0060new_version_flag\u0060. Omit to create a Legacy feature flag.",
+            "nullable": true
+          },
           "strategies": {
             "type": "array",
             "items": {
@@ -200018,8 +200188,7 @@
       },
       "PutApiV4ProjectsIdPackagesDebianFileNameRequest": {
         "required": [
-          "file",
-          "component"
+          "file"
         ],
         "type": "object",
         "properties": {
@@ -200038,15 +200207,12 @@
           "component": {
             "pattern": "^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$",
             "type": "string",
-            "description": "The Debian Component",
+            "description": "The Debian Component. Must be provided when \u0060distribution\u0060 is provided.",
             "nullable": true
           }
         }
       },
       "PutApiV4ProjectsIdPackagesDebianFileNameAuthorizeRequest": {
-        "required": [
-          "component"
-        ],
         "type": "object",
         "properties": {
           "distribution": {
@@ -200058,7 +200224,7 @@
           "component": {
             "pattern": "^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$",
             "type": "string",
-            "description": "The Debian Component",
+            "description": "The Debian Component. Must be provided when \u0060distribution\u0060 is provided.",
             "nullable": true
           }
         }
@@ -200285,9 +200451,7 @@
       },
       "PostApiV4ProjectsIdRepositoryCommitsShaCommentsRequest": {
         "required": [
-          "note",
-          "line",
-          "line_type"
+          "note"
         ],
         "type": "object",
         "properties": {
@@ -200305,7 +200469,7 @@
           },
           "line": {
             "type": "integer",
-            "description": "Line number where the comment should be placed. Required if \u0060path\u0060 is provided.",
+            "description": "Line number where the comment should be placed. Must be provided when \u0060path\u0060 is provided.",
             "nullable": true,
             "example": 11
           },
@@ -201866,10 +202030,16 @@
       },
       "PostApiV4ProjectsIdCatalogPublishRequest": {
         "required": [
+          "version",
           "metadata"
         ],
         "type": "object",
         "properties": {
+          "version": {
+            "type": "string",
+            "description": "The version of the catalog resource / tag of the release to publish",
+            "nullable": true
+          },
           "metadata": {
             "$ref": "#/components/schemas/PostApiV4ProjectsIdCatalogPublishRequestMetadataProperty"
           }
@@ -203172,6 +203342,27 @@
         ],
         "description": "Value of the input."
       },
+      "PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue": {
+        "oneOf": [
+          {
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "type": "array",
+            "nullable": true
+          },
+          {
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "type": "boolean",
+            "nullable": true
+          }
+        ],
+        "description": "Value of the input. Must be provided when \u0060inputs[destroy]\u0060 is left out or has a certain value."
+      },
       "OrbitQueryResponseResult": {
         "anyOf": [
           {
@@ -204296,7 +204487,7 @@
             "description": "ID of the additional context."
           },
           "content": {
-            "maxLength": 1000,
+            "maxLength": 600000,
             "minLength": 1,
             "type": "string",
             "description": "Content of the additional context. The value depends on \u0060category\u0060."
@@ -205065,8 +205256,7 @@
       },
       "PostApiV4ProjectsIdMergeRequestsMergeRequestIidSuggestedReviewersRequestSuggestionsItem": {
         "required": [
-          "user_id",
-          "approval_rule_type"
+          "user_id"
         ],
         "type": "object",
         "properties": {
@@ -206161,9 +206351,9 @@
             "$ref": "#/components/schemas/PutApiV4SnippetsIdRequestFilesItemAction"
           },
           "content": {
-            "minLength": 1,
             "type": "string",
-            "description": "Content of the snippet file."
+            "description": "Content of the snippet file.",
+            "nullable": true
           },
           "file_path": {
             "type": "string",
@@ -206352,9 +206542,9 @@
             "$ref": "#/components/schemas/PutApiV4ProjectsIdSnippetsSnippetIdRequestFilesItemAction"
           },
           "content": {
-            "minLength": 1,
             "type": "string",
-            "description": "Content of the snippet file."
+            "description": "Content of the snippet file.",
+            "nullable": true
           },
           "file_path": {
             "type": "string",
@@ -208580,8 +208770,7 @@
       },
       "PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItem": {
         "required": [
-          "name",
-          "value"
+          "name"
         ],
         "type": "object",
         "properties": {
@@ -208597,7 +208786,7 @@
             "nullable": true
           },
           "value": {
-            "$ref": "#/components/schemas/PostApiV4ProjectsIdPipelineSchedulesRequestInputsItemValue"
+            "$ref": "#/components/schemas/PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue"
           }
         }
       },
@@ -209545,9 +209734,9 @@
             "$ref": "#/components/schemas/PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
-            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji."
+            "description": "Name of the emoji.",
+            "nullable": true
           }
         },
         "description": "Input for award emoji feature.",
@@ -209909,9 +210098,9 @@
             "$ref": "#/components/schemas/PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
-            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji."
+            "description": "Name of the emoji.",
+            "nullable": true
           }
         },
         "description": "Input for award emoji feature.",
@@ -210273,9 +210462,9 @@
             "$ref": "#/components/schemas/PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeaturesAwardEmojiAction"
           },
           "name": {
-            "minLength": 1,
             "type": "string",
-            "description": "Name of the emoji."
+            "description": "Name of the emoji.",
+            "nullable": true
           }
         },
         "description": "Input for award emoji feature.",
@@ -218507,7 +218696,8 @@
         "enum": [
           "gitlab-artifact-registry",
           "gitlab-autoflow",
-          "gitlab-repositories"
+          "gitlab-repositories",
+          "gitlab-gitregister"
         ],
         "type": "string",
         "description": "Target service audience. Required unless a CI/CD ID token names it in its target_audience claim. When both are sent, they must match.",
@@ -218527,6 +218717,10 @@
             {
               "value": "gitlab-repositories",
               "name": "GitlabRepositories"
+            },
+            {
+              "value": "gitlab-gitregister",
+              "name": "GitlabGitregister"
             }
           ]
         }
@@ -220456,7 +220650,7 @@
           "standard"
         ],
         "type": "string",
-        "description": "Default review level for GitLab Duo Code Review Flow. One of \u0060lite\u0060 or \u0060standard\u0060. Beta.",
+        "description": "Default review level for GitLab Duo Code Review Flow. One of \u0060lite\u0060 or \u0060standard\u0060. Default: \u0060lite\u0060. If \u0060duo_code_review_level_allowed\u0060 is \u0060false\u0060, \u0060standard\u0060 is saved as \u0060lite\u0060. Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) in GitLab 19.6 as \u0060duo_code_review_default_depth\u0060, with values \u0060standard\u0060 and \u0060deep\u0060. Renamed in GitLab 19.7.",
         "nullable": true,
         "x-ms-enum": {
           "name": "PutApiV4ApplicationSettingsRequestDuoCodeReviewDefaultLevel",
@@ -226249,7 +226443,7 @@
           "old"
         ],
         "type": "string",
-        "description": "Line type.",
+        "description": "Line type. Must be provided when \u0060path\u0060 is provided.",
         "x-ms-enum": {
           "name": "PostApiV4ProjectsIdRepositoryCommitsShaCommentsRequestLineType",
           "modelAsString": false,
@@ -228300,7 +228494,7 @@
           "project_rule"
         ],
         "type": "string",
-        "description": "Type of the approval rule the user was suggested for.",
+        "description": "Type of the approval rule the user was suggested for. Must be provided when \u0060suggestions[approval_rule_id]\u0060 has a certain value.",
         "x-ms-enum": {
           "name": "PostApiV4ProjectsIdMergeRequestsMergeRequestIidSuggestedReviewersRequestSuggestionsItemApprovalRuleType",
           "modelAsString": false,
@@ -236074,7 +236268,7 @@
         "type": "string",
         "nullable": true
       },
-      "GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameterItem": {
+      "GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameter": {
         "enum": [
           "none",
           "any",
@@ -236083,8 +236277,9 @@
           "at_risk"
         ],
         "type": "string",
+        "nullable": true,
         "x-ms-enum": {
-          "name": "GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameterItem",
+          "name": "GetApiV4NamespacesIdDashWorkItemsHealthStatusFilterParameter",
           "modelAsString": false,
           "values": [
             {
@@ -236677,7 +236872,7 @@
         "type": "string",
         "nullable": true
       },
-      "GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameterItem": {
+      "GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameter": {
         "enum": [
           "none",
           "any",
@@ -236686,8 +236881,9 @@
           "at_risk"
         ],
         "type": "string",
+        "nullable": true,
         "x-ms-enum": {
-          "name": "GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameterItem",
+          "name": "GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameter",
           "modelAsString": false,
           "values": [
             {
@@ -237280,7 +237476,7 @@
         "type": "string",
         "nullable": true
       },
-      "GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameterItem": {
+      "GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameter": {
         "enum": [
           "none",
           "any",
@@ -237289,8 +237485,9 @@
           "at_risk"
         ],
         "type": "string",
+        "nullable": true,
         "x-ms-enum": {
-          "name": "GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameterItem",
+          "name": "GetApiV4GroupsIdDashWorkItemsHealthStatusFilterParameter",
           "modelAsString": false,
           "values": [
             {
@@ -248863,7 +249060,7 @@
     },
     {
       "name": "Plan limits",
-      "description": "Use this API to retrieve and change the application limits of a subscription plan.\n\nThe available plans depend on the GitLab edition. In the Community Edition, only the \u0060default\u0060 plan\nexists. The Enterprise Edition has additional plans.\n\nThese endpoints require administrator access to the instance.",
+      "description": "Use this API to view and change the [application limits](https://docs.gitlab.com/administration/instance_limits/) for your instance.\n\nOn GitLab Self-Managed and GitLab Dedicated, all limits are set on the \u0060default\u0060 plan.\nThese limits are instance settings and do not depend on your subscription tier.\nOther plans exist only for GitLab.com.\n\nThese endpoints require administrator access to the instance.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/plan_limits/"
       },
@@ -249297,27 +249494,6 @@
         }
       ],
       "description": "User ID of the new member, or multiple IDs separated by commas. Required if \u0060username\u0060 is not provided. Mutually exclusive with \u0060username\u0060. At least one of \u0060user_id\u0060, \u0060username\u0060 must be provided."
-    },
-    "PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItemValue": {
-      "oneOf": [
-        {
-          "type": "string",
-          "nullable": true
-        },
-        {
-          "type": "array",
-          "nullable": true
-        },
-        {
-          "type": "number",
-          "nullable": true
-        },
-        {
-          "type": "boolean",
-          "nullable": true
-        }
-      ],
-      "description": "Value of the input."
     },
     "ApiEntitiesOrbitContextEntitySummary": {
       "type": "object",

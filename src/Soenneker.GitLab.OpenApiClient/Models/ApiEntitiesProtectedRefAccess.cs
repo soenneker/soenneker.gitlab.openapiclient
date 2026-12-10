@@ -38,7 +38,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Access level the configuration grants.</summary>
         public int? AccessLevel { get => _explicitNullValueAccessLevel; set { _explicitNullValueAccessLevel = value; AdditionalData?.Remove("access_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_level"); else _explicitNullProperties?.Remove("access_level"); } }
         private int? _explicitNullValueAccessLevel = default!;
-        /// <summary>Human-readable description of the access level.</summary>
+        /// <summary>Human-readable description of the access level. The name of a group or deploy key you cannot view is replaced by a generic label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccessLevelDescription { get => _explicitNullValueAccessLevelDescription; set { _explicitNullValueAccessLevelDescription = value; AdditionalData?.Remove("access_level_description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("access_level_description"); else _explicitNullProperties?.Remove("access_level_description"); } }
@@ -50,10 +50,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the deploy key with access.</summary>
+        /// <summary>ID of the deploy key with access, or null if you cannot view the deploy key.</summary>
         public long? DeployKeyId { get => _explicitNullValueDeployKeyId; set { _explicitNullValueDeployKeyId = value; AdditionalData?.Remove("deploy_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_key_id"); else _explicitNullProperties?.Remove("deploy_key_id"); } }
         private long? _explicitNullValueDeployKeyId = default!;
-        /// <summary>ID of the group with access. Premium and Ultimate only.</summary>
+        /// <summary>ID of the group with access, or null if you cannot view the group. Premium and Ultimate only.</summary>
         public long? GroupId { get => _explicitNullValueGroupId; set { _explicitNullValueGroupId = value; AdditionalData?.Remove("group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_id"); else _explicitNullProperties?.Remove("group_id"); } }
         private long? _explicitNullValueGroupId = default!;
         /// <summary>ID of the access level configuration.</summary>

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>Default review level for GitLab Duo Code Review Flow. One of `lite` or `standard`. Beta.</summary>
+    /// <summary>Default review level for GitLab Duo Code Review Flow. One of `lite` or `standard`. Default: `lite`. If `duo_code_review_level_allowed` is `false`, `standard` is saved as `lite`. Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) in GitLab 19.6 as `duo_code_review_default_depth`, with values `standard` and `deep`. Renamed in GitLab 19.7.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PutApiV4ApplicationSettingsRequestDuoCodeReviewDefaultLevel
     {

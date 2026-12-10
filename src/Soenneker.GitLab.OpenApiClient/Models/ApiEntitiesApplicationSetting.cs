@@ -1145,6 +1145,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("projects_api_rate_limit_unauthenticated") is { } nullNodeProjectsApiRateLimitUnauthenticated && nullNodeProjectsApiRateLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectsApiRateLimitUnauthenticated = null;
             if (parseNode.GetChildNode("project_secrets_limit") is null) { _explicitNullValueProjectSecretsLimit = default!; _explicitNullProperties?.Remove("project_secrets_limit"); }
             else if (parseNode.GetChildNode("project_secrets_limit") is { } nullNodeProjectSecretsLimit && nullNodeProjectSecretsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectSecretsLimit = null;
+            if (parseNode.GetChildNode("project_value_stream_analytics_limit") is null) { _explicitNullValueProjectValueStreamAnalyticsLimit = default!; _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); }
+            else if (parseNode.GetChildNode("project_value_stream_analytics_limit") is { } nullNodeProjectValueStreamAnalyticsLimit && nullNodeProjectValueStreamAnalyticsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectValueStreamAnalyticsLimit = null;
             if (parseNode.GetChildNode("prometheus_metrics_enabled") is null) { _explicitNullValuePrometheusMetricsEnabled = default!; _explicitNullProperties?.Remove("prometheus_metrics_enabled"); }
             else if (parseNode.GetChildNode("prometheus_metrics_enabled") is { } nullNodePrometheusMetricsEnabled && nullNodePrometheusMetricsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrometheusMetricsEnabled = null;
             if (parseNode.GetChildNode("protected_branch_write_limit") is null) { _explicitNullValueProtectedBranchWriteLimit = default!; _explicitNullProperties?.Remove("protected_branch_write_limit"); }
@@ -1581,6 +1583,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("vac_project_ids_raw") is { } nullNodeVacProjectIdsRaw && nullNodeVacProjectIdsRaw.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VacProjectIdsRaw = null;
             if (parseNode.GetChildNode("valid_runner_registrars") is null) { _explicitNullValueValidRunnerRegistrars = default!; _explicitNullProperties?.Remove("valid_runner_registrars"); }
             else if (parseNode.GetChildNode("valid_runner_registrars") is { } nullNodeValidRunnerRegistrars && nullNodeValidRunnerRegistrars.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValidRunnerRegistrars = null;
+            if (parseNode.GetChildNode("value_stream_stage_metrics_limit") is null) { _explicitNullValueValueStreamStageMetricsLimit = default!; _explicitNullProperties?.Remove("value_stream_stage_metrics_limit"); }
+            else if (parseNode.GetChildNode("value_stream_stage_metrics_limit") is { } nullNodeValueStreamStageMetricsLimit && nullNodeValueStreamStageMetricsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValueStreamStageMetricsLimit = null;
             if (parseNode.GetChildNode("version_check_enabled") is null) { _explicitNullValueVersionCheckEnabled = default!; _explicitNullProperties?.Remove("version_check_enabled"); }
             else if (parseNode.GetChildNode("version_check_enabled") is { } nullNodeVersionCheckEnabled && nullNodeVersionCheckEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VersionCheckEnabled = null;
             if (parseNode.GetChildNode("virtual_registries_endpoints_api_limit") is null) { _explicitNullValueVirtualRegistriesEndpointsApiLimit = default!; _explicitNullProperties?.Remove("virtual_registries_endpoints_api_limit"); }
@@ -7100,6 +7104,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ProjectSecretsLimit { get => _explicitNullValueProjectSecretsLimit; set { _explicitNullValueProjectSecretsLimit = value; AdditionalData?.Remove("project_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_secrets_limit"); else _explicitNullProperties?.Remove("project_secrets_limit"); } }
         private string _explicitNullValueProjectSecretsLimit = default!;
 #endif
+        /// <summary>The project_value_stream_analytics_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProjectValueStreamAnalyticsLimit { get => _explicitNullValueProjectValueStreamAnalyticsLimit; set { _explicitNullValueProjectValueStreamAnalyticsLimit = value; AdditionalData?.Remove("project_value_stream_analytics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_value_stream_analytics_limit"); else _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); } }
+        private string? _explicitNullValueProjectValueStreamAnalyticsLimit = default!;
+#nullable restore
+#else
+        public string ProjectValueStreamAnalyticsLimit { get => _explicitNullValueProjectValueStreamAnalyticsLimit; set { _explicitNullValueProjectValueStreamAnalyticsLimit = value; AdditionalData?.Remove("project_value_stream_analytics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_value_stream_analytics_limit"); else _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); } }
+        private string _explicitNullValueProjectValueStreamAnalyticsLimit = default!;
+#endif
         /// <summary>The prometheus_metrics_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9252,6 +9266,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<string> ValidRunnerRegistrars { get => _explicitNullValueValidRunnerRegistrars; set { _explicitNullValueValidRunnerRegistrars = value; AdditionalData?.Remove("valid_runner_registrars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("valid_runner_registrars"); else _explicitNullProperties?.Remove("valid_runner_registrars"); } }
         private List<string> _explicitNullValueValidRunnerRegistrars = default!;
 #endif
+        /// <summary>The value_stream_stage_metrics_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ValueStreamStageMetricsLimit { get => _explicitNullValueValueStreamStageMetricsLimit; set { _explicitNullValueValueStreamStageMetricsLimit = value; AdditionalData?.Remove("value_stream_stage_metrics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value_stream_stage_metrics_limit"); else _explicitNullProperties?.Remove("value_stream_stage_metrics_limit"); } }
+        private string? _explicitNullValueValueStreamStageMetricsLimit = default!;
+#nullable restore
+#else
+        public string ValueStreamStageMetricsLimit { get => _explicitNullValueValueStreamStageMetricsLimit; set { _explicitNullValueValueStreamStageMetricsLimit = value; AdditionalData?.Remove("value_stream_stage_metrics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value_stream_stage_metrics_limit"); else _explicitNullProperties?.Remove("value_stream_stage_metrics_limit"); } }
+        private string _explicitNullValueValueStreamStageMetricsLimit = default!;
+#endif
         /// <summary>The version_check_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9665,7 +9689,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(821)
+            return new Dictionary<string, Action<IParseNode>>(823)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -10229,6 +10253,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "project_repository_commits_api_limit", n => { ProjectRepositoryCommitsApiLimit = n.GetStringValue(); } },
                 { "project_runner_token_expiration_interval", n => { ProjectRunnerTokenExpirationInterval = n.GetStringValue(); } },
                 { "project_secrets_limit", n => { ProjectSecretsLimit = n.GetStringValue(); } },
+                { "project_value_stream_analytics_limit", n => { ProjectValueStreamAnalyticsLimit = n.GetStringValue(); } },
                 { "projects_api_limit", n => { ProjectsApiLimit = n.GetStringValue(); } },
                 { "projects_api_rate_limit_unauthenticated", n => { ProjectsApiRateLimitUnauthenticated = n.GetStringValue(); } },
                 { "prometheus_metrics_enabled", n => { PrometheusMetricsEnabled = n.GetStringValue(); } },
@@ -10449,6 +10474,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "users_get_by_id_limit_allowlist_raw", n => { UsersGetByIdLimitAllowlistRaw = n.GetStringValue(); } },
                 { "vac_project_ids_raw", n => { VacProjectIdsRaw = n.GetStringValue(); } },
                 { "valid_runner_registrars", n => { ValidRunnerRegistrars = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "value_stream_stage_metrics_limit", n => { ValueStreamStageMetricsLimit = n.GetStringValue(); } },
                 { "version_check_enabled", n => { VersionCheckEnabled = n.GetStringValue(); } },
                 { "virtual_registries_endpoints_api_limit", n => { VirtualRegistriesEndpointsApiLimit = n.GetStringValue(); } },
                 { "vscode_extension_marketplace", n => { VscodeExtensionMarketplace = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingVscodeExtensionMarketplaceProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingVscodeExtensionMarketplaceProperty.CreateFromDiscriminatorValue); } },
@@ -11061,6 +11087,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("projects_api_limit", ProjectsApiLimit);
             writer.WriteStringValue("projects_api_rate_limit_unauthenticated", ProjectsApiRateLimitUnauthenticated);
             writer.WriteStringValue("project_secrets_limit", ProjectSecretsLimit);
+            writer.WriteStringValue("project_value_stream_analytics_limit", ProjectValueStreamAnalyticsLimit);
             writer.WriteStringValue("prometheus_metrics_enabled", PrometheusMetricsEnabled);
             writer.WriteStringValue("protected_branch_write_limit", ProtectedBranchWriteLimit);
             writer.WriteStringValue("protected_ci_variables", ProtectedCiVariables);
@@ -11279,6 +11306,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("user_starred_projects_api_limit", UserStarredProjectsApiLimit);
             writer.WriteStringValue("vac_project_ids_raw", VacProjectIdsRaw);
             writer.WriteCollectionOfPrimitiveValues<string>("valid_runner_registrars", ValidRunnerRegistrars);
+            writer.WriteStringValue("value_stream_stage_metrics_limit", ValueStreamStageMetricsLimit);
             writer.WriteStringValue("version_check_enabled", VersionCheckEnabled);
             writer.WriteStringValue("virtual_registries_endpoints_api_limit", VirtualRegistriesEndpointsApiLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingVscodeExtensionMarketplaceProperty>("vscode_extension_marketplace", VscodeExtensionMarketplace);

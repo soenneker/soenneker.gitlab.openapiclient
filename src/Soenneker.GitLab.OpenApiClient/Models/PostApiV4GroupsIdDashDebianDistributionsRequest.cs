@@ -33,6 +33,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("suite") is { } nullNodeSuite && nullNodeSuite.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Suite = null;
             if (parseNode.GetChildNode("valid_time_duration_seconds") is null) { _explicitNullValueValidTimeDurationSeconds = default!; _explicitNullProperties?.Remove("valid_time_duration_seconds"); }
             else if (parseNode.GetChildNode("valid_time_duration_seconds") is { } nullNodeValidTimeDurationSeconds && nullNodeValidTimeDurationSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValidTimeDurationSeconds = null;
+            if (parseNode.GetChildNode("version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("version"); }
+            else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -110,6 +112,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Duration, in seconds, before the Release file is considered expired by the client.</summary>
         public int? ValidTimeDurationSeconds { get => _explicitNullValueValidTimeDurationSeconds; set { _explicitNullValueValidTimeDurationSeconds = value; AdditionalData?.Remove("valid_time_duration_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("valid_time_duration_seconds"); else _explicitNullProperties?.Remove("valid_time_duration_seconds"); } }
         private int? _explicitNullValueValidTimeDurationSeconds = default!;
+        /// <summary>Version of the Debian distribution.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private string? _explicitNullValueVersion = default!;
+#nullable restore
+#else
+        public string Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
+        private string _explicitNullValueVersion = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashDebianDistributionsRequest"/> and sets the default values.
         /// </summary>
@@ -133,7 +145,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "architectures", n => { Architectures = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "codename", n => { Codename = n.GetStringValue(); } },
@@ -143,6 +155,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "origin", n => { Origin = n.GetStringValue(); } },
                 { "suite", n => { Suite = n.GetStringValue(); } },
                 { "valid_time_duration_seconds", n => { ValidTimeDurationSeconds = n.GetIntValue(); } },
+                { "version", n => { Version = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -160,6 +173,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("origin", Origin);
             writer.WriteStringValue("suite", Suite);
             writer.WriteIntValue("valid_time_duration_seconds", ValidTimeDurationSeconds);
+            writer.WriteStringValue("version", Version);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

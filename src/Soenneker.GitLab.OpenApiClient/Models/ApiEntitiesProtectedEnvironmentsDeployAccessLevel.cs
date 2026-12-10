@@ -21,18 +21,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("access_level") is { } nullNodeAccessLevel && nullNodeAccessLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccessLevel = null;
             if (parseNode.GetChildNode("access_level_description") is null) { _explicitNullValueAccessLevelDescription = default!; _explicitNullProperties?.Remove("access_level_description"); }
             else if (parseNode.GetChildNode("access_level_description") is { } nullNodeAccessLevelDescription && nullNodeAccessLevelDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccessLevelDescription = null;
-            if (parseNode.GetChildNode("deploy_key_id") is null) { _explicitNullValueDeployKeyId = default!; _explicitNullProperties?.Remove("deploy_key_id"); }
-            else if (parseNode.GetChildNode("deploy_key_id") is { } nullNodeDeployKeyId && nullNodeDeployKeyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeployKeyId = null;
             if (parseNode.GetChildNode("group_id") is null) { _explicitNullValueGroupId = default!; _explicitNullProperties?.Remove("group_id"); }
             else if (parseNode.GetChildNode("group_id") is { } nullNodeGroupId && nullNodeGroupId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupId = null;
             if (parseNode.GetChildNode("group_inheritance_type") is null) { _explicitNullValueGroupInheritanceType = default!; _explicitNullProperties?.Remove("group_inheritance_type"); }
             else if (parseNode.GetChildNode("group_inheritance_type") is { } nullNodeGroupInheritanceType && nullNodeGroupInheritanceType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupInheritanceType = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
-            if (parseNode.GetChildNode("member_role_id") is null) { _explicitNullValueMemberRoleId = default!; _explicitNullProperties?.Remove("member_role_id"); }
-            else if (parseNode.GetChildNode("member_role_id") is { } nullNodeMemberRoleId && nullNodeMemberRoleId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemberRoleId = null;
-            if (parseNode.GetChildNode("member_role_name") is null) { _explicitNullValueMemberRoleName = default!; _explicitNullProperties?.Remove("member_role_name"); }
-            else if (parseNode.GetChildNode("member_role_name") is { } nullNodeMemberRoleName && nullNodeMemberRoleName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemberRoleName = null;
             if (parseNode.GetChildNode("user_id") is null) { _explicitNullValueUserId = default!; _explicitNullProperties?.Remove("user_id"); }
             else if (parseNode.GetChildNode("user_id") is { } nullNodeUserId && nullNodeUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserId = null;
         }
@@ -52,9 +46,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the deploy key with access.</summary>
-        public long? DeployKeyId { get => _explicitNullValueDeployKeyId; set { _explicitNullValueDeployKeyId = value; AdditionalData?.Remove("deploy_key_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploy_key_id"); else _explicitNullProperties?.Remove("deploy_key_id"); } }
-        private long? _explicitNullValueDeployKeyId = default!;
         /// <summary>ID of the group with access. Premium and Ultimate only.</summary>
         public long? GroupId { get => _explicitNullValueGroupId; set { _explicitNullValueGroupId = value; AdditionalData?.Remove("group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_id"); else _explicitNullProperties?.Remove("group_id"); } }
         private long? _explicitNullValueGroupId = default!;
@@ -64,19 +55,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the access level configuration.</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>ID of the custom member role with access. Ultimate only.</summary>
-        public long? MemberRoleId { get => _explicitNullValueMemberRoleId; set { _explicitNullValueMemberRoleId = value; AdditionalData?.Remove("member_role_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member_role_id"); else _explicitNullProperties?.Remove("member_role_id"); } }
-        private long? _explicitNullValueMemberRoleId = default!;
-        /// <summary>The member_role_name property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MemberRoleName { get => _explicitNullValueMemberRoleName; set { _explicitNullValueMemberRoleName = value; AdditionalData?.Remove("member_role_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member_role_name"); else _explicitNullProperties?.Remove("member_role_name"); } }
-        private string? _explicitNullValueMemberRoleName = default!;
-#nullable restore
-#else
-        public string MemberRoleName { get => _explicitNullValueMemberRoleName; set { _explicitNullValueMemberRoleName = value; AdditionalData?.Remove("member_role_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member_role_name"); else _explicitNullProperties?.Remove("member_role_name"); } }
-        private string _explicitNullValueMemberRoleName = default!;
-#endif
         /// <summary>ID of the user with access. Premium and Ultimate only.</summary>
         public long? UserId { get => _explicitNullValueUserId; set { _explicitNullValueUserId = value; AdditionalData?.Remove("user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_id"); else _explicitNullProperties?.Remove("user_id"); } }
         private long? _explicitNullValueUserId = default!;
@@ -103,16 +81,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "access_level", n => { AccessLevel = n.GetIntValue(); } },
                 { "access_level_description", n => { AccessLevelDescription = n.GetStringValue(); } },
-                { "deploy_key_id", n => { DeployKeyId = n.GetLongValue(); } },
                 { "group_id", n => { GroupId = n.GetLongValue(); } },
                 { "group_inheritance_type", n => { GroupInheritanceType = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
-                { "member_role_id", n => { MemberRoleId = n.GetLongValue(); } },
-                { "member_role_name", n => { MemberRoleName = n.GetStringValue(); } },
                 { "user_id", n => { UserId = n.GetLongValue(); } },
             };
         }
@@ -125,12 +100,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("access_level", AccessLevel);
             writer.WriteStringValue("access_level_description", AccessLevelDescription);
-            writer.WriteLongValue("deploy_key_id", DeployKeyId);
             writer.WriteLongValue("group_id", GroupId);
             writer.WriteIntValue("group_inheritance_type", GroupInheritanceType);
             writer.WriteLongValue("id", Id);
-            writer.WriteLongValue("member_role_id", MemberRoleId);
-            writer.WriteStringValue("member_role_name", MemberRoleName);
             writer.WriteLongValue("user_id", UserId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

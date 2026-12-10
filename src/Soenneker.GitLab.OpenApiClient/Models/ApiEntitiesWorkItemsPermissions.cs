@@ -17,8 +17,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("admin_parent_link") is null) { _explicitNullValueAdminParentLink = default!; _explicitNullProperties?.Remove("admin_parent_link"); }
-            else if (parseNode.GetChildNode("admin_parent_link") is { } nullNodeAdminParentLink && nullNodeAdminParentLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdminParentLink = null;
             if (parseNode.GetChildNode("admin_work_item") is null) { _explicitNullValueAdminWorkItem = default!; _explicitNullProperties?.Remove("admin_work_item"); }
             else if (parseNode.GetChildNode("admin_work_item") is { } nullNodeAdminWorkItem && nullNodeAdminWorkItem.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdminWorkItem = null;
             if (parseNode.GetChildNode("admin_work_item_link") is null) { _explicitNullValueAdminWorkItemLink = default!; _explicitNullProperties?.Remove("admin_work_item_link"); }
@@ -43,13 +41,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("summarize_comments") is { } nullNodeSummarizeComments && nullNodeSummarizeComments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SummarizeComments = null;
             if (parseNode.GetChildNode("update_work_item") is null) { _explicitNullValueUpdateWorkItem = default!; _explicitNullProperties?.Remove("update_work_item"); }
             else if (parseNode.GetChildNode("update_work_item") is { } nullNodeUpdateWorkItem && nullNodeUpdateWorkItem.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateWorkItem = null;
+            if (parseNode.GetChildNode("update_work_item_hierarchy") is null) { _explicitNullValueUpdateWorkItemHierarchy = default!; _explicitNullProperties?.Remove("update_work_item_hierarchy"); }
+            else if (parseNode.GetChildNode("update_work_item_hierarchy") is { } nullNodeUpdateWorkItemHierarchy && nullNodeUpdateWorkItemHierarchy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateWorkItemHierarchy = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether the current user can add or remove the parent and child items of the work item.</summary>
-        public bool? AdminParentLink { get => _explicitNullValueAdminParentLink; set { _explicitNullValueAdminParentLink = value; AdditionalData?.Remove("admin_parent_link"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("admin_parent_link"); else _explicitNullProperties?.Remove("admin_parent_link"); } }
-        private bool? _explicitNullValueAdminParentLink = default!;
         /// <summary>Whether the current user can manage the work item, for example set its weight, iteration, health status, or severity.</summary>
         public bool? AdminWorkItem { get => _explicitNullValueAdminWorkItem; set { _explicitNullValueAdminWorkItem = value; AdditionalData?.Remove("admin_work_item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("admin_work_item"); else _explicitNullProperties?.Remove("admin_work_item"); } }
         private bool? _explicitNullValueAdminWorkItem = default!;
@@ -86,6 +83,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Whether the current user can edit the work item, for example its title and description.</summary>
         public bool? UpdateWorkItem { get => _explicitNullValueUpdateWorkItem; set { _explicitNullValueUpdateWorkItem = value; AdditionalData?.Remove("update_work_item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_work_item"); else _explicitNullProperties?.Remove("update_work_item"); } }
         private bool? _explicitNullValueUpdateWorkItem = default!;
+        /// <summary>Whether the current user can add, remove, or reorder the parent and child items of the work item.</summary>
+        public bool? UpdateWorkItemHierarchy { get => _explicitNullValueUpdateWorkItemHierarchy; set { _explicitNullValueUpdateWorkItemHierarchy = value; AdditionalData?.Remove("update_work_item_hierarchy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_work_item_hierarchy"); else _explicitNullProperties?.Remove("update_work_item_hierarchy"); } }
+        private bool? _explicitNullValueUpdateWorkItemHierarchy = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsPermissions"/> and sets the default values.
         /// </summary>
@@ -111,7 +111,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(13)
             {
-                { "admin_parent_link", n => { AdminParentLink = n.GetBoolValue(); } },
                 { "admin_work_item", n => { AdminWorkItem = n.GetBoolValue(); } },
                 { "admin_work_item_link", n => { AdminWorkItemLink = n.GetBoolValue(); } },
                 { "clone_work_item", n => { CloneWorkItem = n.GetBoolValue(); } },
@@ -124,6 +123,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "set_work_item_metadata", n => { SetWorkItemMetadata = n.GetBoolValue(); } },
                 { "summarize_comments", n => { SummarizeComments = n.GetBoolValue(); } },
                 { "update_work_item", n => { UpdateWorkItem = n.GetBoolValue(); } },
+                { "update_work_item_hierarchy", n => { UpdateWorkItemHierarchy = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -133,7 +133,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("admin_parent_link", AdminParentLink);
             writer.WriteBoolValue("admin_work_item", AdminWorkItem);
             writer.WriteBoolValue("admin_work_item_link", AdminWorkItemLink);
             writer.WriteBoolValue("clone_work_item", CloneWorkItem);
@@ -146,6 +145,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("set_work_item_metadata", SetWorkItemMetadata);
             writer.WriteBoolValue("summarize_comments", SummarizeComments);
             writer.WriteBoolValue("update_work_item", UpdateWorkItem);
+            writer.WriteBoolValue("update_work_item_hierarchy", UpdateWorkItemHierarchy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -103,10 +103,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("read_code") is { } nullNodeReadCode && nullNodeReadCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadCode = null;
             if (parseNode.GetChildNode("read_compliance_dashboard") is null) { _explicitNullValueReadComplianceDashboard = default!; _explicitNullProperties?.Remove("read_compliance_dashboard"); }
             else if (parseNode.GetChildNode("read_compliance_dashboard") is { } nullNodeReadComplianceDashboard && nullNodeReadComplianceDashboard.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadComplianceDashboard = null;
+            if (parseNode.GetChildNode("read_container_registry_protection_rule") is null) { _explicitNullValueReadContainerRegistryProtectionRule = default!; _explicitNullProperties?.Remove("read_container_registry_protection_rule"); }
+            else if (parseNode.GetChildNode("read_container_registry_protection_rule") is { } nullNodeReadContainerRegistryProtectionRule && nullNodeReadContainerRegistryProtectionRule.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadContainerRegistryProtectionRule = null;
             if (parseNode.GetChildNode("read_crm_contact") is null) { _explicitNullValueReadCrmContact = default!; _explicitNullProperties?.Remove("read_crm_contact"); }
             else if (parseNode.GetChildNode("read_crm_contact") is { } nullNodeReadCrmContact && nullNodeReadCrmContact.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadCrmContact = null;
             if (parseNode.GetChildNode("read_dependency") is null) { _explicitNullValueReadDependency = default!; _explicitNullProperties?.Remove("read_dependency"); }
             else if (parseNode.GetChildNode("read_dependency") is { } nullNodeReadDependency && nullNodeReadDependency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadDependency = null;
+            if (parseNode.GetChildNode("read_package_protection_rule") is null) { _explicitNullValueReadPackageProtectionRule = default!; _explicitNullProperties?.Remove("read_package_protection_rule"); }
+            else if (parseNode.GetChildNode("read_package_protection_rule") is { } nullNodeReadPackageProtectionRule && nullNodeReadPackageProtectionRule.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadPackageProtectionRule = null;
             if (parseNode.GetChildNode("read_runners") is null) { _explicitNullValueReadRunners = default!; _explicitNullProperties?.Remove("read_runners"); }
             else if (parseNode.GetChildNode("read_runners") is { } nullNodeReadRunners && nullNodeReadRunners.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadRunners = null;
             if (parseNode.GetChildNode("read_security_attribute") is null) { _explicitNullValueReadSecurityAttribute = default!; _explicitNullProperties?.Remove("read_security_attribute"); }
@@ -276,12 +280,18 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The read_compliance_dashboard property</summary>
         public bool? ReadComplianceDashboard { get => _explicitNullValueReadComplianceDashboard; set { _explicitNullValueReadComplianceDashboard = value; AdditionalData?.Remove("read_compliance_dashboard"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_compliance_dashboard"); else _explicitNullProperties?.Remove("read_compliance_dashboard"); } }
         private bool? _explicitNullValueReadComplianceDashboard = default!;
+        /// <summary>The read_container_registry_protection_rule property</summary>
+        public bool? ReadContainerRegistryProtectionRule { get => _explicitNullValueReadContainerRegistryProtectionRule; set { _explicitNullValueReadContainerRegistryProtectionRule = value; AdditionalData?.Remove("read_container_registry_protection_rule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_container_registry_protection_rule"); else _explicitNullProperties?.Remove("read_container_registry_protection_rule"); } }
+        private bool? _explicitNullValueReadContainerRegistryProtectionRule = default!;
         /// <summary>The read_crm_contact property</summary>
         public bool? ReadCrmContact { get => _explicitNullValueReadCrmContact; set { _explicitNullValueReadCrmContact = value; AdditionalData?.Remove("read_crm_contact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_crm_contact"); else _explicitNullProperties?.Remove("read_crm_contact"); } }
         private bool? _explicitNullValueReadCrmContact = default!;
         /// <summary>The read_dependency property</summary>
         public bool? ReadDependency { get => _explicitNullValueReadDependency; set { _explicitNullValueReadDependency = value; AdditionalData?.Remove("read_dependency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_dependency"); else _explicitNullProperties?.Remove("read_dependency"); } }
         private bool? _explicitNullValueReadDependency = default!;
+        /// <summary>The read_package_protection_rule property</summary>
+        public bool? ReadPackageProtectionRule { get => _explicitNullValueReadPackageProtectionRule; set { _explicitNullValueReadPackageProtectionRule = value; AdditionalData?.Remove("read_package_protection_rule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_package_protection_rule"); else _explicitNullProperties?.Remove("read_package_protection_rule"); } }
+        private bool? _explicitNullValueReadPackageProtectionRule = default!;
         /// <summary>The read_runners property</summary>
         public bool? ReadRunners { get => _explicitNullValueReadRunners; set { _explicitNullValueReadRunners = value; AdditionalData?.Remove("read_runners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_runners"); else _explicitNullProperties?.Remove("read_runners"); } }
         private bool? _explicitNullValueReadRunners = default!;
@@ -359,8 +369,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             ReadAgentArtifacts = false;
             ReadCode = false;
             ReadComplianceDashboard = false;
+            ReadContainerRegistryProtectionRule = false;
             ReadCrmContact = false;
             ReadDependency = false;
+            ReadPackageProtectionRule = false;
             ReadRunners = false;
             ReadSecurityAttribute = false;
             ReadSecurityScanProfiles = false;
@@ -389,7 +401,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(56)
+            return new Dictionary<string, Action<IParseNode>>(58)
             {
                 { "admin_ai_catalog_item", n => { AdminAiCatalogItem = n.GetBoolValue(); } },
                 { "admin_ai_catalog_item_consumer", n => { AdminAiCatalogItemConsumer = n.GetBoolValue(); } },
@@ -434,8 +446,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "read_agent_artifacts", n => { ReadAgentArtifacts = n.GetBoolValue(); } },
                 { "read_code", n => { ReadCode = n.GetBoolValue(); } },
                 { "read_compliance_dashboard", n => { ReadComplianceDashboard = n.GetBoolValue(); } },
+                { "read_container_registry_protection_rule", n => { ReadContainerRegistryProtectionRule = n.GetBoolValue(); } },
                 { "read_crm_contact", n => { ReadCrmContact = n.GetBoolValue(); } },
                 { "read_dependency", n => { ReadDependency = n.GetBoolValue(); } },
+                { "read_package_protection_rule", n => { ReadPackageProtectionRule = n.GetBoolValue(); } },
                 { "read_runners", n => { ReadRunners = n.GetBoolValue(); } },
                 { "read_security_attribute", n => { ReadSecurityAttribute = n.GetBoolValue(); } },
                 { "read_security_scan_profiles", n => { ReadSecurityScanProfiles = n.GetBoolValue(); } },
@@ -499,8 +513,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("read_agent_artifacts", ReadAgentArtifacts);
             writer.WriteBoolValue("read_code", ReadCode);
             writer.WriteBoolValue("read_compliance_dashboard", ReadComplianceDashboard);
+            writer.WriteBoolValue("read_container_registry_protection_rule", ReadContainerRegistryProtectionRule);
             writer.WriteBoolValue("read_crm_contact", ReadCrmContact);
             writer.WriteBoolValue("read_dependency", ReadDependency);
+            writer.WriteBoolValue("read_package_protection_rule", ReadPackageProtectionRule);
             writer.WriteBoolValue("read_runners", ReadRunners);
             writer.WriteBoolValue("read_security_attribute", ReadSecurityAttribute);
             writer.WriteBoolValue("read_security_scan_profiles", ReadSecurityScanProfiles);
