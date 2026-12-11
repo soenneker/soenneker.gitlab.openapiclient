@@ -166,7 +166,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups
             [QueryParameter("custom_attributes")]
             public string CustomAttributes { get; set; }
 #endif
-            /// <summary>Return groups that are marked for deletion on this date. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.</summary>
+            /// <summary>Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.</summary>
             [QueryParameter("marked_for_deletion_on")]
             public Date? MarkedForDeletionOn { get; set; }
             /// <summary>Return groups where the current user has at least the specified access level. For a list of values, see [roles](https://docs.gitlab.com/user/permissions/#default-roles).</summary>

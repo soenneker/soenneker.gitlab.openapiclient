@@ -2060,7 +2060,9 @@ tags:
     > Group protected branch settings are restricted to top-level groups. They support only
     > [valid access levels](https://docs.gitlab.com/api/group_protected_branches/#valid-access-levels)
     > and, on GitLab Ultimate, custom roles (`member_role_id`). They cannot name individual users or groups.
-    > The custom role must belong to the same top-level group as the protected branch.
+    > On GitLab.com, the custom role must belong to the same top-level group as the protected branch.
+    > On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+    > or belong to the same top-level group.
 
     Valid access levels are:
 
@@ -2657,6 +2659,8 @@ tags:
       that leads to `400 Bad Request` in GitLab 19.7.
     - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to
       [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.
+    - Endpoint to list work items [limits](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279343)
+      the size of array filters, and the `timeframe` span for groups, in GitLab 19.7.
   x-displayName: Work items
   externalDocs:
     url: https://docs.gitlab.com/user/work_items/
@@ -5817,10 +5821,12 @@ paths:
       description: 'Updates a protected branch for a specified group. Each element
         of `allowed_to_push`, `allowed_to_merge`, and `allowed_to_unprotect` takes
         the form `{access_level: integer}` or `{member_role_id: integer}`. Each access
-        level must be a valid access level. The custom role referenced by `member_role_id`
-        must belong to the same top-level group as the protected branch. To update
-        an access level, include its `id` in the hash. To delete an access level,
-        include its `id` and set `_destroy` to `true`.'
+        level must be a valid access level. On GitLab.com, the custom role referenced
+        by `member_role_id` must belong to the same top-level group as the protected
+        branch. On GitLab Self-Managed and GitLab Dedicated, the custom role must
+        be an instance-wide custom role or belong to the same top-level group. To
+        update an access level, include its `id` in the hash. To delete an access
+        level, include its `id` and set `_destroy` to `true`.'
       tags:
       - Protected branches
       responses:
@@ -17531,8 +17537,8 @@ paths:
     put:
       operationId: putApiV4AdminActiveContextCollectionsId
       summary: Update collection options
-      description: Updates the queue shard count and/or queue shard limit for the
-        specified collection.
+      description: Updates the shard counts of the code queues and of the code retry
+        queue, and the queue shard limit of the code queues.
       tags:
       - Active context
       responses:
@@ -21941,6 +21947,12 @@ paths:
       operationId: putApiV4UserApplicationsId
       summary: Update an application
       description: Updates an existing application owned by the authenticated user.
+        Declaring granular scopes replaces the fine-grained permissions of the application,
+        and an empty array removes them. GitLab updates the application and stores
+        this set in one step. If GitLab rejects the set, it does not update the application.
+        Changing the set revokes each authorization of the application and the tokens
+        issued with it. The `granular_scopes` parameter requires the `granular_oauth_tokens`
+        feature flag.
       tags:
       - Applications
       responses:
@@ -37465,7 +37477,7 @@ paths:
         example: 20
       - name: ids
         required: false
-        description: Filter by work item IDs.
+        description: Filter by work item IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -37476,7 +37488,7 @@ paths:
         explode: false
       - name: iids
         required: false
-        description: Filter by work item IIDs.
+        description: Filter by work item IIDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -37498,7 +37510,8 @@ paths:
         in: query
       - name: work_item_type_ids
         required: false
-        description: Filter by work item type IDs. Mutually exclusive with `work_item_type_names`.
+        description: Filter by work item type IDs. Maximum of 100 values. Mutually
+          exclusive with `work_item_type_names`.
         schema:
           type: array
           items:
@@ -37510,7 +37523,7 @@ paths:
       - name: work_item_type_names
         required: false
         description: Filter by work item type names (case-insensitive). Supports custom
-          types. Mutually exclusive with `work_item_type_ids`.
+          types. Maximum of 100 values. Mutually exclusive with `work_item_type_ids`.
         schema:
           type: array
           items:
@@ -37528,7 +37541,8 @@ paths:
         in: query
       - name: assignee_usernames
         required: false
-        description: Filter by assignee usernames. Mutually exclusive with `assignee_wildcard_id`.
+        description: Filter by assignee usernames. Maximum of 100 values. Mutually
+          exclusive with `assignee_wildcard_id`.
         schema:
           type: array
           items:
@@ -37551,7 +37565,7 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label names.
+        description: Filter by label names. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -37562,7 +37576,8 @@ paths:
         explode: false
       - name: milestone_title
         required: false
-        description: Filter by milestone titles. Mutually exclusive with `milestone_wildcard_id`.
+        description: Filter by milestone titles. Maximum of 100 values. Mutually exclusive
+          with `milestone_wildcard_id`.
         schema:
           type: array
           items:
@@ -37911,7 +37926,8 @@ paths:
         explode: false
       - name: timeframe
         required: false
-        description: List items overlapping the given timeframe.
+        description: List items overlapping the given timeframe. For groups, the timeframe
+          cannot exceed 3.5 years.
         schema:
           type: object
           nullable: true
@@ -37952,7 +37968,8 @@ paths:
         in: query
       - name: parent_ids
         required: false
-        description: Filter by parent work item IDs. Mutually exclusive with `parent_wildcard_id`.
+        description: Filter by parent work item IDs. Maximum of 100 values. Mutually
+          exclusive with `parent_wildcard_id`.
         schema:
           type: array
           items:
@@ -37981,8 +37998,8 @@ paths:
         in: query
       - name: release_tag
         required: false
-        description: Filter by release tags. Ignored for groups. Mutually exclusive
-          with `release_tag_wildcard_id`.
+        description: Filter by release tags. Ignored for groups. Maximum of 100 values.
+          Mutually exclusive with `release_tag_wildcard_id`.
         schema:
           type: array
           items:
@@ -38025,7 +38042,8 @@ paths:
         in: query
       - name: not[assignee_usernames]
         required: false
-        description: Exclude work items assigned to these usernames.
+        description: Exclude work items assigned to these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -38036,7 +38054,8 @@ paths:
         explode: false
       - name: not[author_username]
         required: false
-        description: Exclude work items authored by these usernames.
+        description: Exclude work items authored by these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -38047,7 +38066,7 @@ paths:
         explode: false
       - name: not[label_name]
         required: false
-        description: Exclude work items with these labels.
+        description: Exclude work items with these labels. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38058,8 +38077,8 @@ paths:
         explode: false
       - name: not[milestone_title]
         required: false
-        description: Exclude work items with these milestones. Mutually exclusive
-          with `not[milestone_wildcard_id]`.
+        description: Exclude work items with these milestones. Maximum of 100 values.
+          Mutually exclusive with `not[milestone_wildcard_id]`.
         schema:
           type: array
           items:
@@ -38086,7 +38105,7 @@ paths:
         in: query
       - name: not[parent_ids]
         required: false
-        description: Exclude work items with these parent IDs.
+        description: Exclude work items with these parent IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38097,7 +38116,7 @@ paths:
         explode: false
       - name: not[release_tag]
         required: false
-        description: Exclude work items with these release tags.
+        description: Exclude work items with these release tags. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38108,8 +38127,8 @@ paths:
         explode: false
       - name: not[work_item_type_ids]
         required: false
-        description: Exclude work items with these work item type IDs. Mutually exclusive
-          with `not[work_item_type_names]`.
+        description: Exclude work items with these work item type IDs. Maximum of
+          100 values. Mutually exclusive with `not[work_item_type_names]`.
         schema:
           type: array
           items:
@@ -38121,7 +38140,7 @@ paths:
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
-          custom types. Mutually exclusive with `not[work_item_type_ids]`.
+          custom types. Maximum of 100 values. Mutually exclusive with `not[work_item_type_ids]`.
         schema:
           type: array
           items:
@@ -38153,7 +38172,7 @@ paths:
       - name: not[health_status_filter]
         required: false
         description: Exclude work items with these health statuses. Useful only in
-          Ultimate.
+          Ultimate. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38184,6 +38203,7 @@ paths:
       - name: or[assignee_usernames]
         required: false
         description: Filter work items assigned to at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38195,6 +38215,7 @@ paths:
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38205,7 +38226,8 @@ paths:
         explode: false
       - name: or[label_names]
         required: false
-        description: Filter work items with at least one of these labels.
+        description: Filter work items with at least one of these labels. Maximum
+          of 100 values.
         schema:
           type: array
           items:
@@ -38237,6 +38259,7 @@ paths:
       - name: iteration_cadence_id
         required: false
         description: Filter by iteration cadence IDs. Useful only in Premium and Ultimate.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38281,7 +38304,8 @@ paths:
       - name: custom_field
         required: false
         description: Filter by single-select or multi-select custom field values.
-          Premium and Ultimate only. Ignored in other tiers.
+          Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom
+          fields.
         schema:
           type: array
           nullable: true
@@ -38303,8 +38327,9 @@ paths:
         in: query
       - name: custom_field[selected_option_ids]
         required: false
-        description: IDs of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: IDs of the selected options. Maximum of 100 values. Exactly one
+          of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -38315,8 +38340,9 @@ paths:
         explode: false
       - name: custom_field[selected_option_values]
         required: false
-        description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: Values of the selected options. Maximum of 100 values. Exactly
+          one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -38581,7 +38607,7 @@ paths:
         example: 20
       - name: ids
         required: false
-        description: Filter by work item IDs.
+        description: Filter by work item IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38592,7 +38618,7 @@ paths:
         explode: false
       - name: iids
         required: false
-        description: Filter by work item IIDs.
+        description: Filter by work item IIDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38614,7 +38640,8 @@ paths:
         in: query
       - name: work_item_type_ids
         required: false
-        description: Filter by work item type IDs. Mutually exclusive with `work_item_type_names`.
+        description: Filter by work item type IDs. Maximum of 100 values. Mutually
+          exclusive with `work_item_type_names`.
         schema:
           type: array
           items:
@@ -38626,7 +38653,7 @@ paths:
       - name: work_item_type_names
         required: false
         description: Filter by work item type names (case-insensitive). Supports custom
-          types. Mutually exclusive with `work_item_type_ids`.
+          types. Maximum of 100 values. Mutually exclusive with `work_item_type_ids`.
         schema:
           type: array
           items:
@@ -38644,7 +38671,8 @@ paths:
         in: query
       - name: assignee_usernames
         required: false
-        description: Filter by assignee usernames. Mutually exclusive with `assignee_wildcard_id`.
+        description: Filter by assignee usernames. Maximum of 100 values. Mutually
+          exclusive with `assignee_wildcard_id`.
         schema:
           type: array
           items:
@@ -38667,7 +38695,7 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label names.
+        description: Filter by label names. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -38678,7 +38706,8 @@ paths:
         explode: false
       - name: milestone_title
         required: false
-        description: Filter by milestone titles. Mutually exclusive with `milestone_wildcard_id`.
+        description: Filter by milestone titles. Maximum of 100 values. Mutually exclusive
+          with `milestone_wildcard_id`.
         schema:
           type: array
           items:
@@ -39027,7 +39056,8 @@ paths:
         explode: false
       - name: timeframe
         required: false
-        description: List items overlapping the given timeframe.
+        description: List items overlapping the given timeframe. For groups, the timeframe
+          cannot exceed 3.5 years.
         schema:
           type: object
           nullable: true
@@ -39068,7 +39098,8 @@ paths:
         in: query
       - name: parent_ids
         required: false
-        description: Filter by parent work item IDs. Mutually exclusive with `parent_wildcard_id`.
+        description: Filter by parent work item IDs. Maximum of 100 values. Mutually
+          exclusive with `parent_wildcard_id`.
         schema:
           type: array
           items:
@@ -39097,8 +39128,8 @@ paths:
         in: query
       - name: release_tag
         required: false
-        description: Filter by release tags. Ignored for groups. Mutually exclusive
-          with `release_tag_wildcard_id`.
+        description: Filter by release tags. Ignored for groups. Maximum of 100 values.
+          Mutually exclusive with `release_tag_wildcard_id`.
         schema:
           type: array
           items:
@@ -39141,7 +39172,8 @@ paths:
         in: query
       - name: not[assignee_usernames]
         required: false
-        description: Exclude work items assigned to these usernames.
+        description: Exclude work items assigned to these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -39152,7 +39184,8 @@ paths:
         explode: false
       - name: not[author_username]
         required: false
-        description: Exclude work items authored by these usernames.
+        description: Exclude work items authored by these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -39163,7 +39196,7 @@ paths:
         explode: false
       - name: not[label_name]
         required: false
-        description: Exclude work items with these labels.
+        description: Exclude work items with these labels. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39174,8 +39207,8 @@ paths:
         explode: false
       - name: not[milestone_title]
         required: false
-        description: Exclude work items with these milestones. Mutually exclusive
-          with `not[milestone_wildcard_id]`.
+        description: Exclude work items with these milestones. Maximum of 100 values.
+          Mutually exclusive with `not[milestone_wildcard_id]`.
         schema:
           type: array
           items:
@@ -39202,7 +39235,7 @@ paths:
         in: query
       - name: not[parent_ids]
         required: false
-        description: Exclude work items with these parent IDs.
+        description: Exclude work items with these parent IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39213,7 +39246,7 @@ paths:
         explode: false
       - name: not[release_tag]
         required: false
-        description: Exclude work items with these release tags.
+        description: Exclude work items with these release tags. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39224,8 +39257,8 @@ paths:
         explode: false
       - name: not[work_item_type_ids]
         required: false
-        description: Exclude work items with these work item type IDs. Mutually exclusive
-          with `not[work_item_type_names]`.
+        description: Exclude work items with these work item type IDs. Maximum of
+          100 values. Mutually exclusive with `not[work_item_type_names]`.
         schema:
           type: array
           items:
@@ -39237,7 +39270,7 @@ paths:
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
-          custom types. Mutually exclusive with `not[work_item_type_ids]`.
+          custom types. Maximum of 100 values. Mutually exclusive with `not[work_item_type_ids]`.
         schema:
           type: array
           items:
@@ -39269,7 +39302,7 @@ paths:
       - name: not[health_status_filter]
         required: false
         description: Exclude work items with these health statuses. Useful only in
-          Ultimate.
+          Ultimate. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39300,6 +39333,7 @@ paths:
       - name: or[assignee_usernames]
         required: false
         description: Filter work items assigned to at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39311,6 +39345,7 @@ paths:
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39321,7 +39356,8 @@ paths:
         explode: false
       - name: or[label_names]
         required: false
-        description: Filter work items with at least one of these labels.
+        description: Filter work items with at least one of these labels. Maximum
+          of 100 values.
         schema:
           type: array
           items:
@@ -39353,6 +39389,7 @@ paths:
       - name: iteration_cadence_id
         required: false
         description: Filter by iteration cadence IDs. Useful only in Premium and Ultimate.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39397,7 +39434,8 @@ paths:
       - name: custom_field
         required: false
         description: Filter by single-select or multi-select custom field values.
-          Premium and Ultimate only. Ignored in other tiers.
+          Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom
+          fields.
         schema:
           type: array
           nullable: true
@@ -39419,8 +39457,9 @@ paths:
         in: query
       - name: custom_field[selected_option_ids]
         required: false
-        description: IDs of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: IDs of the selected options. Maximum of 100 values. Exactly one
+          of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -39431,8 +39470,9 @@ paths:
         explode: false
       - name: custom_field[selected_option_values]
         required: false
-        description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: Values of the selected options. Maximum of 100 values. Exactly
+          one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -39672,7 +39712,7 @@ paths:
         example: 20
       - name: ids
         required: false
-        description: Filter by work item IDs.
+        description: Filter by work item IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39683,7 +39723,7 @@ paths:
         explode: false
       - name: iids
         required: false
-        description: Filter by work item IIDs.
+        description: Filter by work item IIDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39705,7 +39745,8 @@ paths:
         in: query
       - name: work_item_type_ids
         required: false
-        description: Filter by work item type IDs. Mutually exclusive with `work_item_type_names`.
+        description: Filter by work item type IDs. Maximum of 100 values. Mutually
+          exclusive with `work_item_type_names`.
         schema:
           type: array
           items:
@@ -39717,7 +39758,7 @@ paths:
       - name: work_item_type_names
         required: false
         description: Filter by work item type names (case-insensitive). Supports custom
-          types. Mutually exclusive with `work_item_type_ids`.
+          types. Maximum of 100 values. Mutually exclusive with `work_item_type_ids`.
         schema:
           type: array
           items:
@@ -39735,7 +39776,8 @@ paths:
         in: query
       - name: assignee_usernames
         required: false
-        description: Filter by assignee usernames. Mutually exclusive with `assignee_wildcard_id`.
+        description: Filter by assignee usernames. Maximum of 100 values. Mutually
+          exclusive with `assignee_wildcard_id`.
         schema:
           type: array
           items:
@@ -39758,7 +39800,7 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label names.
+        description: Filter by label names. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -39769,7 +39811,8 @@ paths:
         explode: false
       - name: milestone_title
         required: false
-        description: Filter by milestone titles. Mutually exclusive with `milestone_wildcard_id`.
+        description: Filter by milestone titles. Maximum of 100 values. Mutually exclusive
+          with `milestone_wildcard_id`.
         schema:
           type: array
           items:
@@ -40118,7 +40161,8 @@ paths:
         explode: false
       - name: timeframe
         required: false
-        description: List items overlapping the given timeframe.
+        description: List items overlapping the given timeframe. For groups, the timeframe
+          cannot exceed 3.5 years.
         schema:
           type: object
           nullable: true
@@ -40159,7 +40203,8 @@ paths:
         in: query
       - name: parent_ids
         required: false
-        description: Filter by parent work item IDs. Mutually exclusive with `parent_wildcard_id`.
+        description: Filter by parent work item IDs. Maximum of 100 values. Mutually
+          exclusive with `parent_wildcard_id`.
         schema:
           type: array
           items:
@@ -40188,8 +40233,8 @@ paths:
         in: query
       - name: release_tag
         required: false
-        description: Filter by release tags. Ignored for groups. Mutually exclusive
-          with `release_tag_wildcard_id`.
+        description: Filter by release tags. Ignored for groups. Maximum of 100 values.
+          Mutually exclusive with `release_tag_wildcard_id`.
         schema:
           type: array
           items:
@@ -40232,7 +40277,8 @@ paths:
         in: query
       - name: not[assignee_usernames]
         required: false
-        description: Exclude work items assigned to these usernames.
+        description: Exclude work items assigned to these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -40243,7 +40289,8 @@ paths:
         explode: false
       - name: not[author_username]
         required: false
-        description: Exclude work items authored by these usernames.
+        description: Exclude work items authored by these usernames. Maximum of 100
+          values.
         schema:
           type: array
           items:
@@ -40254,7 +40301,7 @@ paths:
         explode: false
       - name: not[label_name]
         required: false
-        description: Exclude work items with these labels.
+        description: Exclude work items with these labels. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40265,8 +40312,8 @@ paths:
         explode: false
       - name: not[milestone_title]
         required: false
-        description: Exclude work items with these milestones. Mutually exclusive
-          with `not[milestone_wildcard_id]`.
+        description: Exclude work items with these milestones. Maximum of 100 values.
+          Mutually exclusive with `not[milestone_wildcard_id]`.
         schema:
           type: array
           items:
@@ -40293,7 +40340,7 @@ paths:
         in: query
       - name: not[parent_ids]
         required: false
-        description: Exclude work items with these parent IDs.
+        description: Exclude work items with these parent IDs. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40304,7 +40351,7 @@ paths:
         explode: false
       - name: not[release_tag]
         required: false
-        description: Exclude work items with these release tags.
+        description: Exclude work items with these release tags. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40315,8 +40362,8 @@ paths:
         explode: false
       - name: not[work_item_type_ids]
         required: false
-        description: Exclude work items with these work item type IDs. Mutually exclusive
-          with `not[work_item_type_names]`.
+        description: Exclude work items with these work item type IDs. Maximum of
+          100 values. Mutually exclusive with `not[work_item_type_names]`.
         schema:
           type: array
           items:
@@ -40328,7 +40375,7 @@ paths:
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
-          custom types. Mutually exclusive with `not[work_item_type_ids]`.
+          custom types. Maximum of 100 values. Mutually exclusive with `not[work_item_type_ids]`.
         schema:
           type: array
           items:
@@ -40360,7 +40407,7 @@ paths:
       - name: not[health_status_filter]
         required: false
         description: Exclude work items with these health statuses. Useful only in
-          Ultimate.
+          Ultimate. Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40391,6 +40438,7 @@ paths:
       - name: or[assignee_usernames]
         required: false
         description: Filter work items assigned to at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40402,6 +40450,7 @@ paths:
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40412,7 +40461,8 @@ paths:
         explode: false
       - name: or[label_names]
         required: false
-        description: Filter work items with at least one of these labels.
+        description: Filter work items with at least one of these labels. Maximum
+          of 100 values.
         schema:
           type: array
           items:
@@ -40444,6 +40494,7 @@ paths:
       - name: iteration_cadence_id
         required: false
         description: Filter by iteration cadence IDs. Useful only in Premium and Ultimate.
+          Maximum of 100 values.
         schema:
           type: array
           items:
@@ -40488,7 +40539,8 @@ paths:
       - name: custom_field
         required: false
         description: Filter by single-select or multi-select custom field values.
-          Premium and Ultimate only. Ignored in other tiers.
+          Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom
+          fields.
         schema:
           type: array
           nullable: true
@@ -40510,8 +40562,9 @@ paths:
         in: query
       - name: custom_field[selected_option_ids]
         required: false
-        description: IDs of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: IDs of the selected options. Maximum of 100 values. Exactly one
+          of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -40522,8 +40575,9 @@ paths:
         explode: false
       - name: custom_field[selected_option_values]
         required: false
-        description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
-          `custom_field[selected_option_values]` must be provided.
+        description: Values of the selected options. Maximum of 100 values. Exactly
+          one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]`
+          must be provided.
         schema:
           type: array
           items:
@@ -92826,8 +92880,7 @@ paths:
         in: query
       - name: marked_for_deletion_on
         required: false
-        description: Return groups that are marked for deletion on this date. Premium
-          and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
+        description: Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
           in GitLab 17.1.
         schema:
           type: string
@@ -93006,7 +93059,10 @@ paths:
         to override the retention period. On GitLab.com, groups are retained for 30
         days. On GitLab Self-Managed, the retention period is set in the instance
         settings. A group that is linked to a subscription cannot be deleted. You
-        must be an administrator or have the Owner role for the group.
+        must be an administrator or have the Owner role for the group. If an ancestor
+        of the group is already scheduled for deletion, a request without `permanently_remove`
+        returns `202 Accepted` without scheduling the group, which is deleted with
+        that ancestor.
       tags:
       - Groups
       responses:
@@ -93885,8 +93941,7 @@ paths:
         in: query
       - name: marked_for_deletion_on
         required: false
-        description: Return groups that are marked for deletion on this date. Premium
-          and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
+        description: Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
           in GitLab 17.1.
         schema:
           type: string
@@ -94091,8 +94146,7 @@ paths:
         in: query
       - name: marked_for_deletion_on
         required: false
-        description: Return groups that are marked for deletion on this date. Premium
-          and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
+        description: Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315)
           in GitLab 17.1.
         schema:
           type: string
@@ -111014,11 +111068,6 @@ components:
             `permissions`, `group_id`, and `project_id`.
           items:
             "$ref": "#/components/schemas/APIEntitiesGranularScope"
-        secret:
-          type: string
-          description: Client secret of the application. Returned only when the application
-            is created or its secret is renewed.
-          example: ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34
         warnings:
           type: array
           description: Warnings returned when no `user` scope grants `execute_mcp_tool`.
@@ -111027,6 +111076,11 @@ components:
           - Tokens cannot use the MCP server without a user-level scope granting execute_mcp_tool.
           items:
             type: string
+        secret:
+          type: string
+          description: Client secret of the application. Returned only when the application
+            is created or its secret is renewed.
+          example: ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34
     APIEntitiesApplication:
       type: object
       properties:
@@ -111063,6 +111117,14 @@ components:
             `permissions`, `group_id`, and `project_id`.
           items:
             "$ref": "#/components/schemas/APIEntitiesGranularScope"
+        warnings:
+          type: array
+          description: Warnings returned when no `user` scope grants `execute_mcp_tool`.
+            Tokens for such an application cannot use the GitLab MCP server.
+          example:
+          - Tokens cannot use the MCP server without a user-level scope granting execute_mcp_tool.
+          items:
+            type: string
     APIEntitiesTodo:
       type: object
       properties:
@@ -112200,6 +112262,10 @@ components:
           type: string
         discussions_resolve_limit:
           type: string
+        merge_request_branches_autocomplete_request_limit:
+          type: string
+        merge_request_branches_autocomplete_unauthenticated_request_limit:
+          type: string
         merge_request_closes_issues_request_limit:
           type: string
         merge_request_diff_download_request_limit:
@@ -112513,6 +112579,8 @@ components:
         ci_max_includes:
           type: string
         ci_max_caches_per_job:
+          type: string
+        ci_max_job_candidates_per_pipeline:
           type: string
         ci_max_runner_managers_per_runner:
           type: string
@@ -126421,8 +126489,9 @@ components:
           example: false
         foundational_agents_default_enabled:
           type: boolean
-          description: If `true`, new foundational agents are enabled by default for
-            the group.
+          description: If `false`, all foundational agents are turned off for the
+            group. If `true`, each agent can be turned on or off individually. Used
+            only for top-level groups on GitLab.com.
           example: true
         ai_catalog_restricted_to_group_hierarchy:
           type: boolean
@@ -126716,6 +126785,12 @@ components:
             authentication. Members of this group must then set it up even when require_two_factor_authentication
             is false. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/352728)
             in GitLab 19.6.
+        marked_for_deletion:
+          type: boolean
+          description: Whether the group or one of its ancestors is scheduled for
+            deletion, or the group is being deleted. `marked_for_deletion_on` is set
+            only when the group itself is scheduled for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277193)
+            in GitLab 19.7.
         shared_with_groups:
           type: array
           items:
@@ -133758,14 +133833,21 @@ components:
       properties:
         queue_shard_count:
           type: integer
-          description: Number of queue shards. At least one of `queue_shard_count`,
+          description: Number of shards of the code and code backfill queues. Mutually
+            exclusive with `retry_queue_shard_count`. At least one of `queue_shard_count`,
+            `retry_queue_shard_count`, `queue_shard_limit` must be provided.
+          nullable: true
+        retry_queue_shard_count:
+          type: integer
+          description: Number of shards of the code retry queue. Mutually exclusive
+            with `queue_shard_count`. At least one of `queue_shard_count`, `retry_queue_shard_count`,
             `queue_shard_limit` must be provided.
           nullable: true
         queue_shard_limit:
           type: integer
           description: Maximum number of queued items processed from each queue shard
-            at a time. At least one of `queue_shard_count`, `queue_shard_limit` must
-            be provided.
+            at a time. At least one of `queue_shard_count`, `retry_queue_shard_count`,
+            `queue_shard_limit` must be provided.
           nullable: true
         connection_id:
           type: integer
@@ -133779,13 +133861,14 @@ components:
           enum:
           - dead_queue
           - retry_queue
-          description: 'Name of the source queue to take the items from: `dead_queue`
-            or `retry_queue`.'
+          - code_retry
+          description: 'Name of the source queue to take the items from: `dead_queue`,
+            `retry_queue`, or `code_retry`.'
           minLength: 1
         target_queue:
           type: string
           description: Name of the target queue that receives the items, for example
-            `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.
+            `retry_queue`, `code_retry`, `second_retry_queue`, `code`, or `code_backfill`.
           nullable: true
       required:
       - source_queue
@@ -135275,6 +135358,47 @@ components:
           description: Scopes available to the application. Separate multiple scopes
             with a space.
           minLength: 1
+        granular_scopes:
+          type: array
+          description: List of granular scopes to assign, one object for each scope.
+            Each scope pairs an access level with a list of permissions.
+          items:
+            type: object
+            properties:
+              access:
+                type: string
+                enum:
+                - personal_projects
+                - all_memberships
+                - selected_memberships
+                - user
+                - instance
+                description: Access to configure for the granular scope.
+                minLength: 1
+              permissions:
+                type: array
+                items:
+                  type: string
+                description: List of permissions for the granular scope.
+                nullable: true
+              project_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of projects to associate with the granular scope,
+                  when access is `selected_memberships`.
+                nullable: true
+              group_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of groups to associate with the granular scope, when
+                  access is `selected_memberships`.
+                nullable: true
+            required:
+            - access
+            - permissions
+          nullable: true
     postApiV4SnippetRepositoryStorageMovesRequest:
       type: object
       properties:
@@ -135868,6 +135992,18 @@ components:
           description: Maximum size of the Terraform state file in bytes. Set to `0`
             for unlimited size.
           nullable: true
+        merge_request_branches_autocomplete_request_limit:
+          type: integer
+          description: 'Maximum number of merge request source and target branch autocomplete
+            requests per minute for each user. Default: `300`. Set to `0` to disable
+            the rate limit. Introduced in GitLab 19.7.'
+          nullable: true
+        merge_request_branches_autocomplete_unauthenticated_request_limit:
+          type: integer
+          description: 'Maximum number of unauthenticated merge request source and
+            target branch autocomplete requests per minute for each IP address. Default:
+            `10`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.'
+          nullable: true
         merge_request_closes_issues_request_limit:
           type: integer
           description: 'Maximum number of requests per minute to list the issues a
@@ -136430,8 +136566,9 @@ components:
           nullable: true
         jira_forge_app_id:
           type: string
-          description: Atlassian Forge app ID (ARI) of the GitLab for Jira Cloud app,
-            used to verify inbound Forge Invocation Tokens.
+          description: Atlassian Forge app IDs (ARIs) of the GitLab for Jira Cloud
+            app, used to verify inbound Forge Invocation Tokens. Separate several
+            IDs with commas or new lines.
           nullable: true
         bulk_import_concurrent_pipeline_batch_limit:
           type: integer
@@ -136552,6 +136689,13 @@ components:
           description: Maximum number of caches that can be defined in a single CI/CD
             job.
           nullable: true
+        ci_max_job_candidates_per_pipeline:
+          type: integer
+          description: 'Maximum number of jobs that a pipeline configuration can define,
+            including jobs that `rules` exclude. Pipelines over the limit fail only
+            when the `ci_pipeline_job_candidates_limit` feature flag is enabled. Must
+            be between `0` and `10000`. Default: `0`, which disables the limit.'
+          nullable: true
         ci_max_runner_managers_per_runner:
           type: integer
           description: 'Maximum number of runner managers for each runner. If a runner
@@ -136587,8 +136731,7 @@ components:
         ci_stale_runner_managers_cleanup_deletions_per_run:
           type: integer
           description: 'Maximum number of stale runner managers deleted by each run
-            of the stale runner manager cleanup. Applies only when the `stale_runner_manager_cleanup_by_partition`
-            feature flag is enabled. Default: `500`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
+            of the stale runner manager cleanup. Default: `500`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
             in GitLab 19.6.'
           nullable: true
         ci_stale_runner_managers_cleanup_backlog_limit:
@@ -136596,8 +136739,7 @@ components:
           description: 'Number of deleted runner manager records still waiting for
             background cleanup, above which the stale runner manager cleanup stops
             deleting. If higher than `ci_runner_manager_cap_cleanup_backlog_limit`,
-            that value is used instead. Applies only when the `stale_runner_manager_cleanup_by_partition`
-            feature flag is enabled. Default: `5000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
+            that value is used instead. Default: `5000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
             in GitLab 19.6.'
           nullable: true
         ci_lint_api_require_authentication:
@@ -161223,6 +161365,25 @@ components:
               description: Object that contains information on replication and verification
                 status metrics for GitLab resources on Geo nodes.
               properties:
+                logical_replication_subscriptions_count:
+                  type: integer
+                  description: Number of logical replication subscriptions on the
+                    secondary site.
+                  nullable: true
+                logical_replication_subscriptions_down_count:
+                  type: integer
+                  description: Number of logical replication subscriptions that are
+                    missing, disabled, without an apply worker, or not receiving.
+                  nullable: true
+                logical_replication_subscription_errors_count:
+                  type: integer
+                  description: Cumulative number of apply and sync errors of logical
+                    replication subscriptions.
+                  nullable: true
+                logical_replication_relations_not_ready_count:
+                  type: integer
+                  description: Number of subscribed tables not yet synchronized.
+                  nullable: true
                 projects_count:
                   type: integer
                   description: Number of projects.
@@ -164606,7 +164767,9 @@ components:
               nullable: true
             foundational_agents_default_enabled:
               type: boolean
-              description: Whether new foundational agents are enabled by default
+              description: When `false`, turns off all foundational agents for the
+                group. When `true`, each agent can be turned on or off individually.
+                Used only for top-level groups on GitLab.com.
               nullable: true
             prompt_injection_protection_level:
               type: string
@@ -165054,7 +165217,9 @@ components:
               nullable: true
             foundational_agents_default_enabled:
               type: boolean
-              description: Whether new foundational agents are enabled by default
+              description: When `false`, turns off all foundational agents for the
+                group. When `true`, each agent can be turned on or off individually.
+                Used only for top-level groups on GitLab.com.
               nullable: true
             prompt_injection_protection_level:
               type: string

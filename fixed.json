@@ -4412,7 +4412,7 @@
           "Protected branches"
         ],
         "summary": "Update a protected branch",
-        "description": "Updates a protected branch for a specified group. Each element of \u0060allowed_to_push\u0060, \u0060allowed_to_merge\u0060, and \u0060allowed_to_unprotect\u0060 takes the form \u0060{access_level: integer}\u0060 or \u0060{member_role_id: integer}\u0060. Each access level must be a valid access level. The custom role referenced by \u0060member_role_id\u0060 must belong to the same top-level group as the protected branch. To update an access level, include its \u0060id\u0060 in the hash. To delete an access level, include its \u0060id\u0060 and set \u0060_destroy\u0060 to \u0060true\u0060.",
+        "description": "Updates a protected branch for a specified group. Each element of \u0060allowed_to_push\u0060, \u0060allowed_to_merge\u0060, and \u0060allowed_to_unprotect\u0060 takes the form \u0060{access_level: integer}\u0060 or \u0060{member_role_id: integer}\u0060. Each access level must be a valid access level. On GitLab.com, the custom role referenced by \u0060member_role_id\u0060 must belong to the same top-level group as the protected branch. On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role or belong to the same top-level group. To update an access level, include its \u0060id\u0060 in the hash. To delete an access level, include its \u0060id\u0060 and set \u0060_destroy\u0060 to \u0060true\u0060.",
         "operationId": "PatchApiV4GroupsIdProtectedBranchesName",
         "parameters": [
           {
@@ -21364,7 +21364,7 @@
           "Active context"
         ],
         "summary": "Update collection options",
-        "description": "Updates the queue shard count and/or queue shard limit for the specified collection.",
+        "description": "Updates the shard counts of the code queues and of the code retry queue, and the queue shard limit of the code queues.",
         "operationId": "PutApiV4AdminActiveContextCollectionsId",
         "parameters": [
           {
@@ -27932,7 +27932,7 @@
           "Applications"
         ],
         "summary": "Update an application",
-        "description": "Updates an existing application owned by the authenticated user.",
+        "description": "Updates an existing application owned by the authenticated user. Declaring granular scopes replaces the fine-grained permissions of the application, and an empty array removes them. GitLab updates the application and stores this set in one step. If GitLab rejects the set, it does not update the application. Changing the set revokes each authorization of the application and the tokens issued with it. The \u0060granular_scopes\u0060 parameter requires the \u0060granular_oauth_tokens\u0060 feature flag.",
         "operationId": "PutApiV4UserApplicationsId",
         "parameters": [
           {
@@ -50250,7 +50250,7 @@
           {
             "name": "ids",
             "in": "query",
-            "description": "Filter by work item IDs.",
+            "description": "Filter by work item IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50263,7 +50263,7 @@
           {
             "name": "iids",
             "in": "query",
-            "description": "Filter by work item IIDs.",
+            "description": "Filter by work item IIDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50284,7 +50284,7 @@
           {
             "name": "work_item_type_ids",
             "in": "query",
-            "description": "Filter by work item type IDs. Mutually exclusive with \u0060work_item_type_names\u0060.",
+            "description": "Filter by work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_names\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50297,7 +50297,7 @@
           {
             "name": "work_item_type_names",
             "in": "query",
-            "description": "Filter by work item type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060work_item_type_ids\u0060.",
+            "description": "Filter by work item type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_ids\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50319,7 +50319,7 @@
           {
             "name": "assignee_usernames",
             "in": "query",
-            "description": "Filter by assignee usernames. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
+            "description": "Filter by assignee usernames. Maximum of 100 values. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50340,7 +50340,7 @@
           {
             "name": "label_name",
             "in": "query",
-            "description": "Filter by label names.",
+            "description": "Filter by label names. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50353,7 +50353,7 @@
           {
             "name": "milestone_title",
             "in": "query",
-            "description": "Filter by milestone titles. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
+            "description": "Filter by milestone titles. Maximum of 100 values. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -50725,7 +50725,7 @@
           {
             "name": "timeframe",
             "in": "query",
-            "description": "List items overlapping the given timeframe.",
+            "description": "List items overlapping the given timeframe. For groups, the timeframe cannot exceed 3.5 years.",
             "schema": {
               "type": "object",
               "nullable": true
@@ -50771,7 +50771,7 @@
           {
             "name": "parent_ids",
             "in": "query",
-            "description": "Filter by parent work item IDs. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
+            "description": "Filter by parent work item IDs. Maximum of 100 values. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50801,7 +50801,7 @@
           {
             "name": "release_tag",
             "in": "query",
-            "description": "Filter by release tags. Ignored for groups. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
+            "description": "Filter by release tags. Ignored for groups. Maximum of 100 values. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50849,7 +50849,7 @@
           {
             "name": "not[assignee_usernames]",
             "in": "query",
-            "description": "Exclude work items assigned to these usernames.",
+            "description": "Exclude work items assigned to these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50862,7 +50862,7 @@
           {
             "name": "not[author_username]",
             "in": "query",
-            "description": "Exclude work items authored by these usernames.",
+            "description": "Exclude work items authored by these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50875,7 +50875,7 @@
           {
             "name": "not[label_name]",
             "in": "query",
-            "description": "Exclude work items with these labels.",
+            "description": "Exclude work items with these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50888,7 +50888,7 @@
           {
             "name": "not[milestone_title]",
             "in": "query",
-            "description": "Exclude work items with these milestones. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
+            "description": "Exclude work items with these milestones. Maximum of 100 values. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -50917,7 +50917,7 @@
           {
             "name": "not[parent_ids]",
             "in": "query",
-            "description": "Exclude work items with these parent IDs.",
+            "description": "Exclude work items with these parent IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50930,7 +50930,7 @@
           {
             "name": "not[release_tag]",
             "in": "query",
-            "description": "Exclude work items with these release tags.",
+            "description": "Exclude work items with these release tags. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50943,7 +50943,7 @@
           {
             "name": "not[work_item_type_ids]",
             "in": "query",
-            "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "description": "Exclude work items with these work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50956,7 +50956,7 @@
           {
             "name": "not[work_item_type_names]",
             "in": "query",
-            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -50986,7 +50986,7 @@
           {
             "name": "not[health_status_filter]",
             "in": "query",
-            "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "description": "Exclude work items with these health statuses. Useful only in Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51017,7 +51017,7 @@
           {
             "name": "or[assignee_usernames]",
             "in": "query",
-            "description": "Filter work items assigned to at least one of these usernames.",
+            "description": "Filter work items assigned to at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51030,7 +51030,7 @@
           {
             "name": "or[author_usernames]",
             "in": "query",
-            "description": "Filter work items authored by at least one of these usernames.",
+            "description": "Filter work items authored by at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51043,7 +51043,7 @@
           {
             "name": "or[label_names]",
             "in": "query",
-            "description": "Filter work items with at least one of these labels.",
+            "description": "Filter work items with at least one of these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51073,7 +51073,7 @@
           {
             "name": "iteration_cadence_id",
             "in": "query",
-            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate.",
+            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51111,7 +51111,7 @@
           {
             "name": "custom_field",
             "in": "query",
-            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers.",
+            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom fields.",
             "schema": {
               "type": "array",
               "nullable": true
@@ -51137,7 +51137,7 @@
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
-            "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "IDs of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51150,7 +51150,7 @@
           {
             "name": "custom_field[selected_option_values]",
             "in": "query",
-            "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "Values of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51449,7 +51449,7 @@
           {
             "name": "ids",
             "in": "query",
-            "description": "Filter by work item IDs.",
+            "description": "Filter by work item IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51462,7 +51462,7 @@
           {
             "name": "iids",
             "in": "query",
-            "description": "Filter by work item IIDs.",
+            "description": "Filter by work item IIDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51483,7 +51483,7 @@
           {
             "name": "work_item_type_ids",
             "in": "query",
-            "description": "Filter by work item type IDs. Mutually exclusive with \u0060work_item_type_names\u0060.",
+            "description": "Filter by work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_names\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51496,7 +51496,7 @@
           {
             "name": "work_item_type_names",
             "in": "query",
-            "description": "Filter by work item type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060work_item_type_ids\u0060.",
+            "description": "Filter by work item type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_ids\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51518,7 +51518,7 @@
           {
             "name": "assignee_usernames",
             "in": "query",
-            "description": "Filter by assignee usernames. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
+            "description": "Filter by assignee usernames. Maximum of 100 values. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51539,7 +51539,7 @@
           {
             "name": "label_name",
             "in": "query",
-            "description": "Filter by label names.",
+            "description": "Filter by label names. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -51552,7 +51552,7 @@
           {
             "name": "milestone_title",
             "in": "query",
-            "description": "Filter by milestone titles. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
+            "description": "Filter by milestone titles. Maximum of 100 values. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -51924,7 +51924,7 @@
           {
             "name": "timeframe",
             "in": "query",
-            "description": "List items overlapping the given timeframe.",
+            "description": "List items overlapping the given timeframe. For groups, the timeframe cannot exceed 3.5 years.",
             "schema": {
               "type": "object",
               "nullable": true
@@ -51970,7 +51970,7 @@
           {
             "name": "parent_ids",
             "in": "query",
-            "description": "Filter by parent work item IDs. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
+            "description": "Filter by parent work item IDs. Maximum of 100 values. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52000,7 +52000,7 @@
           {
             "name": "release_tag",
             "in": "query",
-            "description": "Filter by release tags. Ignored for groups. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
+            "description": "Filter by release tags. Ignored for groups. Maximum of 100 values. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52048,7 +52048,7 @@
           {
             "name": "not[assignee_usernames]",
             "in": "query",
-            "description": "Exclude work items assigned to these usernames.",
+            "description": "Exclude work items assigned to these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52061,7 +52061,7 @@
           {
             "name": "not[author_username]",
             "in": "query",
-            "description": "Exclude work items authored by these usernames.",
+            "description": "Exclude work items authored by these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52074,7 +52074,7 @@
           {
             "name": "not[label_name]",
             "in": "query",
-            "description": "Exclude work items with these labels.",
+            "description": "Exclude work items with these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52087,7 +52087,7 @@
           {
             "name": "not[milestone_title]",
             "in": "query",
-            "description": "Exclude work items with these milestones. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
+            "description": "Exclude work items with these milestones. Maximum of 100 values. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -52116,7 +52116,7 @@
           {
             "name": "not[parent_ids]",
             "in": "query",
-            "description": "Exclude work items with these parent IDs.",
+            "description": "Exclude work items with these parent IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52129,7 +52129,7 @@
           {
             "name": "not[release_tag]",
             "in": "query",
-            "description": "Exclude work items with these release tags.",
+            "description": "Exclude work items with these release tags. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52142,7 +52142,7 @@
           {
             "name": "not[work_item_type_ids]",
             "in": "query",
-            "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "description": "Exclude work items with these work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52155,7 +52155,7 @@
           {
             "name": "not[work_item_type_names]",
             "in": "query",
-            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52185,7 +52185,7 @@
           {
             "name": "not[health_status_filter]",
             "in": "query",
-            "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "description": "Exclude work items with these health statuses. Useful only in Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52216,7 +52216,7 @@
           {
             "name": "or[assignee_usernames]",
             "in": "query",
-            "description": "Filter work items assigned to at least one of these usernames.",
+            "description": "Filter work items assigned to at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52229,7 +52229,7 @@
           {
             "name": "or[author_usernames]",
             "in": "query",
-            "description": "Filter work items authored by at least one of these usernames.",
+            "description": "Filter work items authored by at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52242,7 +52242,7 @@
           {
             "name": "or[label_names]",
             "in": "query",
-            "description": "Filter work items with at least one of these labels.",
+            "description": "Filter work items with at least one of these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52272,7 +52272,7 @@
           {
             "name": "iteration_cadence_id",
             "in": "query",
-            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate.",
+            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52310,7 +52310,7 @@
           {
             "name": "custom_field",
             "in": "query",
-            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers.",
+            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom fields.",
             "schema": {
               "type": "array",
               "nullable": true
@@ -52336,7 +52336,7 @@
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
-            "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "IDs of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52349,7 +52349,7 @@
           {
             "name": "custom_field[selected_option_values]",
             "in": "query",
-            "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "Values of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52620,7 +52620,7 @@
           {
             "name": "ids",
             "in": "query",
-            "description": "Filter by work item IDs.",
+            "description": "Filter by work item IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52633,7 +52633,7 @@
           {
             "name": "iids",
             "in": "query",
-            "description": "Filter by work item IIDs.",
+            "description": "Filter by work item IIDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52654,7 +52654,7 @@
           {
             "name": "work_item_type_ids",
             "in": "query",
-            "description": "Filter by work item type IDs. Mutually exclusive with \u0060work_item_type_names\u0060.",
+            "description": "Filter by work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_names\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52667,7 +52667,7 @@
           {
             "name": "work_item_type_names",
             "in": "query",
-            "description": "Filter by work item type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060work_item_type_ids\u0060.",
+            "description": "Filter by work item type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060work_item_type_ids\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52689,7 +52689,7 @@
           {
             "name": "assignee_usernames",
             "in": "query",
-            "description": "Filter by assignee usernames. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
+            "description": "Filter by assignee usernames. Maximum of 100 values. Mutually exclusive with \u0060assignee_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52710,7 +52710,7 @@
           {
             "name": "label_name",
             "in": "query",
-            "description": "Filter by label names.",
+            "description": "Filter by label names. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -52723,7 +52723,7 @@
           {
             "name": "milestone_title",
             "in": "query",
-            "description": "Filter by milestone titles. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
+            "description": "Filter by milestone titles. Maximum of 100 values. Mutually exclusive with \u0060milestone_wildcard_id\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -53095,7 +53095,7 @@
           {
             "name": "timeframe",
             "in": "query",
-            "description": "List items overlapping the given timeframe.",
+            "description": "List items overlapping the given timeframe. For groups, the timeframe cannot exceed 3.5 years.",
             "schema": {
               "type": "object",
               "nullable": true
@@ -53141,7 +53141,7 @@
           {
             "name": "parent_ids",
             "in": "query",
-            "description": "Filter by parent work item IDs. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
+            "description": "Filter by parent work item IDs. Maximum of 100 values. Mutually exclusive with \u0060parent_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53171,7 +53171,7 @@
           {
             "name": "release_tag",
             "in": "query",
-            "description": "Filter by release tags. Ignored for groups. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
+            "description": "Filter by release tags. Ignored for groups. Maximum of 100 values. Mutually exclusive with \u0060release_tag_wildcard_id\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53219,7 +53219,7 @@
           {
             "name": "not[assignee_usernames]",
             "in": "query",
-            "description": "Exclude work items assigned to these usernames.",
+            "description": "Exclude work items assigned to these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53232,7 +53232,7 @@
           {
             "name": "not[author_username]",
             "in": "query",
-            "description": "Exclude work items authored by these usernames.",
+            "description": "Exclude work items authored by these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53245,7 +53245,7 @@
           {
             "name": "not[label_name]",
             "in": "query",
-            "description": "Exclude work items with these labels.",
+            "description": "Exclude work items with these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53258,7 +53258,7 @@
           {
             "name": "not[milestone_title]",
             "in": "query",
-            "description": "Exclude work items with these milestones. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
+            "description": "Exclude work items with these milestones. Maximum of 100 values. Mutually exclusive with \u0060not[milestone_wildcard_id]\u0060.",
             "schema": {
               "type": "array",
               "items": {
@@ -53287,7 +53287,7 @@
           {
             "name": "not[parent_ids]",
             "in": "query",
-            "description": "Exclude work items with these parent IDs.",
+            "description": "Exclude work items with these parent IDs. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53300,7 +53300,7 @@
           {
             "name": "not[release_tag]",
             "in": "query",
-            "description": "Exclude work items with these release tags.",
+            "description": "Exclude work items with these release tags. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53313,7 +53313,7 @@
           {
             "name": "not[work_item_type_ids]",
             "in": "query",
-            "description": "Exclude work items with these work item type IDs. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
+            "description": "Exclude work items with these work item type IDs. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_names]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53326,7 +53326,7 @@
           {
             "name": "not[work_item_type_names]",
             "in": "query",
-            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
+            "description": "Exclude work items of these type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with \u0060not[work_item_type_ids]\u0060.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53356,7 +53356,7 @@
           {
             "name": "not[health_status_filter]",
             "in": "query",
-            "description": "Exclude work items with these health statuses. Useful only in Ultimate.",
+            "description": "Exclude work items with these health statuses. Useful only in Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53387,7 +53387,7 @@
           {
             "name": "or[assignee_usernames]",
             "in": "query",
-            "description": "Filter work items assigned to at least one of these usernames.",
+            "description": "Filter work items assigned to at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53400,7 +53400,7 @@
           {
             "name": "or[author_usernames]",
             "in": "query",
-            "description": "Filter work items authored by at least one of these usernames.",
+            "description": "Filter work items authored by at least one of these usernames. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53413,7 +53413,7 @@
           {
             "name": "or[label_names]",
             "in": "query",
-            "description": "Filter work items with at least one of these labels.",
+            "description": "Filter work items with at least one of these labels. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53443,7 +53443,7 @@
           {
             "name": "iteration_cadence_id",
             "in": "query",
-            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate.",
+            "description": "Filter by iteration cadence IDs. Useful only in Premium and Ultimate. Maximum of 100 values.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53481,7 +53481,7 @@
           {
             "name": "custom_field",
             "in": "query",
-            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers.",
+            "description": "Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom fields.",
             "schema": {
               "type": "array",
               "nullable": true
@@ -53507,7 +53507,7 @@
           {
             "name": "custom_field[selected_option_ids]",
             "in": "query",
-            "description": "IDs of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "IDs of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -53520,7 +53520,7 @@
           {
             "name": "custom_field[selected_option_values]",
             "in": "query",
-            "description": "Values of the selected options. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
+            "description": "Values of the selected options. Maximum of 100 values. Exactly one of \u0060custom_field[selected_option_ids]\u0060, \u0060custom_field[selected_option_values]\u0060 must be provided.",
             "explode": false,
             "schema": {
               "type": "array",
@@ -127388,7 +127388,7 @@
           {
             "name": "marked_for_deletion_on",
             "in": "query",
-            "description": "Return groups that are marked for deletion on this date. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
+            "description": "Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -127634,7 +127634,7 @@
           "Groups"
         ],
         "summary": "Schedule a group for deletion",
-        "description": "Schedules a group for deletion. Groups are deleted at the end of the retention period (30 days by default). Use the \u0060permanently_remove\u0060 param to override the retention period. On GitLab.com, groups are retained for 30 days. On GitLab Self-Managed, the retention period is set in the instance settings. A group that is linked to a subscription cannot be deleted. You must be an administrator or have the Owner role for the group.",
+        "description": "Schedules a group for deletion. Groups are deleted at the end of the retention period (30 days by default). Use the \u0060permanently_remove\u0060 param to override the retention period. On GitLab.com, groups are retained for 30 days. On GitLab Self-Managed, the retention period is set in the instance settings. A group that is linked to a subscription cannot be deleted. You must be an administrator or have the Owner role for the group. If an ancestor of the group is already scheduled for deletion, a request without \u0060permanently_remove\u0060 returns \u0060202 Accepted\u0060 without scheduling the group, which is deleted with that ancestor.",
         "operationId": "DeleteApiV4GroupsId",
         "parameters": [
           {
@@ -128577,7 +128577,7 @@
           {
             "name": "marked_for_deletion_on",
             "in": "query",
-            "description": "Return groups that are marked for deletion on this date. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
+            "description": "Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -128786,7 +128786,7 @@
           {
             "name": "marked_for_deletion_on",
             "in": "query",
-            "description": "Return groups that are marked for deletion on this date. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
+            "description": "Return groups that are marked for deletion on this date. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1.",
             "schema": {
               "type": "string",
               "format": "date",
@@ -151472,11 +151472,6 @@
             },
             "description": "Granular scopes stored on the application, each with \u0060access\u0060, \u0060permissions\u0060, \u0060group_id\u0060, and \u0060project_id\u0060."
           },
-          "secret": {
-            "type": "string",
-            "description": "Client secret of the application. Returned only when the application is created or its secret is renewed.",
-            "example": "ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34"
-          },
           "warnings": {
             "type": "array",
             "items": {
@@ -151486,6 +151481,11 @@
             "example": [
               "Tokens cannot use the MCP server without a user-level scope granting execute_mcp_tool."
             ]
+          },
+          "secret": {
+            "type": "string",
+            "description": "Client secret of the application. Returned only when the application is created or its secret is renewed.",
+            "example": "ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34"
           }
         }
       },
@@ -151535,6 +151535,16 @@
               "$ref": "#/components/schemas/ApiEntitiesGranularScope"
             },
             "description": "Granular scopes stored on the application, each with \u0060access\u0060, \u0060permissions\u0060, \u0060group_id\u0060, and \u0060project_id\u0060."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings returned when no \u0060user\u0060 scope grants \u0060execute_mcp_tool\u0060. Tokens for such an application cannot use the GitLab MCP server.",
+            "example": [
+              "Tokens cannot use the MCP server without a user-level scope granting execute_mcp_tool."
+            ]
           }
         }
       },
@@ -153098,6 +153108,12 @@
           "discussions_resolve_limit": {
             "type": "string"
           },
+          "merge_request_branches_autocomplete_request_limit": {
+            "type": "string"
+          },
+          "merge_request_branches_autocomplete_unauthenticated_request_limit": {
+            "type": "string"
+          },
           "merge_request_closes_issues_request_limit": {
             "type": "string"
           },
@@ -153567,6 +153583,9 @@
             "type": "string"
           },
           "ci_max_caches_per_job": {
+            "type": "string"
+          },
+          "ci_max_job_candidates_per_pipeline": {
             "type": "string"
           },
           "ci_max_runner_managers_per_runner": {
@@ -169785,7 +169804,7 @@
           },
           "foundational_agents_default_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, new foundational agents are enabled by default for the group.",
+            "description": "If \u0060false\u0060, all foundational agents are turned off for the group. If \u0060true\u0060, each agent can be turned on or off individually. Used only for top-level groups on GitLab.com.",
             "example": true
           },
           "ai_catalog_restricted_to_group_hierarchy": {
@@ -170074,6 +170093,10 @@
           "require_two_factor_authentication_from_ancestor": {
             "type": "boolean",
             "description": "Whether an ancestor group requires all users to set up two-factor authentication. Members of this group must then set it up even when require_two_factor_authentication is false. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/352728) in GitLab 19.6."
+          },
+          "marked_for_deletion": {
+            "type": "boolean",
+            "description": "Whether the group or one of its ancestors is scheduled for deletion, or the group is being deleted. \u0060marked_for_deletion_on\u0060 is set only when the group itself is scheduled for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277193) in GitLab 19.7."
           },
           "shared_with_groups": {
             "type": "array",
@@ -176104,12 +176127,17 @@
         "properties": {
           "queue_shard_count": {
             "type": "integer",
-            "description": "Number of queue shards. At least one of \u0060queue_shard_count\u0060, \u0060queue_shard_limit\u0060 must be provided.",
+            "description": "Number of shards of the code and code backfill queues. Mutually exclusive with \u0060retry_queue_shard_count\u0060. At least one of \u0060queue_shard_count\u0060, \u0060retry_queue_shard_count\u0060, \u0060queue_shard_limit\u0060 must be provided.",
+            "nullable": true
+          },
+          "retry_queue_shard_count": {
+            "type": "integer",
+            "description": "Number of shards of the code retry queue. Mutually exclusive with \u0060queue_shard_count\u0060. At least one of \u0060queue_shard_count\u0060, \u0060retry_queue_shard_count\u0060, \u0060queue_shard_limit\u0060 must be provided.",
             "nullable": true
           },
           "queue_shard_limit": {
             "type": "integer",
-            "description": "Maximum number of queued items processed from each queue shard at a time. At least one of \u0060queue_shard_count\u0060, \u0060queue_shard_limit\u0060 must be provided.",
+            "description": "Maximum number of queued items processed from each queue shard at a time. At least one of \u0060queue_shard_count\u0060, \u0060retry_queue_shard_count\u0060, \u0060queue_shard_limit\u0060 must be provided.",
             "nullable": true
           },
           "connection_id": {
@@ -176131,7 +176159,7 @@
           },
           "target_queue": {
             "type": "string",
-            "description": "Name of the target queue that receives the items, for example \u0060retry_queue\u0060, \u0060second_retry_queue\u0060, \u0060code\u0060, or \u0060code_backfill\u0060.",
+            "description": "Name of the target queue that receives the items, for example \u0060retry_queue\u0060, \u0060code_retry\u0060, \u0060second_retry_queue\u0060, \u0060code\u0060, or \u0060code_backfill\u0060.",
             "nullable": true
           }
         }
@@ -177510,6 +177538,14 @@
             "minLength": 1,
             "type": "string",
             "description": "Scopes available to the application. Separate multiple scopes with a space."
+          },
+          "granular_scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PutApiV4UserApplicationsIdRequestGranularScopesItem"
+            },
+            "description": "List of granular scopes to assign, one object for each scope. Each scope pairs an access level with a list of permissions.",
+            "nullable": true
           }
         }
       },
@@ -177963,6 +177999,16 @@
           "max_terraform_state_size_bytes": {
             "type": "integer",
             "description": "Maximum size of the Terraform state file in bytes. Set to \u00600\u0060 for unlimited size.",
+            "nullable": true
+          },
+          "merge_request_branches_autocomplete_request_limit": {
+            "type": "integer",
+            "description": "Maximum number of merge request source and target branch autocomplete requests per minute for each user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. Introduced in GitLab 19.7.",
+            "nullable": true
+          },
+          "merge_request_branches_autocomplete_unauthenticated_request_limit": {
+            "type": "integer",
+            "description": "Maximum number of unauthenticated merge request source and target branch autocomplete requests per minute for each IP address. Default: \u006010\u0060. Set to \u00600\u0060 to disable the rate limit. Introduced in GitLab 19.7.",
             "nullable": true
           },
           "merge_request_closes_issues_request_limit": {
@@ -178449,7 +178495,7 @@
           },
           "jira_forge_app_id": {
             "type": "string",
-            "description": "Atlassian Forge app ID (ARI) of the GitLab for Jira Cloud app, used to verify inbound Forge Invocation Tokens.",
+            "description": "Atlassian Forge app IDs (ARIs) of the GitLab for Jira Cloud app, used to verify inbound Forge Invocation Tokens. Separate several IDs with commas or new lines.",
             "nullable": true
           },
           "bulk_import_concurrent_pipeline_batch_limit": {
@@ -178552,6 +178598,11 @@
             "description": "Maximum number of caches that can be defined in a single CI/CD job.",
             "nullable": true
           },
+          "ci_max_job_candidates_per_pipeline": {
+            "type": "integer",
+            "description": "Maximum number of jobs that a pipeline configuration can define, including jobs that \u0060rules\u0060 exclude. Pipelines over the limit fail only when the \u0060ci_pipeline_job_candidates_limit\u0060 feature flag is enabled. Must be between \u00600\u0060 and \u006010000\u0060. Default: \u00600\u0060, which disables the limit.",
+            "nullable": true
+          },
           "ci_max_runner_managers_per_runner": {
             "type": "integer",
             "description": "Maximum number of runner managers for each runner. If a runner exceeds this limit, GitLab brings it back to the limit by deleting managers that have not contacted GitLab for at least two hours, starting with the most stale. Applies only when the \u0060log_runner_manager_cap\u0060 or \u0060enforce_runner_manager_cap\u0060 feature flag is enabled. Default: \u0060100000\u0060. To disable the limit, set to \u00600\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.",
@@ -178574,12 +178625,12 @@
           },
           "ci_stale_runner_managers_cleanup_deletions_per_run": {
             "type": "integer",
-            "description": "Maximum number of stale runner managers deleted by each run of the stale runner manager cleanup. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u0060500\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
+            "description": "Maximum number of stale runner managers deleted by each run of the stale runner manager cleanup. Default: \u0060500\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
             "nullable": true
           },
           "ci_stale_runner_managers_cleanup_backlog_limit": {
             "type": "integer",
-            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the stale runner manager cleanup stops deleting. If higher than \u0060ci_runner_manager_cap_cleanup_backlog_limit\u0060, that value is used instead. Applies only when the \u0060stale_runner_manager_cleanup_by_partition\u0060 feature flag is enabled. Default: \u00605000\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
+            "description": "Number of deleted runner manager records still waiting for background cleanup, above which the stale runner manager cleanup stops deleting. If higher than \u0060ci_runner_manager_cap_cleanup_backlog_limit\u0060, that value is used instead. Default: \u00605000\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.",
             "nullable": true
           },
           "ci_lint_api_require_authentication": {
@@ -205529,6 +205580,42 @@
           }
         }
       },
+      "PutApiV4UserApplicationsIdRequestGranularScopesItem": {
+        "required": [
+          "access",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/PutApiV4UserApplicationsIdRequestGranularScopesItemAccess"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of permissions for the granular scope.",
+            "nullable": true
+          },
+          "project_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of projects to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          },
+          "group_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of groups to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          }
+        }
+      },
       "PutApiV4ApplicationSettingsRequestDefaultBranchProtectionDefaults": {
         "type": "object",
         "properties": {
@@ -209045,7 +209132,7 @@
           },
           "foundational_agents_default_enabled": {
             "type": "boolean",
-            "description": "Whether new foundational agents are enabled by default",
+            "description": "When \u0060false\u0060, turns off all foundational agents for the group. When \u0060true\u0060, each agent can be turned on or off individually. Used only for top-level groups on GitLab.com.",
             "nullable": true
           },
           "prompt_injection_protection_level": {
@@ -209189,7 +209276,7 @@
           },
           "foundational_agents_default_enabled": {
             "type": "boolean",
-            "description": "Whether new foundational agents are enabled by default",
+            "description": "When \u0060false\u0060, turns off all foundational agents for the group. When \u0060true\u0060, each agent can be turned on or off individually. Used only for top-level groups on GitLab.com.",
             "nullable": true
           },
           "prompt_injection_protection_level": {
@@ -211549,6 +211636,26 @@
       "PostApiV4GeoStatusRequestDataStatus": {
         "type": "object",
         "properties": {
+          "logical_replication_subscriptions_count": {
+            "type": "integer",
+            "description": "Number of logical replication subscriptions on the secondary site.",
+            "nullable": true
+          },
+          "logical_replication_subscriptions_down_count": {
+            "type": "integer",
+            "description": "Number of logical replication subscriptions that are missing, disabled, without an apply worker, or not receiving.",
+            "nullable": true
+          },
+          "logical_replication_subscription_errors_count": {
+            "type": "integer",
+            "description": "Cumulative number of apply and sync errors of logical replication subscriptions.",
+            "nullable": true
+          },
+          "logical_replication_relations_not_ready_count": {
+            "type": "integer",
+            "description": "Number of subscribed tables not yet synchronized.",
+            "nullable": true
+          },
           "projects_count": {
             "type": "integer",
             "description": "Number of projects.",
@@ -219831,10 +219938,11 @@
         "minLength": 1,
         "enum": [
           "dead_queue",
-          "retry_queue"
+          "retry_queue",
+          "code_retry"
         ],
         "type": "string",
-        "description": "Name of the source queue to take the items from: \u0060dead_queue\u0060 or \u0060retry_queue\u0060.",
+        "description": "Name of the source queue to take the items from: \u0060dead_queue\u0060, \u0060retry_queue\u0060, or \u0060code_retry\u0060.",
         "x-ms-enum": {
           "name": "PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue",
           "modelAsString": false,
@@ -219846,6 +219954,10 @@
             {
               "value": "retry_queue",
               "name": "RetryQueue"
+            },
+            {
+              "value": "code_retry",
+              "name": "CodeRetry"
             }
           ]
         }
@@ -228599,6 +228711,44 @@
         "description": "Access to configure for the granular scope.",
         "x-ms-enum": {
           "name": "PostApiV4UserPersonalAccessTokensRequestGranularScopesItemAccess",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal_projects",
+              "name": "PersonalProjects"
+            },
+            {
+              "value": "all_memberships",
+              "name": "AllMemberships"
+            },
+            {
+              "value": "selected_memberships",
+              "name": "SelectedMemberships"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "instance",
+              "name": "Instance"
+            }
+          ]
+        }
+      },
+      "PutApiV4UserApplicationsIdRequestGranularScopesItemAccess": {
+        "minLength": 1,
+        "enum": [
+          "personal_projects",
+          "all_memberships",
+          "selected_memberships",
+          "user",
+          "instance"
+        ],
+        "type": "string",
+        "description": "Access to configure for the granular scope.",
+        "x-ms-enum": {
+          "name": "PutApiV4UserApplicationsIdRequestGranularScopesItemAccess",
           "modelAsString": false,
           "values": [
             {
@@ -249152,7 +249302,7 @@
     },
     {
       "name": "Protected branches",
-      "description": "Use this API to manage [protected branches](https://docs.gitlab.com/user/project/repository/branches/protected/)\nfor a project, and the [protected branch settings](https://docs.gitlab.com/user/project/repository/branches/protected/#in-a-group)\nthat all projects in a group inherit.\n\nGitLab Premium and GitLab Ultimate support more granular protections for pushing to branches.\nAdministrators can grant permission to modify and push to protected branches only to deploy keys,\ninstead of specific users.\n\n\u003E [!warning]\n\u003E Group protected branch settings are restricted to top-level groups. They support only\n\u003E [valid access levels](https://docs.gitlab.com/api/group_protected_branches/#valid-access-levels)\n\u003E and, on GitLab Ultimate, custom roles (\u0060member_role_id\u0060). They cannot name individual users or groups.\n\u003E The custom role must belong to the same top-level group as the protected branch.\n\nValid access levels are:\n\n- \u00600\u0060: No access. Valid for push and merge access levels only, not for unprotect access levels.\n- \u006030\u0060: Developer.\n- \u006040\u0060: Maintainer.\n- \u006060\u0060: Administrator. Valid for GitLab Self-Managed only.\n\nOn project protected branches, you can also assign access by:\n\n- User (\u0060user_id\u0060): Valid for push, merge, and unprotect access levels. The user must have access to\n  the project.\n- Group (\u0060group_id\u0060): Valid for push, merge, and unprotect access levels. The group must have the\n  project shared with it, with the Developer, Maintainer, or Owner role.\n- Deploy key (\u0060deploy_key_id\u0060): Valid for push access levels only. The deploy key must be enabled\n  for the project and have write access to the project repository.\n\nEach element in the \u0060allowed_to_push\u0060, \u0060allowed_to_merge\u0060, and \u0060allowed_to_unprotect\u0060 arrays takes\nthe form \u0060{user_id: integer}\u0060, \u0060{group_id: integer}\u0060, \u0060{deploy_key_id: integer}\u0060,\n\u0060{member_role_id: integer}\u0060, or \u0060{access_level: integer}\u0060. \u0060user_id\u0060, \u0060group_id\u0060, and \u0060access_level\u0060\nare available only on GitLab Premium and Ultimate. \u0060member_role_id\u0060 is available only on GitLab\nUltimate. \u0060deploy_key_id\u0060 is valid only in \u0060allowed_to_push\u0060.\n\nOn GitLab Premium and Ultimate, to update a project protected branch, you must be included in its \u0060allowed_to_unprotect\u0060 configuration.\nTo modify an existing access level record, include its \u0060id\u0060. To remove an access level, include its\n\u0060id\u0060 and set \u0060_destroy\u0060 to \u0060true\u0060.\n\nBy default, each user can protect or unprotect branches 5,000 times every hour in each top-level group\nor personal namespace. Protect and unprotect requests share this limit. Requests to update a protected\nbranch do not count against it. Administrators can change the limit with the\n\u0060protected_branch_write_limit\u0060 application setting. This rate limit is behind a feature flag named\n\u0060protected_branch_write_rate_limit_enforce\u0060, disabled by default.\n\n\u003E [!note]\n\u003E To avoid permanently locking protection settings for a branch, ensure at least one user or group\n\u003E retains unprotect permissions for the branch at all times.",
+      "description": "Use this API to manage [protected branches](https://docs.gitlab.com/user/project/repository/branches/protected/)\nfor a project, and the [protected branch settings](https://docs.gitlab.com/user/project/repository/branches/protected/#in-a-group)\nthat all projects in a group inherit.\n\nGitLab Premium and GitLab Ultimate support more granular protections for pushing to branches.\nAdministrators can grant permission to modify and push to protected branches only to deploy keys,\ninstead of specific users.\n\n\u003E [!warning]\n\u003E Group protected branch settings are restricted to top-level groups. They support only\n\u003E [valid access levels](https://docs.gitlab.com/api/group_protected_branches/#valid-access-levels)\n\u003E and, on GitLab Ultimate, custom roles (\u0060member_role_id\u0060). They cannot name individual users or groups.\n\u003E On GitLab.com, the custom role must belong to the same top-level group as the protected branch.\n\u003E On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role\n\u003E or belong to the same top-level group.\n\nValid access levels are:\n\n- \u00600\u0060: No access. Valid for push and merge access levels only, not for unprotect access levels.\n- \u006030\u0060: Developer.\n- \u006040\u0060: Maintainer.\n- \u006060\u0060: Administrator. Valid for GitLab Self-Managed only.\n\nOn project protected branches, you can also assign access by:\n\n- User (\u0060user_id\u0060): Valid for push, merge, and unprotect access levels. The user must have access to\n  the project.\n- Group (\u0060group_id\u0060): Valid for push, merge, and unprotect access levels. The group must have the\n  project shared with it, with the Developer, Maintainer, or Owner role.\n- Deploy key (\u0060deploy_key_id\u0060): Valid for push access levels only. The deploy key must be enabled\n  for the project and have write access to the project repository.\n\nEach element in the \u0060allowed_to_push\u0060, \u0060allowed_to_merge\u0060, and \u0060allowed_to_unprotect\u0060 arrays takes\nthe form \u0060{user_id: integer}\u0060, \u0060{group_id: integer}\u0060, \u0060{deploy_key_id: integer}\u0060,\n\u0060{member_role_id: integer}\u0060, or \u0060{access_level: integer}\u0060. \u0060user_id\u0060, \u0060group_id\u0060, and \u0060access_level\u0060\nare available only on GitLab Premium and Ultimate. \u0060member_role_id\u0060 is available only on GitLab\nUltimate. \u0060deploy_key_id\u0060 is valid only in \u0060allowed_to_push\u0060.\n\nOn GitLab Premium and Ultimate, to update a project protected branch, you must be included in its \u0060allowed_to_unprotect\u0060 configuration.\nTo modify an existing access level record, include its \u0060id\u0060. To remove an access level, include its\n\u0060id\u0060 and set \u0060_destroy\u0060 to \u0060true\u0060.\n\nBy default, each user can protect or unprotect branches 5,000 times every hour in each top-level group\nor personal namespace. Protect and unprotect requests share this limit. Requests to update a protected\nbranch do not count against it. Administrators can change the limit with the\n\u0060protected_branch_write_limit\u0060 application setting. This rate limit is behind a feature flag named\n\u0060protected_branch_write_rate_limit_enforce\u0060, disabled by default.\n\n\u003E [!note]\n\u003E To avoid permanently locking protection settings for a branch, ensure at least one user or group\n\u003E retains unprotect permissions for the branch at all times.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/protected_branches/"
       },
@@ -249450,7 +249600,7 @@
     },
     {
       "name": "Work items",
-      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is in [beta](https://docs.gitlab.com/policy/development_stages_support/#beta).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## Pagination\n\nCollection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).\n\nSome collections stop paging after about 10,000 records.\nThe last page before that limit still returns the \u0060X-Next-Cursor\u0060 and \u0060Link\u0060 headers.\nThe next request returns \u0060400 Bad Request\u0060 with the message \u0060cursor is past the paging limit\u0060.\nThis error means more records exist past the limit, not that you reached the end of the collection.\nTo read every work item, sort by \u0060created_at\u0060, \u0060updated_at\u0060, \u0060title\u0060, \u0060due_date\u0060, \u0060relative_position\u0060, or \u0060weight\u0060.\n\nThe limit applies to every other work item sort.\nIt also applies to emoji reactions, email participants, closing merge requests, related merge requests,\nrelated branches, linked resources, to-do items, and feature flags.\nNo parameter gets past it.\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.\n- Endpoints with a paging limit\n  [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit\n  that leads to \u0060400 Bad Request\u0060 in GitLab 19.7.\n- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to\n  [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.",
+      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is in [beta](https://docs.gitlab.com/policy/development_stages_support/#beta).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## Pagination\n\nCollection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).\n\nSome collections stop paging after about 10,000 records.\nThe last page before that limit still returns the \u0060X-Next-Cursor\u0060 and \u0060Link\u0060 headers.\nThe next request returns \u0060400 Bad Request\u0060 with the message \u0060cursor is past the paging limit\u0060.\nThis error means more records exist past the limit, not that you reached the end of the collection.\nTo read every work item, sort by \u0060created_at\u0060, \u0060updated_at\u0060, \u0060title\u0060, \u0060due_date\u0060, \u0060relative_position\u0060, or \u0060weight\u0060.\n\nThe limit applies to every other work item sort.\nIt also applies to emoji reactions, email participants, closing merge requests, related merge requests,\nrelated branches, linked resources, to-do items, and feature flags.\nNo parameter gets past it.\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.\n- Endpoints with a paging limit\n  [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit\n  that leads to \u0060400 Bad Request\u0060 in GitLab 19.7.\n- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to\n  [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.\n- Endpoint to list work items [limits](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279343)\n  the size of array filters, and the \u0060timeframe\u0060 span for groups, in GitLab 19.7.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/user/work_items/"
       },

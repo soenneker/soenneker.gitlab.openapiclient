@@ -167,6 +167,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_max_caches_per_job") is { } nullNodeCiMaxCachesPerJob && nullNodeCiMaxCachesPerJob.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiMaxCachesPerJob = null;
             if (parseNode.GetChildNode("ci_max_includes") is null) { _explicitNullValueCiMaxIncludes = default!; _explicitNullProperties?.Remove("ci_max_includes"); }
             else if (parseNode.GetChildNode("ci_max_includes") is { } nullNodeCiMaxIncludes && nullNodeCiMaxIncludes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiMaxIncludes = null;
+            if (parseNode.GetChildNode("ci_max_job_candidates_per_pipeline") is null) { _explicitNullValueCiMaxJobCandidatesPerPipeline = default!; _explicitNullProperties?.Remove("ci_max_job_candidates_per_pipeline"); }
+            else if (parseNode.GetChildNode("ci_max_job_candidates_per_pipeline") is { } nullNodeCiMaxJobCandidatesPerPipeline && nullNodeCiMaxJobCandidatesPerPipeline.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiMaxJobCandidatesPerPipeline = null;
             if (parseNode.GetChildNode("ci_max_runner_managers_per_runner") is null) { _explicitNullValueCiMaxRunnerManagersPerRunner = default!; _explicitNullProperties?.Remove("ci_max_runner_managers_per_runner"); }
             else if (parseNode.GetChildNode("ci_max_runner_managers_per_runner") is { } nullNodeCiMaxRunnerManagersPerRunner && nullNodeCiMaxRunnerManagersPerRunner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiMaxRunnerManagersPerRunner = null;
             if (parseNode.GetChildNode("ci_max_total_yaml_size_bytes") is null) { _explicitNullValueCiMaxTotalYamlSizeBytes = default!; _explicitNullProperties?.Remove("ci_max_total_yaml_size_bytes"); }
@@ -927,6 +929,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("mcp_server_enabled") is { } nullNodeMcpServerEnabled && nullNodeMcpServerEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpServerEnabled = null;
             if (parseNode.GetChildNode("members_delete_limit") is null) { _explicitNullValueMembersDeleteLimit = default!; _explicitNullProperties?.Remove("members_delete_limit"); }
             else if (parseNode.GetChildNode("members_delete_limit") is { } nullNodeMembersDeleteLimit && nullNodeMembersDeleteLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MembersDeleteLimit = null;
+            if (parseNode.GetChildNode("merge_request_branches_autocomplete_request_limit") is null) { _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_branches_autocomplete_request_limit"); }
+            else if (parseNode.GetChildNode("merge_request_branches_autocomplete_request_limit") is { } nullNodeMergeRequestBranchesAutocompleteRequestLimit && nullNodeMergeRequestBranchesAutocompleteRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestBranchesAutocompleteRequestLimit = null;
+            if (parseNode.GetChildNode("merge_request_branches_autocomplete_unauthenticated_request_limit") is null) { _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_branches_autocomplete_unauthenticated_request_limit"); }
+            else if (parseNode.GetChildNode("merge_request_branches_autocomplete_unauthenticated_request_limit") is { } nullNodeMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit && nullNodeMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = null;
             if (parseNode.GetChildNode("merge_request_closes_issues_request_limit") is null) { _explicitNullValueMergeRequestClosesIssuesRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_closes_issues_request_limit"); }
             else if (parseNode.GetChildNode("merge_request_closes_issues_request_limit") is { } nullNodeMergeRequestClosesIssuesRequestLimit && nullNodeMergeRequestClosesIssuesRequestLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergeRequestClosesIssuesRequestLimit = null;
             if (parseNode.GetChildNode("merge_request_diff_download_request_limit") is null) { _explicitNullValueMergeRequestDiffDownloadRequestLimit = default!; _explicitNullProperties?.Remove("merge_request_diff_download_request_limit"); }
@@ -2353,6 +2359,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string CiMaxIncludes { get => _explicitNullValueCiMaxIncludes; set { _explicitNullValueCiMaxIncludes = value; AdditionalData?.Remove("ci_max_includes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_includes"); else _explicitNullProperties?.Remove("ci_max_includes"); } }
         private string _explicitNullValueCiMaxIncludes = default!;
+#endif
+        /// <summary>The ci_max_job_candidates_per_pipeline property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CiMaxJobCandidatesPerPipeline { get => _explicitNullValueCiMaxJobCandidatesPerPipeline; set { _explicitNullValueCiMaxJobCandidatesPerPipeline = value; AdditionalData?.Remove("ci_max_job_candidates_per_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_job_candidates_per_pipeline"); else _explicitNullProperties?.Remove("ci_max_job_candidates_per_pipeline"); } }
+        private string? _explicitNullValueCiMaxJobCandidatesPerPipeline = default!;
+#nullable restore
+#else
+        public string CiMaxJobCandidatesPerPipeline { get => _explicitNullValueCiMaxJobCandidatesPerPipeline; set { _explicitNullValueCiMaxJobCandidatesPerPipeline = value; AdditionalData?.Remove("ci_max_job_candidates_per_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_job_candidates_per_pipeline"); else _explicitNullProperties?.Remove("ci_max_job_candidates_per_pipeline"); } }
+        private string _explicitNullValueCiMaxJobCandidatesPerPipeline = default!;
 #endif
         /// <summary>The ci_max_runner_managers_per_runner property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -6013,6 +6029,26 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string MembersDeleteLimit { get => _explicitNullValueMembersDeleteLimit; set { _explicitNullValueMembersDeleteLimit = value; AdditionalData?.Remove("members_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("members_delete_limit"); else _explicitNullProperties?.Remove("members_delete_limit"); } }
         private string _explicitNullValueMembersDeleteLimit = default!;
+#endif
+        /// <summary>The merge_request_branches_autocomplete_request_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MergeRequestBranchesAutocompleteRequestLimit { get => _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit; set { _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = value; AdditionalData?.Remove("merge_request_branches_autocomplete_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_branches_autocomplete_request_limit"); else _explicitNullProperties?.Remove("merge_request_branches_autocomplete_request_limit"); } }
+        private string? _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = default!;
+#nullable restore
+#else
+        public string MergeRequestBranchesAutocompleteRequestLimit { get => _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit; set { _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = value; AdditionalData?.Remove("merge_request_branches_autocomplete_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_branches_autocomplete_request_limit"); else _explicitNullProperties?.Remove("merge_request_branches_autocomplete_request_limit"); } }
+        private string _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = default!;
+#endif
+        /// <summary>The merge_request_branches_autocomplete_unauthenticated_request_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit { get => _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit; set { _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = value; AdditionalData?.Remove("merge_request_branches_autocomplete_unauthenticated_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_branches_autocomplete_unauthenticated_request_limit"); else _explicitNullProperties?.Remove("merge_request_branches_autocomplete_unauthenticated_request_limit"); } }
+        private string? _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = default!;
+#nullable restore
+#else
+        public string MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit { get => _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit; set { _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = value; AdditionalData?.Remove("merge_request_branches_autocomplete_unauthenticated_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_branches_autocomplete_unauthenticated_request_limit"); else _explicitNullProperties?.Remove("merge_request_branches_autocomplete_unauthenticated_request_limit"); } }
+        private string _explicitNullValueMergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = default!;
 #endif
         /// <summary>The merge_request_closes_issues_request_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -9689,7 +9725,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(823)
+            return new Dictionary<string, Action<IParseNode>>(826)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -9766,6 +9802,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_lint_limit_per_user", n => { CiLintLimitPerUser = n.GetStringValue(); } },
                 { "ci_max_caches_per_job", n => { CiMaxCachesPerJob = n.GetStringValue(); } },
                 { "ci_max_includes", n => { CiMaxIncludes = n.GetStringValue(); } },
+                { "ci_max_job_candidates_per_pipeline", n => { CiMaxJobCandidatesPerPipeline = n.GetStringValue(); } },
                 { "ci_max_runner_managers_per_runner", n => { CiMaxRunnerManagersPerRunner = n.GetStringValue(); } },
                 { "ci_max_total_yaml_size_bytes", n => { CiMaxTotalYamlSizeBytes = n.GetStringValue(); } },
                 { "ci_minutes_usage_projects_per_hour_limit", n => { CiMinutesUsageProjectsPerHourLimit = n.GetStringValue(); } },
@@ -10146,6 +10183,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "max_yaml_size_bytes", n => { MaxYamlSizeBytes = n.GetStringValue(); } },
                 { "mcp_server_enabled", n => { McpServerEnabled = n.GetStringValue(); } },
                 { "members_delete_limit", n => { MembersDeleteLimit = n.GetStringValue(); } },
+                { "merge_request_branches_autocomplete_request_limit", n => { MergeRequestBranchesAutocompleteRequestLimit = n.GetStringValue(); } },
+                { "merge_request_branches_autocomplete_unauthenticated_request_limit", n => { MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = n.GetStringValue(); } },
                 { "merge_request_closes_issues_request_limit", n => { MergeRequestClosesIssuesRequestLimit = n.GetStringValue(); } },
                 { "merge_request_diff_download_request_limit", n => { MergeRequestDiffDownloadRequestLimit = n.GetStringValue(); } },
                 { "merge_request_diff_resources_request_limit", n => { MergeRequestDiffResourcesRequestLimit = n.GetStringValue(); } },
@@ -10598,6 +10637,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("ci_lint_limit_per_user", CiLintLimitPerUser);
             writer.WriteStringValue("ci_max_caches_per_job", CiMaxCachesPerJob);
             writer.WriteStringValue("ci_max_includes", CiMaxIncludes);
+            writer.WriteStringValue("ci_max_job_candidates_per_pipeline", CiMaxJobCandidatesPerPipeline);
             writer.WriteStringValue("ci_max_runner_managers_per_runner", CiMaxRunnerManagersPerRunner);
             writer.WriteStringValue("ci_max_total_yaml_size_bytes", CiMaxTotalYamlSizeBytes);
             writer.WriteStringValue("ci_minutes_usage_projects_per_hour_limit", CiMinutesUsageProjectsPerHourLimit);
@@ -10978,6 +11018,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("max_yaml_size_bytes", MaxYamlSizeBytes);
             writer.WriteStringValue("mcp_server_enabled", McpServerEnabled);
             writer.WriteStringValue("members_delete_limit", MembersDeleteLimit);
+            writer.WriteStringValue("merge_request_branches_autocomplete_request_limit", MergeRequestBranchesAutocompleteRequestLimit);
+            writer.WriteStringValue("merge_request_branches_autocomplete_unauthenticated_request_limit", MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit);
             writer.WriteStringValue("merge_request_closes_issues_request_limit", MergeRequestClosesIssuesRequestLimit);
             writer.WriteStringValue("merge_request_diff_download_request_limit", MergeRequestDiffDownloadRequestLimit);
             writer.WriteStringValue("merge_request_diff_resources_request_limit", MergeRequestDiffResourcesRequestLimit);

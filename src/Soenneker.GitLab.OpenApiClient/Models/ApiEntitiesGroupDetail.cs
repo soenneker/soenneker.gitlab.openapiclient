@@ -109,6 +109,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("lock_require_sha_for_merge") is { } nullNodeLockRequireShaForMerge && nullNodeLockRequireShaForMerge.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockRequireShaForMerge = null;
             if (parseNode.GetChildNode("lock_resource_access_token_notify_inherited") is null) { _explicitNullValueLockResourceAccessTokenNotifyInherited = default!; _explicitNullProperties?.Remove("lock_resource_access_token_notify_inherited"); }
             else if (parseNode.GetChildNode("lock_resource_access_token_notify_inherited") is { } nullNodeLockResourceAccessTokenNotifyInherited && nullNodeLockResourceAccessTokenNotifyInherited.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockResourceAccessTokenNotifyInherited = null;
+            if (parseNode.GetChildNode("marked_for_deletion") is null) { _explicitNullValueMarkedForDeletion = default!; _explicitNullProperties?.Remove("marked_for_deletion"); }
+            else if (parseNode.GetChildNode("marked_for_deletion") is { } nullNodeMarkedForDeletion && nullNodeMarkedForDeletion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MarkedForDeletion = null;
             if (parseNode.GetChildNode("marked_for_deletion_on") is null) { _explicitNullValueMarkedForDeletionOn = default!; _explicitNullProperties?.Remove("marked_for_deletion_on"); }
             else if (parseNode.GetChildNode("marked_for_deletion_on") is { } nullNodeMarkedForDeletionOn && nullNodeMarkedForDeletionOn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MarkedForDeletionOn = null;
             if (parseNode.GetChildNode("math_rendering_limits_enabled") is null) { _explicitNullValueMathRenderingLimitsEnabled = default!; _explicitNullProperties?.Remove("math_rendering_limits_enabled"); }
@@ -449,6 +451,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The lock_resource_access_token_notify_inherited property</summary>
         public bool? LockResourceAccessTokenNotifyInherited { get => _explicitNullValueLockResourceAccessTokenNotifyInherited; set { _explicitNullValueLockResourceAccessTokenNotifyInherited = value; AdditionalData?.Remove("lock_resource_access_token_notify_inherited"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_resource_access_token_notify_inherited"); else _explicitNullProperties?.Remove("lock_resource_access_token_notify_inherited"); } }
         private bool? _explicitNullValueLockResourceAccessTokenNotifyInherited = default!;
+        /// <summary>Whether the group or one of its ancestors is scheduled for deletion, or the group is being deleted. `marked_for_deletion_on` is set only when the group itself is scheduled for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277193) in GitLab 19.7.</summary>
+        public bool? MarkedForDeletion { get => _explicitNullValueMarkedForDeletion; set { _explicitNullValueMarkedForDeletion = value; AdditionalData?.Remove("marked_for_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("marked_for_deletion"); else _explicitNullProperties?.Remove("marked_for_deletion"); } }
+        private bool? _explicitNullValueMarkedForDeletion = default!;
         /// <summary>The marked_for_deletion_on property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -741,7 +746,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(89)
+            return new Dictionary<string, Action<IParseNode>>(90)
             {
                 { "ai_settings", n => { AiSettings = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings.CreateFromDiscriminatorValue); } },
                 { "allow_merge_on_skipped_pipeline", n => { AllowMergeOnSkippedPipeline = n.GetBoolValue(); } },
@@ -789,6 +794,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "lock_math_rendering_limits_enabled", n => { LockMathRenderingLimitsEnabled = n.GetBoolValue(); } },
                 { "lock_require_sha_for_merge", n => { LockRequireShaForMerge = n.GetBoolValue(); } },
                 { "lock_resource_access_token_notify_inherited", n => { LockResourceAccessTokenNotifyInherited = n.GetBoolValue(); } },
+                { "marked_for_deletion", n => { MarkedForDeletion = n.GetBoolValue(); } },
                 { "marked_for_deletion_on", n => { MarkedForDeletionOn = n.GetStringValue(); } },
                 { "math_rendering_limits_enabled", n => { MathRenderingLimitsEnabled = n.GetBoolValue(); } },
                 { "max_artifacts_size", n => { MaxArtifactsSize = n.GetIntValue(); } },
@@ -887,6 +893,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("lock_math_rendering_limits_enabled", LockMathRenderingLimitsEnabled);
             writer.WriteBoolValue("lock_require_sha_for_merge", LockRequireShaForMerge);
             writer.WriteBoolValue("lock_resource_access_token_notify_inherited", LockResourceAccessTokenNotifyInherited);
+            writer.WriteBoolValue("marked_for_deletion", MarkedForDeletion);
             writer.WriteStringValue("marked_for_deletion_on", MarkedForDeletionOn);
             writer.WriteBoolValue("math_rendering_limits_enabled", MathRenderingLimitsEnabled);
             writer.WriteIntValue("max_artifacts_size", MaxArtifactsSize);

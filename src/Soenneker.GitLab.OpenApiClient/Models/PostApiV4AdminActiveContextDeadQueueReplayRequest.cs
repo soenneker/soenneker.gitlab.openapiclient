@@ -25,10 +25,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of the source queue to take the items from: `dead_queue` or `retry_queue`.</summary>
+        /// <summary>Name of the source queue to take the items from: `dead_queue`, `retry_queue`, or `code_retry`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue? SourceQueue { get => _explicitNullValueSourceQueue; set { _explicitNullValueSourceQueue = value; AdditionalData?.Remove("source_queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_queue"); else _explicitNullProperties?.Remove("source_queue"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue? _explicitNullValueSourceQueue = default!;
-        /// <summary>Name of the target queue that receives the items, for example `retry_queue`, `second_retry_queue`, `code`, or `code_backfill`.</summary>
+        /// <summary>Name of the target queue that receives the items, for example `retry_queue`, `code_retry`, `second_retry_queue`, `code`, or `code_backfill`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TargetQueue { get => _explicitNullValueTargetQueue; set { _explicitNullValueTargetQueue = value; AdditionalData?.Remove("target_queue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_queue"); else _explicitNullProperties?.Remove("target_queue"); } }

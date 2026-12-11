@@ -141,7 +141,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Work_itemsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter by assignee usernames. Mutually exclusive with `assignee_wildcard_id`.</summary>
+            /// <summary>Filter by assignee usernames. Maximum of 100 values. Mutually exclusive with `assignee_wildcard_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("assignee_usernames")]
@@ -209,7 +209,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
-            /// <summary>Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers.</summary>
+            /// <summary>Filter by single-select or multi-select custom field values. Premium and Ultimate only. Ignored in other tiers. Maximum of 100 custom fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_field")]
@@ -232,7 +232,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("custom_field%5Bcustom_field_name%5D")]
             public string CustomFieldcustomFieldName { get; set; }
 #endif
-            /// <summary>IDs of the selected options. Exactly one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]` must be provided.</summary>
+            /// <summary>IDs of the selected options. Maximum of 100 values. Exactly one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]` must be provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_field%5Bselected_option_ids%5D")]
@@ -242,7 +242,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("custom_field%5Bselected_option_ids%5D")]
             public int?[] CustomFieldselectedOptionIds { get; set; }
 #endif
-            /// <summary>Values of the selected options. Exactly one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]` must be provided.</summary>
+            /// <summary>Values of the selected options. Maximum of 100 values. Exactly one of `custom_field[selected_option_ids]`, `custom_field[selected_option_values]` must be provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_field%5Bselected_option_values%5D")]
@@ -281,7 +281,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Filter by health status. Values: none, any, on_track, needs_attention, or at_risk. Useful only in Ultimate.</summary>
             [QueryParameter("health_status_filter")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsHealthStatusFilterParameter? HealthStatusFilter { get; set; }
-            /// <summary>Filter by work item IDs.</summary>
+            /// <summary>Filter by work item IDs. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ids")]
@@ -291,7 +291,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("ids")]
             public int?[] Ids { get; set; }
 #endif
-            /// <summary>Filter by work item IIDs.</summary>
+            /// <summary>Filter by work item IIDs. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("iids")]
@@ -314,7 +314,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Include work items of descendant parents when filtering by parent_ids.</summary>
             [QueryParameter("include_descendant_work_items")]
             public bool? IncludeDescendantWorkItems { get; set; }
-            /// <summary>Filter by iteration cadence IDs. Useful only in Premium and Ultimate.</summary>
+            /// <summary>Filter by iteration cadence IDs. Useful only in Premium and Ultimate. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("iteration_cadence_id")]
@@ -330,7 +330,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Filter by iteration wildcard. Values: None, Any, or Current. Useful only in Premium and Ultimate. Mutually exclusive with `iteration_id`.</summary>
             [QueryParameter("iteration_wildcard_id")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsIterationWildcardIdParameter? IterationWildcardId { get; set; }
-            /// <summary>Filter by label names.</summary>
+            /// <summary>Filter by label names. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("label_name")]
@@ -340,7 +340,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("label_name")]
             public string[] LabelName { get; set; }
 #endif
-            /// <summary>Filter by milestone titles. Mutually exclusive with `milestone_wildcard_id`.</summary>
+            /// <summary>Filter by milestone titles. Maximum of 100 values. Mutually exclusive with `milestone_wildcard_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("milestone_title")]
@@ -373,7 +373,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not")]
             public string Not { get; set; }
 #endif
-            /// <summary>Exclude work items assigned to these usernames.</summary>
+            /// <summary>Exclude work items assigned to these usernames. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bassignee_usernames%5D")]
@@ -383,7 +383,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bassignee_usernames%5D")]
             public string[] NotassigneeUsernames { get; set; }
 #endif
-            /// <summary>Exclude work items authored by these usernames.</summary>
+            /// <summary>Exclude work items authored by these usernames. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bauthor_username%5D")]
@@ -393,7 +393,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bauthor_username%5D")]
             public string[] NotauthorUsername { get; set; }
 #endif
-            /// <summary>Exclude work items with these health statuses. Useful only in Ultimate.</summary>
+            /// <summary>Exclude work items with these health statuses. Useful only in Ultimate. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bhealth_status_filter%5D")]
@@ -409,7 +409,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Exclude by iteration wildcard. Values: None, Any, or Current. Useful only in Premium and Ultimate. Mutually exclusive with `not[iteration_id]`.</summary>
             [QueryParameter("not%5Biteration_wildcard_id%5D")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsNotIterationWildcardIdParameter? NotiterationWildcardId { get; set; }
-            /// <summary>Exclude work items with these labels.</summary>
+            /// <summary>Exclude work items with these labels. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Blabel_name%5D")]
@@ -419,7 +419,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Blabel_name%5D")]
             public string[] NotlabelName { get; set; }
 #endif
-            /// <summary>Exclude work items with these milestones. Mutually exclusive with `not[milestone_wildcard_id]`.</summary>
+            /// <summary>Exclude work items with these milestones. Maximum of 100 values. Mutually exclusive with `not[milestone_wildcard_id]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bmilestone_title%5D")]
@@ -442,7 +442,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bmy_reaction_emoji%5D")]
             public string NotmyReactionEmoji { get; set; }
 #endif
-            /// <summary>Exclude work items with these parent IDs.</summary>
+            /// <summary>Exclude work items with these parent IDs. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bparent_ids%5D")]
@@ -452,7 +452,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bparent_ids%5D")]
             public int?[] NotparentIds { get; set; }
 #endif
-            /// <summary>Exclude work items with these release tags.</summary>
+            /// <summary>Exclude work items with these release tags. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Brelease_tag%5D")]
@@ -472,7 +472,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bweight%5D")]
             public string Notweight { get; set; }
 #endif
-            /// <summary>Exclude work items with these work item type IDs. Mutually exclusive with `not[work_item_type_names]`.</summary>
+            /// <summary>Exclude work items with these work item type IDs. Maximum of 100 values. Mutually exclusive with `not[work_item_type_names]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bwork_item_type_ids%5D")]
@@ -482,7 +482,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("not%5Bwork_item_type_ids%5D")]
             public int?[] NotworkItemTypeIds { get; set; }
 #endif
-            /// <summary>Exclude work items of these type names (case-insensitive). Supports custom types. Mutually exclusive with `not[work_item_type_ids]`.</summary>
+            /// <summary>Exclude work items of these type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with `not[work_item_type_ids]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("not%5Bwork_item_type_names%5D")]
@@ -502,7 +502,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("or")]
             public string Or { get; set; }
 #endif
-            /// <summary>Filter work items assigned to at least one of these usernames.</summary>
+            /// <summary>Filter work items assigned to at least one of these usernames. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("or%5Bassignee_usernames%5D")]
@@ -512,7 +512,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("or%5Bassignee_usernames%5D")]
             public string[] OrassigneeUsernames { get; set; }
 #endif
-            /// <summary>Filter work items authored by at least one of these usernames.</summary>
+            /// <summary>Filter work items authored by at least one of these usernames. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("or%5Bauthor_usernames%5D")]
@@ -525,7 +525,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Column to sort work items by. Default: created_at. Sorting by blocking_issues, status, or weight is useful only in Premium and Ultimate, the tiers that can set those values. Sorting by health_status is useful only in Ultimate.</summary>
             [QueryParameter("order_by")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsOrderByParameter? OrderBy { get; set; }
-            /// <summary>Filter work items with at least one of these labels.</summary>
+            /// <summary>Filter work items with at least one of these labels. Maximum of 100 values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("or%5Blabel_names%5D")]
@@ -535,7 +535,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("or%5Blabel_names%5D")]
             public string[] OrlabelNames { get; set; }
 #endif
-            /// <summary>Filter by parent work item IDs. Mutually exclusive with `parent_wildcard_id`.</summary>
+            /// <summary>Filter by parent work item IDs. Maximum of 100 values. Mutually exclusive with `parent_wildcard_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("parent_ids")]
@@ -705,7 +705,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Unit of `amount`.</summary>
             [QueryParameter("relative_date_filters%5Bupdated_before%5D%5Bunit%5D")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsRelativeDateFiltersUpdatedBeforeUnitParameter? RelativeDateFiltersupdatedBeforeunit { get; set; }
-            /// <summary>Filter by release tags. Ignored for groups. Mutually exclusive with `release_tag_wildcard_id`.</summary>
+            /// <summary>Filter by release tags. Ignored for groups. Maximum of 100 values. Mutually exclusive with `release_tag_wildcard_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("release_tag")]
@@ -760,7 +760,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Filter by subscription status. Values: EXPLICITLY_SUBSCRIBED or EXPLICITLY_UNSUBSCRIBED.</summary>
             [QueryParameter("subscribed")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsSubscribedParameter? Subscribed { get; set; }
-            /// <summary>List items overlapping the given timeframe.</summary>
+            /// <summary>List items overlapping the given timeframe. For groups, the timeframe cannot exceed 3.5 years.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("timeframe")]
@@ -808,7 +808,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             /// <summary>Filter by weight wildcard. Values: None or Any. Useful only in Premium and Ultimate. Mutually exclusive with `weight`.</summary>
             [QueryParameter("weight_wildcard_id")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDashWorkItemsWeightWildcardIdParameter? WeightWildcardId { get; set; }
-            /// <summary>Filter by work item type IDs. Mutually exclusive with `work_item_type_names`.</summary>
+            /// <summary>Filter by work item type IDs. Maximum of 100 values. Mutually exclusive with `work_item_type_names`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("work_item_type_ids")]
@@ -818,7 +818,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.MinusEscaped.Work_
             [QueryParameter("work_item_type_ids")]
             public int?[] WorkItemTypeIds { get; set; }
 #endif
-            /// <summary>Filter by work item type names (case-insensitive). Supports custom types. Mutually exclusive with `work_item_type_ids`.</summary>
+            /// <summary>Filter by work item type names (case-insensitive). Supports custom types. Maximum of 100 values. Mutually exclusive with `work_item_type_ids`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("work_item_type_names")]

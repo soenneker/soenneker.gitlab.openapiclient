@@ -69,7 +69,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.User.Applications.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing application owned by the authenticated user.
+        /// Updates an existing application owned by the authenticated user. Declaring granular scopes replaces the fine-grained permissions of the application, and an empty array removes them. GitLab updates the application and stores this set in one step. If GitLab rejects the set, it does not update the application. Changing the set revokes each authorization of the application and the tokens issued with it. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication"/></returns>
         /// <param name="body">The request body</param>
@@ -126,7 +126,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.User.Applications.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates an existing application owned by the authenticated user.
+        /// Updates an existing application owned by the authenticated user. Declaring granular scopes replaces the fine-grained permissions of the application, and an empty array removes them. GitLab updates the application and stores this set in one step. If GitLab rejects the set, it does not update the application. Changing the set revokes each authorization of the application and the tokens issued with it. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

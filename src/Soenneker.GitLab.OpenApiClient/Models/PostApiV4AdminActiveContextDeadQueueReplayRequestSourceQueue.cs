@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>Name of the source queue to take the items from: `dead_queue` or `retry_queue`.</summary>
+    /// <summary>Name of the source queue to take the items from: `dead_queue`, `retry_queue`, or `code_retry`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostApiV4AdminActiveContextDeadQueueReplayRequestSourceQueue
     {
@@ -14,6 +14,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         [EnumMember(Value = "retry_queue")]
         #pragma warning disable CS1591
         RetryQueue,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "code_retry")]
+        #pragma warning disable CS1591
+        CodeRetry,
         #pragma warning restore CS1591
     }
 }

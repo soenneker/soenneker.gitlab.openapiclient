@@ -23,6 +23,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("queue_shard_count") is { } nullNodeQueueShardCount && nullNodeQueueShardCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueueShardCount = null;
             if (parseNode.GetChildNode("queue_shard_limit") is null) { _explicitNullValueQueueShardLimit = default!; _explicitNullProperties?.Remove("queue_shard_limit"); }
             else if (parseNode.GetChildNode("queue_shard_limit") is { } nullNodeQueueShardLimit && nullNodeQueueShardLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueueShardLimit = null;
+            if (parseNode.GetChildNode("retry_queue_shard_count") is null) { _explicitNullValueRetryQueueShardCount = default!; _explicitNullProperties?.Remove("retry_queue_shard_count"); }
+            else if (parseNode.GetChildNode("retry_queue_shard_count") is { } nullNodeRetryQueueShardCount && nullNodeRetryQueueShardCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RetryQueueShardCount = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -30,12 +32,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the connection. If omitted, defaults to the active connection.</summary>
         public int? ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; AdditionalData?.Remove("connection_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connection_id"); else _explicitNullProperties?.Remove("connection_id"); } }
         private int? _explicitNullValueConnectionId = default!;
-        /// <summary>Number of queue shards. At least one of `queue_shard_count`, `queue_shard_limit` must be provided.</summary>
+        /// <summary>Number of shards of the code and code backfill queues. Mutually exclusive with `retry_queue_shard_count`. At least one of `queue_shard_count`, `retry_queue_shard_count`, `queue_shard_limit` must be provided.</summary>
         public int? QueueShardCount { get => _explicitNullValueQueueShardCount; set { _explicitNullValueQueueShardCount = value; AdditionalData?.Remove("queue_shard_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_shard_count"); else _explicitNullProperties?.Remove("queue_shard_count"); } }
         private int? _explicitNullValueQueueShardCount = default!;
-        /// <summary>Maximum number of queued items processed from each queue shard at a time. At least one of `queue_shard_count`, `queue_shard_limit` must be provided.</summary>
+        /// <summary>Maximum number of queued items processed from each queue shard at a time. At least one of `queue_shard_count`, `retry_queue_shard_count`, `queue_shard_limit` must be provided.</summary>
         public int? QueueShardLimit { get => _explicitNullValueQueueShardLimit; set { _explicitNullValueQueueShardLimit = value; AdditionalData?.Remove("queue_shard_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_shard_limit"); else _explicitNullProperties?.Remove("queue_shard_limit"); } }
         private int? _explicitNullValueQueueShardLimit = default!;
+        /// <summary>Number of shards of the code retry queue. Mutually exclusive with `queue_shard_count`. At least one of `queue_shard_count`, `retry_queue_shard_count`, `queue_shard_limit` must be provided.</summary>
+        public int? RetryQueueShardCount { get => _explicitNullValueRetryQueueShardCount; set { _explicitNullValueRetryQueueShardCount = value; AdditionalData?.Remove("retry_queue_shard_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry_queue_shard_count"); else _explicitNullProperties?.Remove("retry_queue_shard_count"); } }
+        private int? _explicitNullValueRetryQueueShardCount = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4AdminActiveContextCollectionsIdRequest"/> and sets the default values.
         /// </summary>
@@ -59,11 +64,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "connection_id", n => { ConnectionId = n.GetIntValue(); } },
                 { "queue_shard_count", n => { QueueShardCount = n.GetIntValue(); } },
                 { "queue_shard_limit", n => { QueueShardLimit = n.GetIntValue(); } },
+                { "retry_queue_shard_count", n => { RetryQueueShardCount = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -76,6 +82,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("connection_id", ConnectionId);
             writer.WriteIntValue("queue_shard_count", QueueShardCount);
             writer.WriteIntValue("queue_shard_limit", QueueShardLimit);
+            writer.WriteIntValue("retry_queue_shard_count", RetryQueueShardCount);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
