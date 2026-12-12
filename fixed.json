@@ -3041,7 +3041,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Create a flow",
-        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default.",
+        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060session_in_flight\u0060. This check is behind a feature flag named \u0060sast_fp_detection_one_session_per_vulnerability\u0060, disabled by default.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflows",
         "requestBody": {
           "content": {
@@ -3430,7 +3430,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Restart a failed or stopped workflow as a new session",
-        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
+        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress, or a SAST false positive detection while another session of the flow is running for the vulnerability. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflowsWorkflowIdRestart",
         "parameters": [
           {
@@ -14723,7 +14723,7 @@
           "Advanced search rollout"
         ],
         "summary": "Rollout namespaces to be indexed up to n%",
-        "description": "This feature was introduced in GitLab 12.7.\n\n**DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.\n\nThis will only ever increase the number of indexed namespaces. Providing a value lower than the current rolled out percentage will have no effect.\n\nThis percentage is never persisted but is used to calculate the number of new namespaces to rollout.\n\nIf the same percentage is applied again at a later time, due to possible new namespaces being created during the period, some of them will also be indexed. Therefore you may expect that setting this to 10%, then waiting a month and setting to 10% again will trigger new namespaces to be added (i.e. 10% of the number of newly created namespaces in the last month within the given plan).\n",
+        "description": "This feature was introduced in GitLab 12.7.\n\n**DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.\n\nThis endpoint no longer does anything. It validates its parameters and returns \u0060200 OK\u0060, but does not change which namespaces are indexed.\n",
         "operationId": "PutApiV4ElasticsearchIndexedNamespacesRollout",
         "requestBody": {
           "content": {
@@ -14757,7 +14757,7 @@
           "Advanced search rollout"
         ],
         "summary": "Rollback namespaces to be indexed down to n%",
-        "description": "This feature was introduced in GitLab 12.7.\n\n**DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.\n\nThis will only ever decrease the number of indexed namespaces. Providing a value higher than the current rolled out percentage will have no effect.\n\nThis percentage is never persisted but is used to calculate the number of namespaces to rollback.\n",
+        "description": "This feature was introduced in GitLab 12.7.\n\n**DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.\n\nThis endpoint no longer does anything. It validates its parameters and returns \u0060200 OK\u0060, but does not change which namespaces are indexed.\n",
         "operationId": "PutApiV4ElasticsearchIndexedNamespacesRollback",
         "requestBody": {
           "content": {
@@ -27775,7 +27775,7 @@
           "Applications"
         ],
         "summary": "Create an application",
-        "description": "Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0",
+        "description": "Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0. Declaring granular scopes records the fine-grained permissions of the application. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. The \u0060granular_scopes\u0060 parameter requires the \u0060granular_oauth_tokens\u0060 feature flag.",
         "operationId": "PostApiV4UserApplications",
         "requestBody": {
           "content": {
@@ -27806,6 +27806,9 @@
           },
           "403": {
             "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           },
           "200": {
             "description": "Created",
@@ -61388,6 +61391,7 @@
             "in": "query",
             "description": "Git trailer to use for including commits. Case-sensitive: \u0060Example\u0060 does not match \u0060example\u0060 or \u0060eXaMpLE\u0060.",
             "schema": {
+              "maxLength": 255,
               "type": "string",
               "default": "Changelog",
               "nullable": true
@@ -141126,6 +141130,11 @@
           "access_level": {
             "$ref": "#/components/schemas/ApiEntitiesResourceAccessTokenAccessLevel"
           },
+          "role": {
+            "type": "string",
+            "description": "Name of the default or custom role for the token.",
+            "example": "Maintainer"
+          },
           "resource_type": {
             "$ref": "#/components/schemas/ApiEntitiesResourceAccessTokenResourceType"
           },
@@ -152649,6 +152658,9 @@
           "mirror_available": {
             "type": "string"
           },
+          "mldsa44_ed25519_key_restriction": {
+            "type": "string"
+          },
           "ml_experiment_tracking_run_retention_days": {
             "type": "string"
           },
@@ -154309,6 +154321,9 @@
             "type": "string"
           },
           "third_party_agents_direct_access_limit": {
+            "type": "string"
+          },
+          "duo_agent_platform_concurrent_sessions_limit": {
             "type": "string"
           },
           "duo_workflow_oauth_application_id": {
@@ -157937,6 +157952,11 @@
           },
           "access_level": {
             "$ref": "#/components/schemas/ApiEntitiesResourceAccessTokenWithTokenAccessLevel"
+          },
+          "role": {
+            "type": "string",
+            "description": "Name of the default or custom role for the token.",
+            "example": "Maintainer"
           },
           "resource_type": {
             "$ref": "#/components/schemas/ApiEntitiesResourceAccessTokenWithTokenResourceType"
@@ -177523,6 +177543,14 @@
             "description": "If \u0060true\u0060, the application can securely store client credentials, such as the client secret. Non-confidential applications (such as native mobile apps and Single Page Apps) might expose client credentials.",
             "default": true,
             "nullable": true
+          },
+          "granular_scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiV4UserApplicationsRequestGranularScopesItem"
+            },
+            "description": "List of granular scopes to assign, one object for each scope. Each scope pairs an access level with a list of permissions.",
+            "nullable": true
           }
         }
       },
@@ -178836,6 +178864,9 @@
           },
           "ed25519_sk_key_restriction": {
             "$ref": "#/components/schemas/PutApiV4ApplicationSettingsRequestEd25519SkKeyRestriction"
+          },
+          "mldsa44_ed25519_key_restriction": {
+            "$ref": "#/components/schemas/PutApiV4ApplicationSettingsRequestMldsa44Ed25519KeyRestriction"
           },
           "allow_account_deletion": {
             "type": "string",
@@ -180409,6 +180440,11 @@
           "third_party_agents_direct_access_limit": {
             "type": "integer",
             "description": "Maximum number of requests per minute per user to \u0060POST /ai/third_party_agents/direct_access\u0060. Default: \u006050\u0060. Set to \u00600\u0060 to disable the rate limit.",
+            "nullable": true
+          },
+          "duo_agent_platform_concurrent_sessions_limit": {
+            "type": "integer",
+            "description": "Maximum number of concurrent active GitLab Duo Agent Platform sessions on the instance. Default: \u00600\u0060. Set to \u00600\u0060 to disable the limit.",
             "nullable": true
           },
           "group_owners_can_manage_default_branch_protection": {
@@ -182186,8 +182222,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182235,8 +182270,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182284,8 +182318,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182333,8 +182366,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182382,8 +182414,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182431,8 +182462,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -182480,8 +182510,7 @@
           },
           "internal": {
             "type": "boolean",
-            "description": "Internal note flag.",
-            "default": false,
+            "description": "Internal note flag. Default is false.",
             "nullable": true
           },
           "created_at": {
@@ -183860,6 +183889,16 @@
             "type": "integer",
             "description": "The \u0060lock_version\u0060 of the work item when it was last read. If the title or description changed after that, updates that change the title or description return \u0060409 Conflict\u0060. If omitted, no check is performed."
           },
+          "work_item_type_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the work item type to change the work item to, matched case-insensitively. Custom types are supported. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_id\u0060."
+          },
+          "work_item_type_id": {
+            "type": "integer",
+            "description": "ID of the work item type to change the work item to. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_name\u0060."
+          },
           "features": {
             "$ref": "#/components/schemas/PatchApiV4NamespacesIdDashWorkItemsWorkItemIidRequestFeatures"
           },
@@ -183892,6 +183931,16 @@
             "type": "integer",
             "description": "The \u0060lock_version\u0060 of the work item when it was last read. If the title or description changed after that, updates that change the title or description return \u0060409 Conflict\u0060. If omitted, no check is performed."
           },
+          "work_item_type_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the work item type to change the work item to, matched case-insensitively. Custom types are supported. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_id\u0060."
+          },
+          "work_item_type_id": {
+            "type": "integer",
+            "description": "ID of the work item type to change the work item to. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_name\u0060."
+          },
           "features": {
             "$ref": "#/components/schemas/PatchApiV4ProjectsIdDashWorkItemsWorkItemIidRequestFeatures"
           },
@@ -183923,6 +183972,16 @@
             "minimum": 0,
             "type": "integer",
             "description": "The \u0060lock_version\u0060 of the work item when it was last read. If the title or description changed after that, updates that change the title or description return \u0060409 Conflict\u0060. If omitted, no check is performed."
+          },
+          "work_item_type_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the work item type to change the work item to, matched case-insensitively. Custom types are supported. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_id\u0060."
+          },
+          "work_item_type_id": {
+            "type": "integer",
+            "description": "ID of the work item type to change the work item to. Cannot be used with \u0060title\u0060, \u0060confidential\u0060, \u0060state_event\u0060, or \u0060features\u0060. Legacy personal access tokens and OAuth tokens must have the \u0060api\u0060 scope. Requires permission to create work items of the target type. If the current status is not in the target type\u0027s lifecycle, the status changes to that lifecycle\u0027s default status. Introduced in GitLab 19.7. Mutually exclusive with \u0060work_item_type_name\u0060."
           },
           "features": {
             "$ref": "#/components/schemas/PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeatures"
@@ -184962,6 +185021,7 @@
             "example": "2021-09-20T11:50:22.001\u002B00:00"
           },
           "trailer": {
+            "maxLength": 255,
             "type": "string",
             "description": "Git trailer to use for including commits. Case-sensitive: \u0060Example\u0060 does not match \u0060example\u0060 or \u0060eXaMpLE\u0060.",
             "default": "Changelog",
@@ -199065,7 +199125,7 @@
         "properties": {
           "file": {
             "type": "string",
-            "description": "The CSV file containing the reassignments",
+            "description": "CSV file that contains the reassignments. The file must have a \u0060.csv\u0060 extension.",
             "format": "binary",
             "nullable": true
           }
@@ -205553,6 +205613,42 @@
         "properties": {
           "access": {
             "$ref": "#/components/schemas/PostApiV4UserPersonalAccessTokensRequestGranularScopesItemAccess"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of permissions for the granular scope.",
+            "nullable": true
+          },
+          "project_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of projects to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          },
+          "group_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of groups to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          }
+        }
+      },
+      "PostApiV4UserApplicationsRequestGranularScopesItem": {
+        "required": [
+          "access",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/PostApiV4UserApplicationsRequestGranularScopesItemAccess"
           },
           "permissions": {
             "type": "array",
@@ -216284,167 +216380,167 @@
       },
       "PutApiV4ProjectsIdServicesDiscordRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesHangoutsChatRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesMatrixRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesPumbleRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesSlackRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesMattermostRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesTelegramRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesUnifyCircuitRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdServicesWebexTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsDiscordRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsHangoutsChatRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsMatrixRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsPumbleRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsSlackRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsMattermostRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsTelegramRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4ProjectsIdIntegrationsWebexTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsDiscordRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsHangoutsChatRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsMatrixRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsPumbleRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsSlackRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsMattermostRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsTelegramRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsUnifyCircuitRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PutApiV4GroupsIdIntegrationsWebexTeamsRequestFilterProperty": {
         "type": "object",
-        "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+        "description": "Event filter rules, keyed by event scope",
         "nullable": true
       },
       "PostApiV4ImportGithubRequestOptionalStagesProperty": {
@@ -220731,6 +220827,16 @@
         ],
         "type": "integer",
         "description": "Minimum allowed size of uploaded ED25519_SK keys, in bits (key length for RSA and DSA, curve size for the others). A value of -1 disables all ED25519_SK keys. Default is \u00600\u0060 (no restriction).",
+        "nullable": true
+      },
+      "PutApiV4ApplicationSettingsRequestMldsa44Ed25519KeyRestriction": {
+        "enum": [
+          0,
+          512,
+          -1
+        ],
+        "type": "integer",
+        "description": "Minimum allowed size of uploaded MLDSA44_ED25519 keys, in bits (key length for RSA and DSA, curve size for the others). A value of -1 disables all MLDSA44_ED25519 keys. Default is \u00600\u0060 (no restriction).",
         "nullable": true
       },
       "PutApiV4ApplicationSettingsRequestSidekiqJobLimiterMode": {
@@ -228711,6 +228817,44 @@
         "description": "Access to configure for the granular scope.",
         "x-ms-enum": {
           "name": "PostApiV4UserPersonalAccessTokensRequestGranularScopesItemAccess",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal_projects",
+              "name": "PersonalProjects"
+            },
+            {
+              "value": "all_memberships",
+              "name": "AllMemberships"
+            },
+            {
+              "value": "selected_memberships",
+              "name": "SelectedMemberships"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "instance",
+              "name": "Instance"
+            }
+          ]
+        }
+      },
+      "PostApiV4UserApplicationsRequestGranularScopesItemAccess": {
+        "minLength": 1,
+        "enum": [
+          "personal_projects",
+          "all_memberships",
+          "selected_memberships",
+          "user",
+          "instance"
+        ],
+        "type": "string",
+        "description": "Access to configure for the granular scope.",
+        "x-ms-enum": {
+          "name": "PostApiV4UserApplicationsRequestGranularScopesItemAccess",
           "modelAsString": false,
           "values": [
             {
@@ -248269,7 +248413,7 @@
               "manage_runner": "Grants access to manage the runners.",
               "k8s_proxy": "Grants permission to perform Kubernetes API calls using the agent for Kubernetes.",
               "self_rotate": "Grants permission for token to rotate itself.",
-              "mcp": "Grants read-write access to remote Model Context Protocol (MCP) server for tools execution.",
+              "mcp": "Grants read-write access to remote Model Context Protocol (MCP) server for tools execution. Does not grant direct access to the REST API endpoints behind MCP tools.",
               "mcp_orbit": "Grants access to the Orbit Knowledge Graph MCP server for graph queries and schema retrieval."
             }
           }
@@ -250295,167 +250439,167 @@
     },
     "PutApiV4ProjectsIdServicesDiscordRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesHangoutsChatRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesMatrixRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesPumbleRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesSlackRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesMattermostRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesTelegramRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesUnifyCircuitRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdServicesWebexTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsDiscordRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsHangoutsChatRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsMatrixRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsPumbleRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsSlackRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsMattermostRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsTelegramRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4ProjectsIdIntegrationsWebexTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsDiscordRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsHangoutsChatRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsMatrixRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsPumbleRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsSlackRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsMattermostRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsTelegramRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsUnifyCircuitRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PutApiV4GroupsIdIntegrationsWebexTeamsRequestFilter": {
       "type": "object",
-      "description": "Event filter rules, keyed by event scope. Requires the \u0060finer_filters_for_integrations\u0060 feature flag",
+      "description": "Event filter rules, keyed by event scope",
       "nullable": true
     },
     "PostApiV4ImportGithubRequestOptionalStages": {

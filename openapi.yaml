@@ -4906,7 +4906,10 @@ paths:
         is in progress when a session for it is `created` or `running`, or when the
         vulnerability has an open merge request from a resolution. This check is behind
         a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
-        by default.
+        by default. If the flow detects SAST false positives and a session of the
+        flow is already running for the vulnerability, returns `409 Conflict` with
+        `reason` set to `session_in_flight`. This check is behind a feature flag named
+        `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -5171,8 +5174,9 @@ paths:
         status can be restarted. Other workflows return `403 Forbidden`. Restarting
         a workflow while a restart of it is in progress returns `409 Conflict`, as
         does restarting a SAST vulnerability resolution while another resolution of
-        the vulnerability is in progress. The response describes the new session,
-        so `id` is the ID of the new session.
+        the vulnerability is in progress, or a SAST false positive detection while
+        another session of the flow is running for the vulnerability. The response
+        describes the new session, so `id` is the ID of the new session.
       tags:
       - GitLab Duo workflows
       responses:
@@ -12919,11 +12923,7 @@ paths:
 
         **DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.
 
-        This will only ever increase the number of indexed namespaces. Providing a value lower than the current rolled out percentage will have no effect.
-
-        This percentage is never persisted but is used to calculate the number of new namespaces to rollout.
-
-        If the same percentage is applied again at a later time, due to possible new namespaces being created during the period, some of them will also be indexed. Therefore you may expect that setting this to 10%, then waiting a month and setting to 10% again will trigger new namespaces to be added (i.e. 10% of the number of newly created namespaces in the last month within the given plan).
+        This endpoint no longer does anything. It validates its parameters and returns `200 OK`, but does not change which namespaces are indexed.
       tags:
       - Advanced search rollout
       responses:
@@ -12950,9 +12950,7 @@ paths:
 
         **DEPRECATED**: This endpoint is deprecated and for GitLab.com use only.
 
-        This will only ever decrease the number of indexed namespaces. Providing a value higher than the current rolled out percentage will have no effect.
-
-        This percentage is never persisted but is used to calculate the number of namespaces to rollback.
+        This endpoint no longer does anything. It validates its parameters and returns `200 OK`, but does not change which namespaces are indexed.
       tags:
       - Advanced search rollout
       responses:
@@ -21848,7 +21846,11 @@ paths:
       operationId: postApiV4UserApplications
       summary: Create an application
       description: Creates a new OAuth application for the authenticated user. This
-        feature was introduced in GitLab 19.0
+        feature was introduced in GitLab 19.0. Declaring granular scopes records the
+        fine-grained permissions of the application. GitLab creates the application
+        and stores this set in one step. If GitLab rejects the set, it does not create
+        the application. The `granular_scopes` parameter requires the `granular_oauth_tokens`
+        feature flag.
       tags:
       - Applications
       responses:
@@ -21864,6 +21866,8 @@ paths:
           description: Unauthorized
         '403':
           description: Forbidden
+        '404':
+          description: Not found
       requestBody:
         required: true
         content:
@@ -46413,6 +46417,7 @@ paths:
         schema:
           type: string
           nullable: true
+          maxLength: 255
           default: Changelog
         in: query
         example: Changelog
@@ -100170,7 +100175,8 @@ components:
               agent for Kubernetes.
             self_rotate: Grants permission for token to rotate itself.
             mcp: Grants read-write access to remote Model Context Protocol (MCP) server
-              for tools execution.
+              for tools execution. Does not grant direct access to the REST API endpoints
+              behind MCP tools.
             mcp_orbit: Grants access to the Orbit Knowledge Graph MCP server for graph
               queries and schema retrieval.
     apiKey:
@@ -102944,6 +102950,10 @@ components:
           - 40
           - 50
           example: 40
+        role:
+          type: string
+          description: Name of the default or custom role for the token.
+          example: Maintainer
         resource_type:
           type: string
           enum:
@@ -111956,6 +111966,8 @@ components:
           type: string
         mirror_available:
           type: string
+        mldsa44_ed25519_key_restriction:
+          type: string
         ml_experiment_tracking_run_retention_days:
           type: string
         notify_on_unknown_sign_in:
@@ -113063,6 +113075,8 @@ components:
         seat_usage_export_limit:
           type: string
         third_party_agents_direct_access_limit:
+          type: string
+        duo_agent_platform_concurrent_sessions_limit:
           type: string
         duo_workflow_oauth_application_id:
           type: string
@@ -116197,6 +116211,10 @@ components:
           - 40
           - 50
           example: 40
+        role:
+          type: string
+          description: Name of the default or custom role for the token.
+          example: Maintainer
         resource_type:
           type: string
           enum:
@@ -135342,6 +135360,47 @@ components:
             mobile apps and Single Page Apps) might expose client credentials.
           nullable: true
           default: true
+        granular_scopes:
+          type: array
+          description: List of granular scopes to assign, one object for each scope.
+            Each scope pairs an access level with a list of permissions.
+          items:
+            type: object
+            properties:
+              access:
+                type: string
+                enum:
+                - personal_projects
+                - all_memberships
+                - selected_memberships
+                - user
+                - instance
+                description: Access to configure for the granular scope.
+                minLength: 1
+              permissions:
+                type: array
+                items:
+                  type: string
+                description: List of permissions for the granular scope.
+                nullable: true
+              project_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of projects to associate with the granular scope,
+                  when access is `selected_memberships`.
+                nullable: true
+              group_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of groups to associate with the granular scope, when
+                  access is `selected_memberships`.
+                nullable: true
+            required:
+            - access
+            - permissions
+          nullable: true
       required:
       - name
       - redirect_uri
@@ -137055,6 +137114,16 @@ components:
           description: Minimum allowed size of uploaded ED25519_SK keys, in bits (key
             length for RSA and DSA, curve size for the others). A value of -1 disables
             all ED25519_SK keys. Default is `0` (no restriction).
+          nullable: true
+        mldsa44_ed25519_key_restriction:
+          type: integer
+          enum:
+          - 0
+          - 512
+          - -1
+          description: Minimum allowed size of uploaded MLDSA44_ED25519 keys, in bits
+            (key length for RSA and DSA, curve size for the others). A value of -1
+            disables all MLDSA44_ED25519 keys. Default is `0` (no restriction).
           nullable: true
         allow_account_deletion:
           type: string
@@ -138888,6 +138957,11 @@ components:
           description: 'Maximum number of requests per minute per user to `POST /ai/third_party_agents/direct_access`.
             Default: `50`. Set to `0` to disable the rate limit.'
           nullable: true
+        duo_agent_platform_concurrent_sessions_limit:
+          type: integer
+          description: 'Maximum number of concurrent active GitLab Duo Agent Platform
+            sessions on the instance. Default: `0`. Set to `0` to disable the limit.'
+          nullable: true
         group_owners_can_manage_default_branch_protection:
           type: boolean
           description: If `true`, allows group owners to manage default branch protection
@@ -140585,9 +140659,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140629,9 +140702,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140673,9 +140745,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140717,9 +140788,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140761,9 +140831,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140805,9 +140874,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140849,9 +140917,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -142350,6 +142417,25 @@ components:
           description: The `lock_version` of the work item when it was last read.
             If the title or description changed after that, updates that change the
             title or description return `409 Conflict`. If omitted, no check is performed.
+        work_item_type_name:
+          type: string
+          description: Name of the work item type to change the work item to, matched
+            case-insensitively. Custom types are supported. Cannot be used with `title`,
+            `confidential`, `state_event`, or `features`. Legacy personal access tokens
+            and OAuth tokens must have the `api` scope. Requires permission to create
+            work items of the target type. If the current status is not in the target
+            type's lifecycle, the status changes to that lifecycle's default status.
+            Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_id`.
+          minLength: 1
+          maxLength: 255
+        work_item_type_id:
+          type: integer
+          description: ID of the work item type to change the work item to. Cannot
+            be used with `title`, `confidential`, `state_event`, or `features`. Legacy
+            personal access tokens and OAuth tokens must have the `api` scope. Requires
+            permission to create work items of the target type. If the current status
+            is not in the target type's lifecycle, the status changes to that lifecycle's
+            default status. Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_name`.
         features:
           type: object
           description: Input for work item features. Features that are not available
@@ -142730,6 +142816,25 @@ components:
           description: The `lock_version` of the work item when it was last read.
             If the title or description changed after that, updates that change the
             title or description return `409 Conflict`. If omitted, no check is performed.
+        work_item_type_name:
+          type: string
+          description: Name of the work item type to change the work item to, matched
+            case-insensitively. Custom types are supported. Cannot be used with `title`,
+            `confidential`, `state_event`, or `features`. Legacy personal access tokens
+            and OAuth tokens must have the `api` scope. Requires permission to create
+            work items of the target type. If the current status is not in the target
+            type's lifecycle, the status changes to that lifecycle's default status.
+            Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_id`.
+          minLength: 1
+          maxLength: 255
+        work_item_type_id:
+          type: integer
+          description: ID of the work item type to change the work item to. Cannot
+            be used with `title`, `confidential`, `state_event`, or `features`. Legacy
+            personal access tokens and OAuth tokens must have the `api` scope. Requires
+            permission to create work items of the target type. If the current status
+            is not in the target type's lifecycle, the status changes to that lifecycle's
+            default status. Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_name`.
         features:
           type: object
           description: Input for work item features. Features that are not available
@@ -143110,6 +143215,25 @@ components:
           description: The `lock_version` of the work item when it was last read.
             If the title or description changed after that, updates that change the
             title or description return `409 Conflict`. If omitted, no check is performed.
+        work_item_type_name:
+          type: string
+          description: Name of the work item type to change the work item to, matched
+            case-insensitively. Custom types are supported. Cannot be used with `title`,
+            `confidential`, `state_event`, or `features`. Legacy personal access tokens
+            and OAuth tokens must have the `api` scope. Requires permission to create
+            work items of the target type. If the current status is not in the target
+            type's lifecycle, the status changes to that lifecycle's default status.
+            Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_id`.
+          minLength: 1
+          maxLength: 255
+        work_item_type_id:
+          type: integer
+          description: ID of the work item type to change the work item to. Cannot
+            be used with `title`, `confidential`, `state_event`, or `features`. Legacy
+            personal access tokens and OAuth tokens must have the `api` scope. Requires
+            permission to create work items of the target type. If the current status
+            is not in the target type's lifecycle, the status changes to that lifecycle's
+            default status. Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_name`.
         features:
           type: object
           description: Input for work item features. Features that are not available
@@ -145257,6 +145381,7 @@ components:
             `Example` does not match `example` or `eXaMpLE`.'
           example: Changelog
           nullable: true
+          maxLength: 255
           default: Changelog
         config_file:
           type: string
@@ -153678,8 +153803,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -153920,8 +154044,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
     putApiV4ProjectsIdServicesGooglePlayRequest:
       type: object
@@ -154023,8 +154146,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -154393,8 +154515,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -154607,8 +154728,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -154909,8 +155029,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -154986,8 +155105,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -155146,8 +155264,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -155291,8 +155408,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -155369,8 +155485,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -155446,8 +155561,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -156173,8 +156287,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -156415,8 +156528,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
     putApiV4ProjectsIdIntegrationsGooglePlayRequest:
       type: object
@@ -156518,8 +156630,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -156888,8 +156999,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -157102,8 +157212,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -157404,8 +157513,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -157481,8 +157589,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -157641,8 +157748,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -157786,8 +157892,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -157864,8 +157969,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -157941,8 +158045,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -158668,8 +158771,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -158910,8 +159012,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
     putApiV4GroupsIdIntegrationsGooglePlayRequest:
       type: object
@@ -159013,8 +159114,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -159383,8 +159483,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -159597,8 +159696,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -159899,8 +159997,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -159976,8 +160073,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -160136,8 +160232,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -160281,8 +160376,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - token
@@ -160359,8 +160453,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -160436,8 +160529,7 @@ components:
           nullable: true
         filter:
           type: object
-          description: Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations`
-            feature flag
+          description: Event filter rules, keyed by event scope
           nullable: true
       required:
       - webhook
@@ -160965,7 +161057,8 @@ components:
         file:
           type: string
           format: binary
-          description: The CSV file containing the reassignments
+          description: CSV file that contains the reassignments. The file must have
+            a `.csv` extension.
           nullable: true
       required:
       - file

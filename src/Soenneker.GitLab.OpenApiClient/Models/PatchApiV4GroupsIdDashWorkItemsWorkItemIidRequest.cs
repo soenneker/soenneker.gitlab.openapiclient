@@ -29,6 +29,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("state_event") is { } nullNodeStateEvent && nullNodeStateEvent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StateEvent = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
+            if (parseNode.GetChildNode("work_item_type_id") is null) { _explicitNullValueWorkItemTypeId = default!; _explicitNullProperties?.Remove("work_item_type_id"); }
+            else if (parseNode.GetChildNode("work_item_type_id") is { } nullNodeWorkItemTypeId && nullNodeWorkItemTypeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemTypeId = null;
+            if (parseNode.GetChildNode("work_item_type_name") is null) { _explicitNullValueWorkItemTypeName = default!; _explicitNullProperties?.Remove("work_item_type_name"); }
+            else if (parseNode.GetChildNode("work_item_type_name") is { } nullNodeWorkItemTypeName && nullNodeWorkItemTypeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemTypeName = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -72,6 +76,19 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
+        /// <summary>ID of the work item type to change the work item to. Cannot be used with `title`, `confidential`, `state_event`, or `features`. Legacy personal access tokens and OAuth tokens must have the `api` scope. Requires permission to create work items of the target type. If the current status is not in the target type&apos;s lifecycle, the status changes to that lifecycle&apos;s default status. Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_name`.</summary>
+        public int? WorkItemTypeId { get => _explicitNullValueWorkItemTypeId; set { _explicitNullValueWorkItemTypeId = value; AdditionalData?.Remove("work_item_type_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_id"); else _explicitNullProperties?.Remove("work_item_type_id"); } }
+        private int? _explicitNullValueWorkItemTypeId = default!;
+        /// <summary>Name of the work item type to change the work item to, matched case-insensitively. Custom types are supported. Cannot be used with `title`, `confidential`, `state_event`, or `features`. Legacy personal access tokens and OAuth tokens must have the `api` scope. Requires permission to create work items of the target type. If the current status is not in the target type&apos;s lifecycle, the status changes to that lifecycle&apos;s default status. Introduced in GitLab 19.7. Mutually exclusive with `work_item_type_id`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkItemTypeName { get => _explicitNullValueWorkItemTypeName; set { _explicitNullValueWorkItemTypeName = value; AdditionalData?.Remove("work_item_type_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_name"); else _explicitNullProperties?.Remove("work_item_type_name"); } }
+        private string? _explicitNullValueWorkItemTypeName = default!;
+#nullable restore
+#else
+        public string WorkItemTypeName { get => _explicitNullValueWorkItemTypeName; set { _explicitNullValueWorkItemTypeName = value; AdditionalData?.Remove("work_item_type_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_name"); else _explicitNullProperties?.Remove("work_item_type_name"); } }
+        private string _explicitNullValueWorkItemTypeName = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequest"/> and sets the default values.
         /// </summary>
@@ -95,7 +112,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "confidential", n => { Confidential = n.GetBoolValue(); } },
                 { "features", n => { Features = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeatures>(global::Soenneker.GitLab.OpenApiClient.Models.PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestFeatures.CreateFromDiscriminatorValue); } },
@@ -103,6 +120,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "lock_version", n => { LockVersion = n.GetIntValue(); } },
                 { "state_event", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestStateEvent>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStateEvent = default; _explicitNullProperties?.Remove("state_event"); AdditionalData["state_event"] = unknown; } else { StateEvent = parsed; AdditionalData.Remove("state_event"); } } },
                 { "title", n => { Title = n.GetStringValue(); } },
+                { "work_item_type_id", n => { WorkItemTypeId = n.GetIntValue(); } },
+                { "work_item_type_name", n => { WorkItemTypeName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -118,6 +137,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("lock_version", LockVersion);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PatchApiV4GroupsIdDashWorkItemsWorkItemIidRequestStateEvent>("state_event", StateEvent);
             writer.WriteStringValue("title", Title);
+            writer.WriteIntValue("work_item_type_id", WorkItemTypeId);
+            writer.WriteStringValue("work_item_type_name", WorkItemTypeName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

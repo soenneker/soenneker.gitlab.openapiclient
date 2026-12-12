@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.User.Applications
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0
+        /// Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0. Declaring granular scopes records the fine-grained permissions of the application. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationWithSecret"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.User.Applications
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0
+        /// Creates a new OAuth application for the authenticated user. This feature was introduced in GitLab 19.0. Declaring granular scopes records the fine-grained permissions of the application. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

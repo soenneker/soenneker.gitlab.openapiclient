@@ -74,7 +74,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The confidential_work_item_events property</summary>
         public bool? ConfidentialWorkItemEvents { get => _explicitNullValueConfidentialWorkItemEvents; set { _explicitNullValueConfidentialWorkItemEvents = value; AdditionalData?.Remove("confidential_work_item_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_work_item_events"); else _explicitNullProperties?.Remove("confidential_work_item_events"); } }
         private bool? _explicitNullValueConfidentialWorkItemEvents = default!;
-        /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
+        /// <summary>Event filter rules, keyed by event scope</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesMicrosoftTeamsRequestFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }

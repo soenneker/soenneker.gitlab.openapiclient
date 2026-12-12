@@ -168,7 +168,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Trigger event when a deployment starts or finishes.</summary>
         public bool? DeploymentEvents { get => _explicitNullValueDeploymentEvents; set { _explicitNullValueDeploymentEvents = value; AdditionalData?.Remove("deployment_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_events"); else _explicitNullProperties?.Remove("deployment_events"); } }
         private bool? _explicitNullValueDeploymentEvents = default!;
-        /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
+        /// <summary>Event filter rules, keyed by event scope</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }

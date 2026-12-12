@@ -54,7 +54,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private string _explicitNullValueCreatedAt = default!;
 #endif
-        /// <summary>Internal note flag.</summary>
+        /// <summary>Internal note flag. Default is false.</summary>
         public bool? Internal { get => _explicitNullValueInternal; set { _explicitNullValueInternal = value; AdditionalData?.Remove("internal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("internal"); else _explicitNullProperties?.Remove("internal"); } }
         private bool? _explicitNullValueInternal = default!;
         /// <summary>SHA of the head commit, which ensures the merge request wasn&apos;t updated after the API request was sent. Required for the [`/merge`](https://docs.gitlab.com/user/project/quick_actions/#merge) quick action.</summary>
@@ -73,7 +73,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public PostApiV4GroupsIdWikiPagesNoteableIdNotesRequest()
         {
             AdditionalData = new Dictionary<string, object>();
-            Internal = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

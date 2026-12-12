@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
     /// <summary>
-    /// Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag
+    /// Event filter rules, keyed by event scope
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PutApiV4ProjectsIdServicesMatrixRequestFilterProperty : IAdditionalDataHolder, IParsable

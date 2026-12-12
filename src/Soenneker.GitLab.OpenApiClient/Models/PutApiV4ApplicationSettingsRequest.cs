@@ -363,6 +363,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("draft_notes_create_limit") is { } nullNodeDraftNotesCreateLimit && nullNodeDraftNotesCreateLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DraftNotesCreateLimit = null;
             if (parseNode.GetChildNode("dsa_key_restriction") is null) { _explicitNullValueDsaKeyRestriction = default!; _explicitNullProperties?.Remove("dsa_key_restriction"); }
             else if (parseNode.GetChildNode("dsa_key_restriction") is { } nullNodeDsaKeyRestriction && nullNodeDsaKeyRestriction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DsaKeyRestriction = null;
+            if (parseNode.GetChildNode("duo_agent_platform_concurrent_sessions_limit") is null) { _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit = default!; _explicitNullProperties?.Remove("duo_agent_platform_concurrent_sessions_limit"); }
+            else if (parseNode.GetChildNode("duo_agent_platform_concurrent_sessions_limit") is { } nullNodeDuoAgentPlatformConcurrentSessionsLimit && nullNodeDuoAgentPlatformConcurrentSessionsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoAgentPlatformConcurrentSessionsLimit = null;
             if (parseNode.GetChildNode("duo_agent_platform_enabled") is null) { _explicitNullValueDuoAgentPlatformEnabled = default!; _explicitNullProperties?.Remove("duo_agent_platform_enabled"); }
             else if (parseNode.GetChildNode("duo_agent_platform_enabled") is { } nullNodeDuoAgentPlatformEnabled && nullNodeDuoAgentPlatformEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoAgentPlatformEnabled = null;
             if (parseNode.GetChildNode("duo_auto_mode_availability") is null) { _explicitNullValueDuoAutoModeAvailability = default!; _explicitNullProperties?.Remove("duo_auto_mode_availability"); }
@@ -965,6 +967,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("mirror_max_capacity") is { } nullNodeMirrorMaxCapacity && nullNodeMirrorMaxCapacity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MirrorMaxCapacity = null;
             if (parseNode.GetChildNode("mirror_max_delay") is null) { _explicitNullValueMirrorMaxDelay = default!; _explicitNullProperties?.Remove("mirror_max_delay"); }
             else if (parseNode.GetChildNode("mirror_max_delay") is { } nullNodeMirrorMaxDelay && nullNodeMirrorMaxDelay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MirrorMaxDelay = null;
+            if (parseNode.GetChildNode("mldsa44_ed25519_key_restriction") is null) { _explicitNullValueMldsa44Ed25519KeyRestriction = default!; _explicitNullProperties?.Remove("mldsa44_ed25519_key_restriction"); }
+            else if (parseNode.GetChildNode("mldsa44_ed25519_key_restriction") is { } nullNodeMldsa44Ed25519KeyRestriction && nullNodeMldsa44Ed25519KeyRestriction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mldsa44Ed25519KeyRestriction = null;
             if (parseNode.GetChildNode("ml_experiment_tracking_run_retention_days") is null) { _explicitNullValueMlExperimentTrackingRunRetentionDays = default!; _explicitNullProperties?.Remove("ml_experiment_tracking_run_retention_days"); }
             else if (parseNode.GetChildNode("ml_experiment_tracking_run_retention_days") is { } nullNodeMlExperimentTrackingRunRetentionDays && nullNodeMlExperimentTrackingRunRetentionDays.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MlExperimentTrackingRunRetentionDays = null;
             if (parseNode.GetChildNode("model_prompt_cache_enabled") is null) { _explicitNullValueModelPromptCacheEnabled = default!; _explicitNullProperties?.Remove("model_prompt_cache_enabled"); }
@@ -2855,6 +2859,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Minimum allowed size of uploaded DSA keys, in bits (key length for RSA and DSA, curve size for the others). A value of -1 disables all DSA keys. Default is `0` (no restriction).</summary>
         public int? DsaKeyRestriction { get => _explicitNullValueDsaKeyRestriction; set { _explicitNullValueDsaKeyRestriction = value; AdditionalData?.Remove("dsa_key_restriction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dsa_key_restriction"); else _explicitNullProperties?.Remove("dsa_key_restriction"); } }
         private int? _explicitNullValueDsaKeyRestriction = default!;
+        /// <summary>Maximum number of concurrent active GitLab Duo Agent Platform sessions on the instance. Default: `0`. Set to `0` to disable the limit.</summary>
+        public int? DuoAgentPlatformConcurrentSessionsLimit { get => _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit; set { _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit = value; AdditionalData?.Remove("duo_agent_platform_concurrent_sessions_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_concurrent_sessions_limit"); else _explicitNullProperties?.Remove("duo_agent_platform_concurrent_sessions_limit"); } }
+        private int? _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit = default!;
         /// <summary>If `true`, turns on GitLab Duo Agent Platform features for this instance. Default: `true`. GitLab Self-Managed, Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5067,6 +5074,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string MirrorMaxDelay { get => _explicitNullValueMirrorMaxDelay; set { _explicitNullValueMirrorMaxDelay = value; AdditionalData?.Remove("mirror_max_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_delay"); else _explicitNullProperties?.Remove("mirror_max_delay"); } }
         private string _explicitNullValueMirrorMaxDelay = default!;
 #endif
+        /// <summary>Minimum allowed size of uploaded MLDSA44_ED25519 keys, in bits (key length for RSA and DSA, curve size for the others). A value of -1 disables all MLDSA44_ED25519 keys. Default is `0` (no restriction).</summary>
+        public int? Mldsa44Ed25519KeyRestriction { get => _explicitNullValueMldsa44Ed25519KeyRestriction; set { _explicitNullValueMldsa44Ed25519KeyRestriction = value; AdditionalData?.Remove("mldsa44_ed25519_key_restriction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mldsa44_ed25519_key_restriction"); else _explicitNullProperties?.Remove("mldsa44_ed25519_key_restriction"); } }
+        private int? _explicitNullValueMldsa44Ed25519KeyRestriction = default!;
         /// <summary>Number of days to keep model experiment runs that no model version uses, and experiments that have no runs left. Deletion starts no earlier than one period after retention is turned on. `0` keeps all runs and experiments. Maximum: `36500`. Default: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270962) in GitLab 19.7.</summary>
         public int? MlExperimentTrackingRunRetentionDays { get => _explicitNullValueMlExperimentTrackingRunRetentionDays; set { _explicitNullValueMlExperimentTrackingRunRetentionDays = value; AdditionalData?.Remove("ml_experiment_tracking_run_retention_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ml_experiment_tracking_run_retention_days"); else _explicitNullProperties?.Remove("ml_experiment_tracking_run_retention_days"); } }
         private int? _explicitNullValueMlExperimentTrackingRunRetentionDays = default!;
@@ -7858,7 +7868,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(825)
+            return new Dictionary<string, Action<IParseNode>>(827)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -8033,6 +8043,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "downstream_pipeline_trigger_limit_per_project_user_sha", n => { DownstreamPipelineTriggerLimitPerProjectUserSha = n.GetIntValue(); } },
                 { "draft_notes_create_limit", n => { DraftNotesCreateLimit = n.GetIntValue(); } },
                 { "dsa_key_restriction", n => { DsaKeyRestriction = n.GetIntValue(); } },
+                { "duo_agent_platform_concurrent_sessions_limit", n => { DuoAgentPlatformConcurrentSessionsLimit = n.GetIntValue(); } },
                 { "duo_agent_platform_enabled", n => { DuoAgentPlatformEnabled = n.GetStringValue(); } },
                 { "duo_auto_mode_availability", n => { DuoAutoModeAvailability = n.GetStringValue(); } },
                 { "duo_auto_mode_enabled", n => { DuoAutoModeEnabled = n.GetStringValue(); } },
@@ -8335,6 +8346,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "mirror_max_capacity", n => { MirrorMaxCapacity = n.GetStringValue(); } },
                 { "mirror_max_delay", n => { MirrorMaxDelay = n.GetStringValue(); } },
                 { "ml_experiment_tracking_run_retention_days", n => { MlExperimentTrackingRunRetentionDays = n.GetIntValue(); } },
+                { "mldsa44_ed25519_key_restriction", n => { Mldsa44Ed25519KeyRestriction = n.GetIntValue(); } },
                 { "model_prompt_cache_enabled", n => { ModelPromptCacheEnabled = n.GetStringValue(); } },
                 { "namespace_aggregation_schedule_lease_duration_in_seconds", n => { NamespaceAggregationScheduleLeaseDurationInSeconds = n.GetIntValue(); } },
                 { "notes_create_limit", n => { NotesCreateLimit = n.GetStringValue(); } },
@@ -8867,6 +8879,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("downstream_pipeline_trigger_limit_per_project_user_sha", DownstreamPipelineTriggerLimitPerProjectUserSha);
             writer.WriteIntValue("draft_notes_create_limit", DraftNotesCreateLimit);
             writer.WriteIntValue("dsa_key_restriction", DsaKeyRestriction);
+            writer.WriteIntValue("duo_agent_platform_concurrent_sessions_limit", DuoAgentPlatformConcurrentSessionsLimit);
             writer.WriteStringValue("duo_agent_platform_enabled", DuoAgentPlatformEnabled);
             writer.WriteStringValue("duo_auto_mode_availability", DuoAutoModeAvailability);
             writer.WriteStringValue("duo_auto_mode_enabled", DuoAutoModeEnabled);
@@ -9168,6 +9181,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("mirror_capacity_threshold", MirrorCapacityThreshold);
             writer.WriteStringValue("mirror_max_capacity", MirrorMaxCapacity);
             writer.WriteStringValue("mirror_max_delay", MirrorMaxDelay);
+            writer.WriteIntValue("mldsa44_ed25519_key_restriction", Mldsa44Ed25519KeyRestriction);
             writer.WriteIntValue("ml_experiment_tracking_run_retention_days", MlExperimentTrackingRunRetentionDays);
             writer.WriteStringValue("model_prompt_cache_enabled", ModelPromptCacheEnabled);
             writer.WriteIntValue("namespace_aggregation_schedule_lease_duration_in_seconds", NamespaceAggregationScheduleLeaseDurationInSeconds);

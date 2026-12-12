@@ -89,7 +89,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Send notifications without link previews.</summary>
         public bool? DisableLinkPreviews { get => _explicitNullValueDisableLinkPreviews; set { _explicitNullValueDisableLinkPreviews = value; AdditionalData?.Remove("disable_link_previews"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_link_previews"); else _explicitNullProperties?.Remove("disable_link_previews"); } }
         private bool? _explicitNullValueDisableLinkPreviews = default!;
-        /// <summary>Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag</summary>
+        /// <summary>Event filter rules, keyed by event scope</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdIntegrationsTelegramRequestFilterProperty? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
