@@ -90156,6 +90156,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '413':
+          description: Test report is too large
         '400':
           description: Bad Request
       parameters:
