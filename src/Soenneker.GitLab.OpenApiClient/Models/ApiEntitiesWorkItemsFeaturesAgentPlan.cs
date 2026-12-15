@@ -27,13 +27,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ai_planning_enabled property</summary>
+        /// <summary>Whether planning is turned on for the work item. Becomes `true` when planning is turned on, or when workplan content or a readiness score is saved. Stays `true` unless the work item changes to a type without a workplan.</summary>
         public bool? AiPlanningEnabled { get => _explicitNullValueAiPlanningEnabled; set { _explicitNullValueAiPlanningEnabled = value; AdditionalData?.Remove("ai_planning_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_planning_enabled"); else _explicitNullProperties?.Remove("ai_planning_enabled"); } }
         private bool? _explicitNullValueAiPlanningEnabled = default!;
-        /// <summary>The has_content property</summary>
+        /// <summary>Whether the workplan has content. False if no workplan was written or the workplan was cleared, even when `ai_planning_enabled` is `true`.</summary>
         public bool? HasContent { get => _explicitNullValueHasContent; set { _explicitNullValueHasContent = value; AdditionalData?.Remove("has_content"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_content"); else _explicitNullProperties?.Remove("has_content"); } }
         private bool? _explicitNullValueHasContent = default!;
-        /// <summary>Readiness score of the agent plan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.</summary>
+        /// <summary>Readiness score of the workplan, from 0 to 100. Requires the `workplan` feature flag for the root namespace.</summary>
         public int? ReadinessScore { get => _explicitNullValueReadinessScore; set { _explicitNullValueReadinessScore = value; AdditionalData?.Remove("readiness_score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readiness_score"); else _explicitNullProperties?.Remove("readiness_score"); } }
         private int? _explicitNullValueReadinessScore = default!;
         /// <summary>

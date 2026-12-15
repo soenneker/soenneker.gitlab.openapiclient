@@ -17,6 +17,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("ai_project_memories_per_user") is null) { _explicitNullValueAiProjectMemoriesPerUser = default!; _explicitNullProperties?.Remove("ai_project_memories_per_user"); }
+            else if (parseNode.GetChildNode("ai_project_memories_per_user") is { } nullNodeAiProjectMemoriesPerUser && nullNodeAiProjectMemoriesPerUser.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiProjectMemoriesPerUser = null;
             if (parseNode.GetChildNode("cargo_max_file_size") is null) { _explicitNullValueCargoMaxFileSize = default!; _explicitNullProperties?.Remove("cargo_max_file_size"); }
             else if (parseNode.GetChildNode("cargo_max_file_size") is { } nullNodeCargoMaxFileSize && nullNodeCargoMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CargoMaxFileSize = null;
             if (parseNode.GetChildNode("ci_active_jobs") is null) { _explicitNullValueCiActiveJobs = default!; _explicitNullProperties?.Remove("ci_active_jobs"); }
@@ -29,6 +31,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_job_variables_count") is { } nullNodeCiJobVariablesCount && nullNodeCiJobVariablesCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiJobVariablesCount = null;
             if (parseNode.GetChildNode("ci_needs_size_limit") is null) { _explicitNullValueCiNeedsSizeLimit = default!; _explicitNullProperties?.Remove("ci_needs_size_limit"); }
             else if (parseNode.GetChildNode("ci_needs_size_limit") is { } nullNodeCiNeedsSizeLimit && nullNodeCiNeedsSizeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiNeedsSizeLimit = null;
+            if (parseNode.GetChildNode("ci_pipeline_inputs_count") is null) { _explicitNullValueCiPipelineInputsCount = default!; _explicitNullProperties?.Remove("ci_pipeline_inputs_count"); }
+            else if (parseNode.GetChildNode("ci_pipeline_inputs_count") is { } nullNodeCiPipelineInputsCount && nullNodeCiPipelineInputsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineInputsCount = null;
             if (parseNode.GetChildNode("ci_pipeline_schedules") is null) { _explicitNullValueCiPipelineSchedules = default!; _explicitNullProperties?.Remove("ci_pipeline_schedules"); }
             else if (parseNode.GetChildNode("ci_pipeline_schedules") is { } nullNodeCiPipelineSchedules && nullNodeCiPipelineSchedules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiPipelineSchedules = null;
             if (parseNode.GetChildNode("ci_pipeline_schedule_variables_count") is null) { _explicitNullValueCiPipelineScheduleVariablesCount = default!; _explicitNullProperties?.Remove("ci_pipeline_schedule_variables_count"); }
@@ -61,6 +65,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("enforcement_limit") is { } nullNodeEnforcementLimit && nullNodeEnforcementLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforcementLimit = null;
             if (parseNode.GetChildNode("generic_packages_max_file_size") is null) { _explicitNullValueGenericPackagesMaxFileSize = default!; _explicitNullProperties?.Remove("generic_packages_max_file_size"); }
             else if (parseNode.GetChildNode("generic_packages_max_file_size") is { } nullNodeGenericPackagesMaxFileSize && nullNodeGenericPackagesMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GenericPackagesMaxFileSize = null;
+            if (parseNode.GetChildNode("git_egress_bytes_per_month") is null) { _explicitNullValueGitEgressBytesPerMonth = default!; _explicitNullProperties?.Remove("git_egress_bytes_per_month"); }
+            else if (parseNode.GetChildNode("git_egress_bytes_per_month") is { } nullNodeGitEgressBytesPerMonth && nullNodeGitEgressBytesPerMonth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitEgressBytesPerMonth = null;
+            if (parseNode.GetChildNode("git_egress_limit_mode") is null) { _explicitNullValueGitEgressLimitMode = default!; _explicitNullProperties?.Remove("git_egress_limit_mode"); }
+            else if (parseNode.GetChildNode("git_egress_limit_mode") is { } nullNodeGitEgressLimitMode && nullNodeGitEgressLimitMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitEgressLimitMode = null;
             if (parseNode.GetChildNode("helm_max_file_size") is null) { _explicitNullValueHelmMaxFileSize = default!; _explicitNullProperties?.Remove("helm_max_file_size"); }
             else if (parseNode.GetChildNode("helm_max_file_size") is { } nullNodeHelmMaxFileSize && nullNodeHelmMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HelmMaxFileSize = null;
             if (parseNode.GetChildNode("integration_executions") is null) { _explicitNullValueIntegrationExecutions = default!; _explicitNullProperties?.Remove("integration_executions"); }
@@ -105,6 +113,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The ai_project_memories_per_user property</summary>
+        public int? AiProjectMemoriesPerUser { get => _explicitNullValueAiProjectMemoriesPerUser; set { _explicitNullValueAiProjectMemoriesPerUser = value; AdditionalData?.Remove("ai_project_memories_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_project_memories_per_user"); else _explicitNullProperties?.Remove("ai_project_memories_per_user"); } }
+        private int? _explicitNullValueAiProjectMemoriesPerUser = default!;
         /// <summary>The cargo_max_file_size property</summary>
         public long? CargoMaxFileSize { get => _explicitNullValueCargoMaxFileSize; set { _explicitNullValueCargoMaxFileSize = value; AdditionalData?.Remove("cargo_max_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cargo_max_file_size"); else _explicitNullProperties?.Remove("cargo_max_file_size"); } }
         private long? _explicitNullValueCargoMaxFileSize = default!;
@@ -123,6 +134,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The ci_needs_size_limit property</summary>
         public int? CiNeedsSizeLimit { get => _explicitNullValueCiNeedsSizeLimit; set { _explicitNullValueCiNeedsSizeLimit = value; AdditionalData?.Remove("ci_needs_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_needs_size_limit"); else _explicitNullProperties?.Remove("ci_needs_size_limit"); } }
         private int? _explicitNullValueCiNeedsSizeLimit = default!;
+        /// <summary>The ci_pipeline_inputs_count property</summary>
+        public int? CiPipelineInputsCount { get => _explicitNullValueCiPipelineInputsCount; set { _explicitNullValueCiPipelineInputsCount = value; AdditionalData?.Remove("ci_pipeline_inputs_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_pipeline_inputs_count"); else _explicitNullProperties?.Remove("ci_pipeline_inputs_count"); } }
+        private int? _explicitNullValueCiPipelineInputsCount = default!;
         /// <summary>The ci_pipeline_schedules property</summary>
         public int? CiPipelineSchedules { get => _explicitNullValueCiPipelineSchedules; set { _explicitNullValueCiPipelineSchedules = value; AdditionalData?.Remove("ci_pipeline_schedules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_pipeline_schedules"); else _explicitNullProperties?.Remove("ci_pipeline_schedules"); } }
         private int? _explicitNullValueCiPipelineSchedules = default!;
@@ -171,6 +185,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The generic_packages_max_file_size property</summary>
         public long? GenericPackagesMaxFileSize { get => _explicitNullValueGenericPackagesMaxFileSize; set { _explicitNullValueGenericPackagesMaxFileSize = value; AdditionalData?.Remove("generic_packages_max_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generic_packages_max_file_size"); else _explicitNullProperties?.Remove("generic_packages_max_file_size"); } }
         private long? _explicitNullValueGenericPackagesMaxFileSize = default!;
+        /// <summary>The git_egress_bytes_per_month property</summary>
+        public long? GitEgressBytesPerMonth { get => _explicitNullValueGitEgressBytesPerMonth; set { _explicitNullValueGitEgressBytesPerMonth = value; AdditionalData?.Remove("git_egress_bytes_per_month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("git_egress_bytes_per_month"); else _explicitNullProperties?.Remove("git_egress_bytes_per_month"); } }
+        private long? _explicitNullValueGitEgressBytesPerMonth = default!;
+        /// <summary>The git_egress_limit_mode property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlanLimitGitEgressLimitMode? GitEgressLimitMode { get => _explicitNullValueGitEgressLimitMode; set { _explicitNullValueGitEgressLimitMode = value; AdditionalData?.Remove("git_egress_limit_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("git_egress_limit_mode"); else _explicitNullProperties?.Remove("git_egress_limit_mode"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlanLimitGitEgressLimitMode? _explicitNullValueGitEgressLimitMode = default!;
         /// <summary>The helm_max_file_size property</summary>
         public int? HelmMaxFileSize { get => _explicitNullValueHelmMaxFileSize; set { _explicitNullValueHelmMaxFileSize = value; AdditionalData?.Remove("helm_max_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("helm_max_file_size"); else _explicitNullProperties?.Remove("helm_max_file_size"); } }
         private int? _explicitNullValueHelmMaxFileSize = default!;
@@ -261,14 +281,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(42)
+            return new Dictionary<string, Action<IParseNode>>(46)
             {
+                { "ai_project_memories_per_user", n => { AiProjectMemoriesPerUser = n.GetIntValue(); } },
                 { "cargo_max_file_size", n => { CargoMaxFileSize = n.GetLongValue(); } },
                 { "ci_active_jobs", n => { CiActiveJobs = n.GetIntValue(); } },
                 { "ci_group_variables_count", n => { CiGroupVariablesCount = n.GetIntValue(); } },
                 { "ci_instance_level_variables", n => { CiInstanceLevelVariables = n.GetIntValue(); } },
                 { "ci_job_variables_count", n => { CiJobVariablesCount = n.GetIntValue(); } },
                 { "ci_needs_size_limit", n => { CiNeedsSizeLimit = n.GetIntValue(); } },
+                { "ci_pipeline_inputs_count", n => { CiPipelineInputsCount = n.GetIntValue(); } },
                 { "ci_pipeline_schedule_variables_count", n => { CiPipelineScheduleVariablesCount = n.GetIntValue(); } },
                 { "ci_pipeline_schedules", n => { CiPipelineSchedules = n.GetIntValue(); } },
                 { "ci_pipeline_size", n => { CiPipelineSize = n.GetIntValue(); } },
@@ -285,6 +307,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "draft_notes_per_merge_request", n => { DraftNotesPerMergeRequest = n.GetIntValue(); } },
                 { "enforcement_limit", n => { EnforcementLimit = n.GetIntValue(); } },
                 { "generic_packages_max_file_size", n => { GenericPackagesMaxFileSize = n.GetLongValue(); } },
+                { "git_egress_bytes_per_month", n => { GitEgressBytesPerMonth = n.GetLongValue(); } },
+                { "git_egress_limit_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlanLimitGitEgressLimitMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueGitEgressLimitMode = default; _explicitNullProperties?.Remove("git_egress_limit_mode"); AdditionalData["git_egress_limit_mode"] = unknown; } else { GitEgressLimitMode = parsed; AdditionalData.Remove("git_egress_limit_mode"); } } },
                 { "helm_max_file_size", n => { HelmMaxFileSize = n.GetIntValue(); } },
                 { "integration_executions", n => { IntegrationExecutions = n.GetIntValue(); } },
                 { "integration_executions_datadog", n => { IntegrationExecutionsDatadog = n.GetIntValue(); } },
@@ -314,12 +338,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("ai_project_memories_per_user", AiProjectMemoriesPerUser);
             writer.WriteLongValue("cargo_max_file_size", CargoMaxFileSize);
             writer.WriteIntValue("ci_active_jobs", CiActiveJobs);
             writer.WriteIntValue("ci_group_variables_count", CiGroupVariablesCount);
             writer.WriteIntValue("ci_instance_level_variables", CiInstanceLevelVariables);
             writer.WriteIntValue("ci_job_variables_count", CiJobVariablesCount);
             writer.WriteIntValue("ci_needs_size_limit", CiNeedsSizeLimit);
+            writer.WriteIntValue("ci_pipeline_inputs_count", CiPipelineInputsCount);
             writer.WriteIntValue("ci_pipeline_schedules", CiPipelineSchedules);
             writer.WriteIntValue("ci_pipeline_schedule_variables_count", CiPipelineScheduleVariablesCount);
             writer.WriteIntValue("ci_pipeline_size", CiPipelineSize);
@@ -336,6 +362,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("draft_notes_per_merge_request", DraftNotesPerMergeRequest);
             writer.WriteIntValue("enforcement_limit", EnforcementLimit);
             writer.WriteLongValue("generic_packages_max_file_size", GenericPackagesMaxFileSize);
+            writer.WriteLongValue("git_egress_bytes_per_month", GitEgressBytesPerMonth);
+            writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesPlanLimitGitEgressLimitMode>("git_egress_limit_mode", GitEgressLimitMode);
             writer.WriteIntValue("helm_max_file_size", HelmMaxFileSize);
             writer.WriteIntValue("integration_executions", IntegrationExecutions);
             writer.WriteIntValue("integration_executions_datadog", IntegrationExecutionsDatadog);

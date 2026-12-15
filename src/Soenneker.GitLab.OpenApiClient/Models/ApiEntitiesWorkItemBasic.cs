@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Whether the work item is confidential. Confidential work items are visible only to the author, assignees, and members with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role.</summary>
         public bool? Confidential { get => _explicitNullValueConfidential; set { _explicitNullValueConfidential = value; AdditionalData?.Remove("confidential"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential"); else _explicitNullProperties?.Remove("confidential"); } }
         private bool? _explicitNullValueConfidential = default!;
-        /// <summary>The created_at property</summary>
+        /// <summary>Time the work item was created. Administrators and users with the Owner role can set it when they create the work item.</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
         /// <summary>Email address the current user can send email to, in order to add a comment to the work item. Null if adding comments by email is not available, for example for work items in groups, when the token does not have the `api` scope, for CI/CD job tokens, or when a fine-grained personal access token cannot add comments to work items in the project.</summary>
@@ -176,7 +176,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Lock version of the work item. Incremented each time the work item is updated.</summary>
         public int? LockVersion { get => _explicitNullValueLockVersion; set { _explicitNullValueLockVersion = value; AdditionalData?.Remove("lock_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_version"); else _explicitNullProperties?.Remove("lock_version"); } }
         private int? _explicitNullValueLockVersion = default!;
-        /// <summary>The moved_to_id property</summary>
+        /// <summary>ID of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.</summary>
         public long? MovedToId { get => _explicitNullValueMovedToId; set { _explicitNullValueMovedToId = value; AdditionalData?.Remove("moved_to_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moved_to_id"); else _explicitNullProperties?.Remove("moved_to_id"); } }
         private long? _explicitNullValueMovedToId = default!;
         /// <summary>URL of the work item this work item was moved to. Null if it was not moved, or if the current user cannot view that work item.</summary>
@@ -219,7 +219,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private string _explicitNullValueState = default!;
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Title of the work item, up to 255 characters. For the title rendered as HTML, see `title_html`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -239,7 +239,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string TitleHtml { get => _explicitNullValueTitleHtml; set { _explicitNullValueTitleHtml = value; AdditionalData?.Remove("title_html"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title_html"); else _explicitNullProperties?.Remove("title_html"); } }
         private string _explicitNullValueTitleHtml = default!;
 #endif
-        /// <summary>The updated_at property</summary>
+        /// <summary>Time the work item was last updated. Adding or editing a comment also changes it, at most once a minute. Changing only the position of the work item in a list does not.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
         /// <summary>Number of discussions on the work item, not counting system notes.</summary>

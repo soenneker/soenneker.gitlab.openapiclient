@@ -80,7 +80,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Enable comments inside Jira issues on each GitLab event (commit / merge request)</summary>
         public bool? CommentOnEventEnabled { get => _explicitNullValueCommentOnEventEnabled; set { _explicitNullValueCommentOnEventEnabled = value; AdditionalData?.Remove("comment_on_event_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comment_on_event_enabled"); else _explicitNullProperties?.Remove("comment_on_event_enabled"); } }
         private bool? _explicitNullValueCommentOnEventEnabled = default!;
-        /// <summary>Trigger event when a commit is created or updated.</summary>
+        /// <summary>Jira comments are created when an issue is referenced in a commit.</summary>
         public bool? CommitEvents { get => _explicitNullValueCommitEvents; set { _explicitNullValueCommitEvents = value; AdditionalData?.Remove("commit_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commit_events"); else _explicitNullProperties?.Remove("commit_events"); } }
         private bool? _explicitNullValueCommitEvents = default!;
         /// <summary>When set to `true`, opens a prefilled form on the Jira instancewhen creating a Jira issue from a vulnerability.</summary>
@@ -151,7 +151,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Verify the referenced Jira issue has one of the allowed statuses. Commits without an existing Jira issue pass this check.</summary>
         public bool? JiraStatusCheckEnabled { get => _explicitNullValueJiraStatusCheckEnabled; set { _explicitNullValueJiraStatusCheckEnabled = value; AdditionalData?.Remove("jira_status_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jira_status_check_enabled"); else _explicitNullProperties?.Remove("jira_status_check_enabled"); } }
         private bool? _explicitNullValueJiraStatusCheckEnabled = default!;
-        /// <summary>Trigger event when a merge request is created, updated, or merged.</summary>
+        /// <summary>Jira comments are created when an issue is referenced in a merge request.</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
         /// <summary>The Jira API token, password, or personal access token to use with Jira. When using Basic Authentication (`jira_auth_type` is `0`), use an API token for Jira Cloud, and a password for Jira Data Center or Jira Server. For a Jira personal access token (`jira_auth_type` is `1`), use the personal access token.</summary>

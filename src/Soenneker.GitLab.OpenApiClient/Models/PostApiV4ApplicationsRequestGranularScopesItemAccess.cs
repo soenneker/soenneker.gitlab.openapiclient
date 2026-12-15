@@ -7,9 +7,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostApiV4ApplicationsRequestGranularScopesItemAccess
     {
-        [EnumMember(Value = "personal_projects")]
+        [EnumMember(Value = "user")]
         #pragma warning disable CS1591
-        PersonalProjects,
+        User,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "instance")]
+        #pragma warning disable CS1591
+        Instance,
         #pragma warning restore CS1591
         [EnumMember(Value = "all_memberships")]
         #pragma warning disable CS1591
@@ -18,14 +22,6 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         [EnumMember(Value = "selected_memberships")]
         #pragma warning disable CS1591
         SelectedMemberships,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "user")]
-        #pragma warning disable CS1591
-        User,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "instance")]
-        #pragma warning disable CS1591
-        Instance,
         #pragma warning restore CS1591
     }
 }

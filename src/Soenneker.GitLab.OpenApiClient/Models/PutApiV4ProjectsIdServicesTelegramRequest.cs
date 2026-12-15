@@ -77,7 +77,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string BranchesToBeNotified { get => _explicitNullValueBranchesToBeNotified; set { _explicitNullValueBranchesToBeNotified = value; AdditionalData?.Remove("branches_to_be_notified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branches_to_be_notified"); else _explicitNullProperties?.Remove("branches_to_be_notified"); } }
         private string _explicitNullValueBranchesToBeNotified = default!;
 #endif
-        /// <summary>Trigger event when a confidential work item is created, updated, or closed.</summary>
+        /// <summary>Trigger event when a confidential work item is created, closed, or reopened.</summary>
         public bool? ConfidentialIssuesEvents { get => _explicitNullValueConfidentialIssuesEvents; set { _explicitNullValueConfidentialIssuesEvents = value; AdditionalData?.Remove("confidential_issues_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_issues_events"); else _explicitNullProperties?.Remove("confidential_issues_events"); } }
         private bool? _explicitNullValueConfidentialIssuesEvents = default!;
         /// <summary>Trigger event for new comments on confidential work items.</summary>
@@ -109,13 +109,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Hostname { get => _explicitNullValueHostname; set { _explicitNullValueHostname = value; AdditionalData?.Remove("hostname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostname"); else _explicitNullProperties?.Remove("hostname"); } }
         private string _explicitNullValueHostname = default!;
 #endif
-        /// <summary>Trigger event when an incident is created.</summary>
+        /// <summary>Trigger event when an incident is created, closed, or reopened.</summary>
         public bool? IncidentEvents { get => _explicitNullValueIncidentEvents; set { _explicitNullValueIncidentEvents = value; AdditionalData?.Remove("incident_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incident_events"); else _explicitNullProperties?.Remove("incident_events"); } }
         private bool? _explicitNullValueIncidentEvents = default!;
-        /// <summary>Trigger event when a work item is created, updated, or closed.</summary>
+        /// <summary>Trigger event when a work item is created, closed, or reopened.</summary>
         public bool? IssuesEvents { get => _explicitNullValueIssuesEvents; set { _explicitNullValueIssuesEvents = value; AdditionalData?.Remove("issues_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues_events"); else _explicitNullProperties?.Remove("issues_events"); } }
         private bool? _explicitNullValueIssuesEvents = default!;
-        /// <summary>Trigger event when a merge request is created, updated, or merged.</summary>
+        /// <summary>Trigger event when a merge request is created, merged, approved, closed, or reopened.</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
         /// <summary>Trigger event for new comments.</summary>

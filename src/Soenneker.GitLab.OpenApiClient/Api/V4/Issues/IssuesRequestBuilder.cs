@@ -47,7 +47,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues
         {
         }
         /// <summary>
-        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
+        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssue&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
+        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,7 +94,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Issues.IssuesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.
+        /// Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IssuesRequestBuilderGetQueryParameters 
@@ -312,7 +312,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Issues
             /// <summary>Number of items to list per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Return issues for the given scope. On GitLab.com, `all` returns `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.</summary>
+            /// <summary>Return issues for the given scope. On GitLab.com, `all` returns `400 Bad Request`.</summary>
             [QueryParameter("scope")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4IssuesScopeParameter? Scope { get; set; }
             /// <summary>Search issues against their `title` and `description`.</summary>

@@ -1178,6 +1178,10 @@ tags:
     `ref_name`. In merge request pipelines, the merge request ID is available in the
     `$CI_MERGE_REQUEST_IID` variable and the full `ref_name` in the `$CI_MERGE_REQUEST_REF_PATH` variable.
 
+    For merged results pipelines, use `refs/merge-requests/:iid/merge` as the `ref_name`.
+    For merge train pipelines, use `refs/merge-requests/:iid/train`.
+    In both, `$CI_MERGE_REQUEST_REF_PATH` still contains the `head` ref.
+
     Report artifacts are not included in the artifacts archive by default. To download a report, set
     `file_type` when you download job artifacts by job ID, or add the report filename or
     `gl-*-report.json` to `artifacts:paths` so the report is included in the archive.
@@ -12985,7 +12989,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesRelatedEpic"
+                  "$ref": "#/components/schemas/APIEntitiesRelatedEpicLink"
         '401':
           description: Unauthorized
         '403':
@@ -13579,7 +13583,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesEpicBoardsList"
+                  "$ref": "#/components/schemas/APIEntitiesEpicBoardsListDetails"
         '401':
           description: Unauthorized
         '403':
@@ -13636,7 +13640,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesEpicBoardsList"
+                "$ref": "#/components/schemas/APIEntitiesEpicBoardsListDetails"
         '401':
           description: Unauthorized
         '403':
@@ -14406,7 +14410,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesEpic"
+                "$ref": "#/components/schemas/APIEntitiesLinkedEpic"
         '401':
           description: Unauthorized
         '403':
@@ -18266,7 +18270,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesMlMlflowRun"
+                "$ref": "#/components/schemas/APIEntitiesMlMlflowGetRun"
         '404':
           description: Not Found
         '400':
@@ -18300,7 +18304,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesMlMlflowRun"
+                "$ref": "#/components/schemas/APIEntitiesMlMlflowGetRun"
         '404':
           description: Not Found
         '400':
@@ -18343,7 +18347,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesMlMlflowRun"
+                "$ref": "#/components/schemas/APIEntitiesMlMlflowSearchRuns"
         '404':
           description: Not Found
         '400':
@@ -18890,7 +18894,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesMlMlflowListExperiment"
+                "$ref": "#/components/schemas/APIEntitiesMlMlflowSearchExperiments"
         '404':
           description: Not Found
         '400':
@@ -19975,7 +19979,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesUser"
+                "$ref": "#/components/schemas/APIEntitiesUserBasic"
         '404':
           description: Not Found
         '400':
@@ -20000,7 +20004,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesUser"
+                "$ref": "#/components/schemas/APIEntitiesUserBasic"
         '404':
           description: Not Found
         '400':
@@ -21954,9 +21958,11 @@ paths:
         Declaring granular scopes replaces the fine-grained permissions of the application,
         and an empty array removes them. GitLab updates the application and stores
         this set in one step. If GitLab rejects the set, it does not update the application.
-        Changing the set revokes each authorization of the application and the tokens
-        issued with it. The `granular_scopes` parameter requires the `granular_oauth_tokens`
-        feature flag.
+        When an application that already declared a set gets a different one, GitLab
+        revokes the consent that users gave to the application, together with their
+        access tokens and authorization codes. The revocation runs in the background
+        after GitLab responds to the request. The `granular_scopes` parameter requires
+        the `granular_oauth_tokens` feature flag.
       tags:
       - Applications
       responses:
@@ -50245,7 +50251,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesUserBasic"
+                  "$ref": "#/components/schemas/APIEntitiesUserStarsProject"
         '403':
           description: Unauthenticated
         '404':
@@ -51110,7 +51116,9 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesLicense"
+                anyOf:
+                - "$ref": "#/components/schemas/APIEntitiesLicense"
+                - "$ref": "#/components/schemas/APIEntitiesTemplate"
         '401':
           description: Unauthorized
         '404':
@@ -62969,7 +62977,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesMember"
+                  "$ref": "#/components/schemas/APIEntitiesBillableMember"
         '400':
           description: Bad request
         '401':
@@ -64195,7 +64203,9 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesSSHKeyWithUser"
+                anyOf:
+                - "$ref": "#/components/schemas/APIEntitiesSSHKeyWithUser"
+                - "$ref": "#/components/schemas/APIEntitiesDeployKeyWithUser"
         '400':
           description: Bad request
         '401':
@@ -64222,11 +64232,9 @@ paths:
         user. By default, returns only issues created by the current user. To get
         all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all`
         returns `400 Bad Request`. To get statistics for all issues in a group or
-        project, use the group or project issues statistics endpoint. This restriction
-        is behind a feature flag named `restrict_global_issues_scope_all`, disabled
-        by default. The response always includes the number of all, closed, and opened
-        issues that match the filters. The `state` parameter has no effect on this
-        endpoint.
+        project, use the group or project issues statistics endpoint. The response
+        always includes the number of all, closed, and opened issues that match the
+        filters. The `state` parameter has no effect on this endpoint.
       tags:
       - Issues
       responses:
@@ -64491,8 +64499,7 @@ paths:
       - name: scope
         required: false
         description: Return issues for the given scope. On GitLab.com, `all` returns
-          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-          disabled by default.
+          `400 Bad Request`.
         schema:
           type: string
           enum:
@@ -64587,8 +64594,7 @@ paths:
         By default, returns only issues created by the current user. To list all issues,
         use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`.
         To list all issues in a group or project, use the group or project issues
-        endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-        disabled by default.
+        endpoint.
       tags:
       - Issues
       responses:
@@ -64951,8 +64957,7 @@ paths:
       - name: scope
         required: false
         description: Return issues for the given scope. On GitLab.com, `all` returns
-          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-          disabled by default.
+          `400 Bad Request`.
         schema:
           type: string
           enum:
@@ -67309,7 +67314,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesMergeRequestBasic"
+                  "$ref": "#/components/schemas/APIEntitiesMergeRequest"
         '404':
           description: Not Found
         '400':
@@ -68472,7 +68477,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68510,7 +68515,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68548,7 +68553,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68586,7 +68591,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68624,7 +68629,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68662,7 +68667,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68700,7 +68705,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68738,7 +68743,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68776,7 +68781,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68814,7 +68819,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68852,7 +68857,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68890,7 +68895,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68928,7 +68933,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -68966,7 +68971,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69004,7 +69009,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69042,7 +69047,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69080,7 +69085,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69118,7 +69123,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69156,7 +69161,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69194,7 +69199,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69232,7 +69237,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69270,7 +69275,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69308,7 +69313,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69346,7 +69351,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69384,7 +69389,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69422,7 +69427,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69460,7 +69465,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69498,7 +69503,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69536,7 +69541,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69574,7 +69579,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69612,7 +69617,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69650,7 +69655,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69688,7 +69693,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69726,7 +69731,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69764,7 +69769,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69802,7 +69807,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69840,7 +69845,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69878,7 +69883,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69916,7 +69921,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69954,7 +69959,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -69992,7 +69997,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70030,7 +70035,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70068,7 +70073,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70106,7 +70111,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70144,7 +70149,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70182,7 +70187,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70221,7 +70226,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70260,7 +70265,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70300,7 +70305,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70338,7 +70343,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70377,7 +70382,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70415,7 +70420,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70689,7 +70694,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70727,7 +70732,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70765,7 +70770,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70803,7 +70808,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70841,7 +70846,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70879,7 +70884,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70917,7 +70922,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70955,7 +70960,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -70993,7 +70998,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71031,7 +71036,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71069,7 +71074,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71107,7 +71112,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71145,7 +71150,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71183,7 +71188,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71221,7 +71226,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71259,7 +71264,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71297,7 +71302,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71335,7 +71340,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71373,7 +71378,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71411,7 +71416,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71449,7 +71454,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71487,7 +71492,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71525,7 +71530,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71563,7 +71568,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71601,7 +71606,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71639,7 +71644,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71677,7 +71682,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71715,7 +71720,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71753,7 +71758,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71791,7 +71796,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71829,7 +71834,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71867,7 +71872,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71905,7 +71910,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71943,7 +71948,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -71981,7 +71986,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72019,7 +72024,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72057,7 +72062,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72095,7 +72100,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72133,7 +72138,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72171,7 +72176,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72209,7 +72214,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72247,7 +72252,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72285,7 +72290,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72323,7 +72328,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72361,7 +72366,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72399,7 +72404,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72438,7 +72443,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72477,7 +72482,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72517,7 +72522,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72555,7 +72560,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72594,7 +72599,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72632,7 +72637,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72905,7 +72910,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72942,7 +72947,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -72979,7 +72984,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73016,7 +73021,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73053,7 +73058,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73090,7 +73095,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73127,7 +73132,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73164,7 +73169,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73201,7 +73206,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73238,7 +73243,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73275,7 +73280,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73312,7 +73317,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73349,7 +73354,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73386,7 +73391,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73423,7 +73428,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73460,7 +73465,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73497,7 +73502,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73534,7 +73539,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73571,7 +73576,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73608,7 +73613,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73645,7 +73650,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73682,7 +73687,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73719,7 +73724,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73756,7 +73761,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73793,7 +73798,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73830,7 +73835,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73867,7 +73872,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73904,7 +73909,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73941,7 +73946,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -73978,7 +73983,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74015,7 +74020,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74052,7 +74057,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74089,7 +74094,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74126,7 +74131,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74163,7 +74168,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74200,7 +74205,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74237,7 +74242,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74274,7 +74279,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74311,7 +74316,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74348,7 +74353,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74385,7 +74390,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74422,7 +74427,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74459,7 +74464,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74496,7 +74501,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74533,7 +74538,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74570,7 +74575,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74608,7 +74613,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74646,7 +74651,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74685,7 +74690,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74722,7 +74727,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74760,7 +74765,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -74797,7 +74802,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIntegrationBasic"
+                "$ref": "#/components/schemas/APIEntitiesIntegration"
         '400':
           description: Bad request
         '401':
@@ -81357,7 +81362,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesDeployKey"
+                "$ref": "#/components/schemas/APIEntitiesDeployKeysProject"
         '400':
           description: Bad request
         '401':
@@ -89417,7 +89422,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesCiPipelineBasic"
+                  "$ref": "#/components/schemas/APIEntitiesCiPipelineBasicWithMetadata"
         '401':
           description: Unauthorized
         '403':
@@ -92522,7 +92527,9 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesCiJobBasic"
+                anyOf:
+                - "$ref": "#/components/schemas/APIEntitiesCiJob"
+                - "$ref": "#/components/schemas/APIEntitiesCiBridge"
         '400':
           description: Bad request
         '401':
@@ -92958,7 +92965,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesGroup"
+                "$ref": "#/components/schemas/APIEntitiesGroupDetail"
         '400':
           description: Bad Request
       requestBody:
@@ -94982,7 +94989,8 @@ paths:
         required: true
         description: Branch or tag name in the repository. `HEAD` or SHA references
           are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head`
-          instead of the branch name.
+          instead of the branch name. For merged results pipelines, use `refs/merge-requests/:iid/merge`.
+          For merge train pipelines, use `refs/merge-requests/:iid/train`.
         schema:
           type: string
         in: path
@@ -95064,7 +95072,8 @@ paths:
         required: true
         description: Branch or tag name in the repository. `HEAD` or SHA references
           are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head`
-          instead of the branch name.
+          instead of the branch name. For merged results pipelines, use `refs/merge-requests/:iid/merge`.
+          For merge train pipelines, use `refs/merge-requests/:iid/train`.
         schema:
           type: string
         in: path
@@ -98386,6 +98395,8 @@ paths:
           description: Unauthorized
         '403':
           description: Forbidden
+        '503':
+          description: Service unavailable
   "/api/v4/applications":
     post:
       operationId: postApiV4Applications
@@ -99012,7 +99023,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesCluster"
+                "$ref": "#/components/schemas/APIEntitiesClusterProject"
         '400':
           description: Validation error
         '403':
@@ -100696,9 +100707,12 @@ components:
       properties:
         key:
           type: string
+          description: Key of the custom attribute, unique for the user, group, or
+            project it belongs to.
           example: foo
         value:
           type: string
+          description: Value of the custom attribute.
           example: bar
     APIEntitiesIdentity:
       type: object
@@ -100757,9 +100771,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -101175,9 +101194,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -102385,9 +102409,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -102530,9 +102559,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -103030,9 +103064,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -107878,166 +107917,6 @@ components:
         cached:
           type: boolean
           example: true
-    APIEntitiesRelatedEpic:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          example: 123
-        work_item_id:
-          type: integer
-          example: 123
-        iid:
-          type: integer
-          example: 123
-        color:
-          type: string
-          example: "#1068bf"
-        text_color:
-          type: string
-          example: "#1068bf"
-        group_id:
-          type: integer
-          format: int64
-          example: 17
-        parent_id:
-          type: integer
-          format: int64
-          example: 12
-        parent_iid:
-          type: integer
-          example: 19
-        imported:
-          type: boolean
-          example: false
-        imported_from:
-          type: string
-          example: github
-        title:
-          type: string
-          example: My Epic
-        description:
-          type: string
-          example: Epic description
-        confidential:
-          type: boolean
-          example: false
-        author:
-          "$ref": "#/components/schemas/APIEntitiesUserBasic"
-        start_date:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        start_date_is_fixed:
-          type: boolean
-          example: true
-        start_date_fixed:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        start_date_from_inherited_source:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        start_date_from_milestones:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        end_date:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        due_date:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        due_date_is_fixed:
-          type: boolean
-          example: true
-        due_date_fixed:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        due_date_from_inherited_source:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        due_date_from_milestones:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        state:
-          type: string
-          example: opened
-        web_edit_url:
-          type: string
-          example: http://gitlab.example.com/groups/test/-/epics/4/edit
-        web_url:
-          type: string
-          example: http://gitlab.example.com/groups/test/-/epics/4
-        references:
-          type: array
-          items:
-            type: object
-        reference:
-          type: string
-          example: "&1"
-        created_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        updated_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        closed_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        labels:
-          type: array
-          items:
-            type: string
-        upvotes:
-          type: integer
-          example: 4
-        downvotes:
-          type: integer
-          example: 3
-        subscribed:
-          type: boolean
-          example: true
-        _links:
-          type: object
-          properties:
-            self:
-              type: string
-              example: http://gitlab.example.com/api/v4/groups/7/epics/5
-            epic_issues:
-              type: string
-              example: http://gitlab.example.com/api/v4/groups/7/epics/5/issues
-            group:
-              type: string
-              example: http://gitlab.example.com/api/v4/groups/7
-            parent:
-              type: string
-              example: http://gitlab.example.com/api/v4/groups/7/epics/4
-        related_epic_link_id:
-          type: integer
-          format: int64
-          example: 1
-        link_type:
-          type: string
-          example: relates_to
-        link_created_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        link_updated_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
     APIEntitiesEpic:
       type: object
       properties:
@@ -108205,6 +108084,166 @@ components:
           type: string
           format: date-time
           example: '2022-01-31T15:10:45.080Z'
+    APIEntitiesRelatedEpic:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 123
+        work_item_id:
+          type: integer
+          example: 123
+        iid:
+          type: integer
+          example: 123
+        color:
+          type: string
+          example: "#1068bf"
+        text_color:
+          type: string
+          example: "#1068bf"
+        group_id:
+          type: integer
+          format: int64
+          example: 17
+        parent_id:
+          type: integer
+          format: int64
+          example: 12
+        parent_iid:
+          type: integer
+          example: 19
+        imported:
+          type: boolean
+          example: false
+        imported_from:
+          type: string
+          example: github
+        title:
+          type: string
+          example: My Epic
+        description:
+          type: string
+          example: Epic description
+        confidential:
+          type: boolean
+          example: false
+        author:
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        start_date:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        start_date_is_fixed:
+          type: boolean
+          example: true
+        start_date_fixed:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        start_date_from_inherited_source:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        start_date_from_milestones:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        end_date:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        due_date:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        due_date_is_fixed:
+          type: boolean
+          example: true
+        due_date_fixed:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        due_date_from_inherited_source:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        due_date_from_milestones:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        state:
+          type: string
+          example: opened
+        web_edit_url:
+          type: string
+          example: http://gitlab.example.com/groups/test/-/epics/4/edit
+        web_url:
+          type: string
+          example: http://gitlab.example.com/groups/test/-/epics/4
+        references:
+          type: array
+          items:
+            type: object
+        reference:
+          type: string
+          example: "&1"
+        created_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        updated_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        closed_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        labels:
+          type: array
+          items:
+            type: string
+        upvotes:
+          type: integer
+          example: 4
+        downvotes:
+          type: integer
+          example: 3
+        subscribed:
+          type: boolean
+          example: true
+        _links:
+          type: object
+          properties:
+            self:
+              type: string
+              example: http://gitlab.example.com/api/v4/groups/7/epics/5
+            epic_issues:
+              type: string
+              example: http://gitlab.example.com/api/v4/groups/7/epics/5/issues
+            group:
+              type: string
+              example: http://gitlab.example.com/api/v4/groups/7
+            parent:
+              type: string
+              example: http://gitlab.example.com/api/v4/groups/7/epics/4
+        related_epic_link_id:
+          type: integer
+          format: int64
+          example: 1
+        link_type:
+          type: string
+          example: relates_to
+        link_created_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        link_updated_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
     APIEntitiesWorkItemsFeaturesFeatureFlag:
       type: object
       properties:
@@ -108296,6 +108335,60 @@ components:
           type: array
           items:
             "$ref": "#/components/schemas/APIEntitiesEpicBoardsList"
+    APIEntitiesEpicBoardsListDetails:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        label:
+          "$ref": "#/components/schemas/APIEntitiesLabelBasic"
+        position:
+          type: integer
+          example: 1
+        list_type:
+          type: string
+          example: backlog
+        collapsed:
+          type: boolean
+          example: false
+    APIEntitiesLinkedEpic:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        iid:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Linked epic
+        group_id:
+          type: integer
+          format: int64
+          example: 1
+        parent_id:
+          type: integer
+          format: int64
+          example: 1
+        has_children:
+          type: boolean
+          example: false
+        has_issues:
+          type: boolean
+          example: false
+        reference:
+          type: string
+          example: "&1"
+        url:
+          type: string
+          example: https://gitlab.example.com/groups/gitlab-org/-/epics/1
+        relation_url:
+          type: string
+          example: https://gitlab.example.com/groups/gitlab-org/-/epics/1/links/1
     EpicBaseEntity:
       type: object
       properties:
@@ -110196,6 +110289,20 @@ components:
               type: array
               items:
                 "$ref": "#/components/schemas/APIEntitiesMlMlflowKeyValue"
+    APIEntitiesMlMlflowGetRun:
+      type: object
+      properties:
+        run:
+          "$ref": "#/components/schemas/APIEntitiesMlMlflowRun"
+    APIEntitiesMlMlflowSearchRuns:
+      type: object
+      properties:
+        runs:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesMlMlflowRun"
+        next_page_token:
+          type: string
     APIEntitiesMlMlflowUpdateRun:
       type: object
       properties:
@@ -110249,6 +110356,15 @@ components:
         next_page_token:
           type: string
           description: Returned when the response is paginated
+    APIEntitiesMlMlflowSearchExperiments:
+      type: object
+      properties:
+        experiments:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesMlMlflowExperiment"
+        next_page_token:
+          type: string
     APIEntitiesMlMlflowNewExperiment:
       type: object
       properties:
@@ -110328,9 +110444,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -110405,97 +110526,6 @@ components:
           type: string
           format: date-time
           example: '2026-10-28T10:00:00.000Z'
-    APIEntitiesUser:
-      type: object
-      properties:
-        id:
-          type: integer
-          description: ID of the user.
-          format: int64
-          example: 1
-        username:
-          type: string
-          description: Username of the user.
-          example: admin
-        public_email:
-          type: string
-          description: Public email address of the user.
-          example: john@example.com
-        name:
-          type: string
-          description: Name of the user. For a bot user, `****` if the current user
-            cannot read the bot's project or group.
-          example: Administrator
-        state:
-          type: string
-          description: 'State of the user account. Possible values: `active`, `blocked`,
-            `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.'
-          example: active
-        locked:
-          type: boolean
-          description: If `true`, the user account is locked, and the user cannot
-            sign in until the lock expires or an administrator unlocks the account.
-        avatar_url:
-          type: string
-          description: URL of the user's avatar.
-          example: https://gravatar.com/avatar/1
-        avatar_path:
-          type: string
-          example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
-        custom_attributes:
-          type: array
-          items:
-            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
-        web_url:
-          type: string
-          description: URL of the user's profile.
-          example: https://gitlab.example.com/root
-        created_at:
-          type: string
-          description: Creation date and time of the user account in ISO 8601 format.
-          format: date-time
-        bio:
-          type: string
-          description: Biography of the user.
-        location:
-          type: string
-          description: Location of the user.
-        linkedin:
-          type: string
-          description: LinkedIn username of the user.
-        twitter:
-          type: string
-          description: Twitter username of the user.
-        discord:
-          type: string
-          description: Discord user ID of the user.
-        website_url:
-          type: string
-          description: Website of the user.
-        github:
-          type: string
-          description: GitHub username of the user.
-        job_title:
-          type: string
-          description: Job title of the user.
-        pronouns:
-          type: string
-          description: Pronouns of the user.
-        organization:
-          type: string
-          description: Organization of the user.
-        bot:
-          type: boolean
-        work_information:
-          type: string
-        followers:
-          type: integer
-        following:
-          type: integer
-        is_followed:
-          type: boolean
-        local_time:
-          type: string
     APIEntitiesUserWithAdmin:
       type: object
       properties:
@@ -110532,9 +110562,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -113998,9 +114033,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -114644,14 +114684,21 @@ components:
       properties:
         ai_planning_enabled:
           type: boolean
+          description: Whether planning is turned on for the work item. Becomes `true`
+            when planning is turned on, or when workplan content or a readiness score
+            is saved. Stays `true` unless the work item changes to a type without
+            a workplan.
           example: true
         has_content:
           type: boolean
+          description: Whether the workplan has content. False if no workplan was
+            written or the workplan was cleared, even when `ai_planning_enabled` is
+            `true`.
           example: true
         readiness_score:
           type: integer
-          description: Readiness score of the agent plan, from 0 to 100. Requires
-            the `workplan` feature flag for the root namespace.
+          description: Readiness score of the workplan, from 0 to 100. Requires the
+            `workplan` feature flag for the root namespace.
           example: 85
     APIEntitiesWorkItemsFeaturesCustomFieldsSelectOption:
       type: object
@@ -114830,6 +114877,10 @@ components:
             and Ultimate only. To list the linked items, use the `linked_items` endpoint.
           "$ref": "#/components/schemas/APIEntitiesWorkItemsFeaturesLinkedItems"
         agent_plan:
+          description: Workplan of the work item. Premium and Ultimate only. Requires
+            the `workplan` feature flag for the root namespace. Not returned unless
+            the current user can view internal notes, which needs the Planner, Reporter,
+            Security Manager, Developer, Maintainer, or Owner role.
           "$ref": "#/components/schemas/APIEntitiesWorkItemsFeaturesAgentPlan"
         custom_fields:
           description: Custom fields available for the work item type and their values
@@ -114854,6 +114905,8 @@ components:
           example: 1
         title:
           type: string
+          description: Title of the work item, up to 255 characters. For the title
+            rendered as HTML, see `title_html`.
           example: Fix the bug
         state:
           type: string
@@ -114880,10 +114933,15 @@ components:
           example: 0
         created_at:
           type: string
+          description: Time the work item was created. Administrators and users with
+            the Owner role can set it when they create the work item.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Time the work item was last updated. Adding or editing a comment
+            also changes it, at most once a minute. Changing only the position of
+            the work item in a list does not.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
@@ -114934,6 +114992,8 @@ components:
           example: https://gitlab.example.com/groups/gitlab-org/-/work_items/3
         moved_to_id:
           type: integer
+          description: ID of the work item this work item was moved to. Null if it
+            was not moved, or if the current user cannot view that work item.
           format: int64
           example: 3
         reference:
@@ -115010,6 +115070,8 @@ components:
           example: 1
         title:
           type: string
+          description: Title of the work item, up to 255 characters. For the title
+            rendered as HTML, see `title_html`.
           example: Fix the bug
         state:
           type: string
@@ -115036,10 +115098,15 @@ components:
           example: 0
         created_at:
           type: string
+          description: Time the work item was created. Administrators and users with
+            the Owner role can set it when they create the work item.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Time the work item was last updated. Adding or editing a comment
+            also changes it, at most once a minute. Changing only the position of
+            the work item in a list does not.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
@@ -115090,6 +115157,8 @@ components:
           example: https://gitlab.example.com/groups/gitlab-org/-/work_items/3
         moved_to_id:
           type: integer
+          description: ID of the work item this work item was moved to. Null if it
+            was not moved, or if the current user cannot view that work item.
           format: int64
           example: 3
         reference:
@@ -119986,6 +120055,15 @@ components:
           type: boolean
           description: Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043)
             in GitLab 19.3.
+    APIEntitiesUserStarsProject:
+      type: object
+      properties:
+        starred_since:
+          type: string
+          format: date-time
+          example: '2025-01-01T00:00:00.000Z'
+        user:
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
     APIEntitiesProjectGroupLink:
       type: object
       properties:
@@ -122402,9 +122480,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -122911,9 +122994,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -122967,6 +123055,73 @@ components:
           type: string
         approved:
           type: boolean
+    APIEntitiesBillableMember:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the user.
+          format: int64
+          example: 1
+        username:
+          type: string
+          description: Username of the user.
+          example: admin
+        public_email:
+          type: string
+          description: Public email address of the user.
+          example: john@example.com
+        name:
+          type: string
+          description: Name of the user. For a bot user, `****` if the current user
+            cannot read the bot's project or group.
+          example: Administrator
+        state:
+          type: string
+          description: 'State of the user account. Possible values: `active`, `blocked`,
+            `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.'
+          example: active
+        locked:
+          type: boolean
+          description: If `true`, the user account is locked, and the user cannot
+            sign in until the lock expires or an administrator unlocks the account.
+        avatar_url:
+          type: string
+          description: URL of the user's avatar.
+          example: https://gravatar.com/avatar/1
+        avatar_path:
+          type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
+          example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
+        custom_attributes:
+          type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
+          items:
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+        web_url:
+          type: string
+          description: URL of the user's profile.
+          example: https://gitlab.example.com/root
+        email:
+          type: string
+        last_activity_on:
+          type: string
+          format: date
+        membership_type:
+          type: string
+        removable:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        is_last_owner:
+          type: boolean
+        last_login_at:
+          type: string
+          format: date-time
     APIEntitiesBillableMembership:
       type: object
       properties:
@@ -123163,6 +123318,61 @@ components:
         user:
           description: User associated with the key.
           "$ref": "#/components/schemas/APIEntitiesUserPublic"
+    APIEntitiesDeployKeyWithUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the key.
+          format: int64
+          example: 1
+        title:
+          type: string
+          description: Title of the key.
+          example: Sample key 25
+        created_at:
+          type: string
+          description: Creation date and time of the key in ISO 8601 format.
+          format: date-time
+          example: '2015-09-03T07:24:44.627Z'
+        expires_at:
+          type: string
+          description: Expiration date and time of the key in ISO 8601 format.
+          format: date-time
+          example: '2020-09-03T07:24:44.627Z'
+        last_used_at:
+          type: string
+          description: Last usage date and time of the key in ISO 8601 format.
+          format: date-time
+          example: '2020-09-03T07:24:44.627Z'
+        key:
+          type: string
+          example: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQDNJAkI3Wdf0r13c8a5pEExB2YowPWCSVzfZV22pNBc1CuEbyYLHpUyaD0GwpGvFdx2aP7lMEk35k6Rz3ccBF6jRaVJyhsn5VNnW92PMpBJ/P1UebhXwsFHdQf5rTt082cSxWuk61kGWRQtk4ozt/J2DF/dIUVaLvc+z4HomT41fQ==
+        usage_type:
+          type: string
+          description: 'Usage type of the key: `auth`, `signing`, or `auth_and_signing`.
+            Deploy keys always use `auth_and_signing`.'
+          example: auth
+        fingerprint:
+          type: string
+          example: 4a:9d:64:15:ed:3a:e6:07:6e:89:36:b3:3b:03:05:d9
+        fingerprint_sha256:
+          type: string
+          example: Jrs3LD1Ji30xNLtTVf9NDCj7kkBgPBb2pjvTZ3HfIgU
+        projects_with_write_access:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesProjectIdentity"
+        projects_with_readonly_access:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesProjectIdentity"
+        user:
+          "$ref": "#/components/schemas/APIEntitiesUserPublic"
+        deploy_keys_projects:
+          type: array
+          items:
+            type: object
     APIEntitiesIssueDetails:
       type: object
       properties:
@@ -124260,6 +124470,102 @@ components:
           type: string
           format: date-time
           example: '2019-05-25T18:55:13.252Z'
+    APIEntitiesUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the user.
+          format: int64
+          example: 1
+        username:
+          type: string
+          description: Username of the user.
+          example: admin
+        public_email:
+          type: string
+          description: Public email address of the user.
+          example: john@example.com
+        name:
+          type: string
+          description: Name of the user. For a bot user, `****` if the current user
+            cannot read the bot's project or group.
+          example: Administrator
+        state:
+          type: string
+          description: 'State of the user account. Possible values: `active`, `blocked`,
+            `ldap_blocked`, `blocked_pending_approval`, `banned`, or `deactivated`.'
+          example: active
+        locked:
+          type: boolean
+          description: If `true`, the user account is locked, and the user cannot
+            sign in until the lock expires or an administrator unlocks the account.
+        avatar_url:
+          type: string
+          description: URL of the user's avatar.
+          example: https://gravatar.com/avatar/1
+        avatar_path:
+          type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
+          example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
+        custom_attributes:
+          type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
+          items:
+            "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
+        web_url:
+          type: string
+          description: URL of the user's profile.
+          example: https://gitlab.example.com/root
+        created_at:
+          type: string
+          description: Creation date and time of the user account in ISO 8601 format.
+          format: date-time
+        bio:
+          type: string
+          description: Biography of the user.
+        location:
+          type: string
+          description: Location of the user.
+        linkedin:
+          type: string
+          description: LinkedIn username of the user.
+        twitter:
+          type: string
+          description: Twitter username of the user.
+        discord:
+          type: string
+          description: Discord user ID of the user.
+        website_url:
+          type: string
+          description: Website of the user.
+        github:
+          type: string
+          description: GitHub username of the user.
+        job_title:
+          type: string
+          description: Job title of the user.
+        pronouns:
+          type: string
+          description: Pronouns of the user.
+        organization:
+          type: string
+          description: Organization of the user.
+        bot:
+          type: boolean
+        work_information:
+          type: string
+        followers:
+          type: integer
+        following:
+          type: integer
+        is_followed:
+          type: boolean
+        local_time:
+          type: string
     APIEntitiesCiJobArtifactFile:
       type: object
       properties:
@@ -125405,6 +125711,56 @@ components:
           type: array
           items:
             "$ref": "#/components/schemas/APIEntitiesCiVariable"
+    APIEntitiesCiPipelineBasicWithMetadata:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the pipeline.
+          format: int64
+          example: 1
+        iid:
+          type: integer
+          description: Internal ID of the pipeline.
+          example: 2
+        project_id:
+          type: integer
+          description: ID of the project of the pipeline.
+          format: int64
+          example: 3
+        sha:
+          type: string
+          description: SHA of the commit the pipeline runs for.
+          example: 0ec9e58fdfca6cdd6652c083c9edb53abc0bad52
+        ref:
+          type: string
+          description: Git reference of the pipeline.
+          example: feature-branch
+        status:
+          type: string
+          description: Status of the pipeline.
+          example: success
+        source:
+          type: string
+          description: Source that triggered the pipeline.
+          example: push
+        created_at:
+          type: string
+          description: Timestamp when the pipeline was created.
+          format: date-time
+          example: '2022-10-21T16:49:48.000+02:00'
+        updated_at:
+          type: string
+          description: Timestamp when the pipeline was last updated.
+          format: date-time
+          example: '2022-10-21T16:49:48.000+02:00'
+        web_url:
+          type: string
+          description: URL of the pipeline in the GitLab UI.
+          example: https://gitlab.example.com/gitlab-org/gitlab-foss/-/pipelines/61
+        name:
+          type: string
+          example: Build pipeline
     APIEntitiesCiPipelineWithMetadata:
       type: object
       properties:
@@ -127286,12 +127642,18 @@ components:
     APIEntitiesPlanLimit:
       type: object
       properties:
+        ai_project_memories_per_user:
+          type: integer
+          example: 50
         cargo_max_file_size:
           type: integer
           example: 5368709120
         ci_instance_level_variables:
           type: integer
           example: 25
+        ci_pipeline_inputs_count:
+          type: integer
+          example: 20
         ci_pipeline_size:
           type: integer
           example: 0
@@ -127352,6 +127714,15 @@ components:
         generic_packages_max_file_size:
           type: integer
           example: 5368709120
+        git_egress_bytes_per_month:
+          type: integer
+          example: 107374182400
+        git_egress_limit_mode:
+          type: string
+          enum:
+          - log
+          - hard
+          example: hard
         helm_max_file_size:
           type: integer
           example: 5242880
@@ -127580,9 +127951,14 @@ components:
           example: https://gravatar.com/avatar/1
         avatar_path:
           type: string
+          description: Not returned by the REST API, which returns `avatar_url` instead.
           example: "/user/avatar/28/The-Big-Lebowski-400-400.png"
         custom_attributes:
           type: array
+          description: 'Custom attributes of the user. Returned only when an administrator
+            sets `with_custom_attributes` to `true` on an endpoint that accepts it:
+            the users, projects, and groups endpoints. When Admin Mode is enabled,
+            the token also needs the `admin_mode` scope.'
           items:
             "$ref": "#/components/schemas/APIEntitiesCustomAttribute"
         web_url:
@@ -128130,7 +128506,6 @@ components:
         agent_identity_id:
           type: integer
           description: ID of the registered agent identity.
-          nullable: true
         sync_type:
           type: string
           enum:
@@ -135372,7 +135747,6 @@ components:
               access:
                 type: string
                 enum:
-                - personal_projects
                 - all_memberships
                 - selected_memberships
                 - user
@@ -135429,7 +135803,6 @@ components:
               access:
                 type: string
                 enum:
-                - personal_projects
                 - all_memberships
                 - selected_memberships
                 - user
@@ -145683,7 +146056,7 @@ components:
           type: string
           format: date-time
           description: Date when the release is or was ready.
-          nullable: true
+          minLength: 1
         milestones:
           type: array
           items:
@@ -153756,12 +154129,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -153771,8 +154144,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -153986,17 +154359,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -154024,7 +154397,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -154103,12 +154476,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -154118,8 +154491,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -154372,12 +154745,13 @@ components:
           nullable: true
         commit_events:
           type: boolean
-          description: Trigger event when a commit is created or updated.
+          description: Jira comments are created when an issue is referenced in a
+            commit.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Jira comments are created when an issue is referenced in a
+            merge request.
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -154465,17 +154839,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -154499,7 +154873,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -154685,12 +155059,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -154700,8 +155074,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -154971,17 +155345,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -155009,7 +155383,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155062,12 +155436,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155077,8 +155451,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -155210,17 +155584,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -155248,7 +155622,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155295,12 +155669,13 @@ components:
           nullable: true
         push_events:
           type: boolean
-          description: Trigger event for pushes to the repository.
+          description: Trigger TeamCity CI after every push to the repository, except
+            branch delete
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger TeamCity CI after a merge request has been created
+            or updated
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -155358,17 +155733,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -155392,7 +155767,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155442,12 +155817,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155457,8 +155832,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -155518,12 +155893,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -155533,8 +155908,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -156240,12 +156615,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -156255,8 +156630,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -156470,17 +156845,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -156508,7 +156883,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -156587,12 +156962,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -156602,8 +156977,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -156856,12 +157231,13 @@ components:
           nullable: true
         commit_events:
           type: boolean
-          description: Trigger event when a commit is created or updated.
+          description: Jira comments are created when an issue is referenced in a
+            commit.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Jira comments are created when an issue is referenced in a
+            merge request.
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -156949,17 +157325,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -156983,7 +157359,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157169,12 +157545,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157184,8 +157560,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -157455,17 +157831,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -157493,7 +157869,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157546,12 +157922,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157561,8 +157937,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -157694,17 +158070,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -157732,7 +158108,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157779,12 +158155,13 @@ components:
           nullable: true
         push_events:
           type: boolean
-          description: Trigger event for pushes to the repository.
+          description: Trigger TeamCity CI after every push to the repository, except
+            branch delete
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger TeamCity CI after a merge request has been created
+            or updated
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -157842,17 +158219,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -157876,7 +158253,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157926,12 +158303,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -157941,8 +158318,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -158002,12 +158379,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -158017,8 +158394,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -158724,12 +159101,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -158739,8 +159116,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -158954,17 +159331,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -158992,7 +159369,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -159071,12 +159448,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -159086,8 +159463,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -159340,12 +159717,13 @@ components:
           nullable: true
         commit_events:
           type: boolean
-          description: Trigger event when a commit is created or updated.
+          description: Jira comments are created when an issue is referenced in a
+            commit.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Jira comments are created when an issue is referenced in a
+            merge request.
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -159433,17 +159811,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -159467,7 +159845,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -159653,12 +160031,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -159668,8 +160046,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -159939,17 +160317,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -159977,7 +160355,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160030,12 +160408,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160045,8 +160423,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -160178,17 +160556,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -160216,7 +160594,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160263,12 +160641,13 @@ components:
           nullable: true
         push_events:
           type: boolean
-          description: Trigger event for pushes to the repository.
+          description: Trigger TeamCity CI after every push to the repository, except
+            branch delete
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger TeamCity CI after a merge request has been created
+            or updated
           nullable: true
         use_inherited_settings:
           type: boolean
@@ -160326,17 +160705,17 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -160360,7 +160739,7 @@ components:
           nullable: true
         incident_events:
           type: boolean
-          description: Trigger event when an incident is created.
+          description: Trigger event when an incident is created, closed, or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160410,12 +160789,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160425,8 +160804,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -160486,12 +160865,12 @@ components:
           nullable: true
         issues_events:
           type: boolean
-          description: Trigger event when a work item is created, updated, or closed.
+          description: Trigger event when a work item is created, closed, or reopened.
           nullable: true
         confidential_issues_events:
           type: boolean
-          description: Trigger event when a confidential work item is created, updated,
-            or closed.
+          description: Trigger event when a confidential work item is created, closed,
+            or reopened.
           nullable: true
         work_item_events:
           type: boolean
@@ -160501,8 +160880,8 @@ components:
           nullable: true
         merge_requests_events:
           type: boolean
-          description: Trigger event when a merge request is created, updated, or
-            merged.
+          description: Trigger event when a merge request is created, merged, approved,
+            closed, or reopened.
           nullable: true
         note_events:
           type: boolean
@@ -166046,11 +166425,10 @@ components:
               access:
                 type: string
                 enum:
-                - personal_projects
-                - all_memberships
-                - selected_memberships
                 - user
                 - instance
+                - all_memberships
+                - selected_memberships
                 description: Access to configure for the granular scope.
                 minLength: 1
               permissions:
@@ -166226,6 +166604,13 @@ components:
           - opensource
           description: Name of the plan to update.
           minLength: 1
+        ai_project_memories_per_user:
+          type: integer
+          description: Maximum number of project memory entries one user can keep
+            in a project. Set to `0` for unlimited. GitLab does not enforce this limit
+            yet. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280720)
+            in GitLab 19.8.
+          nullable: true
         cargo_max_file_size:
           type: integer
           description: Maximum Cargo package file size in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/33060)
@@ -166235,6 +166620,14 @@ components:
           type: integer
           description: Maximum number of instance-level CI/CD variables that can be
             defined.
+          nullable: true
+        ci_pipeline_inputs_count:
+          type: integer
+          minimum: 0
+          maximum: 500
+          description: Maximum number of CI/CD inputs in a single pipeline. Set to
+            `0` to block all CI/CD inputs. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601218)
+            in GitLab 19.7.
           nullable: true
         ci_pipeline_size:
           type: integer
@@ -166336,6 +166729,22 @@ components:
         generic_packages_max_file_size:
           type: integer
           description: Maximum generic package file size in bytes.
+          nullable: true
+        git_egress_bytes_per_month:
+          type: integer
+          description: Maximum number of bytes a top-level group or personal namespace
+            can fetch through Gitway each month. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
+            in GitLab 19.7.
+          nullable: true
+        git_egress_limit_mode:
+          type: string
+          enum:
+          - log
+          - hard
+          description: What Gitway does with Git requests for a namespace that has
+            reached `git_egress_bytes_per_month` this month. `log`, the default, allows
+            them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
+            in GitLab 19.7.
           nullable: true
         helm_max_file_size:
           type: integer

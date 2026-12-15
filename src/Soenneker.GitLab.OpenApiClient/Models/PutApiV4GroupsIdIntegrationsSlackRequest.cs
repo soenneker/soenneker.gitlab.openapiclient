@@ -140,7 +140,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ConfidentialIssueChannel { get => _explicitNullValueConfidentialIssueChannel; set { _explicitNullValueConfidentialIssueChannel = value; AdditionalData?.Remove("confidential_issue_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_issue_channel"); else _explicitNullProperties?.Remove("confidential_issue_channel"); } }
         private string _explicitNullValueConfidentialIssueChannel = default!;
 #endif
-        /// <summary>Trigger event when a confidential work item is created, updated, or closed.</summary>
+        /// <summary>Trigger event when a confidential work item is created, closed, or reopened.</summary>
         public bool? ConfidentialIssuesEvents { get => _explicitNullValueConfidentialIssuesEvents; set { _explicitNullValueConfidentialIssuesEvents = value; AdditionalData?.Remove("confidential_issues_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential_issues_events"); else _explicitNullProperties?.Remove("confidential_issues_events"); } }
         private bool? _explicitNullValueConfidentialIssuesEvents = default!;
         /// <summary>The name of the channel to receive confidential_note_events notifications</summary>
@@ -192,7 +192,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string IncidentChannel { get => _explicitNullValueIncidentChannel; set { _explicitNullValueIncidentChannel = value; AdditionalData?.Remove("incident_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incident_channel"); else _explicitNullProperties?.Remove("incident_channel"); } }
         private string _explicitNullValueIncidentChannel = default!;
 #endif
-        /// <summary>Trigger event when an incident is created.</summary>
+        /// <summary>Trigger event when an incident is created, closed, or reopened.</summary>
         public bool? IncidentEvents { get => _explicitNullValueIncidentEvents; set { _explicitNullValueIncidentEvents = value; AdditionalData?.Remove("incident_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incident_events"); else _explicitNullProperties?.Remove("incident_events"); } }
         private bool? _explicitNullValueIncidentEvents = default!;
         /// <summary>The name of the channel to receive issues_events notifications</summary>
@@ -205,7 +205,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string IssueChannel { get => _explicitNullValueIssueChannel; set { _explicitNullValueIssueChannel = value; AdditionalData?.Remove("issue_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_channel"); else _explicitNullProperties?.Remove("issue_channel"); } }
         private string _explicitNullValueIssueChannel = default!;
 #endif
-        /// <summary>Trigger event when a work item is created, updated, or closed.</summary>
+        /// <summary>Trigger event when a work item is created, closed, or reopened.</summary>
         public bool? IssuesEvents { get => _explicitNullValueIssuesEvents; set { _explicitNullValueIssuesEvents = value; AdditionalData?.Remove("issues_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues_events"); else _explicitNullProperties?.Remove("issues_events"); } }
         private bool? _explicitNullValueIssuesEvents = default!;
         /// <summary>Labels to send notifications for. Leave blank to receive notifications for all events.</summary>
@@ -238,7 +238,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string MergeRequestChannel { get => _explicitNullValueMergeRequestChannel; set { _explicitNullValueMergeRequestChannel = value; AdditionalData?.Remove("merge_request_channel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_channel"); else _explicitNullProperties?.Remove("merge_request_channel"); } }
         private string _explicitNullValueMergeRequestChannel = default!;
 #endif
-        /// <summary>Trigger event when a merge request is created, updated, or merged.</summary>
+        /// <summary>Trigger event when a merge request is created, merged, approved, closed, or reopened.</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
         /// <summary>The name of the channel to receive note_events notifications</summary>

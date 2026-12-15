@@ -50,7 +50,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Enable SSL verification. Defaults to `true` (enabled).</summary>
         public bool? EnableSslVerification { get => _explicitNullValueEnableSslVerification; set { _explicitNullValueEnableSslVerification = value; AdditionalData?.Remove("enable_ssl_verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_ssl_verification"); else _explicitNullProperties?.Remove("enable_ssl_verification"); } }
         private bool? _explicitNullValueEnableSslVerification = default!;
-        /// <summary>Trigger event when a merge request is created, updated, or merged.</summary>
+        /// <summary>Trigger TeamCity CI after a merge request has been created or updated</summary>
         public bool? MergeRequestsEvents { get => _explicitNullValueMergeRequestsEvents; set { _explicitNullValueMergeRequestsEvents = value; AdditionalData?.Remove("merge_requests_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_requests_events"); else _explicitNullProperties?.Remove("merge_requests_events"); } }
         private bool? _explicitNullValueMergeRequestsEvents = default!;
         /// <summary>The password of the user.</summary>
@@ -63,7 +63,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Password { get => _explicitNullValuePassword; set { _explicitNullValuePassword = value; AdditionalData?.Remove("password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password"); else _explicitNullProperties?.Remove("password"); } }
         private string _explicitNullValuePassword = default!;
 #endif
-        /// <summary>Trigger event for pushes to the repository.</summary>
+        /// <summary>Trigger TeamCity CI after every push to the repository, except branch delete</summary>
         public bool? PushEvents { get => _explicitNullValuePushEvents; set { _explicitNullValuePushEvents = value; AdditionalData?.Remove("push_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("push_events"); else _explicitNullProperties?.Remove("push_events"); } }
         private bool? _explicitNullValuePushEvents = default!;
         /// <summary>TeamCity root URL (for example, `https://teamcity.example.com`).</summary>
