@@ -66,7 +66,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6
+        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6. Declaring granular scopes records the fine-grained permissions of the application. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. Groups and projects in the set must belong to the group. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag and was introduced in GitLab 19.7.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationWithSecret"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications
             return requestInfo;
         }
         /// <summary>
-        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6
+        /// Creates an OAuth application owned by the specified group. The `secret` value is returned only when the application is created. This feature was introduced in GitLab 19.6. Declaring granular scopes records the fine-grained permissions of the application. GitLab creates the application and stores this set in one step. If GitLab rejects the set, it does not create the application. Groups and projects in the set must belong to the group. While an application has granular scopes, GitLab adds the `granular` scope to its `scopes`. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag and was introduced in GitLab 19.7.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

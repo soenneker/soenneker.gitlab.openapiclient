@@ -43,7 +43,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Number of open merge requests the current user is requested to review.</summary>
         public int? ReviewRequestedMergeRequests { get => _explicitNullValueReviewRequestedMergeRequests; set { _explicitNullValueReviewRequestedMergeRequests = value; AdditionalData?.Remove("review_requested_merge_requests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("review_requested_merge_requests"); else _explicitNullProperties?.Remove("review_requested_merge_requests"); } }
         private int? _explicitNullValueReviewRequestedMergeRequests = default!;
-        /// <summary>Number of pending to-do items for the current user.</summary>
+        /// <summary>Number of pending to-do items for the current user. When the `todos_pending_count_bounded` feature flag is enabled, counts at most 10,000 and returns 10,001 above that.</summary>
         public int? Todos { get => _explicitNullValueTodos; set { _explicitNullValueTodos = value; AdditionalData?.Remove("todos"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("todos"); else _explicitNullProperties?.Remove("todos"); } }
         private int? _explicitNullValueTodos = default!;
         /// <summary>

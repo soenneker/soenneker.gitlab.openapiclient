@@ -50,7 +50,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The id property</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>The request_data property</summary>
+        /// <summary>Request body. With a custom webhook template, it can be any JSON value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWebHookLogRequestDataProperty? RequestData { get => _explicitNullValueRequestData; set { _explicitNullValueRequestData = value; AdditionalData?.Remove("request_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_data"); else _explicitNullProperties?.Remove("request_data"); } }

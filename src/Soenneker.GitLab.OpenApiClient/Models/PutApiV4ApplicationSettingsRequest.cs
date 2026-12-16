@@ -1763,45 +1763,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? AkismetEnabled { get => _explicitNullValueAkismetEnabled; set { _explicitNullValueAkismetEnabled = value; AdditionalData?.Remove("akismet_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("akismet_enabled"); else _explicitNullProperties?.Remove("akismet_enabled"); } }
         private bool? _explicitNullValueAkismetEnabled = default!;
         /// <summary>If `true`, allows users to delete their accounts. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowAccountDeletion { get => _explicitNullValueAllowAccountDeletion; set { _explicitNullValueAllowAccountDeletion = value; AdditionalData?.Remove("allow_account_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_account_deletion"); else _explicitNullProperties?.Remove("allow_account_deletion"); } }
-        private string? _explicitNullValueAllowAccountDeletion = default!;
-#nullable restore
-#else
-        public string AllowAccountDeletion { get => _explicitNullValueAllowAccountDeletion; set { _explicitNullValueAllowAccountDeletion = value; AdditionalData?.Remove("allow_account_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_account_deletion"); else _explicitNullProperties?.Remove("allow_account_deletion"); } }
-        private string _explicitNullValueAllowAccountDeletion = default!;
-#endif
+        public bool? AllowAccountDeletion { get => _explicitNullValueAllowAccountDeletion; set { _explicitNullValueAllowAccountDeletion = value; AdditionalData?.Remove("allow_account_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_account_deletion"); else _explicitNullProperties?.Remove("allow_account_deletion"); } }
+        private bool? _explicitNullValueAllowAccountDeletion = default!;
         /// <summary>If `true`, allows all integrations on the instance. If `false`, only integrations in `allowed_integrations` are allowed. Ultimate only. [Added](https://gitlab.com/gitlab-org/gitlab/-/issues/500610) in GitLab 17.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowAllIntegrations { get => _explicitNullValueAllowAllIntegrations; set { _explicitNullValueAllowAllIntegrations = value; AdditionalData?.Remove("allow_all_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_all_integrations"); else _explicitNullProperties?.Remove("allow_all_integrations"); } }
-        private string? _explicitNullValueAllowAllIntegrations = default!;
-#nullable restore
-#else
-        public string AllowAllIntegrations { get => _explicitNullValueAllowAllIntegrations; set { _explicitNullValueAllowAllIntegrations = value; AdditionalData?.Remove("allow_all_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_all_integrations"); else _explicitNullProperties?.Remove("allow_all_integrations"); } }
-        private string _explicitNullValueAllowAllIntegrations = default!;
-#endif
+        public bool? AllowAllIntegrations { get => _explicitNullValueAllowAllIntegrations; set { _explicitNullValueAllowAllIntegrations = value; AdditionalData?.Remove("allow_all_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_all_integrations"); else _explicitNullProperties?.Remove("allow_all_integrations"); } }
+        private bool? _explicitNullValueAllowAllIntegrations = default!;
         /// <summary>If `true`, allows Google Cloud Application Default Credentials for offline transfer. Even when enabled, only administrators can use these credentials, and the bucket name must start with `gitlab-offline-transfer-`. Has no effect on GitLab.com. For more information, see [Allow application default credentials for offline transfer](https://docs.gitlab.com/administration/settings/import_and_export_settings/#allow-application-default-credentials-for-offline-transfer). [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/602489) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowApplicationDefaultCredentialsForOfflineTransfer { get => _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer; set { _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = value; AdditionalData?.Remove("allow_application_default_credentials_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_application_default_credentials_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_application_default_credentials_for_offline_transfer"); } }
-        private string? _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = default!;
-#nullable restore
-#else
-        public string AllowApplicationDefaultCredentialsForOfflineTransfer { get => _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer; set { _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = value; AdditionalData?.Remove("allow_application_default_credentials_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_application_default_credentials_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_application_default_credentials_for_offline_transfer"); } }
-        private string _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = default!;
-#endif
+        public bool? AllowApplicationDefaultCredentialsForOfflineTransfer { get => _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer; set { _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = value; AdditionalData?.Remove("allow_application_default_credentials_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_application_default_credentials_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_application_default_credentials_for_offline_transfer"); } }
+        private bool? _explicitNullValueAllowApplicationDefaultCredentialsForOfflineTransfer = default!;
         /// <summary>If `true`, skips confirmation when administrators reassign placeholder users. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/534330) in GitLab 18.0.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowBypassPlaceholderConfirmation { get => _explicitNullValueAllowBypassPlaceholderConfirmation; set { _explicitNullValueAllowBypassPlaceholderConfirmation = value; AdditionalData?.Remove("allow_bypass_placeholder_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_bypass_placeholder_confirmation"); else _explicitNullProperties?.Remove("allow_bypass_placeholder_confirmation"); } }
-        private string? _explicitNullValueAllowBypassPlaceholderConfirmation = default!;
-#nullable restore
-#else
-        public string AllowBypassPlaceholderConfirmation { get => _explicitNullValueAllowBypassPlaceholderConfirmation; set { _explicitNullValueAllowBypassPlaceholderConfirmation = value; AdditionalData?.Remove("allow_bypass_placeholder_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_bypass_placeholder_confirmation"); else _explicitNullProperties?.Remove("allow_bypass_placeholder_confirmation"); } }
-        private string _explicitNullValueAllowBypassPlaceholderConfirmation = default!;
-#endif
+        public bool? AllowBypassPlaceholderConfirmation { get => _explicitNullValueAllowBypassPlaceholderConfirmation; set { _explicitNullValueAllowBypassPlaceholderConfirmation = value; AdditionalData?.Remove("allow_bypass_placeholder_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_bypass_placeholder_confirmation"); else _explicitNullProperties?.Remove("allow_bypass_placeholder_confirmation"); } }
+        private bool? _explicitNullValueAllowBypassPlaceholderConfirmation = default!;
         /// <summary>The allow_contribution_mapping_to_admins property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1825,46 +1797,25 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>When `allow_all_integrations` is `false`, only integrations in this list are allowed on the instance. Ultimate only. [Added](https://gitlab.com/gitlab-org/gitlab/-/issues/500610) in GitLab 17.6.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? AllowedIntegrations { get => _explicitNullValueAllowedIntegrations; set { _explicitNullValueAllowedIntegrations = value; AdditionalData?.Remove("allowed_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_integrations"); else _explicitNullProperties?.Remove("allowed_integrations"); } }
-        private string? _explicitNullValueAllowedIntegrations = default!;
+        public List<string>? AllowedIntegrations { get => _explicitNullValueAllowedIntegrations; set { _explicitNullValueAllowedIntegrations = value; AdditionalData?.Remove("allowed_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_integrations"); else _explicitNullProperties?.Remove("allowed_integrations"); } }
+        private List<string>? _explicitNullValueAllowedIntegrations = default!;
 #nullable restore
 #else
-        public string AllowedIntegrations { get => _explicitNullValueAllowedIntegrations; set { _explicitNullValueAllowedIntegrations = value; AdditionalData?.Remove("allowed_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_integrations"); else _explicitNullProperties?.Remove("allowed_integrations"); } }
-        private string _explicitNullValueAllowedIntegrations = default!;
+        public List<string> AllowedIntegrations { get => _explicitNullValueAllowedIntegrations; set { _explicitNullValueAllowedIntegrations = value; AdditionalData?.Remove("allowed_integrations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_integrations"); else _explicitNullProperties?.Remove("allowed_integrations"); } }
+        private List<string> _explicitNullValueAllowedIntegrations = default!;
 #endif
         /// <summary>If `true`, allows group owners to manage LDAP. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowGroupOwnersToManageLdap { get => _explicitNullValueAllowGroupOwnersToManageLdap; set { _explicitNullValueAllowGroupOwnersToManageLdap = value; AdditionalData?.Remove("allow_group_owners_to_manage_ldap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_group_owners_to_manage_ldap"); else _explicitNullProperties?.Remove("allow_group_owners_to_manage_ldap"); } }
-        private string? _explicitNullValueAllowGroupOwnersToManageLdap = default!;
-#nullable restore
-#else
-        public string AllowGroupOwnersToManageLdap { get => _explicitNullValueAllowGroupOwnersToManageLdap; set { _explicitNullValueAllowGroupOwnersToManageLdap = value; AdditionalData?.Remove("allow_group_owners_to_manage_ldap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_group_owners_to_manage_ldap"); else _explicitNullProperties?.Remove("allow_group_owners_to_manage_ldap"); } }
-        private string _explicitNullValueAllowGroupOwnersToManageLdap = default!;
-#endif
+        public bool? AllowGroupOwnersToManageLdap { get => _explicitNullValueAllowGroupOwnersToManageLdap; set { _explicitNullValueAllowGroupOwnersToManageLdap = value; AdditionalData?.Remove("allow_group_owners_to_manage_ldap"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_group_owners_to_manage_ldap"); else _explicitNullProperties?.Remove("allow_group_owners_to_manage_ldap"); } }
+        private bool? _explicitNullValueAllowGroupOwnersToManageLdap = default!;
         /// <summary>If `true`, allows requests to the local network from webhooks and integrations. Deprecated. Use `allow_local_requests_from_web_hooks_and_services` instead.</summary>
         public bool? AllowLocalRequestsFromHooksAndServices { get => _explicitNullValueAllowLocalRequestsFromHooksAndServices; set { _explicitNullValueAllowLocalRequestsFromHooksAndServices = value; AdditionalData?.Remove("allow_local_requests_from_hooks_and_services"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_hooks_and_services"); else _explicitNullProperties?.Remove("allow_local_requests_from_hooks_and_services"); } }
         private bool? _explicitNullValueAllowLocalRequestsFromHooksAndServices = default!;
         /// <summary>If `true`, allows requests to the local network from system hooks.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowLocalRequestsFromSystemHooks { get => _explicitNullValueAllowLocalRequestsFromSystemHooks; set { _explicitNullValueAllowLocalRequestsFromSystemHooks = value; AdditionalData?.Remove("allow_local_requests_from_system_hooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_system_hooks"); else _explicitNullProperties?.Remove("allow_local_requests_from_system_hooks"); } }
-        private string? _explicitNullValueAllowLocalRequestsFromSystemHooks = default!;
-#nullable restore
-#else
-        public string AllowLocalRequestsFromSystemHooks { get => _explicitNullValueAllowLocalRequestsFromSystemHooks; set { _explicitNullValueAllowLocalRequestsFromSystemHooks = value; AdditionalData?.Remove("allow_local_requests_from_system_hooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_system_hooks"); else _explicitNullProperties?.Remove("allow_local_requests_from_system_hooks"); } }
-        private string _explicitNullValueAllowLocalRequestsFromSystemHooks = default!;
-#endif
+        public bool? AllowLocalRequestsFromSystemHooks { get => _explicitNullValueAllowLocalRequestsFromSystemHooks; set { _explicitNullValueAllowLocalRequestsFromSystemHooks = value; AdditionalData?.Remove("allow_local_requests_from_system_hooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_system_hooks"); else _explicitNullProperties?.Remove("allow_local_requests_from_system_hooks"); } }
+        private bool? _explicitNullValueAllowLocalRequestsFromSystemHooks = default!;
         /// <summary>If `true`, allows requests to the local network from webhooks and integrations.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowLocalRequestsFromWebHooksAndServices { get => _explicitNullValueAllowLocalRequestsFromWebHooksAndServices; set { _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = value; AdditionalData?.Remove("allow_local_requests_from_web_hooks_and_services"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_web_hooks_and_services"); else _explicitNullProperties?.Remove("allow_local_requests_from_web_hooks_and_services"); } }
-        private string? _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = default!;
-#nullable restore
-#else
-        public string AllowLocalRequestsFromWebHooksAndServices { get => _explicitNullValueAllowLocalRequestsFromWebHooksAndServices; set { _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = value; AdditionalData?.Remove("allow_local_requests_from_web_hooks_and_services"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_web_hooks_and_services"); else _explicitNullProperties?.Remove("allow_local_requests_from_web_hooks_and_services"); } }
-        private string _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = default!;
-#endif
+        public bool? AllowLocalRequestsFromWebHooksAndServices { get => _explicitNullValueAllowLocalRequestsFromWebHooksAndServices; set { _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = value; AdditionalData?.Remove("allow_local_requests_from_web_hooks_and_services"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_local_requests_from_web_hooks_and_services"); else _explicitNullProperties?.Remove("allow_local_requests_from_web_hooks_and_services"); } }
+        private bool? _explicitNullValueAllowLocalRequestsFromWebHooksAndServices = default!;
         /// <summary>The allow_possible_spam property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1876,28 +1827,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueAllowPossibleSpam = default!;
 #endif
         /// <summary>If `true`, users assigned up to the Guest role can create groups and personal projects. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowProjectCreationForGuestAndBelow { get => _explicitNullValueAllowProjectCreationForGuestAndBelow; set { _explicitNullValueAllowProjectCreationForGuestAndBelow = value; AdditionalData?.Remove("allow_project_creation_for_guest_and_below"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_project_creation_for_guest_and_below"); else _explicitNullProperties?.Remove("allow_project_creation_for_guest_and_below"); } }
-        private string? _explicitNullValueAllowProjectCreationForGuestAndBelow = default!;
-#nullable restore
-#else
-        public string AllowProjectCreationForGuestAndBelow { get => _explicitNullValueAllowProjectCreationForGuestAndBelow; set { _explicitNullValueAllowProjectCreationForGuestAndBelow = value; AdditionalData?.Remove("allow_project_creation_for_guest_and_below"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_project_creation_for_guest_and_below"); else _explicitNullProperties?.Remove("allow_project_creation_for_guest_and_below"); } }
-        private string _explicitNullValueAllowProjectCreationForGuestAndBelow = default!;
-#endif
+        public bool? AllowProjectCreationForGuestAndBelow { get => _explicitNullValueAllowProjectCreationForGuestAndBelow; set { _explicitNullValueAllowProjectCreationForGuestAndBelow = value; AdditionalData?.Remove("allow_project_creation_for_guest_and_below"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_project_creation_for_guest_and_below"); else _explicitNullProperties?.Remove("allow_project_creation_for_guest_and_below"); } }
+        private bool? _explicitNullValueAllowProjectCreationForGuestAndBelow = default!;
         /// <summary>If `true`, allows using a registration token to create a runner. Defaults to `true`.</summary>
         public bool? AllowRunnerRegistrationToken { get => _explicitNullValueAllowRunnerRegistrationToken; set { _explicitNullValueAllowRunnerRegistrationToken = value; AdditionalData?.Remove("allow_runner_registration_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_runner_registration_token"); else _explicitNullProperties?.Remove("allow_runner_registration_token"); } }
         private bool? _explicitNullValueAllowRunnerRegistrationToken = default!;
         /// <summary>If `true`, allows S3-compatible object storage for offline transfer. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579705) in GitLab 18.9.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AllowS3CompatibleStorageForOfflineTransfer { get => _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer; set { _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = value; AdditionalData?.Remove("allow_s3_compatible_storage_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_s3_compatible_storage_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_s3_compatible_storage_for_offline_transfer"); } }
-        private string? _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = default!;
-#nullable restore
-#else
-        public string AllowS3CompatibleStorageForOfflineTransfer { get => _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer; set { _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = value; AdditionalData?.Remove("allow_s3_compatible_storage_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_s3_compatible_storage_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_s3_compatible_storage_for_offline_transfer"); } }
-        private string _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = default!;
-#endif
+        public bool? AllowS3CompatibleStorageForOfflineTransfer { get => _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer; set { _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = value; AdditionalData?.Remove("allow_s3_compatible_storage_for_offline_transfer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_s3_compatible_storage_for_offline_transfer"); else _explicitNullProperties?.Remove("allow_s3_compatible_storage_for_offline_transfer"); } }
+        private bool? _explicitNullValueAllowS3CompatibleStorageForOfflineTransfer = default!;
         /// <summary>The allow_top_level_group_owners_to_create_service_accounts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1929,15 +1866,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueArchiveBuildsInHumanReadable = default!;
 #endif
         /// <summary>Maximum number of AsciiDoc include directives processed in any one document. Default: `32`. Maximum: `64`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AsciidocMaxIncludes { get => _explicitNullValueAsciidocMaxIncludes; set { _explicitNullValueAsciidocMaxIncludes = value; AdditionalData?.Remove("asciidoc_max_includes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asciidoc_max_includes"); else _explicitNullProperties?.Remove("asciidoc_max_includes"); } }
-        private string? _explicitNullValueAsciidocMaxIncludes = default!;
-#nullable restore
-#else
-        public string AsciidocMaxIncludes { get => _explicitNullValueAsciidocMaxIncludes; set { _explicitNullValueAsciidocMaxIncludes = value; AdditionalData?.Remove("asciidoc_max_includes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asciidoc_max_includes"); else _explicitNullProperties?.Remove("asciidoc_max_includes"); } }
-        private string _explicitNullValueAsciidocMaxIncludes = default!;
-#endif
+        public int? AsciidocMaxIncludes { get => _explicitNullValueAsciidocMaxIncludes; set { _explicitNullValueAsciidocMaxIncludes = value; AdditionalData?.Remove("asciidoc_max_includes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asciidoc_max_includes"); else _explicitNullProperties?.Remove("asciidoc_max_includes"); } }
+        private int? _explicitNullValueAsciidocMaxIncludes = default!;
         /// <summary>Assets that match these domains are not proxied. Wildcards allowed. Your GitLab installation URL is automatically allowlisted. GitLab restart is required to apply changes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1988,25 +1918,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? AuthnDataRetentionCleanupEnabled { get => _explicitNullValueAuthnDataRetentionCleanupEnabled; set { _explicitNullValueAuthnDataRetentionCleanupEnabled = value; AdditionalData?.Remove("authn_data_retention_cleanup_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authn_data_retention_cleanup_enabled"); else _explicitNullProperties?.Remove("authn_data_retention_cleanup_enabled"); } }
         private bool? _explicitNullValueAuthnDataRetentionCleanupEnabled = default!;
         /// <summary>If `true`, GitLab uses the `authorized_keys` file to authenticate SSH keys, which supports Git over SSH without additional configuration. Disable only if you have configured your OpenSSH server to use `AuthorizedKeysCommand`. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AuthorizedKeysEnabled { get => _explicitNullValueAuthorizedKeysEnabled; set { _explicitNullValueAuthorizedKeysEnabled = value; AdditionalData?.Remove("authorized_keys_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorized_keys_enabled"); else _explicitNullProperties?.Remove("authorized_keys_enabled"); } }
-        private string? _explicitNullValueAuthorizedKeysEnabled = default!;
-#nullable restore
-#else
-        public string AuthorizedKeysEnabled { get => _explicitNullValueAuthorizedKeysEnabled; set { _explicitNullValueAuthorizedKeysEnabled = value; AdditionalData?.Remove("authorized_keys_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorized_keys_enabled"); else _explicitNullProperties?.Remove("authorized_keys_enabled"); } }
-        private string _explicitNullValueAuthorizedKeysEnabled = default!;
-#endif
+        public bool? AuthorizedKeysEnabled { get => _explicitNullValueAuthorizedKeysEnabled; set { _explicitNullValueAuthorizedKeysEnabled = value; AdditionalData?.Remove("authorized_keys_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorized_keys_enabled"); else _explicitNullProperties?.Remove("authorized_keys_enabled"); } }
+        private bool? _explicitNullValueAuthorizedKeysEnabled = default!;
         /// <summary>If `true`, newly awarded achievements are accepted automatically and appear on user profiles immediately. Does not affect achievements awarded before this setting is enabled. Recipients can still hide any achievement. Default value: `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/607750) in GitLab 19.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoAcceptAwardedAchievements { get => _explicitNullValueAutoAcceptAwardedAchievements; set { _explicitNullValueAutoAcceptAwardedAchievements = value; AdditionalData?.Remove("auto_accept_awarded_achievements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_accept_awarded_achievements"); else _explicitNullProperties?.Remove("auto_accept_awarded_achievements"); } }
-        private string? _explicitNullValueAutoAcceptAwardedAchievements = default!;
-#nullable restore
-#else
-        public string AutoAcceptAwardedAchievements { get => _explicitNullValueAutoAcceptAwardedAchievements; set { _explicitNullValueAutoAcceptAwardedAchievements = value; AdditionalData?.Remove("auto_accept_awarded_achievements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_accept_awarded_achievements"); else _explicitNullProperties?.Remove("auto_accept_awarded_achievements"); } }
-        private string _explicitNullValueAutoAcceptAwardedAchievements = default!;
-#endif
+        public bool? AutoAcceptAwardedAchievements { get => _explicitNullValueAutoAcceptAwardedAchievements; set { _explicitNullValueAutoAcceptAwardedAchievements = value; AdditionalData?.Remove("auto_accept_awarded_achievements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_accept_awarded_achievements"); else _explicitNullProperties?.Remove("auto_accept_awarded_achievements"); } }
+        private bool? _explicitNullValueAutoAcceptAwardedAchievements = default!;
         /// <summary>If `true`, automatically bans users from the application when they download more than the maximum number of unique projects in the time period specified by `max_number_of_repository_downloads` and `max_number_of_repository_downloads_within_time_period`. GitLab Self-Managed, Ultimate only.</summary>
         public bool? AutoBanUserOnExcessiveProjectsDownload { get => _explicitNullValueAutoBanUserOnExcessiveProjectsDownload; set { _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = value; AdditionalData?.Remove("auto_ban_user_on_excessive_projects_download"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_ban_user_on_excessive_projects_download"); else _explicitNullProperties?.Remove("auto_ban_user_on_excessive_projects_download"); } }
         private bool? _explicitNullValueAutoBanUserOnExcessiveProjectsDownload = default!;
@@ -2027,15 +1943,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueAutoDevopsDomain = default!;
 #endif
         /// <summary>If `true`, enables Auto DevOps for projects by default. Auto DevOps automatically builds, tests, and deploys applications based on a predefined CI/CD configuration.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
-        private string? _explicitNullValueAutoDevopsEnabled = default!;
-#nullable restore
-#else
-        public string AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
-        private string _explicitNullValueAutoDevopsEnabled = default!;
-#endif
+        public bool? AutoDevopsEnabled { get => _explicitNullValueAutoDevopsEnabled; set { _explicitNullValueAutoDevopsEnabled = value; AdditionalData?.Remove("auto_devops_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_devops_enabled"); else _explicitNullProperties?.Remove("auto_devops_enabled"); } }
+        private bool? _explicitNullValueAutoDevopsEnabled = default!;
         /// <summary>If `true`, enables automatic reviews by GitLab Duo on merge requests.</summary>
         public bool? AutoDuoCodeReviewEnabled { get => _explicitNullValueAutoDuoCodeReviewEnabled; set { _explicitNullValueAutoDuoCodeReviewEnabled = value; AdditionalData?.Remove("auto_duo_code_review_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_duo_code_review_enabled"); else _explicitNullProperties?.Remove("auto_duo_code_review_enabled"); } }
         private bool? _explicitNullValueAutoDuoCodeReviewEnabled = default!;
@@ -2050,15 +1959,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueAutoDuoCodeReviewOnPushEnabled = default!;
 #endif
         /// <summary>If `true`, permits automatic allocation of purchased storage in a namespace. Relevant only to EE distributions.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AutomaticPurchasedStorageAllocation { get => _explicitNullValueAutomaticPurchasedStorageAllocation; set { _explicitNullValueAutomaticPurchasedStorageAllocation = value; AdditionalData?.Remove("automatic_purchased_storage_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_purchased_storage_allocation"); else _explicitNullProperties?.Remove("automatic_purchased_storage_allocation"); } }
-        private string? _explicitNullValueAutomaticPurchasedStorageAllocation = default!;
-#nullable restore
-#else
-        public string AutomaticPurchasedStorageAllocation { get => _explicitNullValueAutomaticPurchasedStorageAllocation; set { _explicitNullValueAutomaticPurchasedStorageAllocation = value; AdditionalData?.Remove("automatic_purchased_storage_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_purchased_storage_allocation"); else _explicitNullProperties?.Remove("automatic_purchased_storage_allocation"); } }
-        private string _explicitNullValueAutomaticPurchasedStorageAllocation = default!;
-#endif
+        public bool? AutomaticPurchasedStorageAllocation { get => _explicitNullValueAutomaticPurchasedStorageAllocation; set { _explicitNullValueAutomaticPurchasedStorageAllocation = value; AdditionalData?.Remove("automatic_purchased_storage_allocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automatic_purchased_storage_allocation"); else _explicitNullProperties?.Remove("automatic_purchased_storage_allocation"); } }
+        private bool? _explicitNullValueAutomaticPurchasedStorageAllocation = default!;
         /// <summary>The background_operations_max_jobs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2082,15 +1984,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? BitbucketServerImportLimit { get => _explicitNullValueBitbucketServerImportLimit; set { _explicitNullValueBitbucketServerImportLimit = value; AdditionalData?.Remove("bitbucket_server_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bitbucket_server_import_limit"); else _explicitNullProperties?.Remove("bitbucket_server_import_limit"); } }
         private int? _explicitNullValueBitbucketServerImportLimit = default!;
         /// <summary>If `true`, blocks CI/CD JWT and OIDC token generation for projects that have reclaimed a previously used namespace path. Default is `true`. Disable only if you accept the authentication bypass risk of namespace path reclamation. GitLab Self-Managed and GitLab Dedicated only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? BlockJwtForReclaimedPaths { get => _explicitNullValueBlockJwtForReclaimedPaths; set { _explicitNullValueBlockJwtForReclaimedPaths = value; AdditionalData?.Remove("block_jwt_for_reclaimed_paths"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("block_jwt_for_reclaimed_paths"); else _explicitNullProperties?.Remove("block_jwt_for_reclaimed_paths"); } }
-        private string? _explicitNullValueBlockJwtForReclaimedPaths = default!;
-#nullable restore
-#else
-        public string BlockJwtForReclaimedPaths { get => _explicitNullValueBlockJwtForReclaimedPaths; set { _explicitNullValueBlockJwtForReclaimedPaths = value; AdditionalData?.Remove("block_jwt_for_reclaimed_paths"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("block_jwt_for_reclaimed_paths"); else _explicitNullProperties?.Remove("block_jwt_for_reclaimed_paths"); } }
-        private string _explicitNullValueBlockJwtForReclaimedPaths = default!;
-#endif
+        public bool? BlockJwtForReclaimedPaths { get => _explicitNullValueBlockJwtForReclaimedPaths; set { _explicitNullValueBlockJwtForReclaimedPaths = value; AdditionalData?.Remove("block_jwt_for_reclaimed_paths"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("block_jwt_for_reclaimed_paths"); else _explicitNullProperties?.Remove("block_jwt_for_reclaimed_paths"); } }
+        private bool? _explicitNullValueBlockJwtForReclaimedPaths = default!;
         /// <summary>Maximum number of `upsertUserBudgetCapOverrides` and `upsertFlatUserCap` GraphQL mutation calls per day per user. Default: `20000`. Set to `0` to disable the rate limit. GitLab.com only. Behind a feature flag named `enforce_budget_cap_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308) in GitLab 19.6.</summary>
         public int? BudgetCapUpdatePerDayLimit { get => _explicitNullValueBudgetCapUpdatePerDayLimit; set { _explicitNullValueBudgetCapUpdatePerDayLimit = value; AdditionalData?.Remove("budget_cap_update_per_day_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budget_cap_update_per_day_limit"); else _explicitNullProperties?.Remove("budget_cap_update_per_day_limit"); } }
         private int? _explicitNullValueBudgetCapUpdatePerDayLimit = default!;
@@ -2109,29 +2004,15 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, enables migrating GitLab groups and projects by direct transfer.</summary>
         public bool? BulkImportEnabled { get => _explicitNullValueBulkImportEnabled; set { _explicitNullValueBulkImportEnabled = value; AdditionalData?.Remove("bulk_import_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bulk_import_enabled"); else _explicitNullProperties?.Remove("bulk_import_enabled"); } }
         private bool? _explicitNullValueBulkImportEnabled = default!;
-        /// <summary>Maximum download file size, in MB, when importing from source GitLab instances by direct transfer.</summary>
+        /// <summary>Deprecated. Has no effect. Use `bulk_import_max_download_file_size` instead.</summary>
         public int? BulkImportMaxDownloadFile { get => _explicitNullValueBulkImportMaxDownloadFile; set { _explicitNullValueBulkImportMaxDownloadFile = value; AdditionalData?.Remove("bulk_import_max_download_file"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bulk_import_max_download_file"); else _explicitNullProperties?.Remove("bulk_import_max_download_file"); } }
         private int? _explicitNullValueBulkImportMaxDownloadFile = default!;
         /// <summary>Maximum download file size when importing from source GitLab instances by direct transfer.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? BulkImportMaxDownloadFileSize { get => _explicitNullValueBulkImportMaxDownloadFileSize; set { _explicitNullValueBulkImportMaxDownloadFileSize = value; AdditionalData?.Remove("bulk_import_max_download_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bulk_import_max_download_file_size"); else _explicitNullProperties?.Remove("bulk_import_max_download_file_size"); } }
-        private string? _explicitNullValueBulkImportMaxDownloadFileSize = default!;
-#nullable restore
-#else
-        public string BulkImportMaxDownloadFileSize { get => _explicitNullValueBulkImportMaxDownloadFileSize; set { _explicitNullValueBulkImportMaxDownloadFileSize = value; AdditionalData?.Remove("bulk_import_max_download_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bulk_import_max_download_file_size"); else _explicitNullProperties?.Remove("bulk_import_max_download_file_size"); } }
-        private string _explicitNullValueBulkImportMaxDownloadFileSize = default!;
-#endif
+        public int? BulkImportMaxDownloadFileSize { get => _explicitNullValueBulkImportMaxDownloadFileSize; set { _explicitNullValueBulkImportMaxDownloadFileSize = value; AdditionalData?.Remove("bulk_import_max_download_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bulk_import_max_download_file_size"); else _explicitNullProperties?.Remove("bulk_import_max_download_file_size"); } }
+        private int? _explicitNullValueBulkImportMaxDownloadFileSize = default!;
         /// <summary>If `true`, users can create top-level groups. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CanCreateGroup { get => _explicitNullValueCanCreateGroup; set { _explicitNullValueCanCreateGroup = value; AdditionalData?.Remove("can_create_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_create_group"); else _explicitNullProperties?.Remove("can_create_group"); } }
-        private string? _explicitNullValueCanCreateGroup = default!;
-#nullable restore
-#else
-        public string CanCreateGroup { get => _explicitNullValueCanCreateGroup; set { _explicitNullValueCanCreateGroup = value; AdditionalData?.Remove("can_create_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_create_group"); else _explicitNullProperties?.Remove("can_create_group"); } }
-        private string _explicitNullValueCanCreateGroup = default!;
-#endif
+        public bool? CanCreateGroup { get => _explicitNullValueCanCreateGroup; set { _explicitNullValueCanCreateGroup = value; AdditionalData?.Remove("can_create_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_create_group"); else _explicitNullProperties?.Remove("can_create_group"); } }
+        private bool? _explicitNullValueCanCreateGroup = default!;
         /// <summary>The can_create_organization property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2143,15 +2024,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueCanCreateOrganization = default!;
 #endif
         /// <summary>If `true`, makes licensed EE features available to projects only if the project namespace&apos;s plan includes the feature or if the project is public. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CheckNamespacePlan { get => _explicitNullValueCheckNamespacePlan; set { _explicitNullValueCheckNamespacePlan = value; AdditionalData?.Remove("check_namespace_plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("check_namespace_plan"); else _explicitNullProperties?.Remove("check_namespace_plan"); } }
-        private string? _explicitNullValueCheckNamespacePlan = default!;
-#nullable restore
-#else
-        public string CheckNamespacePlan { get => _explicitNullValueCheckNamespacePlan; set { _explicitNullValueCheckNamespacePlan = value; AdditionalData?.Remove("check_namespace_plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("check_namespace_plan"); else _explicitNullProperties?.Remove("check_namespace_plan"); } }
-        private string _explicitNullValueCheckNamespacePlan = default!;
-#endif
+        public bool? CheckNamespacePlan { get => _explicitNullValueCheckNamespacePlan; set { _explicitNullValueCheckNamespacePlan = value; AdditionalData?.Remove("check_namespace_plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("check_namespace_plan"); else _explicitNullProperties?.Remove("check_namespace_plan"); } }
+        private bool? _explicitNullValueCheckNamespacePlan = default!;
         /// <summary>The ci_cd_catalog_projects_allowlist property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2209,19 +2083,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of jobs that a pipeline configuration can define, including jobs that `rules` exclude. Pipelines over the limit fail only when the `ci_pipeline_job_candidates_limit` feature flag is enabled. Must be between `0` and `10000`. Default: `0`, which disables the limit.</summary>
         public int? CiMaxJobCandidatesPerPipeline { get => _explicitNullValueCiMaxJobCandidatesPerPipeline; set { _explicitNullValueCiMaxJobCandidatesPerPipeline = value; AdditionalData?.Remove("ci_max_job_candidates_per_pipeline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_job_candidates_per_pipeline"); else _explicitNullProperties?.Remove("ci_max_job_candidates_per_pipeline"); } }
         private int? _explicitNullValueCiMaxJobCandidatesPerPipeline = default!;
-        /// <summary>Maximum number of runner managers for each runner. If a runner exceeds this limit, GitLab brings it back to the limit by deleting managers that have not contacted GitLab for at least two hours, starting with the most stale. Applies only when the `log_runner_manager_cap` or `enforce_runner_manager_cap` feature flag is enabled. Default: `100000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.</summary>
+        /// <summary>Maximum number of runner managers for each runner. If a runner exceeds this limit, GitLab brings it back to the limit by deleting managers that have not contacted GitLab for at least two hours, starting with the most stale. Default: `100000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6 with feature flags named `log_runner_manager_cap` and `enforce_runner_manager_cap`, disabled by default. [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279961) in GitLab 19.8. Feature flags `log_runner_manager_cap` and `enforce_runner_manager_cap` removed.</summary>
         public int? CiMaxRunnerManagersPerRunner { get => _explicitNullValueCiMaxRunnerManagersPerRunner; set { _explicitNullValueCiMaxRunnerManagersPerRunner = value; AdditionalData?.Remove("ci_max_runner_managers_per_runner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_runner_managers_per_runner"); else _explicitNullProperties?.Remove("ci_max_runner_managers_per_runner"); } }
         private int? _explicitNullValueCiMaxRunnerManagersPerRunner = default!;
         /// <summary>Maximum amount of memory, in bytes, that can be allocated for the pipeline configuration, with all included YAML configuration files.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CiMaxTotalYamlSizeBytes { get => _explicitNullValueCiMaxTotalYamlSizeBytes; set { _explicitNullValueCiMaxTotalYamlSizeBytes = value; AdditionalData?.Remove("ci_max_total_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_total_yaml_size_bytes"); else _explicitNullProperties?.Remove("ci_max_total_yaml_size_bytes"); } }
-        private string? _explicitNullValueCiMaxTotalYamlSizeBytes = default!;
-#nullable restore
-#else
-        public string CiMaxTotalYamlSizeBytes { get => _explicitNullValueCiMaxTotalYamlSizeBytes; set { _explicitNullValueCiMaxTotalYamlSizeBytes = value; AdditionalData?.Remove("ci_max_total_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_total_yaml_size_bytes"); else _explicitNullProperties?.Remove("ci_max_total_yaml_size_bytes"); } }
-        private string _explicitNullValueCiMaxTotalYamlSizeBytes = default!;
-#endif
+        public int? CiMaxTotalYamlSizeBytes { get => _explicitNullValueCiMaxTotalYamlSizeBytes; set { _explicitNullValueCiMaxTotalYamlSizeBytes = value; AdditionalData?.Remove("ci_max_total_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_max_total_yaml_size_bytes"); else _explicitNullProperties?.Remove("ci_max_total_yaml_size_bytes"); } }
+        private int? _explicitNullValueCiMaxTotalYamlSizeBytes = default!;
         /// <summary>Maximum number of `ciMinutesUsage` GraphQL requests that select `projects`, per hour per user. Default: `600`. Set to `0` to disable the rate limit. GitLab.com only. Behind a feature flag named `enforce_ci_minutes_usage_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269636) in GitLab 19.7.</summary>
         public int? CiMinutesUsageProjectsPerHourLimit { get => _explicitNullValueCiMinutesUsageProjectsPerHourLimit; set { _explicitNullValueCiMinutesUsageProjectsPerHourLimit = value; AdditionalData?.Remove("ci_minutes_usage_projects_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_minutes_usage_projects_per_hour_limit"); else _explicitNullProperties?.Remove("ci_minutes_usage_projects_per_hour_limit"); } }
         private int? _explicitNullValueCiMinutesUsageProjectsPerHourLimit = default!;
@@ -2229,15 +2096,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? CiMinutesUsageProjectsPerMinuteLimit { get => _explicitNullValueCiMinutesUsageProjectsPerMinuteLimit; set { _explicitNullValueCiMinutesUsageProjectsPerMinuteLimit = value; AdditionalData?.Remove("ci_minutes_usage_projects_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_minutes_usage_projects_per_minute_limit"); else _explicitNullProperties?.Remove("ci_minutes_usage_projects_per_minute_limit"); } }
         private int? _explicitNullValueCiMinutesUsageProjectsPerMinuteLimit = default!;
         /// <summary>Time window, in seconds, before new CI partitions are created and the system switches to the next set of partitions. Must be between 1 month and 6 months. Default is 1 month (`2592000`). Write-only. Not returned in GET responses. Deprecated. Use `ci_partitions_in_seconds_limit_human_readable` instead. Scheduled for removal in API v5.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CiPartitionsInSecondsLimit { get => _explicitNullValueCiPartitionsInSecondsLimit; set { _explicitNullValueCiPartitionsInSecondsLimit = value; AdditionalData?.Remove("ci_partitions_in_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_partitions_in_seconds_limit"); else _explicitNullProperties?.Remove("ci_partitions_in_seconds_limit"); } }
-        private string? _explicitNullValueCiPartitionsInSecondsLimit = default!;
-#nullable restore
-#else
-        public string CiPartitionsInSecondsLimit { get => _explicitNullValueCiPartitionsInSecondsLimit; set { _explicitNullValueCiPartitionsInSecondsLimit = value; AdditionalData?.Remove("ci_partitions_in_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_partitions_in_seconds_limit"); else _explicitNullProperties?.Remove("ci_partitions_in_seconds_limit"); } }
-        private string _explicitNullValueCiPartitionsInSecondsLimit = default!;
-#endif
+        public int? CiPartitionsInSecondsLimit { get => _explicitNullValueCiPartitionsInSecondsLimit; set { _explicitNullValueCiPartitionsInSecondsLimit = value; AdditionalData?.Remove("ci_partitions_in_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_partitions_in_seconds_limit"); else _explicitNullProperties?.Remove("ci_partitions_in_seconds_limit"); } }
+        private int? _explicitNullValueCiPartitionsInSecondsLimit = default!;
         /// <summary>Time window before new CI partitions are created and the system switches to the next set of partitions. Must be between `1 month` and `6 months`. Defaults to `1 month`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2254,7 +2114,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of runner managers deleted by each run of the runner manager cap. Default: `1000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942) in GitLab 19.6.</summary>
         public int? CiRunnerManagerCapDeletionsPerRun { get => _explicitNullValueCiRunnerManagerCapDeletionsPerRun; set { _explicitNullValueCiRunnerManagerCapDeletionsPerRun = value; AdditionalData?.Remove("ci_runner_manager_cap_deletions_per_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_runner_manager_cap_deletions_per_run"); else _explicitNullProperties?.Remove("ci_runner_manager_cap_deletions_per_run"); } }
         private int? _explicitNullValueCiRunnerManagerCapDeletionsPerRun = default!;
-        /// <summary>Number of runner managers for each runner at which the runner cannot create new runner managers. Existing runner managers continue to work. Applies only when the `log_runner_manager_cap` or `enforce_runner_manager_ceiling` feature flag is enabled. Default: `150000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268813) in GitLab 19.6.</summary>
+        /// <summary>Number of runner managers for each runner at which the runner cannot create new runner managers. Existing runner managers continue to work. Default: `0`, which disables the limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268813) in GitLab 19.6 with feature flags named `log_runner_manager_cap` and `enforce_runner_manager_ceiling`, disabled by default. [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279961) in GitLab 19.8. Feature flags `log_runner_manager_cap` and `enforce_runner_manager_ceiling` removed.</summary>
         public int? CiRunnerManagerCreationCeiling { get => _explicitNullValueCiRunnerManagerCreationCeiling; set { _explicitNullValueCiRunnerManagerCreationCeiling = value; AdditionalData?.Remove("ci_runner_manager_creation_ceiling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ci_runner_manager_creation_ceiling"); else _explicitNullProperties?.Remove("ci_runner_manager_creation_ceiling"); } }
         private int? _explicitNullValueCiRunnerManagerCreationCeiling = default!;
         /// <summary>Number of deleted runner manager records still waiting for background cleanup, above which the stale runner manager cleanup stops deleting. If higher than `ci_runner_manager_cap_cleanup_backlog_limit`, that value is used instead. Default: `5000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830) in GitLab 19.6.</summary>
@@ -2312,78 +2172,29 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ConcurrentRelationBatchExportLimit { get => _explicitNullValueConcurrentRelationBatchExportLimit; set { _explicitNullValueConcurrentRelationBatchExportLimit = value; AdditionalData?.Remove("concurrent_relation_batch_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_batch_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_batch_export_limit"); } }
         private int? _explicitNullValueConcurrentRelationBatchExportLimit = default!;
         /// <summary>Maximum number of simultaneous project file exports to process. Default: `25`. Behind a feature flag named `limit_concurrent_project_exports`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ConcurrentRelationExportLimit { get => _explicitNullValueConcurrentRelationExportLimit; set { _explicitNullValueConcurrentRelationExportLimit = value; AdditionalData?.Remove("concurrent_relation_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_export_limit"); } }
-        private string? _explicitNullValueConcurrentRelationExportLimit = default!;
-#nullable restore
-#else
-        public string ConcurrentRelationExportLimit { get => _explicitNullValueConcurrentRelationExportLimit; set { _explicitNullValueConcurrentRelationExportLimit = value; AdditionalData?.Remove("concurrent_relation_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_export_limit"); } }
-        private string _explicitNullValueConcurrentRelationExportLimit = default!;
-#endif
+        public int? ConcurrentRelationExportLimit { get => _explicitNullValueConcurrentRelationExportLimit; set { _explicitNullValueConcurrentRelationExportLimit = value; AdditionalData?.Remove("concurrent_relation_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_export_limit"); } }
+        private int? _explicitNullValueConcurrentRelationExportLimit = default!;
         /// <summary>If `true`, enables [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#enable-the-cleanup-policy) for all projects.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ContainerExpirationPoliciesEnableHistoricEntries { get => _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries; set { _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = value; AdditionalData?.Remove("container_expiration_policies_enable_historic_entries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_expiration_policies_enable_historic_entries"); else _explicitNullProperties?.Remove("container_expiration_policies_enable_historic_entries"); } }
-        private string? _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = default!;
-#nullable restore
-#else
-        public string ContainerExpirationPoliciesEnableHistoricEntries { get => _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries; set { _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = value; AdditionalData?.Remove("container_expiration_policies_enable_historic_entries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_expiration_policies_enable_historic_entries"); else _explicitNullProperties?.Remove("container_expiration_policies_enable_historic_entries"); } }
-        private string _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = default!;
-#endif
+        public bool? ContainerExpirationPoliciesEnableHistoricEntries { get => _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries; set { _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = value; AdditionalData?.Remove("container_expiration_policies_enable_historic_entries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_expiration_policies_enable_historic_entries"); else _explicitNullProperties?.Remove("container_expiration_policies_enable_historic_entries"); } }
+        private bool? _explicitNullValueContainerExpirationPoliciesEnableHistoricEntries = default!;
         /// <summary>Maximum number of tags that can be deleted in a single execution of [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#set-cleanup-limits-to-conserve-resources).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ContainerRegistryCleanupTagsServiceMaxListSize { get => _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize; set { _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = value; AdditionalData?.Remove("container_registry_cleanup_tags_service_max_list_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_cleanup_tags_service_max_list_size"); else _explicitNullProperties?.Remove("container_registry_cleanup_tags_service_max_list_size"); } }
-        private string? _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = default!;
-#nullable restore
-#else
-        public string ContainerRegistryCleanupTagsServiceMaxListSize { get => _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize; set { _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = value; AdditionalData?.Remove("container_registry_cleanup_tags_service_max_list_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_cleanup_tags_service_max_list_size"); else _explicitNullProperties?.Remove("container_registry_cleanup_tags_service_max_list_size"); } }
-        private string _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = default!;
-#endif
+        public int? ContainerRegistryCleanupTagsServiceMaxListSize { get => _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize; set { _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = value; AdditionalData?.Remove("container_registry_cleanup_tags_service_max_list_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_cleanup_tags_service_max_list_size"); else _explicitNullProperties?.Remove("container_registry_cleanup_tags_service_max_list_size"); } }
+        private int? _explicitNullValueContainerRegistryCleanupTagsServiceMaxListSize = default!;
         /// <summary>Maximum time, in seconds, that the cleanup process can take to delete a batch of tags for [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#set-cleanup-limits-to-conserve-resources).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ContainerRegistryDeleteTagsServiceTimeout { get => _explicitNullValueContainerRegistryDeleteTagsServiceTimeout; set { _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = value; AdditionalData?.Remove("container_registry_delete_tags_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_delete_tags_service_timeout"); else _explicitNullProperties?.Remove("container_registry_delete_tags_service_timeout"); } }
-        private string? _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = default!;
-#nullable restore
-#else
-        public string ContainerRegistryDeleteTagsServiceTimeout { get => _explicitNullValueContainerRegistryDeleteTagsServiceTimeout; set { _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = value; AdditionalData?.Remove("container_registry_delete_tags_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_delete_tags_service_timeout"); else _explicitNullProperties?.Remove("container_registry_delete_tags_service_timeout"); } }
-        private string _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = default!;
-#endif
+        public int? ContainerRegistryDeleteTagsServiceTimeout { get => _explicitNullValueContainerRegistryDeleteTagsServiceTimeout; set { _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = value; AdditionalData?.Remove("container_registry_delete_tags_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_delete_tags_service_timeout"); else _explicitNullProperties?.Remove("container_registry_delete_tags_service_timeout"); } }
+        private int? _explicitNullValueContainerRegistryDeleteTagsServiceTimeout = default!;
         /// <summary>If `true`, enables caching during the execution of [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#set-cleanup-limits-to-conserve-resources).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ContainerRegistryExpirationPoliciesCaching { get => _explicitNullValueContainerRegistryExpirationPoliciesCaching; set { _explicitNullValueContainerRegistryExpirationPoliciesCaching = value; AdditionalData?.Remove("container_registry_expiration_policies_caching"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_caching"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_caching"); } }
-        private string? _explicitNullValueContainerRegistryExpirationPoliciesCaching = default!;
-#nullable restore
-#else
-        public string ContainerRegistryExpirationPoliciesCaching { get => _explicitNullValueContainerRegistryExpirationPoliciesCaching; set { _explicitNullValueContainerRegistryExpirationPoliciesCaching = value; AdditionalData?.Remove("container_registry_expiration_policies_caching"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_caching"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_caching"); } }
-        private string _explicitNullValueContainerRegistryExpirationPoliciesCaching = default!;
-#endif
+        public bool? ContainerRegistryExpirationPoliciesCaching { get => _explicitNullValueContainerRegistryExpirationPoliciesCaching; set { _explicitNullValueContainerRegistryExpirationPoliciesCaching = value; AdditionalData?.Remove("container_registry_expiration_policies_caching"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_caching"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_caching"); } }
+        private bool? _explicitNullValueContainerRegistryExpirationPoliciesCaching = default!;
         /// <summary>Number of workers for [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#set-cleanup-limits-to-conserve-resources).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ContainerRegistryExpirationPoliciesWorkerCapacity { get => _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity; set { _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = value; AdditionalData?.Remove("container_registry_expiration_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_worker_capacity"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_worker_capacity"); } }
-        private string? _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = default!;
-#nullable restore
-#else
-        public string ContainerRegistryExpirationPoliciesWorkerCapacity { get => _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity; set { _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = value; AdditionalData?.Remove("container_registry_expiration_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_worker_capacity"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_worker_capacity"); } }
-        private string _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = default!;
-#endif
+        public int? ContainerRegistryExpirationPoliciesWorkerCapacity { get => _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity; set { _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = value; AdditionalData?.Remove("container_registry_expiration_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_expiration_policies_worker_capacity"); else _explicitNullProperties?.Remove("container_registry_expiration_policies_worker_capacity"); } }
+        private int? _explicitNullValueContainerRegistryExpirationPoliciesWorkerCapacity = default!;
         /// <summary>Duration, in minutes, that container registry authorization tokens remain valid.</summary>
         public int? ContainerRegistryTokenExpireDelay { get => _explicitNullValueContainerRegistryTokenExpireDelay; set { _explicitNullValueContainerRegistryTokenExpireDelay = value; AdditionalData?.Remove("container_registry_token_expire_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("container_registry_token_expire_delay"); else _explicitNullProperties?.Remove("container_registry_token_expire_delay"); } }
         private int? _explicitNullValueContainerRegistryTokenExpireDelay = default!;
         /// <summary>Maximum number of requests every minute for each user to `POST /organizations`. Default: `10`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateOrganizationApiLimit { get => _explicitNullValueCreateOrganizationApiLimit; set { _explicitNullValueCreateOrganizationApiLimit = value; AdditionalData?.Remove("create_organization_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("create_organization_api_limit"); else _explicitNullProperties?.Remove("create_organization_api_limit"); } }
-        private string? _explicitNullValueCreateOrganizationApiLimit = default!;
-#nullable restore
-#else
-        public string CreateOrganizationApiLimit { get => _explicitNullValueCreateOrganizationApiLimit; set { _explicitNullValueCreateOrganizationApiLimit = value; AdditionalData?.Remove("create_organization_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("create_organization_api_limit"); else _explicitNullProperties?.Remove("create_organization_api_limit"); } }
-        private string _explicitNullValueCreateOrganizationApiLimit = default!;
-#endif
+        public int? CreateOrganizationApiLimit { get => _explicitNullValueCreateOrganizationApiLimit; set { _explicitNullValueCreateOrganizationApiLimit = value; AdditionalData?.Remove("create_organization_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("create_organization_api_limit"); else _explicitNullProperties?.Remove("create_organization_api_limit"); } }
+        private int? _explicitNullValueCreateOrganizationApiLimit = default!;
         /// <summary>Maximum number of `creditsUsage` GraphQL requests per day per user. Default: `3000`. Set to `0` to disable the rate limit. GitLab.com only. Behind a feature flag named `enforce_credits_usage_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363) in GitLab 19.6.</summary>
         public int? CreditsUsagePerDayLimit { get => _explicitNullValueCreditsUsagePerDayLimit; set { _explicitNullValueCreditsUsagePerDayLimit = value; AdditionalData?.Remove("credits_usage_per_day_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credits_usage_per_day_limit"); else _explicitNullProperties?.Remove("credits_usage_per_day_limit"); } }
         private int? _explicitNullValueCreditsUsagePerDayLimit = default!;
@@ -2513,15 +2324,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDefaultCiConfigPath = default!;
 #endif
         /// <summary>Default dark mode syntax highlighting theme for users who are new or not signed in. See [IDs of available themes](https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/themes.rb#L16).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DefaultDarkSyntaxHighlightingTheme { get => _explicitNullValueDefaultDarkSyntaxHighlightingTheme; set { _explicitNullValueDefaultDarkSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_dark_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_dark_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_dark_syntax_highlighting_theme"); } }
-        private string? _explicitNullValueDefaultDarkSyntaxHighlightingTheme = default!;
-#nullable restore
-#else
-        public string DefaultDarkSyntaxHighlightingTheme { get => _explicitNullValueDefaultDarkSyntaxHighlightingTheme; set { _explicitNullValueDefaultDarkSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_dark_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_dark_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_dark_syntax_highlighting_theme"); } }
-        private string _explicitNullValueDefaultDarkSyntaxHighlightingTheme = default!;
-#endif
+        public int? DefaultDarkSyntaxHighlightingTheme { get => _explicitNullValueDefaultDarkSyntaxHighlightingTheme; set { _explicitNullValueDefaultDarkSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_dark_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_dark_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_dark_syntax_highlighting_theme"); } }
+        private int? _explicitNullValueDefaultDarkSyntaxHighlightingTheme = default!;
         /// <summary>What visibility level new groups receive. Default is `private`. Cannot be set to any levels in `restricted_visibility_levels`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultGroupVisibility? DefaultGroupVisibility { get => _explicitNullValueDefaultGroupVisibility; set { _explicitNullValueDefaultGroupVisibility = value; AdditionalData?.Remove("default_group_visibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_group_visibility"); else _explicitNullProperties?.Remove("default_group_visibility"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultGroupVisibility? _explicitNullValueDefaultGroupVisibility = default!;
@@ -2564,15 +2368,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultSnippetVisibility? DefaultSnippetVisibility { get => _explicitNullValueDefaultSnippetVisibility; set { _explicitNullValueDefaultSnippetVisibility = value; AdditionalData?.Remove("default_snippet_visibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_snippet_visibility"); else _explicitNullProperties?.Remove("default_snippet_visibility"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultSnippetVisibility? _explicitNullValueDefaultSnippetVisibility = default!;
         /// <summary>Default syntax highlighting theme for users who are new or not signed in. See [IDs of available themes](https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/themes.rb#L16).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DefaultSyntaxHighlightingTheme { get => _explicitNullValueDefaultSyntaxHighlightingTheme; set { _explicitNullValueDefaultSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_syntax_highlighting_theme"); } }
-        private string? _explicitNullValueDefaultSyntaxHighlightingTheme = default!;
-#nullable restore
-#else
-        public string DefaultSyntaxHighlightingTheme { get => _explicitNullValueDefaultSyntaxHighlightingTheme; set { _explicitNullValueDefaultSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_syntax_highlighting_theme"); } }
-        private string _explicitNullValueDefaultSyntaxHighlightingTheme = default!;
-#endif
+        public int? DefaultSyntaxHighlightingTheme { get => _explicitNullValueDefaultSyntaxHighlightingTheme; set { _explicitNullValueDefaultSyntaxHighlightingTheme = value; AdditionalData?.Remove("default_syntax_highlighting_theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_syntax_highlighting_theme"); else _explicitNullProperties?.Remove("default_syntax_highlighting_theme"); } }
+        private int? _explicitNullValueDefaultSyntaxHighlightingTheme = default!;
         /// <summary>The delay_user_account_self_deletion property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2584,15 +2381,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDelayUserAccountSelfDeletion = default!;
 #endif
         /// <summary>Enable dormant project deletion. Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DeleteInactiveProjects { get => _explicitNullValueDeleteInactiveProjects; set { _explicitNullValueDeleteInactiveProjects = value; AdditionalData?.Remove("delete_inactive_projects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_inactive_projects"); else _explicitNullProperties?.Remove("delete_inactive_projects"); } }
-        private string? _explicitNullValueDeleteInactiveProjects = default!;
-#nullable restore
-#else
-        public string DeleteInactiveProjects { get => _explicitNullValueDeleteInactiveProjects; set { _explicitNullValueDeleteInactiveProjects = value; AdditionalData?.Remove("delete_inactive_projects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_inactive_projects"); else _explicitNullProperties?.Remove("delete_inactive_projects"); } }
-        private string _explicitNullValueDeleteInactiveProjects = default!;
-#endif
+        public bool? DeleteInactiveProjects { get => _explicitNullValueDeleteInactiveProjects; set { _explicitNullValueDeleteInactiveProjects = value; AdditionalData?.Remove("delete_inactive_projects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_inactive_projects"); else _explicitNullProperties?.Remove("delete_inactive_projects"); } }
+        private bool? _explicitNullValueDeleteInactiveProjects = default!;
         /// <summary>The delete_merged_branches_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2604,25 +2394,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDeleteMergedBranchesLimit = default!;
 #endif
         /// <summary>If `true`, deletes users who have not confirmed their email after `unconfirmed_users_delete_after_days` days. Default is `false`. GitLab Self-Managed, Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DeleteUnconfirmedUsers { get => _explicitNullValueDeleteUnconfirmedUsers; set { _explicitNullValueDeleteUnconfirmedUsers = value; AdditionalData?.Remove("delete_unconfirmed_users"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_unconfirmed_users"); else _explicitNullProperties?.Remove("delete_unconfirmed_users"); } }
-        private string? _explicitNullValueDeleteUnconfirmedUsers = default!;
-#nullable restore
-#else
-        public string DeleteUnconfirmedUsers { get => _explicitNullValueDeleteUnconfirmedUsers; set { _explicitNullValueDeleteUnconfirmedUsers = value; AdditionalData?.Remove("delete_unconfirmed_users"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_unconfirmed_users"); else _explicitNullProperties?.Remove("delete_unconfirmed_users"); } }
-        private string _explicitNullValueDeleteUnconfirmedUsers = default!;
-#endif
+        public bool? DeleteUnconfirmedUsers { get => _explicitNullValueDeleteUnconfirmedUsers; set { _explicitNullValueDeleteUnconfirmedUsers = value; AdditionalData?.Remove("delete_unconfirmed_users"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delete_unconfirmed_users"); else _explicitNullProperties?.Remove("delete_unconfirmed_users"); } }
+        private bool? _explicitNullValueDeleteUnconfirmedUsers = default!;
         /// <summary>Number of days to wait before deleting a project or group that is marked for deletion. Value must be between `1` and `90`. Defaults to `30`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DeletionAdjournedPeriod { get => _explicitNullValueDeletionAdjournedPeriod; set { _explicitNullValueDeletionAdjournedPeriod = value; AdditionalData?.Remove("deletion_adjourned_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletion_adjourned_period"); else _explicitNullProperties?.Remove("deletion_adjourned_period"); } }
-        private string? _explicitNullValueDeletionAdjournedPeriod = default!;
-#nullable restore
-#else
-        public string DeletionAdjournedPeriod { get => _explicitNullValueDeletionAdjournedPeriod; set { _explicitNullValueDeletionAdjournedPeriod = value; AdditionalData?.Remove("deletion_adjourned_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletion_adjourned_period"); else _explicitNullProperties?.Remove("deletion_adjourned_period"); } }
-        private string _explicitNullValueDeletionAdjournedPeriod = default!;
-#endif
+        public int? DeletionAdjournedPeriod { get => _explicitNullValueDeletionAdjournedPeriod; set { _explicitNullValueDeletionAdjournedPeriod = value; AdditionalData?.Remove("deletion_adjourned_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletion_adjourned_period"); else _explicitNullProperties?.Remove("deletion_adjourned_period"); } }
+        private int? _explicitNullValueDeletionAdjournedPeriod = default!;
         /// <summary>The deny_all_requests_except_allowed property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2634,15 +2410,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDenyAllRequestsExceptAllowed = default!;
 #endif
         /// <summary>Maximum number of dependency firewall policies allowed for each security policy configuration. Default: `5`. Maximum: `20`. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DependencyFirewallPoliciesPerConfigurationLimit { get => _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit; set { _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("dependency_firewall_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("dependency_firewall_policies_per_configuration_limit"); } }
-        private string? _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = default!;
-#nullable restore
-#else
-        public string DependencyFirewallPoliciesPerConfigurationLimit { get => _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit; set { _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("dependency_firewall_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("dependency_firewall_policies_per_configuration_limit"); } }
-        private string _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = default!;
-#endif
+        public int? DependencyFirewallPoliciesPerConfigurationLimit { get => _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit; set { _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("dependency_firewall_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("dependency_firewall_policies_per_configuration_limit"); } }
+        private int? _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = default!;
         /// <summary>Dependency management settings. Set `security_update_scheduler_max_concurrency` (integer) to cap the number of security update scheduler jobs that run concurrently across the Sidekiq fleet. Default: `30`. Capped at `200`. Set to `0` to remove the concurrency limit. Set `security_update_scheduler_project_period_in_seconds` (integer) to the seconds between security update scheduler runs for each project. Default: `300`. Maximum: `86400`. Set the period to `0` to remove the rate limit. Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239173) in GitLab 19.1.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2654,25 +2423,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDependencyManagementSettings _explicitNullValueDependencyManagementSettings = default!;
 #endif
         /// <summary>Maximum number of scan result downloads every hour for each project through the dependency scanning SBOM scan API. Default: `6000`. Set to `0` to disable the rate limit. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DependencyScanningSbomScanApiDownloadLimit { get => _explicitNullValueDependencyScanningSbomScanApiDownloadLimit; set { _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_download_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_download_limit"); } }
-        private string? _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = default!;
-#nullable restore
-#else
-        public string DependencyScanningSbomScanApiDownloadLimit { get => _explicitNullValueDependencyScanningSbomScanApiDownloadLimit; set { _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_download_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_download_limit"); } }
-        private string _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = default!;
-#endif
+        public int? DependencyScanningSbomScanApiDownloadLimit { get => _explicitNullValueDependencyScanningSbomScanApiDownloadLimit; set { _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_download_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_download_limit"); } }
+        private int? _explicitNullValueDependencyScanningSbomScanApiDownloadLimit = default!;
         /// <summary>Maximum number of SBOM uploads every hour for each project through the dependency scanning SBOM scan API. Default: `400`. Set to `0` to disable the rate limit. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DependencyScanningSbomScanApiUploadLimit { get => _explicitNullValueDependencyScanningSbomScanApiUploadLimit; set { _explicitNullValueDependencyScanningSbomScanApiUploadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_upload_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); } }
-        private string? _explicitNullValueDependencyScanningSbomScanApiUploadLimit = default!;
-#nullable restore
-#else
-        public string DependencyScanningSbomScanApiUploadLimit { get => _explicitNullValueDependencyScanningSbomScanApiUploadLimit; set { _explicitNullValueDependencyScanningSbomScanApiUploadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_upload_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); } }
-        private string _explicitNullValueDependencyScanningSbomScanApiUploadLimit = default!;
-#endif
+        public int? DependencyScanningSbomScanApiUploadLimit { get => _explicitNullValueDependencyScanningSbomScanApiUploadLimit; set { _explicitNullValueDependencyScanningSbomScanApiUploadLimit = value; AdditionalData?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_scanning_sbom_scan_api_upload_limit"); else _explicitNullProperties?.Remove("dependency_scanning_sbom_scan_api_upload_limit"); } }
+        private int? _explicitNullValueDependencyScanningSbomScanApiUploadLimit = default!;
         /// <summary>Maximum work item, merge request, and vulnerability description and comment content size in bytes. Default is `1048576`.</summary>
         public int? DescriptionAndNoteMaxSize { get => _explicitNullValueDescriptionAndNoteMaxSize; set { _explicitNullValueDescriptionAndNoteMaxSize = value; AdditionalData?.Remove("description_and_note_max_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description_and_note_max_size"); else _explicitNullProperties?.Remove("description_and_note_max_size"); } }
         private int? _explicitNullValueDescriptionAndNoteMaxSize = default!;
@@ -2690,55 +2445,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDiagramsnetUrl = default!;
 #endif
         /// <summary>Maximum number of [diff commits](https://docs.gitlab.com/administration/diff_limits/) per merge request.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DiffMaxCommits { get => _explicitNullValueDiffMaxCommits; set { _explicitNullValueDiffMaxCommits = value; AdditionalData?.Remove("diff_max_commits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_commits"); else _explicitNullProperties?.Remove("diff_max_commits"); } }
-        private string? _explicitNullValueDiffMaxCommits = default!;
-#nullable restore
-#else
-        public string DiffMaxCommits { get => _explicitNullValueDiffMaxCommits; set { _explicitNullValueDiffMaxCommits = value; AdditionalData?.Remove("diff_max_commits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_commits"); else _explicitNullProperties?.Remove("diff_max_commits"); } }
-        private string _explicitNullValueDiffMaxCommits = default!;
-#endif
+        public int? DiffMaxCommits { get => _explicitNullValueDiffMaxCommits; set { _explicitNullValueDiffMaxCommits = value; AdditionalData?.Remove("diff_max_commits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_commits"); else _explicitNullProperties?.Remove("diff_max_commits"); } }
+        private int? _explicitNullValueDiffMaxCommits = default!;
         /// <summary>Maximum number of [files in a diff](https://docs.gitlab.com/administration/diff_limits/).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DiffMaxFiles { get => _explicitNullValueDiffMaxFiles; set { _explicitNullValueDiffMaxFiles = value; AdditionalData?.Remove("diff_max_files"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_files"); else _explicitNullProperties?.Remove("diff_max_files"); } }
-        private string? _explicitNullValueDiffMaxFiles = default!;
-#nullable restore
-#else
-        public string DiffMaxFiles { get => _explicitNullValueDiffMaxFiles; set { _explicitNullValueDiffMaxFiles = value; AdditionalData?.Remove("diff_max_files"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_files"); else _explicitNullProperties?.Remove("diff_max_files"); } }
-        private string _explicitNullValueDiffMaxFiles = default!;
-#endif
+        public int? DiffMaxFiles { get => _explicitNullValueDiffMaxFiles; set { _explicitNullValueDiffMaxFiles = value; AdditionalData?.Remove("diff_max_files"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_files"); else _explicitNullProperties?.Remove("diff_max_files"); } }
+        private int? _explicitNullValueDiffMaxFiles = default!;
         /// <summary>Maximum number of [lines in a diff](https://docs.gitlab.com/administration/diff_limits/).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DiffMaxLines { get => _explicitNullValueDiffMaxLines; set { _explicitNullValueDiffMaxLines = value; AdditionalData?.Remove("diff_max_lines"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_lines"); else _explicitNullProperties?.Remove("diff_max_lines"); } }
-        private string? _explicitNullValueDiffMaxLines = default!;
-#nullable restore
-#else
-        public string DiffMaxLines { get => _explicitNullValueDiffMaxLines; set { _explicitNullValueDiffMaxLines = value; AdditionalData?.Remove("diff_max_lines"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_lines"); else _explicitNullProperties?.Remove("diff_max_lines"); } }
-        private string _explicitNullValueDiffMaxLines = default!;
-#endif
+        public int? DiffMaxLines { get => _explicitNullValueDiffMaxLines; set { _explicitNullValueDiffMaxLines = value; AdditionalData?.Remove("diff_max_lines"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_lines"); else _explicitNullProperties?.Remove("diff_max_lines"); } }
+        private int? _explicitNullValueDiffMaxLines = default!;
         /// <summary>Maximum [diff patch size](https://docs.gitlab.com/administration/diff_limits/), in bytes.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DiffMaxPatchBytes { get => _explicitNullValueDiffMaxPatchBytes; set { _explicitNullValueDiffMaxPatchBytes = value; AdditionalData?.Remove("diff_max_patch_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_patch_bytes"); else _explicitNullProperties?.Remove("diff_max_patch_bytes"); } }
-        private string? _explicitNullValueDiffMaxPatchBytes = default!;
-#nullable restore
-#else
-        public string DiffMaxPatchBytes { get => _explicitNullValueDiffMaxPatchBytes; set { _explicitNullValueDiffMaxPatchBytes = value; AdditionalData?.Remove("diff_max_patch_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_patch_bytes"); else _explicitNullProperties?.Remove("diff_max_patch_bytes"); } }
-        private string _explicitNullValueDiffMaxPatchBytes = default!;
-#endif
+        public int? DiffMaxPatchBytes { get => _explicitNullValueDiffMaxPatchBytes; set { _explicitNullValueDiffMaxPatchBytes = value; AdditionalData?.Remove("diff_max_patch_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_patch_bytes"); else _explicitNullProperties?.Remove("diff_max_patch_bytes"); } }
+        private int? _explicitNullValueDiffMaxPatchBytes = default!;
         /// <summary>Maximum number of [diff versions](https://docs.gitlab.com/administration/diff_limits/) per merge request.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DiffMaxVersions { get => _explicitNullValueDiffMaxVersions; set { _explicitNullValueDiffMaxVersions = value; AdditionalData?.Remove("diff_max_versions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_versions"); else _explicitNullProperties?.Remove("diff_max_versions"); } }
-        private string? _explicitNullValueDiffMaxVersions = default!;
-#nullable restore
-#else
-        public string DiffMaxVersions { get => _explicitNullValueDiffMaxVersions; set { _explicitNullValueDiffMaxVersions = value; AdditionalData?.Remove("diff_max_versions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_versions"); else _explicitNullProperties?.Remove("diff_max_versions"); } }
-        private string _explicitNullValueDiffMaxVersions = default!;
-#endif
+        public int? DiffMaxVersions { get => _explicitNullValueDiffMaxVersions; set { _explicitNullValueDiffMaxVersions = value; AdditionalData?.Remove("diff_max_versions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diff_max_versions"); else _explicitNullProperties?.Remove("diff_max_versions"); } }
+        private int? _explicitNullValueDiffMaxVersions = default!;
         /// <summary>Stop administrators from connecting to non-trusted OAuth applications that have the `api`, `read_api`, `read_repository`, `write_repository`, `read_registry`, `write_registry`, `sudo`, `admin_mode`, or `read_service_ping` scopes.</summary>
         public bool? DisableAdminOauthScopes { get => _explicitNullValueDisableAdminOauthScopes; set { _explicitNullValueDisableAdminOauthScopes = value; AdditionalData?.Remove("disable_admin_oauth_scopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_admin_oauth_scopes"); else _explicitNullProperties?.Remove("disable_admin_oauth_scopes"); } }
         private bool? _explicitNullValueDisableAdminOauthScopes = default!;
@@ -2759,28 +2479,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? DisableFeedToken { get => _explicitNullValueDisableFeedToken; set { _explicitNullValueDisableFeedToken = value; AdditionalData?.Remove("disable_feed_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_feed_token"); else _explicitNullProperties?.Remove("disable_feed_token"); } }
         private bool? _explicitNullValueDisableFeedToken = default!;
         /// <summary>If `true`, disables the invite members functionality for groups.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DisableInviteMembers { get => _explicitNullValueDisableInviteMembers; set { _explicitNullValueDisableInviteMembers = value; AdditionalData?.Remove("disable_invite_members"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_invite_members"); else _explicitNullProperties?.Remove("disable_invite_members"); } }
-        private string? _explicitNullValueDisableInviteMembers = default!;
-#nullable restore
-#else
-        public string DisableInviteMembers { get => _explicitNullValueDisableInviteMembers; set { _explicitNullValueDisableInviteMembers = value; AdditionalData?.Remove("disable_invite_members"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_invite_members"); else _explicitNullProperties?.Remove("disable_invite_members"); } }
-        private string _explicitNullValueDisableInviteMembers = default!;
-#endif
+        public bool? DisableInviteMembers { get => _explicitNullValueDisableInviteMembers; set { _explicitNullValueDisableInviteMembers = value; AdditionalData?.Remove("disable_invite_members"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_invite_members"); else _explicitNullProperties?.Remove("disable_invite_members"); } }
+        private bool? _explicitNullValueDisableInviteMembers = default!;
         /// <summary>If `true`, prevents users from overriding approval rules in projects and merge requests.</summary>
         public bool? DisableOverridingApproversPerMergeRequest { get => _explicitNullValueDisableOverridingApproversPerMergeRequest; set { _explicitNullValueDisableOverridingApproversPerMergeRequest = value; AdditionalData?.Remove("disable_overriding_approvers_per_merge_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_overriding_approvers_per_merge_request"); else _explicitNullProperties?.Remove("disable_overriding_approvers_per_merge_request"); } }
         private bool? _explicitNullValueDisableOverridingApproversPerMergeRequest = default!;
         /// <summary>Disable password authentication in the web interface for users with an SSO identity. This does not affect Git operations over HTTP(S). Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DisablePasswordAuthenticationForUsersWithSsoIdentities { get => _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities; set { _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = value; AdditionalData?.Remove("disable_password_authentication_for_users_with_sso_identities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_password_authentication_for_users_with_sso_identities"); else _explicitNullProperties?.Remove("disable_password_authentication_for_users_with_sso_identities"); } }
-        private string? _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = default!;
-#nullable restore
-#else
-        public string DisablePasswordAuthenticationForUsersWithSsoIdentities { get => _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities; set { _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = value; AdditionalData?.Remove("disable_password_authentication_for_users_with_sso_identities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_password_authentication_for_users_with_sso_identities"); else _explicitNullProperties?.Remove("disable_password_authentication_for_users_with_sso_identities"); } }
-        private string _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = default!;
-#endif
+        public bool? DisablePasswordAuthenticationForUsersWithSsoIdentities { get => _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities; set { _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = value; AdditionalData?.Remove("disable_password_authentication_for_users_with_sso_identities"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_password_authentication_for_users_with_sso_identities"); else _explicitNullProperties?.Remove("disable_password_authentication_for_users_with_sso_identities"); } }
+        private bool? _explicitNullValueDisablePasswordAuthenticationForUsersWithSsoIdentities = default!;
         /// <summary>If `true`, disables personal access tokens. GitLab Self-Managed, Premium and Ultimate only. There is no method available to enable a personal access token that&apos;s been disabled through the API. This is a [known issue](https://gitlab.com/gitlab-org/gitlab/-/issues/399233). For more information about available workarounds, see [Workaround](https://gitlab.com/gitlab-org/gitlab/-/issues/399233#workaround).</summary>
         public bool? DisablePersonalAccessTokens { get => _explicitNullValueDisablePersonalAccessTokens; set { _explicitNullValueDisablePersonalAccessTokens = value; AdditionalData?.Remove("disable_personal_access_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_personal_access_tokens"); else _explicitNullProperties?.Remove("disable_personal_access_tokens"); } }
         private bool? _explicitNullValueDisablePersonalAccessTokens = default!;
@@ -2798,15 +2504,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueDisplayGitlabCreditsUserData = default!;
 #endif
         /// <summary>If `true`, enforces DNS-rebinding attack protection.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DnsRebindingProtectionEnabled { get => _explicitNullValueDnsRebindingProtectionEnabled; set { _explicitNullValueDnsRebindingProtectionEnabled = value; AdditionalData?.Remove("dns_rebinding_protection_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dns_rebinding_protection_enabled"); else _explicitNullProperties?.Remove("dns_rebinding_protection_enabled"); } }
-        private string? _explicitNullValueDnsRebindingProtectionEnabled = default!;
-#nullable restore
-#else
-        public string DnsRebindingProtectionEnabled { get => _explicitNullValueDnsRebindingProtectionEnabled; set { _explicitNullValueDnsRebindingProtectionEnabled = value; AdditionalData?.Remove("dns_rebinding_protection_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dns_rebinding_protection_enabled"); else _explicitNullProperties?.Remove("dns_rebinding_protection_enabled"); } }
-        private string _explicitNullValueDnsRebindingProtectionEnabled = default!;
-#endif
+        public bool? DnsRebindingProtectionEnabled { get => _explicitNullValueDnsRebindingProtectionEnabled; set { _explicitNullValueDnsRebindingProtectionEnabled = value; AdditionalData?.Remove("dns_rebinding_protection_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dns_rebinding_protection_enabled"); else _explicitNullProperties?.Remove("dns_rebinding_protection_enabled"); } }
+        private bool? _explicitNullValueDnsRebindingProtectionEnabled = default!;
         /// <summary>Only users with email addresses that match these domains can sign up. Wildcards allowed. For example, `domain.com` or `*.domain.com`. If empty, all domains are allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -2863,15 +2562,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? DuoAgentPlatformConcurrentSessionsLimit { get => _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit; set { _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit = value; AdditionalData?.Remove("duo_agent_platform_concurrent_sessions_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_concurrent_sessions_limit"); else _explicitNullProperties?.Remove("duo_agent_platform_concurrent_sessions_limit"); } }
         private int? _explicitNullValueDuoAgentPlatformConcurrentSessionsLimit = default!;
         /// <summary>If `true`, turns on GitLab Duo Agent Platform features for this instance. Default: `true`. GitLab Self-Managed, Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoAgentPlatformEnabled { get => _explicitNullValueDuoAgentPlatformEnabled; set { _explicitNullValueDuoAgentPlatformEnabled = value; AdditionalData?.Remove("duo_agent_platform_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_enabled"); else _explicitNullProperties?.Remove("duo_agent_platform_enabled"); } }
-        private string? _explicitNullValueDuoAgentPlatformEnabled = default!;
-#nullable restore
-#else
-        public string DuoAgentPlatformEnabled { get => _explicitNullValueDuoAgentPlatformEnabled; set { _explicitNullValueDuoAgentPlatformEnabled = value; AdditionalData?.Remove("duo_agent_platform_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_enabled"); else _explicitNullProperties?.Remove("duo_agent_platform_enabled"); } }
-        private string _explicitNullValueDuoAgentPlatformEnabled = default!;
-#endif
+        public bool? DuoAgentPlatformEnabled { get => _explicitNullValueDuoAgentPlatformEnabled; set { _explicitNullValueDuoAgentPlatformEnabled = value; AdditionalData?.Remove("duo_agent_platform_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_enabled"); else _explicitNullProperties?.Remove("duo_agent_platform_enabled"); } }
+        private bool? _explicitNullValueDuoAgentPlatformEnabled = default!;
         /// <summary>The duo_auto_mode_availability property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3056,25 +2748,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? DuoTemplateProjectId { get => _explicitNullValueDuoTemplateProjectId; set { _explicitNullValueDuoTemplateProjectId = value; AdditionalData?.Remove("duo_template_project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_template_project_id"); else _explicitNullProperties?.Remove("duo_template_project_id"); } }
         private int? _explicitNullValueDuoTemplateProjectId = default!;
         /// <summary>If `true`, GitLab records the input and output tokens that each GitLab Duo Non-Agentic Chat request uses, by user and model. Defaults to `true`. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631777) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoTokenUsageTrackingEnabled { get => _explicitNullValueDuoTokenUsageTrackingEnabled; set { _explicitNullValueDuoTokenUsageTrackingEnabled = value; AdditionalData?.Remove("duo_token_usage_tracking_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_token_usage_tracking_enabled"); else _explicitNullProperties?.Remove("duo_token_usage_tracking_enabled"); } }
-        private string? _explicitNullValueDuoTokenUsageTrackingEnabled = default!;
-#nullable restore
-#else
-        public string DuoTokenUsageTrackingEnabled { get => _explicitNullValueDuoTokenUsageTrackingEnabled; set { _explicitNullValueDuoTokenUsageTrackingEnabled = value; AdditionalData?.Remove("duo_token_usage_tracking_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_token_usage_tracking_enabled"); else _explicitNullProperties?.Remove("duo_token_usage_tracking_enabled"); } }
-        private string _explicitNullValueDuoTokenUsageTrackingEnabled = default!;
-#endif
+        public bool? DuoTokenUsageTrackingEnabled { get => _explicitNullValueDuoTokenUsageTrackingEnabled; set { _explicitNullValueDuoTokenUsageTrackingEnabled = value; AdditionalData?.Remove("duo_token_usage_tracking_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_token_usage_tracking_enabled"); else _explicitNullProperties?.Remove("duo_token_usage_tracking_enabled"); } }
+        private bool? _explicitNullValueDuoTokenUsageTrackingEnabled = default!;
         /// <summary>If `true`, users can attach files to GitLab Duo Chat messages. Defaults to `true`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DuoWorkflowFileAttachmentsEnabled { get => _explicitNullValueDuoWorkflowFileAttachmentsEnabled; set { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = value; AdditionalData?.Remove("duo_workflow_file_attachments_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_workflow_file_attachments_enabled"); else _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); } }
-        private string? _explicitNullValueDuoWorkflowFileAttachmentsEnabled = default!;
-#nullable restore
-#else
-        public string DuoWorkflowFileAttachmentsEnabled { get => _explicitNullValueDuoWorkflowFileAttachmentsEnabled; set { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = value; AdditionalData?.Remove("duo_workflow_file_attachments_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_workflow_file_attachments_enabled"); else _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); } }
-        private string _explicitNullValueDuoWorkflowFileAttachmentsEnabled = default!;
-#endif
+        public bool? DuoWorkflowFileAttachmentsEnabled { get => _explicitNullValueDuoWorkflowFileAttachmentsEnabled; set { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = value; AdditionalData?.Remove("duo_workflow_file_attachments_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_workflow_file_attachments_enabled"); else _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); } }
+        private bool? _explicitNullValueDuoWorkflowFileAttachmentsEnabled = default!;
         /// <summary>The duo_workflow_oauth_application_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3277,25 +2955,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueElasticsearchCodeScope = default!;
 #endif
         /// <summary>Maximum size of text fields to index by Elasticsearch. A value of `0` means no limit. This does not apply to repository and wiki indexing. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchIndexedFieldLengthLimit { get => _explicitNullValueElasticsearchIndexedFieldLengthLimit; set { _explicitNullValueElasticsearchIndexedFieldLengthLimit = value; AdditionalData?.Remove("elasticsearch_indexed_field_length_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_field_length_limit"); else _explicitNullProperties?.Remove("elasticsearch_indexed_field_length_limit"); } }
-        private string? _explicitNullValueElasticsearchIndexedFieldLengthLimit = default!;
-#nullable restore
-#else
-        public string ElasticsearchIndexedFieldLengthLimit { get => _explicitNullValueElasticsearchIndexedFieldLengthLimit; set { _explicitNullValueElasticsearchIndexedFieldLengthLimit = value; AdditionalData?.Remove("elasticsearch_indexed_field_length_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_field_length_limit"); else _explicitNullProperties?.Remove("elasticsearch_indexed_field_length_limit"); } }
-        private string _explicitNullValueElasticsearchIndexedFieldLengthLimit = default!;
-#endif
+        public int? ElasticsearchIndexedFieldLengthLimit { get => _explicitNullValueElasticsearchIndexedFieldLengthLimit; set { _explicitNullValueElasticsearchIndexedFieldLengthLimit = value; AdditionalData?.Remove("elasticsearch_indexed_field_length_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_field_length_limit"); else _explicitNullProperties?.Remove("elasticsearch_indexed_field_length_limit"); } }
+        private int? _explicitNullValueElasticsearchIndexedFieldLengthLimit = default!;
         /// <summary>Maximum size, in KB, of repository and wiki files that are indexed by Elasticsearch. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchIndexedFileSizeLimitKb { get => _explicitNullValueElasticsearchIndexedFileSizeLimitKb; set { _explicitNullValueElasticsearchIndexedFileSizeLimitKb = value; AdditionalData?.Remove("elasticsearch_indexed_file_size_limit_kb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_file_size_limit_kb"); else _explicitNullProperties?.Remove("elasticsearch_indexed_file_size_limit_kb"); } }
-        private string? _explicitNullValueElasticsearchIndexedFileSizeLimitKb = default!;
-#nullable restore
-#else
-        public string ElasticsearchIndexedFileSizeLimitKb { get => _explicitNullValueElasticsearchIndexedFileSizeLimitKb; set { _explicitNullValueElasticsearchIndexedFileSizeLimitKb = value; AdditionalData?.Remove("elasticsearch_indexed_file_size_limit_kb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_file_size_limit_kb"); else _explicitNullProperties?.Remove("elasticsearch_indexed_file_size_limit_kb"); } }
-        private string _explicitNullValueElasticsearchIndexedFileSizeLimitKb = default!;
-#endif
+        public int? ElasticsearchIndexedFileSizeLimitKb { get => _explicitNullValueElasticsearchIndexedFileSizeLimitKb; set { _explicitNullValueElasticsearchIndexedFileSizeLimitKb = value; AdditionalData?.Remove("elasticsearch_indexed_file_size_limit_kb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexed_file_size_limit_kb"); else _explicitNullProperties?.Remove("elasticsearch_indexed_file_size_limit_kb"); } }
+        private int? _explicitNullValueElasticsearchIndexedFileSizeLimitKb = default!;
         /// <summary>If `true`, turns on indexing for advanced search. Premium and Ultimate only.</summary>
         public bool? ElasticsearchIndexing { get => _explicitNullValueElasticsearchIndexing; set { _explicitNullValueElasticsearchIndexing = value; AdditionalData?.Remove("elasticsearch_indexing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_indexing"); else _explicitNullProperties?.Remove("elasticsearch_indexing"); } }
         private bool? _explicitNullValueElasticsearchIndexing = default!;
@@ -3313,35 +2977,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? ElasticsearchLimitIndexing { get => _explicitNullValueElasticsearchLimitIndexing; set { _explicitNullValueElasticsearchLimitIndexing = value; AdditionalData?.Remove("elasticsearch_limit_indexing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_limit_indexing"); else _explicitNullProperties?.Remove("elasticsearch_limit_indexing"); } }
         private bool? _explicitNullValueElasticsearchLimitIndexing = default!;
         /// <summary>Maximum concurrency of Elasticsearch bulk requests per indexing operation. This only applies to repository indexing operations. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchMaxBulkConcurrency { get => _explicitNullValueElasticsearchMaxBulkConcurrency; set { _explicitNullValueElasticsearchMaxBulkConcurrency = value; AdditionalData?.Remove("elasticsearch_max_bulk_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_concurrency"); } }
-        private string? _explicitNullValueElasticsearchMaxBulkConcurrency = default!;
-#nullable restore
-#else
-        public string ElasticsearchMaxBulkConcurrency { get => _explicitNullValueElasticsearchMaxBulkConcurrency; set { _explicitNullValueElasticsearchMaxBulkConcurrency = value; AdditionalData?.Remove("elasticsearch_max_bulk_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_concurrency"); } }
-        private string _explicitNullValueElasticsearchMaxBulkConcurrency = default!;
-#endif
+        public int? ElasticsearchMaxBulkConcurrency { get => _explicitNullValueElasticsearchMaxBulkConcurrency; set { _explicitNullValueElasticsearchMaxBulkConcurrency = value; AdditionalData?.Remove("elasticsearch_max_bulk_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_concurrency"); } }
+        private int? _explicitNullValueElasticsearchMaxBulkConcurrency = default!;
         /// <summary>Maximum size of Elasticsearch bulk indexing requests in MB. This only applies to repository indexing operations. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchMaxBulkSizeMb { get => _explicitNullValueElasticsearchMaxBulkSizeMb; set { _explicitNullValueElasticsearchMaxBulkSizeMb = value; AdditionalData?.Remove("elasticsearch_max_bulk_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_size_mb"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_size_mb"); } }
-        private string? _explicitNullValueElasticsearchMaxBulkSizeMb = default!;
-#nullable restore
-#else
-        public string ElasticsearchMaxBulkSizeMb { get => _explicitNullValueElasticsearchMaxBulkSizeMb; set { _explicitNullValueElasticsearchMaxBulkSizeMb = value; AdditionalData?.Remove("elasticsearch_max_bulk_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_size_mb"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_size_mb"); } }
-        private string _explicitNullValueElasticsearchMaxBulkSizeMb = default!;
-#endif
+        public int? ElasticsearchMaxBulkSizeMb { get => _explicitNullValueElasticsearchMaxBulkSizeMb; set { _explicitNullValueElasticsearchMaxBulkSizeMb = value; AdditionalData?.Remove("elasticsearch_max_bulk_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_bulk_size_mb"); else _explicitNullProperties?.Remove("elasticsearch_max_bulk_size_mb"); } }
+        private int? _explicitNullValueElasticsearchMaxBulkSizeMb = default!;
         /// <summary>Maximum concurrency of Elasticsearch code indexing background jobs. This only applies to repository indexing operations. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchMaxCodeIndexingConcurrency { get => _explicitNullValueElasticsearchMaxCodeIndexingConcurrency; set { _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = value; AdditionalData?.Remove("elasticsearch_max_code_indexing_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_code_indexing_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_code_indexing_concurrency"); } }
-        private string? _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = default!;
-#nullable restore
-#else
-        public string ElasticsearchMaxCodeIndexingConcurrency { get => _explicitNullValueElasticsearchMaxCodeIndexingConcurrency; set { _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = value; AdditionalData?.Remove("elasticsearch_max_code_indexing_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_code_indexing_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_code_indexing_concurrency"); } }
-        private string _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = default!;
-#endif
+        public int? ElasticsearchMaxCodeIndexingConcurrency { get => _explicitNullValueElasticsearchMaxCodeIndexingConcurrency; set { _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = value; AdditionalData?.Remove("elasticsearch_max_code_indexing_concurrency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_max_code_indexing_concurrency"); else _explicitNullProperties?.Remove("elasticsearch_max_code_indexing_concurrency"); } }
+        private int? _explicitNullValueElasticsearchMaxCodeIndexingConcurrency = default!;
         /// <summary>IDs of namespaces to index with Elasticsearch if `elasticsearch_limit_indexing` is enabled. Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3376,48 +3019,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<int?> _explicitNullValueElasticsearchProjectIds = default!;
 #endif
         /// <summary>Number of replicas for Elasticsearch indices. Use an integer to set all indices to the same value. Use an object to set per-index values. For example: `{&quot;gitlab-production&quot;: 1, &quot;gitlab-production-notes&quot;: 2}`. When using an object, you must provide both `elasticsearch_shards` and `elasticsearch_replicas` for each index. If either value is missing for an index, that index is skipped. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchReplicas { get => _explicitNullValueElasticsearchReplicas; set { _explicitNullValueElasticsearchReplicas = value; AdditionalData?.Remove("elasticsearch_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_replicas"); else _explicitNullProperties?.Remove("elasticsearch_replicas"); } }
-        private string? _explicitNullValueElasticsearchReplicas = default!;
-#nullable restore
-#else
-        public string ElasticsearchReplicas { get => _explicitNullValueElasticsearchReplicas; set { _explicitNullValueElasticsearchReplicas = value; AdditionalData?.Remove("elasticsearch_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_replicas"); else _explicitNullProperties?.Remove("elasticsearch_replicas"); } }
-        private string _explicitNullValueElasticsearchReplicas = default!;
-#endif
+        public int? ElasticsearchReplicas { get => _explicitNullValueElasticsearchReplicas; set { _explicitNullValueElasticsearchReplicas = value; AdditionalData?.Remove("elasticsearch_replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_replicas"); else _explicitNullProperties?.Remove("elasticsearch_replicas"); } }
+        private int? _explicitNullValueElasticsearchReplicas = default!;
         /// <summary>If `true`, enables automatic requeuing of indexing workers. This improves non-code indexing throughput by enqueuing Sidekiq jobs until all documents are processed. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchRequeueWorkers { get => _explicitNullValueElasticsearchRequeueWorkers; set { _explicitNullValueElasticsearchRequeueWorkers = value; AdditionalData?.Remove("elasticsearch_requeue_workers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_requeue_workers"); else _explicitNullProperties?.Remove("elasticsearch_requeue_workers"); } }
-        private string? _explicitNullValueElasticsearchRequeueWorkers = default!;
-#nullable restore
-#else
-        public string ElasticsearchRequeueWorkers { get => _explicitNullValueElasticsearchRequeueWorkers; set { _explicitNullValueElasticsearchRequeueWorkers = value; AdditionalData?.Remove("elasticsearch_requeue_workers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_requeue_workers"); else _explicitNullProperties?.Remove("elasticsearch_requeue_workers"); } }
-        private string _explicitNullValueElasticsearchRequeueWorkers = default!;
-#endif
+        public bool? ElasticsearchRequeueWorkers { get => _explicitNullValueElasticsearchRequeueWorkers; set { _explicitNullValueElasticsearchRequeueWorkers = value; AdditionalData?.Remove("elasticsearch_requeue_workers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_requeue_workers"); else _explicitNullProperties?.Remove("elasticsearch_requeue_workers"); } }
+        private bool? _explicitNullValueElasticsearchRequeueWorkers = default!;
         /// <summary>Maximum number of possible retries for Elasticsearch search requests. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchRetryOnFailure { get => _explicitNullValueElasticsearchRetryOnFailure; set { _explicitNullValueElasticsearchRetryOnFailure = value; AdditionalData?.Remove("elasticsearch_retry_on_failure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_retry_on_failure"); else _explicitNullProperties?.Remove("elasticsearch_retry_on_failure"); } }
-        private string? _explicitNullValueElasticsearchRetryOnFailure = default!;
-#nullable restore
-#else
-        public string ElasticsearchRetryOnFailure { get => _explicitNullValueElasticsearchRetryOnFailure; set { _explicitNullValueElasticsearchRetryOnFailure = value; AdditionalData?.Remove("elasticsearch_retry_on_failure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_retry_on_failure"); else _explicitNullProperties?.Remove("elasticsearch_retry_on_failure"); } }
-        private string _explicitNullValueElasticsearchRetryOnFailure = default!;
-#endif
+        public int? ElasticsearchRetryOnFailure { get => _explicitNullValueElasticsearchRetryOnFailure; set { _explicitNullValueElasticsearchRetryOnFailure = value; AdditionalData?.Remove("elasticsearch_retry_on_failure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_retry_on_failure"); else _explicitNullProperties?.Remove("elasticsearch_retry_on_failure"); } }
+        private int? _explicitNullValueElasticsearchRetryOnFailure = default!;
         /// <summary>If `true`, enables Elasticsearch search. Premium and Ultimate only.</summary>
         public bool? ElasticsearchSearch { get => _explicitNullValueElasticsearchSearch; set { _explicitNullValueElasticsearchSearch = value; AdditionalData?.Remove("elasticsearch_search"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_search"); else _explicitNullProperties?.Remove("elasticsearch_search"); } }
         private bool? _explicitNullValueElasticsearchSearch = default!;
         /// <summary>Number of shards for Elasticsearch indices. Use an integer to set all indices to the same value. Use an object to set per-index values. For example: `{&quot;gitlab-production&quot;: 5, &quot;gitlab-production-notes&quot;: 3}`. When using an object, you must provide both `elasticsearch_shards` and `elasticsearch_replicas` for each index. If either value is missing for an index, that index is skipped. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchShards { get => _explicitNullValueElasticsearchShards; set { _explicitNullValueElasticsearchShards = value; AdditionalData?.Remove("elasticsearch_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_shards"); else _explicitNullProperties?.Remove("elasticsearch_shards"); } }
-        private string? _explicitNullValueElasticsearchShards = default!;
-#nullable restore
-#else
-        public string ElasticsearchShards { get => _explicitNullValueElasticsearchShards; set { _explicitNullValueElasticsearchShards = value; AdditionalData?.Remove("elasticsearch_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_shards"); else _explicitNullProperties?.Remove("elasticsearch_shards"); } }
-        private string _explicitNullValueElasticsearchShards = default!;
-#endif
+        public int? ElasticsearchShards { get => _explicitNullValueElasticsearchShards; set { _explicitNullValueElasticsearchShards = value; AdditionalData?.Remove("elasticsearch_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_shards"); else _explicitNullProperties?.Remove("elasticsearch_shards"); } }
+        private int? _explicitNullValueElasticsearchShards = default!;
         /// <summary>URL to use for connecting to Elasticsearch. Use a comma-separated list or an array to support clustering (for example, `http://localhost:9200, http://localhost:9201` or `[&quot;http://localhost:9200&quot;, &quot;http://localhost:9201&quot;]`). Premium and Ultimate only. Must be provided when `elasticsearch_indexing` has a certain value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3439,15 +3054,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueElasticsearchUsername = default!;
 #endif
         /// <summary>Number of indexing worker shards. This improves non-code indexing throughput by enqueuing more parallel Sidekiq jobs. Default is `2`. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ElasticsearchWorkerNumberOfShards { get => _explicitNullValueElasticsearchWorkerNumberOfShards; set { _explicitNullValueElasticsearchWorkerNumberOfShards = value; AdditionalData?.Remove("elasticsearch_worker_number_of_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_worker_number_of_shards"); else _explicitNullProperties?.Remove("elasticsearch_worker_number_of_shards"); } }
-        private string? _explicitNullValueElasticsearchWorkerNumberOfShards = default!;
-#nullable restore
-#else
-        public string ElasticsearchWorkerNumberOfShards { get => _explicitNullValueElasticsearchWorkerNumberOfShards; set { _explicitNullValueElasticsearchWorkerNumberOfShards = value; AdditionalData?.Remove("elasticsearch_worker_number_of_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_worker_number_of_shards"); else _explicitNullProperties?.Remove("elasticsearch_worker_number_of_shards"); } }
-        private string _explicitNullValueElasticsearchWorkerNumberOfShards = default!;
-#endif
+        public int? ElasticsearchWorkerNumberOfShards { get => _explicitNullValueElasticsearchWorkerNumberOfShards; set { _explicitNullValueElasticsearchWorkerNumberOfShards = value; AdditionalData?.Remove("elasticsearch_worker_number_of_shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elasticsearch_worker_number_of_shards"); else _explicitNullProperties?.Remove("elasticsearch_worker_number_of_shards"); } }
+        private int? _explicitNullValueElasticsearchWorkerNumberOfShards = default!;
         /// <summary>Additional text added to the bottom of every email for legal/auditing/compliance reasons. Premium and Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3478,15 +3086,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEmailRestrictions = default!;
 #endif
         /// <summary>If `true`, prevents new users from signing up with an email address that matches the `email_restrictions` regular expression.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EmailRestrictionsEnabled { get => _explicitNullValueEmailRestrictionsEnabled; set { _explicitNullValueEmailRestrictionsEnabled = value; AdditionalData?.Remove("email_restrictions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_restrictions_enabled"); else _explicitNullProperties?.Remove("email_restrictions_enabled"); } }
-        private string? _explicitNullValueEmailRestrictionsEnabled = default!;
-#nullable restore
-#else
-        public string EmailRestrictionsEnabled { get => _explicitNullValueEmailRestrictionsEnabled; set { _explicitNullValueEmailRestrictionsEnabled = value; AdditionalData?.Remove("email_restrictions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_restrictions_enabled"); else _explicitNullProperties?.Remove("email_restrictions_enabled"); } }
-        private string _explicitNullValueEmailRestrictionsEnabled = default!;
-#endif
+        public bool? EmailRestrictionsEnabled { get => _explicitNullValueEmailRestrictionsEnabled; set { _explicitNullValueEmailRestrictionsEnabled = value; AdditionalData?.Remove("email_restrictions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_restrictions_enabled"); else _explicitNullProperties?.Remove("email_restrictions_enabled"); } }
+        private bool? _explicitNullValueEmailRestrictionsEnabled = default!;
         /// <summary>If `true`, shows the external redirect page that warns about user-generated content in GitLab Pages.</summary>
         public bool? EnableArtifactExternalRedirectWarningPage { get => _explicitNullValueEnableArtifactExternalRedirectWarningPage; set { _explicitNullValueEnableArtifactExternalRedirectWarningPage = value; AdditionalData?.Remove("enable_artifact_external_redirect_warning_page"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_artifact_external_redirect_warning_page"); else _explicitNullProperties?.Remove("enable_artifact_external_redirect_warning_page"); } }
         private bool? _explicitNullValueEnableArtifactExternalRedirectWarningPage = default!;
@@ -3547,35 +3148,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEnforceGranularTokens = default!;
 #endif
         /// <summary>If `true`, enforces namespace storage limits.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EnforceNamespaceStorageLimit { get => _explicitNullValueEnforceNamespaceStorageLimit; set { _explicitNullValueEnforceNamespaceStorageLimit = value; AdditionalData?.Remove("enforce_namespace_storage_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_namespace_storage_limit"); else _explicitNullProperties?.Remove("enforce_namespace_storage_limit"); } }
-        private string? _explicitNullValueEnforceNamespaceStorageLimit = default!;
-#nullable restore
-#else
-        public string EnforceNamespaceStorageLimit { get => _explicitNullValueEnforceNamespaceStorageLimit; set { _explicitNullValueEnforceNamespaceStorageLimit = value; AdditionalData?.Remove("enforce_namespace_storage_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_namespace_storage_limit"); else _explicitNullProperties?.Remove("enforce_namespace_storage_limit"); } }
-        private string _explicitNullValueEnforceNamespaceStorageLimit = default!;
-#endif
+        public bool? EnforceNamespaceStorageLimit { get => _explicitNullValueEnforceNamespaceStorageLimit; set { _explicitNullValueEnforceNamespaceStorageLimit = value; AdditionalData?.Remove("enforce_namespace_storage_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_namespace_storage_limit"); else _explicitNullProperties?.Remove("enforce_namespace_storage_limit"); } }
+        private bool? _explicitNullValueEnforceNamespaceStorageLimit = default!;
         /// <summary>If `true`, enforces PIPL compliance on GitLab.com.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EnforcePiplCompliance { get => _explicitNullValueEnforcePiplCompliance; set { _explicitNullValueEnforcePiplCompliance = value; AdditionalData?.Remove("enforce_pipl_compliance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_pipl_compliance"); else _explicitNullProperties?.Remove("enforce_pipl_compliance"); } }
-        private string? _explicitNullValueEnforcePiplCompliance = default!;
-#nullable restore
-#else
-        public string EnforcePiplCompliance { get => _explicitNullValueEnforcePiplCompliance; set { _explicitNullValueEnforcePiplCompliance = value; AdditionalData?.Remove("enforce_pipl_compliance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_pipl_compliance"); else _explicitNullProperties?.Remove("enforce_pipl_compliance"); } }
-        private string _explicitNullValueEnforcePiplCompliance = default!;
-#endif
+        public bool? EnforcePiplCompliance { get => _explicitNullValueEnforcePiplCompliance; set { _explicitNullValueEnforcePiplCompliance = value; AdditionalData?.Remove("enforce_pipl_compliance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_pipl_compliance"); else _explicitNullProperties?.Remove("enforce_pipl_compliance"); } }
+        private bool? _explicitNullValueEnforcePiplCompliance = default!;
         /// <summary>If `true`, enforces the application terms of service for all users. Requires `terms`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EnforceTerms { get => _explicitNullValueEnforceTerms; set { _explicitNullValueEnforceTerms = value; AdditionalData?.Remove("enforce_terms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_terms"); else _explicitNullProperties?.Remove("enforce_terms"); } }
-        private string? _explicitNullValueEnforceTerms = default!;
-#nullable restore
-#else
-        public string EnforceTerms { get => _explicitNullValueEnforceTerms; set { _explicitNullValueEnforceTerms = value; AdditionalData?.Remove("enforce_terms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_terms"); else _explicitNullProperties?.Remove("enforce_terms"); } }
-        private string _explicitNullValueEnforceTerms = default!;
-#endif
+        public bool? EnforceTerms { get => _explicitNullValueEnforceTerms; set { _explicitNullValueEnforceTerms = value; AdditionalData?.Remove("enforce_terms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforce_terms"); else _explicitNullProperties?.Remove("enforce_terms"); } }
+        private bool? _explicitNullValueEnforceTerms = default!;
         /// <summary>Maximum number of deployment, job, and merge request link rows each user can delete with environments every minute. Default: `20000`. Set to `0` to disable the rate limit. Behind a feature flag named `rate_limit_environment_delete_rows`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269154) in GitLab 19.6.</summary>
         public int? EnvironmentDeleteRowsLimitPerUser { get => _explicitNullValueEnvironmentDeleteRowsLimitPerUser; set { _explicitNullValueEnvironmentDeleteRowsLimitPerUser = value; AdditionalData?.Remove("environment_delete_rows_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment_delete_rows_limit_per_user"); else _explicitNullProperties?.Remove("environment_delete_rows_limit_per_user"); } }
         private int? _explicitNullValueEnvironmentDeleteRowsLimitPerUser = default!;
@@ -3650,25 +3230,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueExternalAuthorizationServiceDefaultLabel = default!;
 #endif
         /// <summary>If `true`, uses an external authorization service for accessing projects. Requires `external_authorization_service_default_label`, `external_authorization_service_timeout`, and `external_authorization_service_url`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExternalAuthorizationServiceEnabled { get => _explicitNullValueExternalAuthorizationServiceEnabled; set { _explicitNullValueExternalAuthorizationServiceEnabled = value; AdditionalData?.Remove("external_authorization_service_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_enabled"); else _explicitNullProperties?.Remove("external_authorization_service_enabled"); } }
-        private string? _explicitNullValueExternalAuthorizationServiceEnabled = default!;
-#nullable restore
-#else
-        public string ExternalAuthorizationServiceEnabled { get => _explicitNullValueExternalAuthorizationServiceEnabled; set { _explicitNullValueExternalAuthorizationServiceEnabled = value; AdditionalData?.Remove("external_authorization_service_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_enabled"); else _explicitNullProperties?.Remove("external_authorization_service_enabled"); } }
-        private string _explicitNullValueExternalAuthorizationServiceEnabled = default!;
-#endif
+        public bool? ExternalAuthorizationServiceEnabled { get => _explicitNullValueExternalAuthorizationServiceEnabled; set { _explicitNullValueExternalAuthorizationServiceEnabled = value; AdditionalData?.Remove("external_authorization_service_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_enabled"); else _explicitNullProperties?.Remove("external_authorization_service_enabled"); } }
+        private bool? _explicitNullValueExternalAuthorizationServiceEnabled = default!;
         /// <summary>The timeout after which an authorization request is aborted, in seconds. When a request times out, access is denied to the user. (min: 0.001, max: 10, step: 0.001).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExternalAuthorizationServiceTimeout { get => _explicitNullValueExternalAuthorizationServiceTimeout; set { _explicitNullValueExternalAuthorizationServiceTimeout = value; AdditionalData?.Remove("external_authorization_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_timeout"); else _explicitNullProperties?.Remove("external_authorization_service_timeout"); } }
-        private string? _explicitNullValueExternalAuthorizationServiceTimeout = default!;
-#nullable restore
-#else
-        public string ExternalAuthorizationServiceTimeout { get => _explicitNullValueExternalAuthorizationServiceTimeout; set { _explicitNullValueExternalAuthorizationServiceTimeout = value; AdditionalData?.Remove("external_authorization_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_timeout"); else _explicitNullProperties?.Remove("external_authorization_service_timeout"); } }
-        private string _explicitNullValueExternalAuthorizationServiceTimeout = default!;
-#endif
+        public double? ExternalAuthorizationServiceTimeout { get => _explicitNullValueExternalAuthorizationServiceTimeout; set { _explicitNullValueExternalAuthorizationServiceTimeout = value; AdditionalData?.Remove("external_authorization_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_authorization_service_timeout"); else _explicitNullProperties?.Remove("external_authorization_service_timeout"); } }
+        private double? _explicitNullValueExternalAuthorizationServiceTimeout = default!;
         /// <summary>URL to which authorization requests are directed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3680,15 +3246,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueExternalAuthorizationServiceUrl = default!;
 #endif
         /// <summary>Time to wait for a response from the pipeline validation service, in seconds. Assumes `OK` if it times out.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExternalPipelineValidationServiceTimeout { get => _explicitNullValueExternalPipelineValidationServiceTimeout; set { _explicitNullValueExternalPipelineValidationServiceTimeout = value; AdditionalData?.Remove("external_pipeline_validation_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_pipeline_validation_service_timeout"); else _explicitNullProperties?.Remove("external_pipeline_validation_service_timeout"); } }
-        private string? _explicitNullValueExternalPipelineValidationServiceTimeout = default!;
-#nullable restore
-#else
-        public string ExternalPipelineValidationServiceTimeout { get => _explicitNullValueExternalPipelineValidationServiceTimeout; set { _explicitNullValueExternalPipelineValidationServiceTimeout = value; AdditionalData?.Remove("external_pipeline_validation_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_pipeline_validation_service_timeout"); else _explicitNullProperties?.Remove("external_pipeline_validation_service_timeout"); } }
-        private string _explicitNullValueExternalPipelineValidationServiceTimeout = default!;
-#endif
+        public int? ExternalPipelineValidationServiceTimeout { get => _explicitNullValueExternalPipelineValidationServiceTimeout; set { _explicitNullValueExternalPipelineValidationServiceTimeout = value; AdditionalData?.Remove("external_pipeline_validation_service_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_pipeline_validation_service_timeout"); else _explicitNullProperties?.Remove("external_pipeline_validation_service_timeout"); } }
+        private int? _explicitNullValueExternalPipelineValidationServiceTimeout = default!;
         /// <summary>Token to include as the `X-Gitlab-Token` header in requests to the URL in `external_pipeline_validation_service_url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -3710,15 +3269,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueExternalPipelineValidationServiceUrl = default!;
 #endif
         /// <summary>Time period in minutes after which the user is unlocked when maximum number of failed sign-in attempts reached.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FailedLoginAttemptsUnlockPeriodInMinutes { get => _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes; set { _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = value; AdditionalData?.Remove("failed_login_attempts_unlock_period_in_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_login_attempts_unlock_period_in_minutes"); else _explicitNullProperties?.Remove("failed_login_attempts_unlock_period_in_minutes"); } }
-        private string? _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = default!;
-#nullable restore
-#else
-        public string FailedLoginAttemptsUnlockPeriodInMinutes { get => _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes; set { _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = value; AdditionalData?.Remove("failed_login_attempts_unlock_period_in_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_login_attempts_unlock_period_in_minutes"); else _explicitNullProperties?.Remove("failed_login_attempts_unlock_period_in_minutes"); } }
-        private string _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = default!;
-#endif
+        public int? FailedLoginAttemptsUnlockPeriodInMinutes { get => _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes; set { _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = value; AdditionalData?.Remove("failed_login_attempts_unlock_period_in_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_login_attempts_unlock_period_in_minutes"); else _explicitNullProperties?.Remove("failed_login_attempts_unlock_period_in_minutes"); } }
+        private int? _explicitNullValueFailedLoginAttemptsUnlockPeriodInMinutes = default!;
         /// <summary>Maximum number of bytes of feature flag user lists a user can write per minute. Default: `16777216`. Set to `0` to disable the rate limit. Behind a feature flag named `rate_limit_feature_flag_user_list_write_bytes`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269126) in GitLab 19.6.</summary>
         public int? FeatureFlagUserListWriteBytesLimitPerUser { get => _explicitNullValueFeatureFlagUserListWriteBytesLimitPerUser; set { _explicitNullValueFeatureFlagUserListWriteBytesLimitPerUser = value; AdditionalData?.Remove("feature_flag_user_list_write_bytes_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feature_flag_user_list_write_bytes_limit_per_user"); else _explicitNullProperties?.Remove("feature_flag_user_list_write_bytes_limit_per_user"); } }
         private int? _explicitNullValueFeatureFlagUserListWriteBytesLimitPerUser = default!;
@@ -3736,15 +3288,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? FileTemplateProjectId { get => _explicitNullValueFileTemplateProjectId; set { _explicitNullValueFileTemplateProjectId = value; AdditionalData?.Remove("file_template_project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("file_template_project_id"); else _explicitNullProperties?.Remove("file_template_project_id"); } }
         private int? _explicitNullValueFileTemplateProjectId = default!;
         /// <summary>Start day of the week for calendar views and date pickers. Valid values are `0` (default) for Sunday, `1` for Monday, and `6` for Saturday.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FirstDayOfWeek { get => _explicitNullValueFirstDayOfWeek; set { _explicitNullValueFirstDayOfWeek = value; AdditionalData?.Remove("first_day_of_week"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_day_of_week"); else _explicitNullProperties?.Remove("first_day_of_week"); } }
-        private string? _explicitNullValueFirstDayOfWeek = default!;
-#nullable restore
-#else
-        public string FirstDayOfWeek { get => _explicitNullValueFirstDayOfWeek; set { _explicitNullValueFirstDayOfWeek = value; AdditionalData?.Remove("first_day_of_week"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_day_of_week"); else _explicitNullProperties?.Remove("first_day_of_week"); } }
-        private string _explicitNullValueFirstDayOfWeek = default!;
-#endif
+        public int? FirstDayOfWeek { get => _explicitNullValueFirstDayOfWeek; set { _explicitNullValueFirstDayOfWeek = value; AdditionalData?.Remove("first_day_of_week"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_day_of_week"); else _explicitNullProperties?.Remove("first_day_of_week"); } }
+        private int? _explicitNullValueFirstDayOfWeek = default!;
         /// <summary>If `true`, enables FloC (Federated Learning of Cohorts).</summary>
         public bool? FlocEnabled { get => _explicitNullValueFlocEnabled; set { _explicitNullValueFlocEnabled = value; AdditionalData?.Remove("floc_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("floc_enabled"); else _explicitNullProperties?.Remove("floc_enabled"); } }
         private bool? _explicitNullValueFlocEnabled = default!;
@@ -3789,15 +3334,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueGeoNodeAllowedIps = default!;
 #endif
         /// <summary>Number of seconds after which a request to get a secondary node status times out. GitLab Self-Managed, Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GeoStatusTimeout { get => _explicitNullValueGeoStatusTimeout; set { _explicitNullValueGeoStatusTimeout = value; AdditionalData?.Remove("geo_status_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geo_status_timeout"); else _explicitNullProperties?.Remove("geo_status_timeout"); } }
-        private string? _explicitNullValueGeoStatusTimeout = default!;
-#nullable restore
-#else
-        public string GeoStatusTimeout { get => _explicitNullValueGeoStatusTimeout; set { _explicitNullValueGeoStatusTimeout = value; AdditionalData?.Remove("geo_status_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geo_status_timeout"); else _explicitNullProperties?.Remove("geo_status_timeout"); } }
-        private string _explicitNullValueGeoStatusTimeout = default!;
-#endif
+        public int? GeoStatusTimeout { get => _explicitNullValueGeoStatusTimeout; set { _explicitNullValueGeoStatusTimeout = value; AdditionalData?.Remove("geo_status_timeout"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("geo_status_timeout"); else _explicitNullProperties?.Remove("geo_status_timeout"); } }
+        private int? _explicitNullValueGeoStatusTimeout = default!;
         /// <summary>Default Gitaly timeout, in seconds. Set to `0` to disable timeouts.</summary>
         public int? GitalyTimeoutDefault { get => _explicitNullValueGitalyTimeoutDefault; set { _explicitNullValueGitalyTimeoutDefault = value; AdditionalData?.Remove("gitaly_timeout_default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitaly_timeout_default"); else _explicitNullProperties?.Remove("gitaly_timeout_default"); } }
         private int? _explicitNullValueGitalyTimeoutDefault = default!;
@@ -3811,55 +3349,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? GiteaImportLimit { get => _explicitNullValueGiteaImportLimit; set { _explicitNullValueGiteaImportLimit = value; AdditionalData?.Remove("gitea_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitea_import_limit"); else _explicitNullProperties?.Remove("gitea_import_limit"); } }
         private int? _explicitNullValueGiteaImportLimit = default!;
         /// <summary>Maximum number of GitHub gists import requests per minute, per user. Default: `6`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GithubGistsImportLimit { get => _explicitNullValueGithubGistsImportLimit; set { _explicitNullValueGithubGistsImportLimit = value; AdditionalData?.Remove("github_gists_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("github_gists_import_limit"); else _explicitNullProperties?.Remove("github_gists_import_limit"); } }
-        private string? _explicitNullValueGithubGistsImportLimit = default!;
-#nullable restore
-#else
-        public string GithubGistsImportLimit { get => _explicitNullValueGithubGistsImportLimit; set { _explicitNullValueGithubGistsImportLimit = value; AdditionalData?.Remove("github_gists_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("github_gists_import_limit"); else _explicitNullProperties?.Remove("github_gists_import_limit"); } }
-        private string _explicitNullValueGithubGistsImportLimit = default!;
-#endif
+        public int? GithubGistsImportLimit { get => _explicitNullValueGithubGistsImportLimit; set { _explicitNullValueGithubGistsImportLimit = value; AdditionalData?.Remove("github_gists_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("github_gists_import_limit"); else _explicitNullProperties?.Remove("github_gists_import_limit"); } }
+        private int? _explicitNullValueGithubGistsImportLimit = default!;
         /// <summary>If `true`, the instance was provisioned for GitLab Dedicated.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GitlabDedicatedInstance { get => _explicitNullValueGitlabDedicatedInstance; set { _explicitNullValueGitlabDedicatedInstance = value; AdditionalData?.Remove("gitlab_dedicated_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_dedicated_instance"); else _explicitNullProperties?.Remove("gitlab_dedicated_instance"); } }
-        private string? _explicitNullValueGitlabDedicatedInstance = default!;
-#nullable restore
-#else
-        public string GitlabDedicatedInstance { get => _explicitNullValueGitlabDedicatedInstance; set { _explicitNullValueGitlabDedicatedInstance = value; AdditionalData?.Remove("gitlab_dedicated_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_dedicated_instance"); else _explicitNullProperties?.Remove("gitlab_dedicated_instance"); } }
-        private string _explicitNullValueGitlabDedicatedInstance = default!;
-#endif
+        public bool? GitlabDedicatedInstance { get => _explicitNullValueGitlabDedicatedInstance; set { _explicitNullValueGitlabDedicatedInstance = value; AdditionalData?.Remove("gitlab_dedicated_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_dedicated_instance"); else _explicitNullProperties?.Remove("gitlab_dedicated_instance"); } }
+        private bool? _explicitNullValueGitlabDedicatedInstance = default!;
         /// <summary>If `true`, the instance was provisioned with the GitLab Environment Toolkit for Service Ping reporting.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GitlabEnvironmentToolkitInstance { get => _explicitNullValueGitlabEnvironmentToolkitInstance; set { _explicitNullValueGitlabEnvironmentToolkitInstance = value; AdditionalData?.Remove("gitlab_environment_toolkit_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_environment_toolkit_instance"); else _explicitNullProperties?.Remove("gitlab_environment_toolkit_instance"); } }
-        private string? _explicitNullValueGitlabEnvironmentToolkitInstance = default!;
-#nullable restore
-#else
-        public string GitlabEnvironmentToolkitInstance { get => _explicitNullValueGitlabEnvironmentToolkitInstance; set { _explicitNullValueGitlabEnvironmentToolkitInstance = value; AdditionalData?.Remove("gitlab_environment_toolkit_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_environment_toolkit_instance"); else _explicitNullProperties?.Remove("gitlab_environment_toolkit_instance"); } }
-        private string _explicitNullValueGitlabEnvironmentToolkitInstance = default!;
-#endif
+        public bool? GitlabEnvironmentToolkitInstance { get => _explicitNullValueGitlabEnvironmentToolkitInstance; set { _explicitNullValueGitlabEnvironmentToolkitInstance = value; AdditionalData?.Remove("gitlab_environment_toolkit_instance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_environment_toolkit_instance"); else _explicitNullProperties?.Remove("gitlab_environment_toolkit_instance"); } }
+        private bool? _explicitNullValueGitlabEnvironmentToolkitInstance = default!;
         /// <summary>If `true`, product usage data collection is enabled. When the `GITLAB_PRODUCT_USAGE_DATA_ENABLED` environment variable is set, the API returns the effective value from the environment variable.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GitlabProductUsageDataEnabled { get => _explicitNullValueGitlabProductUsageDataEnabled; set { _explicitNullValueGitlabProductUsageDataEnabled = value; AdditionalData?.Remove("gitlab_product_usage_data_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_product_usage_data_enabled"); else _explicitNullProperties?.Remove("gitlab_product_usage_data_enabled"); } }
-        private string? _explicitNullValueGitlabProductUsageDataEnabled = default!;
-#nullable restore
-#else
-        public string GitlabProductUsageDataEnabled { get => _explicitNullValueGitlabProductUsageDataEnabled; set { _explicitNullValueGitlabProductUsageDataEnabled = value; AdditionalData?.Remove("gitlab_product_usage_data_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_product_usage_data_enabled"); else _explicitNullProperties?.Remove("gitlab_product_usage_data_enabled"); } }
-        private string _explicitNullValueGitlabProductUsageDataEnabled = default!;
-#endif
+        public bool? GitlabProductUsageDataEnabled { get => _explicitNullValueGitlabProductUsageDataEnabled; set { _explicitNullValueGitlabProductUsageDataEnabled = value; AdditionalData?.Remove("gitlab_product_usage_data_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_product_usage_data_enabled"); else _explicitNullProperties?.Remove("gitlab_product_usage_data_enabled"); } }
+        private bool? _explicitNullValueGitlabProductUsageDataEnabled = default!;
         /// <summary>Maximum number of Git operations per minute a user can perform. Default: `600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GitlabShellOperationLimit { get => _explicitNullValueGitlabShellOperationLimit; set { _explicitNullValueGitlabShellOperationLimit = value; AdditionalData?.Remove("gitlab_shell_operation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_shell_operation_limit"); else _explicitNullProperties?.Remove("gitlab_shell_operation_limit"); } }
-        private string? _explicitNullValueGitlabShellOperationLimit = default!;
-#nullable restore
-#else
-        public string GitlabShellOperationLimit { get => _explicitNullValueGitlabShellOperationLimit; set { _explicitNullValueGitlabShellOperationLimit = value; AdditionalData?.Remove("gitlab_shell_operation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_shell_operation_limit"); else _explicitNullProperties?.Remove("gitlab_shell_operation_limit"); } }
-        private string _explicitNullValueGitlabShellOperationLimit = default!;
-#endif
+        public int? GitlabShellOperationLimit { get => _explicitNullValueGitlabShellOperationLimit; set { _explicitNullValueGitlabShellOperationLimit = value; AdditionalData?.Remove("gitlab_shell_operation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_shell_operation_limit"); else _explicitNullProperties?.Remove("gitlab_shell_operation_limit"); } }
+        private int? _explicitNullValueGitlabShellOperationLimit = default!;
         /// <summary>Maximum number of Git operations one user or deploy key can perform every minute across all repositories. Default: `6000`. Set to `0` to disable the limit. Behind a feature flag named `rate_limit_gitlab_shell_operation_per_actor`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267274) in GitLab 19.6. This attribute is in beta and might be changed or removed without notice.</summary>
         public int? GitlabShellOperationPerActorLimit { get => _explicitNullValueGitlabShellOperationPerActorLimit; set { _explicitNullValueGitlabShellOperationPerActorLimit = value; AdditionalData?.Remove("gitlab_shell_operation_per_actor_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_shell_operation_per_actor_limit"); else _explicitNullProperties?.Remove("gitlab_shell_operation_per_actor_limit"); } }
         private int? _explicitNullValueGitlabShellOperationPerActorLimit = default!;
@@ -4085,101 +3588,38 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? GravatarEnabled { get => _explicitNullValueGravatarEnabled; set { _explicitNullValueGravatarEnabled = value; AdditionalData?.Remove("gravatar_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gravatar_enabled"); else _explicitNullProperties?.Remove("gravatar_enabled"); } }
         private bool? _explicitNullValueGravatarEnabled = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /groups/:id`. Default: `400`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupApiLimit { get => _explicitNullValueGroupApiLimit; set { _explicitNullValueGroupApiLimit = value; AdditionalData?.Remove("group_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_api_limit"); else _explicitNullProperties?.Remove("group_api_limit"); } }
-        private string? _explicitNullValueGroupApiLimit = default!;
-#nullable restore
-#else
-        public string GroupApiLimit { get => _explicitNullValueGroupApiLimit; set { _explicitNullValueGroupApiLimit = value; AdditionalData?.Remove("group_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_api_limit"); else _explicitNullProperties?.Remove("group_api_limit"); } }
-        private string _explicitNullValueGroupApiLimit = default!;
-#endif
+        public int? GroupApiLimit { get => _explicitNullValueGroupApiLimit; set { _explicitNullValueGroupApiLimit = value; AdditionalData?.Remove("group_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_api_limit"); else _explicitNullProperties?.Remove("group_api_limit"); } }
+        private int? _explicitNullValueGroupApiLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `POST /groups/:id/archive` and `POST /groups/:id/unarchive`. Default: `60`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupArchiveUnarchiveApiLimit { get => _explicitNullValueGroupArchiveUnarchiveApiLimit; set { _explicitNullValueGroupArchiveUnarchiveApiLimit = value; AdditionalData?.Remove("group_archive_unarchive_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_archive_unarchive_api_limit"); else _explicitNullProperties?.Remove("group_archive_unarchive_api_limit"); } }
-        private string? _explicitNullValueGroupArchiveUnarchiveApiLimit = default!;
-#nullable restore
-#else
-        public string GroupArchiveUnarchiveApiLimit { get => _explicitNullValueGroupArchiveUnarchiveApiLimit; set { _explicitNullValueGroupArchiveUnarchiveApiLimit = value; AdditionalData?.Remove("group_archive_unarchive_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_archive_unarchive_api_limit"); else _explicitNullProperties?.Remove("group_archive_unarchive_api_limit"); } }
-        private string _explicitNullValueGroupArchiveUnarchiveApiLimit = default!;
-#endif
+        public int? GroupArchiveUnarchiveApiLimit { get => _explicitNullValueGroupArchiveUnarchiveApiLimit; set { _explicitNullValueGroupArchiveUnarchiveApiLimit = value; AdditionalData?.Remove("group_archive_unarchive_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_archive_unarchive_api_limit"); else _explicitNullProperties?.Remove("group_archive_unarchive_api_limit"); } }
+        private int? _explicitNullValueGroupArchiveUnarchiveApiLimit = default!;
         /// <summary>Maximum number of requests per minute per user per group to the group audit events API. Default: `200`. Set to `0` to disable the rate limit. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/255336) in GitLab 19.5.</summary>
         public int? GroupAuditEventsApiLimit { get => _explicitNullValueGroupAuditEventsApiLimit; set { _explicitNullValueGroupAuditEventsApiLimit = value; AdditionalData?.Remove("group_audit_events_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_audit_events_api_limit"); else _explicitNullProperties?.Remove("group_audit_events_api_limit"); } }
         private int? _explicitNullValueGroupAuditEventsApiLimit = default!;
         /// <summary>Maximum number of requests every day for each user to `POST /groups`. Default: `200`. Set to `0` to disable the rate limit. Behind a feature flag named `namespace_create_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245318) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupCreateLimit { get => _explicitNullValueGroupCreateLimit; set { _explicitNullValueGroupCreateLimit = value; AdditionalData?.Remove("group_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_create_limit"); else _explicitNullProperties?.Remove("group_create_limit"); } }
-        private string? _explicitNullValueGroupCreateLimit = default!;
-#nullable restore
-#else
-        public string GroupCreateLimit { get => _explicitNullValueGroupCreateLimit; set { _explicitNullValueGroupCreateLimit = value; AdditionalData?.Remove("group_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_create_limit"); else _explicitNullProperties?.Remove("group_create_limit"); } }
-        private string _explicitNullValueGroupCreateLimit = default!;
-#endif
+        public int? GroupCreateLimit { get => _explicitNullValueGroupCreateLimit; set { _explicitNullValueGroupCreateLimit = value; AdditionalData?.Remove("group_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_create_limit"); else _explicitNullProperties?.Remove("group_create_limit"); } }
+        private int? _explicitNullValueGroupCreateLimit = default!;
         /// <summary>Maximum number of group export downloads every minute for each user and group. Default: `1`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupDownloadExportLimit { get => _explicitNullValueGroupDownloadExportLimit; set { _explicitNullValueGroupDownloadExportLimit = value; AdditionalData?.Remove("group_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_download_export_limit"); else _explicitNullProperties?.Remove("group_download_export_limit"); } }
-        private string? _explicitNullValueGroupDownloadExportLimit = default!;
-#nullable restore
-#else
-        public string GroupDownloadExportLimit { get => _explicitNullValueGroupDownloadExportLimit; set { _explicitNullValueGroupDownloadExportLimit = value; AdditionalData?.Remove("group_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_download_export_limit"); else _explicitNullProperties?.Remove("group_download_export_limit"); } }
-        private string _explicitNullValueGroupDownloadExportLimit = default!;
-#endif
+        public int? GroupDownloadExportLimit { get => _explicitNullValueGroupDownloadExportLimit; set { _explicitNullValueGroupDownloadExportLimit = value; AdditionalData?.Remove("group_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_download_export_limit"); else _explicitNullProperties?.Remove("group_download_export_limit"); } }
+        private int? _explicitNullValueGroupDownloadExportLimit = default!;
         /// <summary>Maximum number of group exports every minute for each user. Default: `6`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupExportLimit { get => _explicitNullValueGroupExportLimit; set { _explicitNullValueGroupExportLimit = value; AdditionalData?.Remove("group_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_export_limit"); else _explicitNullProperties?.Remove("group_export_limit"); } }
-        private string? _explicitNullValueGroupExportLimit = default!;
-#nullable restore
-#else
-        public string GroupExportLimit { get => _explicitNullValueGroupExportLimit; set { _explicitNullValueGroupExportLimit = value; AdditionalData?.Remove("group_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_export_limit"); else _explicitNullProperties?.Remove("group_export_limit"); } }
-        private string _explicitNullValueGroupExportLimit = default!;
-#endif
+        public int? GroupExportLimit { get => _explicitNullValueGroupExportLimit; set { _explicitNullValueGroupExportLimit = value; AdditionalData?.Remove("group_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_export_limit"); else _explicitNullProperties?.Remove("group_export_limit"); } }
+        private int? _explicitNullValueGroupExportLimit = default!;
         /// <summary>Maximum number of group webhooks a user can create per minute for a given group. Default: `10`. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264311) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupHooksCreateLimit { get => _explicitNullValueGroupHooksCreateLimit; set { _explicitNullValueGroupHooksCreateLimit = value; AdditionalData?.Remove("group_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_hooks_create_limit"); else _explicitNullProperties?.Remove("group_hooks_create_limit"); } }
-        private string? _explicitNullValueGroupHooksCreateLimit = default!;
-#nullable restore
-#else
-        public string GroupHooksCreateLimit { get => _explicitNullValueGroupHooksCreateLimit; set { _explicitNullValueGroupHooksCreateLimit = value; AdditionalData?.Remove("group_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_hooks_create_limit"); else _explicitNullProperties?.Remove("group_hooks_create_limit"); } }
-        private string _explicitNullValueGroupHooksCreateLimit = default!;
-#endif
+        public int? GroupHooksCreateLimit { get => _explicitNullValueGroupHooksCreateLimit; set { _explicitNullValueGroupHooksCreateLimit = value; AdditionalData?.Remove("group_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_hooks_create_limit"); else _explicitNullProperties?.Remove("group_hooks_create_limit"); } }
+        private int? _explicitNullValueGroupHooksCreateLimit = default!;
         /// <summary>Maximum number of group imports every minute for each user. Default: `6`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupImportLimit { get => _explicitNullValueGroupImportLimit; set { _explicitNullValueGroupImportLimit = value; AdditionalData?.Remove("group_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_import_limit"); else _explicitNullProperties?.Remove("group_import_limit"); } }
-        private string? _explicitNullValueGroupImportLimit = default!;
-#nullable restore
-#else
-        public string GroupImportLimit { get => _explicitNullValueGroupImportLimit; set { _explicitNullValueGroupImportLimit = value; AdditionalData?.Remove("group_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_import_limit"); else _explicitNullProperties?.Remove("group_import_limit"); } }
-        private string _explicitNullValueGroupImportLimit = default!;
-#endif
+        public int? GroupImportLimit { get => _explicitNullValueGroupImportLimit; set { _explicitNullValueGroupImportLimit = value; AdditionalData?.Remove("group_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_import_limit"); else _explicitNullProperties?.Remove("group_import_limit"); } }
+        private int? _explicitNullValueGroupImportLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /groups/:id/invited_groups`. Default: `60`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupInvitedGroupsApiLimit { get => _explicitNullValueGroupInvitedGroupsApiLimit; set { _explicitNullValueGroupInvitedGroupsApiLimit = value; AdditionalData?.Remove("group_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_invited_groups_api_limit"); else _explicitNullProperties?.Remove("group_invited_groups_api_limit"); } }
-        private string? _explicitNullValueGroupInvitedGroupsApiLimit = default!;
-#nullable restore
-#else
-        public string GroupInvitedGroupsApiLimit { get => _explicitNullValueGroupInvitedGroupsApiLimit; set { _explicitNullValueGroupInvitedGroupsApiLimit = value; AdditionalData?.Remove("group_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_invited_groups_api_limit"); else _explicitNullProperties?.Remove("group_invited_groups_api_limit"); } }
-        private string _explicitNullValueGroupInvitedGroupsApiLimit = default!;
-#endif
+        public int? GroupInvitedGroupsApiLimit { get => _explicitNullValueGroupInvitedGroupsApiLimit; set { _explicitNullValueGroupInvitedGroupsApiLimit = value; AdditionalData?.Remove("group_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_invited_groups_api_limit"); else _explicitNullProperties?.Remove("group_invited_groups_api_limit"); } }
+        private int? _explicitNullValueGroupInvitedGroupsApiLimit = default!;
         /// <summary>If `true`, allows group owners to manage default branch protection in their groups. If `false`, group owners cannot override the instance default branch protection. GitLab Self-Managed, Premium and Ultimate only.</summary>
         public bool? GroupOwnersCanManageDefaultBranchProtection { get => _explicitNullValueGroupOwnersCanManageDefaultBranchProtection; set { _explicitNullValueGroupOwnersCanManageDefaultBranchProtection = value; AdditionalData?.Remove("group_owners_can_manage_default_branch_protection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_owners_can_manage_default_branch_protection"); else _explicitNullProperties?.Remove("group_owners_can_manage_default_branch_protection"); } }
         private bool? _explicitNullValueGroupOwnersCanManageDefaultBranchProtection = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /groups/:id/projects`. Default: `600`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupProjectsApiLimit { get => _explicitNullValueGroupProjectsApiLimit; set { _explicitNullValueGroupProjectsApiLimit = value; AdditionalData?.Remove("group_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_projects_api_limit"); else _explicitNullProperties?.Remove("group_projects_api_limit"); } }
-        private string? _explicitNullValueGroupProjectsApiLimit = default!;
-#nullable restore
-#else
-        public string GroupProjectsApiLimit { get => _explicitNullValueGroupProjectsApiLimit; set { _explicitNullValueGroupProjectsApiLimit = value; AdditionalData?.Remove("group_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_projects_api_limit"); else _explicitNullProperties?.Remove("group_projects_api_limit"); } }
-        private string _explicitNullValueGroupProjectsApiLimit = default!;
-#endif
+        public int? GroupProjectsApiLimit { get => _explicitNullValueGroupProjectsApiLimit; set { _explicitNullValueGroupProjectsApiLimit = value; AdditionalData?.Remove("group_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_projects_api_limit"); else _explicitNullProperties?.Remove("group_projects_api_limit"); } }
+        private int? _explicitNullValueGroupProjectsApiLimit = default!;
         /// <summary>Maximum number of group relations export downloads per minute per user for each group during direct transfer migrations. Default: `100`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264070) in GitLab 19.6.</summary>
         public int? GroupRelationsExportDownloadLimit { get => _explicitNullValueGroupRelationsExportDownloadLimit; set { _explicitNullValueGroupRelationsExportDownloadLimit = value; AdditionalData?.Remove("group_relations_export_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_relations_export_download_limit"); else _explicitNullProperties?.Remove("group_relations_export_download_limit"); } }
         private int? _explicitNullValueGroupRelationsExportDownloadLimit = default!;
@@ -4190,58 +3630,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? GroupRunnerTokenExpirationInterval { get => _explicitNullValueGroupRunnerTokenExpirationInterval; set { _explicitNullValueGroupRunnerTokenExpirationInterval = value; AdditionalData?.Remove("group_runner_token_expiration_interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_runner_token_expiration_interval"); else _explicitNullProperties?.Remove("group_runner_token_expiration_interval"); } }
         private int? _explicitNullValueGroupRunnerTokenExpirationInterval = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /groups`. Default: `200`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupsApiLimit { get => _explicitNullValueGroupsApiLimit; set { _explicitNullValueGroupsApiLimit = value; AdditionalData?.Remove("groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groups_api_limit"); else _explicitNullProperties?.Remove("groups_api_limit"); } }
-        private string? _explicitNullValueGroupsApiLimit = default!;
-#nullable restore
-#else
-        public string GroupsApiLimit { get => _explicitNullValueGroupsApiLimit; set { _explicitNullValueGroupsApiLimit = value; AdditionalData?.Remove("groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groups_api_limit"); else _explicitNullProperties?.Remove("groups_api_limit"); } }
-        private string _explicitNullValueGroupsApiLimit = default!;
-#endif
+        public int? GroupsApiLimit { get => _explicitNullValueGroupsApiLimit; set { _explicitNullValueGroupsApiLimit = value; AdditionalData?.Remove("groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groups_api_limit"); else _explicitNullProperties?.Remove("groups_api_limit"); } }
+        private int? _explicitNullValueGroupsApiLimit = default!;
         /// <summary>Maximum number of secrets allowed per group in Secrets Manager. Default: 500. To disable the limit, set to `0`. Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/219436) in GitLab 18.9.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupSecretsLimit { get => _explicitNullValueGroupSecretsLimit; set { _explicitNullValueGroupSecretsLimit = value; AdditionalData?.Remove("group_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_secrets_limit"); else _explicitNullProperties?.Remove("group_secrets_limit"); } }
-        private string? _explicitNullValueGroupSecretsLimit = default!;
-#nullable restore
-#else
-        public string GroupSecretsLimit { get => _explicitNullValueGroupSecretsLimit; set { _explicitNullValueGroupSecretsLimit = value; AdditionalData?.Remove("group_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_secrets_limit"); else _explicitNullProperties?.Remove("group_secrets_limit"); } }
-        private string _explicitNullValueGroupSecretsLimit = default!;
-#endif
+        public int? GroupSecretsLimit { get => _explicitNullValueGroupSecretsLimit; set { _explicitNullValueGroupSecretsLimit = value; AdditionalData?.Remove("group_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_secrets_limit"); else _explicitNullProperties?.Remove("group_secrets_limit"); } }
+        private int? _explicitNullValueGroupSecretsLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /groups/:id/groups/shared`. Default: `60`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GroupSharedGroupsApiLimit { get => _explicitNullValueGroupSharedGroupsApiLimit; set { _explicitNullValueGroupSharedGroupsApiLimit = value; AdditionalData?.Remove("group_shared_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_shared_groups_api_limit"); else _explicitNullProperties?.Remove("group_shared_groups_api_limit"); } }
-        private string? _explicitNullValueGroupSharedGroupsApiLimit = default!;
-#nullable restore
-#else
-        public string GroupSharedGroupsApiLimit { get => _explicitNullValueGroupSharedGroupsApiLimit; set { _explicitNullValueGroupSharedGroupsApiLimit = value; AdditionalData?.Remove("group_shared_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_shared_groups_api_limit"); else _explicitNullProperties?.Remove("group_shared_groups_api_limit"); } }
-        private string _explicitNullValueGroupSharedGroupsApiLimit = default!;
-#endif
+        public int? GroupSharedGroupsApiLimit { get => _explicitNullValueGroupSharedGroupsApiLimit; set { _explicitNullValueGroupSharedGroupsApiLimit = value; AdditionalData?.Remove("group_shared_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_shared_groups_api_limit"); else _explicitNullProperties?.Remove("group_shared_groups_api_limit"); } }
+        private int? _explicitNullValueGroupSharedGroupsApiLimit = default!;
         /// <summary>Maximum number of hand-raise lead requests per hour per user. Default: `10`. Set to `0` to disable the rate limit. GitLab.com only. Behind a feature flag named `enforce_hand_raise_lead_rate_limit`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271030) in GitLab 19.7.</summary>
         public int? HandRaiseLeadCreateLimit { get => _explicitNullValueHandRaiseLeadCreateLimit; set { _explicitNullValueHandRaiseLeadCreateLimit = value; AdditionalData?.Remove("hand_raise_lead_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hand_raise_lead_create_limit"); else _explicitNullProperties?.Remove("hand_raise_lead_create_limit"); } }
         private int? _explicitNullValueHandRaiseLeadCreateLimit = default!;
         /// <summary>Create new projects using hashed storage paths: Enable immutable, hash-based paths and repository names to store repositories on disk. This prevents repositories from having to be moved or renamed when the Project URL changes and may improve disk I/O performance. (Always enabled in GitLab versions 13.0 and later, configuration is scheduled for removal in 14.0)</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? HashedStorageEnabled { get => _explicitNullValueHashedStorageEnabled; set { _explicitNullValueHashedStorageEnabled = value; AdditionalData?.Remove("hashed_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hashed_storage_enabled"); else _explicitNullProperties?.Remove("hashed_storage_enabled"); } }
-        private string? _explicitNullValueHashedStorageEnabled = default!;
-#nullable restore
-#else
-        public string HashedStorageEnabled { get => _explicitNullValueHashedStorageEnabled; set { _explicitNullValueHashedStorageEnabled = value; AdditionalData?.Remove("hashed_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hashed_storage_enabled"); else _explicitNullProperties?.Remove("hashed_storage_enabled"); } }
-        private string _explicitNullValueHashedStorageEnabled = default!;
-#endif
+        public bool? HashedStorageEnabled { get => _explicitNullValueHashedStorageEnabled; set { _explicitNullValueHashedStorageEnabled = value; AdditionalData?.Remove("hashed_storage_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hashed_storage_enabled"); else _explicitNullProperties?.Remove("hashed_storage_enabled"); } }
+        private bool? _explicitNullValueHashedStorageEnabled = default!;
         /// <summary>Maximum number of Helm packages that can be listed for each channel. Must be at least `1`. Default is `1000`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? HelmMaxPackagesCount { get => _explicitNullValueHelmMaxPackagesCount; set { _explicitNullValueHelmMaxPackagesCount = value; AdditionalData?.Remove("helm_max_packages_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("helm_max_packages_count"); else _explicitNullProperties?.Remove("helm_max_packages_count"); } }
-        private string? _explicitNullValueHelmMaxPackagesCount = default!;
-#nullable restore
-#else
-        public string HelmMaxPackagesCount { get => _explicitNullValueHelmMaxPackagesCount; set { _explicitNullValueHelmMaxPackagesCount = value; AdditionalData?.Remove("helm_max_packages_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("helm_max_packages_count"); else _explicitNullProperties?.Remove("helm_max_packages_count"); } }
-        private string _explicitNullValueHelmMaxPackagesCount = default!;
-#endif
+        public int? HelmMaxPackagesCount { get => _explicitNullValueHelmMaxPackagesCount; set { _explicitNullValueHelmMaxPackagesCount = value; AdditionalData?.Remove("helm_max_packages_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("helm_max_packages_count"); else _explicitNullProperties?.Remove("helm_max_packages_count"); } }
+        private int? _explicitNullValueHelmMaxPackagesCount = default!;
         /// <summary>Alternate documentation pages URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4276,15 +3681,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueHelpPageText = default!;
 #endif
         /// <summary>If `true`, hides offers from third parties in GitLab.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? HideThirdPartyOffers { get => _explicitNullValueHideThirdPartyOffers; set { _explicitNullValueHideThirdPartyOffers = value; AdditionalData?.Remove("hide_third_party_offers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hide_third_party_offers"); else _explicitNullProperties?.Remove("hide_third_party_offers"); } }
-        private string? _explicitNullValueHideThirdPartyOffers = default!;
-#nullable restore
-#else
-        public string HideThirdPartyOffers { get => _explicitNullValueHideThirdPartyOffers; set { _explicitNullValueHideThirdPartyOffers = value; AdditionalData?.Remove("hide_third_party_offers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hide_third_party_offers"); else _explicitNullProperties?.Remove("hide_third_party_offers"); } }
-        private string _explicitNullValueHideThirdPartyOffers = default!;
-#endif
+        public bool? HideThirdPartyOffers { get => _explicitNullValueHideThirdPartyOffers; set { _explicitNullValueHideThirdPartyOffers = value; AdditionalData?.Remove("hide_third_party_offers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hide_third_party_offers"); else _explicitNullProperties?.Remove("hide_third_party_offers"); } }
+        private bool? _explicitNullValueHideThirdPartyOffers = default!;
         /// <summary>Users who are not signed in are redirected to this page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4337,15 +3735,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? IframeRenderingEnabled { get => _explicitNullValueIframeRenderingEnabled; set { _explicitNullValueIframeRenderingEnabled = value; AdditionalData?.Remove("iframe_rendering_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("iframe_rendering_enabled"); else _explicitNullProperties?.Remove("iframe_rendering_enabled"); } }
         private bool? _explicitNullValueIframeRenderingEnabled = default!;
         /// <summary>Maximum number of concurrently running jobs for each import worker type: project and group file-based import, direct transfer, and the GitHub, Bitbucket Cloud, Bitbucket Server, and Jira importer stages. Applied independently for each worker type. Default is `100`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250280) in GitLab 19.1.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ImportJobsConcurrencyLimit { get => _explicitNullValueImportJobsConcurrencyLimit; set { _explicitNullValueImportJobsConcurrencyLimit = value; AdditionalData?.Remove("import_jobs_concurrency_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("import_jobs_concurrency_limit"); else _explicitNullProperties?.Remove("import_jobs_concurrency_limit"); } }
-        private string? _explicitNullValueImportJobsConcurrencyLimit = default!;
-#nullable restore
-#else
-        public string ImportJobsConcurrencyLimit { get => _explicitNullValueImportJobsConcurrencyLimit; set { _explicitNullValueImportJobsConcurrencyLimit = value; AdditionalData?.Remove("import_jobs_concurrency_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("import_jobs_concurrency_limit"); else _explicitNullProperties?.Remove("import_jobs_concurrency_limit"); } }
-        private string _explicitNullValueImportJobsConcurrencyLimit = default!;
-#endif
+        public int? ImportJobsConcurrencyLimit { get => _explicitNullValueImportJobsConcurrencyLimit; set { _explicitNullValueImportJobsConcurrencyLimit = value; AdditionalData?.Remove("import_jobs_concurrency_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("import_jobs_concurrency_limit"); else _explicitNullProperties?.Remove("import_jobs_concurrency_limit"); } }
+        private int? _explicitNullValueImportJobsConcurrencyLimit = default!;
         /// <summary>Sources to allow project import from. OmniAuth must be configured for GitHub, Bitbucket, and GitLab.com.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4357,55 +3748,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private List<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestImportSourcesItem?> _explicitNullValueImportSources = default!;
 #endif
         /// <summary>If `delete_inactive_projects` is `true`, the time (in months) to wait before deleting dormant projects. Default is `2`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? InactiveProjectsDeleteAfterMonths { get => _explicitNullValueInactiveProjectsDeleteAfterMonths; set { _explicitNullValueInactiveProjectsDeleteAfterMonths = value; AdditionalData?.Remove("inactive_projects_delete_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_delete_after_months"); else _explicitNullProperties?.Remove("inactive_projects_delete_after_months"); } }
-        private string? _explicitNullValueInactiveProjectsDeleteAfterMonths = default!;
-#nullable restore
-#else
-        public string InactiveProjectsDeleteAfterMonths { get => _explicitNullValueInactiveProjectsDeleteAfterMonths; set { _explicitNullValueInactiveProjectsDeleteAfterMonths = value; AdditionalData?.Remove("inactive_projects_delete_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_delete_after_months"); else _explicitNullProperties?.Remove("inactive_projects_delete_after_months"); } }
-        private string _explicitNullValueInactiveProjectsDeleteAfterMonths = default!;
-#endif
+        public int? InactiveProjectsDeleteAfterMonths { get => _explicitNullValueInactiveProjectsDeleteAfterMonths; set { _explicitNullValueInactiveProjectsDeleteAfterMonths = value; AdditionalData?.Remove("inactive_projects_delete_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_delete_after_months"); else _explicitNullProperties?.Remove("inactive_projects_delete_after_months"); } }
+        private int? _explicitNullValueInactiveProjectsDeleteAfterMonths = default!;
         /// <summary>If `delete_inactive_projects` is `true`, the minimum repository size, in MB, for projects to be checked for inactivity. Default is `0`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? InactiveProjectsMinSizeMb { get => _explicitNullValueInactiveProjectsMinSizeMb; set { _explicitNullValueInactiveProjectsMinSizeMb = value; AdditionalData?.Remove("inactive_projects_min_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_min_size_mb"); else _explicitNullProperties?.Remove("inactive_projects_min_size_mb"); } }
-        private string? _explicitNullValueInactiveProjectsMinSizeMb = default!;
-#nullable restore
-#else
-        public string InactiveProjectsMinSizeMb { get => _explicitNullValueInactiveProjectsMinSizeMb; set { _explicitNullValueInactiveProjectsMinSizeMb = value; AdditionalData?.Remove("inactive_projects_min_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_min_size_mb"); else _explicitNullProperties?.Remove("inactive_projects_min_size_mb"); } }
-        private string _explicitNullValueInactiveProjectsMinSizeMb = default!;
-#endif
+        public int? InactiveProjectsMinSizeMb { get => _explicitNullValueInactiveProjectsMinSizeMb; set { _explicitNullValueInactiveProjectsMinSizeMb = value; AdditionalData?.Remove("inactive_projects_min_size_mb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_min_size_mb"); else _explicitNullProperties?.Remove("inactive_projects_min_size_mb"); } }
+        private int? _explicitNullValueInactiveProjectsMinSizeMb = default!;
         /// <summary>If `delete_inactive_projects` is `true`, sets the time (in months) to wait before emailing Maintainers that the project is scheduled to be deleted because it is dormant. Default is `1`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? InactiveProjectsSendWarningEmailAfterMonths { get => _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths; set { _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = value; AdditionalData?.Remove("inactive_projects_send_warning_email_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_send_warning_email_after_months"); else _explicitNullProperties?.Remove("inactive_projects_send_warning_email_after_months"); } }
-        private string? _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = default!;
-#nullable restore
-#else
-        public string InactiveProjectsSendWarningEmailAfterMonths { get => _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths; set { _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = value; AdditionalData?.Remove("inactive_projects_send_warning_email_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_send_warning_email_after_months"); else _explicitNullProperties?.Remove("inactive_projects_send_warning_email_after_months"); } }
-        private string _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = default!;
-#endif
+        public int? InactiveProjectsSendWarningEmailAfterMonths { get => _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths; set { _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = value; AdditionalData?.Remove("inactive_projects_send_warning_email_after_months"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_projects_send_warning_email_after_months"); else _explicitNullProperties?.Remove("inactive_projects_send_warning_email_after_months"); } }
+        private int? _explicitNullValueInactiveProjectsSendWarningEmailAfterMonths = default!;
         /// <summary>Specifies retention period for inactive project and group access tokens. Default is `30`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? InactiveResourceAccessTokensDeleteAfterDays { get => _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays; set { _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = value; AdditionalData?.Remove("inactive_resource_access_tokens_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_resource_access_tokens_delete_after_days"); else _explicitNullProperties?.Remove("inactive_resource_access_tokens_delete_after_days"); } }
-        private string? _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = default!;
-#nullable restore
-#else
-        public string InactiveResourceAccessTokensDeleteAfterDays { get => _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays; set { _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = value; AdditionalData?.Remove("inactive_resource_access_tokens_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_resource_access_tokens_delete_after_days"); else _explicitNullProperties?.Remove("inactive_resource_access_tokens_delete_after_days"); } }
-        private string _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = default!;
-#endif
+        public int? InactiveResourceAccessTokensDeleteAfterDays { get => _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays; set { _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = value; AdditionalData?.Remove("inactive_resource_access_tokens_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactive_resource_access_tokens_delete_after_days"); else _explicitNullProperties?.Remove("inactive_resource_access_tokens_delete_after_days"); } }
+        private int? _explicitNullValueInactiveResourceAccessTokensDeleteAfterDays = default!;
         /// <summary>If `true`, enables optional metrics in Service Ping.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IncludeOptionalMetricsInServicePing { get => _explicitNullValueIncludeOptionalMetricsInServicePing; set { _explicitNullValueIncludeOptionalMetricsInServicePing = value; AdditionalData?.Remove("include_optional_metrics_in_service_ping"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_optional_metrics_in_service_ping"); else _explicitNullProperties?.Remove("include_optional_metrics_in_service_ping"); } }
-        private string? _explicitNullValueIncludeOptionalMetricsInServicePing = default!;
-#nullable restore
-#else
-        public string IncludeOptionalMetricsInServicePing { get => _explicitNullValueIncludeOptionalMetricsInServicePing; set { _explicitNullValueIncludeOptionalMetricsInServicePing = value; AdditionalData?.Remove("include_optional_metrics_in_service_ping"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_optional_metrics_in_service_ping"); else _explicitNullProperties?.Remove("include_optional_metrics_in_service_ping"); } }
-        private string _explicitNullValueIncludeOptionalMetricsInServicePing = default!;
-#endif
+        public bool? IncludeOptionalMetricsInServicePing { get => _explicitNullValueIncludeOptionalMetricsInServicePing; set { _explicitNullValueIncludeOptionalMetricsInServicePing = value; AdditionalData?.Remove("include_optional_metrics_in_service_ping"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_optional_metrics_in_service_ping"); else _explicitNullProperties?.Remove("include_optional_metrics_in_service_ping"); } }
+        private bool? _explicitNullValueIncludeOptionalMetricsInServicePing = default!;
         /// <summary>Maximum number of Insights chart queries per minute for each user or IP address, for each group or project. Default: `0`, which disables the rate limit. GitLab.com uses `60`. Ultimate only.</summary>
         public int? InsightsQueryLimit { get => _explicitNullValueInsightsQueryLimit; set { _explicitNullValueInsightsQueryLimit = value; AdditionalData?.Remove("insights_query_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insights_query_limit"); else _explicitNullProperties?.Remove("insights_query_limit"); } }
         private int? _explicitNullValueInsightsQueryLimit = default!;
@@ -4453,15 +3809,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueIpv6RateLimitPrefixLength = default!;
 #endif
         /// <summary>Maximum number of CSV imports of issues, work items, and requirements every hour for each user. Default: `20`. Set to `0` to disable the rate limit. Behind a feature flag named `issuable_csv_import_rate_limit`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IssuableCsvImportLimit { get => _explicitNullValueIssuableCsvImportLimit; set { _explicitNullValueIssuableCsvImportLimit = value; AdditionalData?.Remove("issuable_csv_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issuable_csv_import_limit"); else _explicitNullProperties?.Remove("issuable_csv_import_limit"); } }
-        private string? _explicitNullValueIssuableCsvImportLimit = default!;
-#nullable restore
-#else
-        public string IssuableCsvImportLimit { get => _explicitNullValueIssuableCsvImportLimit; set { _explicitNullValueIssuableCsvImportLimit = value; AdditionalData?.Remove("issuable_csv_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issuable_csv_import_limit"); else _explicitNullProperties?.Remove("issuable_csv_import_limit"); } }
-        private string _explicitNullValueIssuableCsvImportLimit = default!;
-#endif
+        public int? IssuableCsvImportLimit { get => _explicitNullValueIssuableCsvImportLimit; set { _explicitNullValueIssuableCsvImportLimit = value; AdditionalData?.Remove("issuable_csv_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issuable_csv_import_limit"); else _explicitNullProperties?.Remove("issuable_csv_import_limit"); } }
+        private int? _explicitNullValueIssuableCsvImportLimit = default!;
         /// <summary>Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: `60`. Set to `0` to disable the rate limit. Premium and Ultimate only. Behind a feature flag named `issues_analytics_rate_limit_enforce`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269532) in GitLab 19.7.</summary>
         public int? IssuesAnalyticsLimit { get => _explicitNullValueIssuesAnalyticsLimit; set { _explicitNullValueIssuesAnalyticsLimit = value; AdditionalData?.Remove("issues_analytics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues_analytics_limit"); else _explicitNullProperties?.Remove("issues_analytics_limit"); } }
         private int? _explicitNullValueIssuesAnalyticsLimit = default!;
@@ -4544,37 +3893,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? JobRetryLimitPerUserProject { get => _explicitNullValueJobRetryLimitPerUserProject; set { _explicitNullValueJobRetryLimitPerUserProject = value; AdditionalData?.Remove("job_retry_limit_per_user_project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_retry_limit_per_user_project"); else _explicitNullProperties?.Remove("job_retry_limit_per_user_project"); } }
         private int? _explicitNullValueJobRetryLimitPerUserProject = default!;
         /// <summary>If `true`, prevents the deletion of the artifacts from the most recent successful jobs, regardless of the expiry time. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? KeepLatestArtifact { get => _explicitNullValueKeepLatestArtifact; set { _explicitNullValueKeepLatestArtifact = value; AdditionalData?.Remove("keep_latest_artifact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keep_latest_artifact"); else _explicitNullProperties?.Remove("keep_latest_artifact"); } }
-        private string? _explicitNullValueKeepLatestArtifact = default!;
-#nullable restore
-#else
-        public string KeepLatestArtifact { get => _explicitNullValueKeepLatestArtifact; set { _explicitNullValueKeepLatestArtifact = value; AdditionalData?.Remove("keep_latest_artifact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keep_latest_artifact"); else _explicitNullProperties?.Remove("keep_latest_artifact"); } }
-        private string _explicitNullValueKeepLatestArtifact = default!;
-#endif
+        public bool? KeepLatestArtifact { get => _explicitNullValueKeepLatestArtifact; set { _explicitNullValueKeepLatestArtifact = value; AdditionalData?.Remove("keep_latest_artifact"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keep_latest_artifact"); else _explicitNullProperties?.Remove("keep_latest_artifact"); } }
+        private bool? _explicitNullValueKeepLatestArtifact = default!;
         /// <summary>Enable Kroki diagram proxy. Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? KrokiDiagramProxyEnabled { get => _explicitNullValueKrokiDiagramProxyEnabled; set { _explicitNullValueKrokiDiagramProxyEnabled = value; AdditionalData?.Remove("kroki_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("kroki_diagram_proxy_enabled"); } }
-        private string? _explicitNullValueKrokiDiagramProxyEnabled = default!;
-#nullable restore
-#else
-        public string KrokiDiagramProxyEnabled { get => _explicitNullValueKrokiDiagramProxyEnabled; set { _explicitNullValueKrokiDiagramProxyEnabled = value; AdditionalData?.Remove("kroki_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("kroki_diagram_proxy_enabled"); } }
-        private string _explicitNullValueKrokiDiagramProxyEnabled = default!;
-#endif
+        public bool? KrokiDiagramProxyEnabled { get => _explicitNullValueKrokiDiagramProxyEnabled; set { _explicitNullValueKrokiDiagramProxyEnabled = value; AdditionalData?.Remove("kroki_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("kroki_diagram_proxy_enabled"); } }
+        private bool? _explicitNullValueKrokiDiagramProxyEnabled = default!;
         /// <summary>If `true`, enables [Kroki integration](https://docs.gitlab.com/administration/integration/kroki/). Default is `false`. Requires `kroki_url`.</summary>
         public bool? KrokiEnabled { get => _explicitNullValueKrokiEnabled; set { _explicitNullValueKrokiEnabled = value; AdditionalData?.Remove("kroki_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_enabled"); else _explicitNullProperties?.Remove("kroki_enabled"); } }
         private bool? _explicitNullValueKrokiEnabled = default!;
         /// <summary>Additional formats supported by the Kroki instance. Possible values are `true` or `false` for formats `bpmn`, `blockdiag`, `excalidraw`, and `mermaid` in the format `&lt;format&gt;: true` or `&lt;format&gt;: false`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? KrokiFormats { get => _explicitNullValueKrokiFormats; set { _explicitNullValueKrokiFormats = value; AdditionalData?.Remove("kroki_formats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_formats"); else _explicitNullProperties?.Remove("kroki_formats"); } }
-        private string? _explicitNullValueKrokiFormats = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty? KrokiFormats { get => _explicitNullValueKrokiFormats; set { _explicitNullValueKrokiFormats = value; AdditionalData?.Remove("kroki_formats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_formats"); else _explicitNullProperties?.Remove("kroki_formats"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty? _explicitNullValueKrokiFormats = default!;
 #nullable restore
 #else
-        public string KrokiFormats { get => _explicitNullValueKrokiFormats; set { _explicitNullValueKrokiFormats = value; AdditionalData?.Remove("kroki_formats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_formats"); else _explicitNullProperties?.Remove("kroki_formats"); } }
-        private string _explicitNullValueKrokiFormats = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty KrokiFormats { get => _explicitNullValueKrokiFormats; set { _explicitNullValueKrokiFormats = value; AdditionalData?.Remove("kroki_formats"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kroki_formats"); else _explicitNullProperties?.Remove("kroki_formats"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty _explicitNullValueKrokiFormats = default!;
 #endif
         /// <summary>Kroki server URL. Must be provided when `kroki_enabled` has a certain value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -4587,15 +3922,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueKrokiUrl = default!;
 #endif
         /// <summary>Maximum number of project and group label deletions every minute for each user. Default: `500`. Set to `0` to disable the rate limit. Behind a feature flag named `label_delete_rate_limit`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LabelDeleteLimit { get => _explicitNullValueLabelDeleteLimit; set { _explicitNullValueLabelDeleteLimit = value; AdditionalData?.Remove("label_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("label_delete_limit"); else _explicitNullProperties?.Remove("label_delete_limit"); } }
-        private string? _explicitNullValueLabelDeleteLimit = default!;
-#nullable restore
-#else
-        public string LabelDeleteLimit { get => _explicitNullValueLabelDeleteLimit; set { _explicitNullValueLabelDeleteLimit = value; AdditionalData?.Remove("label_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("label_delete_limit"); else _explicitNullProperties?.Remove("label_delete_limit"); } }
-        private string _explicitNullValueLabelDeleteLimit = default!;
-#endif
+        public int? LabelDeleteLimit { get => _explicitNullValueLabelDeleteLimit; set { _explicitNullValueLabelDeleteLimit = value; AdditionalData?.Remove("label_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("label_delete_limit"); else _explicitNullProperties?.Remove("label_delete_limit"); } }
+        private int? _explicitNullValueLabelDeleteLimit = default!;
         /// <summary>Local Markdown version. Increase this value to invalidate all cached Markdown.</summary>
         public int? LocalMarkdownVersion { get => _explicitNullValueLocalMarkdownVersion; set { _explicitNullValueLocalMarkdownVersion = value; AdditionalData?.Remove("local_markdown_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_markdown_version"); else _explicitNullProperties?.Remove("local_markdown_version"); } }
         private int? _explicitNullValueLocalMarkdownVersion = default!;
@@ -4649,15 +3977,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueLockMembershipsToLdap = default!;
 #endif
         /// <summary>If `true`, enforces a [global lock on SAML group memberships](https://docs.gitlab.com/user/group/saml_sso/group_sync/#global-saml-group-memberships-lock).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LockMembershipsToSaml { get => _explicitNullValueLockMembershipsToSaml; set { _explicitNullValueLockMembershipsToSaml = value; AdditionalData?.Remove("lock_memberships_to_saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_memberships_to_saml"); else _explicitNullProperties?.Remove("lock_memberships_to_saml"); } }
-        private string? _explicitNullValueLockMembershipsToSaml = default!;
-#nullable restore
-#else
-        public string LockMembershipsToSaml { get => _explicitNullValueLockMembershipsToSaml; set { _explicitNullValueLockMembershipsToSaml = value; AdditionalData?.Remove("lock_memberships_to_saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_memberships_to_saml"); else _explicitNullProperties?.Remove("lock_memberships_to_saml"); } }
-        private string _explicitNullValueLockMembershipsToSaml = default!;
-#endif
+        public bool? LockMembershipsToSaml { get => _explicitNullValueLockMembershipsToSaml; set { _explicitNullValueLockMembershipsToSaml = value; AdditionalData?.Remove("lock_memberships_to_saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_memberships_to_saml"); else _explicitNullProperties?.Remove("lock_memberships_to_saml"); } }
+        private bool? _explicitNullValueLockMembershipsToSaml = default!;
         /// <summary>The lock_model_prompt_cache_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4669,15 +3990,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueLockModelPromptCacheEnabled = default!;
 #endif
         /// <summary>If `true`, enforces the `require_sha_for_merge` setting for all groups on the instance. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/236732) in GitLab 19.2.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LockRequireShaForMerge { get => _explicitNullValueLockRequireShaForMerge; set { _explicitNullValueLockRequireShaForMerge = value; AdditionalData?.Remove("lock_require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_require_sha_for_merge"); else _explicitNullProperties?.Remove("lock_require_sha_for_merge"); } }
-        private string? _explicitNullValueLockRequireShaForMerge = default!;
-#nullable restore
-#else
-        public string LockRequireShaForMerge { get => _explicitNullValueLockRequireShaForMerge; set { _explicitNullValueLockRequireShaForMerge = value; AdditionalData?.Remove("lock_require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_require_sha_for_merge"); else _explicitNullProperties?.Remove("lock_require_sha_for_merge"); } }
-        private string _explicitNullValueLockRequireShaForMerge = default!;
-#endif
+        public bool? LockRequireShaForMerge { get => _explicitNullValueLockRequireShaForMerge; set { _explicitNullValueLockRequireShaForMerge = value; AdditionalData?.Remove("lock_require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_require_sha_for_merge"); else _explicitNullProperties?.Remove("lock_require_sha_for_merge"); } }
+        private bool? _explicitNullValueLockRequireShaForMerge = default!;
         /// <summary>The lock_resource_access_token_notify_inherited property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4778,65 +4092,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? MaxGithubResponseSizeLimit { get => _explicitNullValueMaxGithubResponseSizeLimit; set { _explicitNullValueMaxGithubResponseSizeLimit = value; AdditionalData?.Remove("max_github_response_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_github_response_size_limit"); else _explicitNullProperties?.Remove("max_github_response_size_limit"); } }
         private int? _explicitNullValueMaxGithubResponseSizeLimit = default!;
         /// <summary>Maximum allowed size in MiB for Gzip-compressed HTTP responses from outbound requests after decompression. Set to `0` for unlimited.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpDecompressedSize { get => _explicitNullValueMaxHttpDecompressedSize; set { _explicitNullValueMaxHttpDecompressedSize = value; AdditionalData?.Remove("max_http_decompressed_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_decompressed_size"); else _explicitNullProperties?.Remove("max_http_decompressed_size"); } }
-        private string? _explicitNullValueMaxHttpDecompressedSize = default!;
-#nullable restore
-#else
-        public string MaxHttpDecompressedSize { get => _explicitNullValueMaxHttpDecompressedSize; set { _explicitNullValueMaxHttpDecompressedSize = value; AdditionalData?.Remove("max_http_decompressed_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_decompressed_size"); else _explicitNullProperties?.Remove("max_http_decompressed_size"); } }
-        private string _explicitNullValueMaxHttpDecompressedSize = default!;
-#endif
+        public int? MaxHttpDecompressedSize { get => _explicitNullValueMaxHttpDecompressedSize; set { _explicitNullValueMaxHttpDecompressedSize = value; AdditionalData?.Remove("max_http_decompressed_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_decompressed_size"); else _explicitNullProperties?.Remove("max_http_decompressed_size"); } }
+        private int? _explicitNullValueMaxHttpDecompressedSize = default!;
         /// <summary>Maximum allowed object count in CSV HTTP responses from outbound requests. Count is an estimate based on the number of `,`, `;`, `\t`, and `\n` occurrences in the response. Introduced in GitLab 18.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpResponseCsvStructuralChars { get => _explicitNullValueMaxHttpResponseCsvStructuralChars; set { _explicitNullValueMaxHttpResponseCsvStructuralChars = value; AdditionalData?.Remove("max_http_response_csv_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_csv_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_csv_structural_chars"); } }
-        private string? _explicitNullValueMaxHttpResponseCsvStructuralChars = default!;
-#nullable restore
-#else
-        public string MaxHttpResponseCsvStructuralChars { get => _explicitNullValueMaxHttpResponseCsvStructuralChars; set { _explicitNullValueMaxHttpResponseCsvStructuralChars = value; AdditionalData?.Remove("max_http_response_csv_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_csv_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_csv_structural_chars"); } }
-        private string _explicitNullValueMaxHttpResponseCsvStructuralChars = default!;
-#endif
+        public int? MaxHttpResponseCsvStructuralChars { get => _explicitNullValueMaxHttpResponseCsvStructuralChars; set { _explicitNullValueMaxHttpResponseCsvStructuralChars = value; AdditionalData?.Remove("max_http_response_csv_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_csv_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_csv_structural_chars"); } }
+        private int? _explicitNullValueMaxHttpResponseCsvStructuralChars = default!;
         /// <summary>Maximum allowed nesting depth in JSON HTTP responses from outbound requests.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpResponseJsonDepth { get => _explicitNullValueMaxHttpResponseJsonDepth; set { _explicitNullValueMaxHttpResponseJsonDepth = value; AdditionalData?.Remove("max_http_response_json_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_depth"); else _explicitNullProperties?.Remove("max_http_response_json_depth"); } }
-        private string? _explicitNullValueMaxHttpResponseJsonDepth = default!;
-#nullable restore
-#else
-        public string MaxHttpResponseJsonDepth { get => _explicitNullValueMaxHttpResponseJsonDepth; set { _explicitNullValueMaxHttpResponseJsonDepth = value; AdditionalData?.Remove("max_http_response_json_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_depth"); else _explicitNullProperties?.Remove("max_http_response_json_depth"); } }
-        private string _explicitNullValueMaxHttpResponseJsonDepth = default!;
-#endif
+        public int? MaxHttpResponseJsonDepth { get => _explicitNullValueMaxHttpResponseJsonDepth; set { _explicitNullValueMaxHttpResponseJsonDepth = value; AdditionalData?.Remove("max_http_response_json_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_depth"); else _explicitNullProperties?.Remove("max_http_response_json_depth"); } }
+        private int? _explicitNullValueMaxHttpResponseJsonDepth = default!;
         /// <summary>Maximum allowed object count in JSON HTTP responses from outbound requests. Count is an estimate based on the number of `:`, `,`, `{`, and `[` occurrences in the response. Introduced in GitLab 18.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpResponseJsonStructuralChars { get => _explicitNullValueMaxHttpResponseJsonStructuralChars; set { _explicitNullValueMaxHttpResponseJsonStructuralChars = value; AdditionalData?.Remove("max_http_response_json_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_json_structural_chars"); } }
-        private string? _explicitNullValueMaxHttpResponseJsonStructuralChars = default!;
-#nullable restore
-#else
-        public string MaxHttpResponseJsonStructuralChars { get => _explicitNullValueMaxHttpResponseJsonStructuralChars; set { _explicitNullValueMaxHttpResponseJsonStructuralChars = value; AdditionalData?.Remove("max_http_response_json_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_json_structural_chars"); } }
-        private string _explicitNullValueMaxHttpResponseJsonStructuralChars = default!;
-#endif
+        public int? MaxHttpResponseJsonStructuralChars { get => _explicitNullValueMaxHttpResponseJsonStructuralChars; set { _explicitNullValueMaxHttpResponseJsonStructuralChars = value; AdditionalData?.Remove("max_http_response_json_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_json_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_json_structural_chars"); } }
+        private int? _explicitNullValueMaxHttpResponseJsonStructuralChars = default!;
         /// <summary>Maximum allowed size in MiB for HTTP responses from outbound requests. Set to `0` for unlimited. Applicable for integrations, importers, and webhooks. Introduced in GitLab 18.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpResponseSizeLimit { get => _explicitNullValueMaxHttpResponseSizeLimit; set { _explicitNullValueMaxHttpResponseSizeLimit = value; AdditionalData?.Remove("max_http_response_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_size_limit"); else _explicitNullProperties?.Remove("max_http_response_size_limit"); } }
-        private string? _explicitNullValueMaxHttpResponseSizeLimit = default!;
-#nullable restore
-#else
-        public string MaxHttpResponseSizeLimit { get => _explicitNullValueMaxHttpResponseSizeLimit; set { _explicitNullValueMaxHttpResponseSizeLimit = value; AdditionalData?.Remove("max_http_response_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_size_limit"); else _explicitNullProperties?.Remove("max_http_response_size_limit"); } }
-        private string _explicitNullValueMaxHttpResponseSizeLimit = default!;
-#endif
+        public int? MaxHttpResponseSizeLimit { get => _explicitNullValueMaxHttpResponseSizeLimit; set { _explicitNullValueMaxHttpResponseSizeLimit = value; AdditionalData?.Remove("max_http_response_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_size_limit"); else _explicitNullProperties?.Remove("max_http_response_size_limit"); } }
+        private int? _explicitNullValueMaxHttpResponseSizeLimit = default!;
         /// <summary>Maximum allowed object count in XML HTTP responses from outbound requests. Count is an estimate based on the number of `&lt;`, and `=` occurrences in the response. Introduced in GitLab 18.4.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxHttpResponseXmlStructuralChars { get => _explicitNullValueMaxHttpResponseXmlStructuralChars; set { _explicitNullValueMaxHttpResponseXmlStructuralChars = value; AdditionalData?.Remove("max_http_response_xml_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_xml_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_xml_structural_chars"); } }
-        private string? _explicitNullValueMaxHttpResponseXmlStructuralChars = default!;
-#nullable restore
-#else
-        public string MaxHttpResponseXmlStructuralChars { get => _explicitNullValueMaxHttpResponseXmlStructuralChars; set { _explicitNullValueMaxHttpResponseXmlStructuralChars = value; AdditionalData?.Remove("max_http_response_xml_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_xml_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_xml_structural_chars"); } }
-        private string _explicitNullValueMaxHttpResponseXmlStructuralChars = default!;
-#endif
+        public int? MaxHttpResponseXmlStructuralChars { get => _explicitNullValueMaxHttpResponseXmlStructuralChars; set { _explicitNullValueMaxHttpResponseXmlStructuralChars = value; AdditionalData?.Remove("max_http_response_xml_structural_chars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_http_response_xml_structural_chars"); else _explicitNullProperties?.Remove("max_http_response_xml_structural_chars"); } }
+        private int? _explicitNullValueMaxHttpResponseXmlStructuralChars = default!;
         /// <summary>Maximum size in MiB of a single record, such as a merge request or issue, in files imported by file export, direct transfer, or offline transfer. Set to `0` for unlimited. Default is `50`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631025) in GitLab 19.7.</summary>
         public int? MaxImportRecordSize { get => _explicitNullValueMaxImportRecordSize; set { _explicitNullValueMaxImportRecordSize = value; AdditionalData?.Remove("max_import_record_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_import_record_size"); else _explicitNullProperties?.Remove("max_import_record_size"); } }
         private int? _explicitNullValueMaxImportRecordSize = default!;
@@ -4847,15 +4119,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? MaxImportSize { get => _explicitNullValueMaxImportSize; set { _explicitNullValueMaxImportSize = value; AdditionalData?.Remove("max_import_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_import_size"); else _explicitNullProperties?.Remove("max_import_size"); } }
         private int? _explicitNullValueMaxImportSize = default!;
         /// <summary>Maximum number of sign-in attempts before locking out the user.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxLoginAttempts { get => _explicitNullValueMaxLoginAttempts; set { _explicitNullValueMaxLoginAttempts = value; AdditionalData?.Remove("max_login_attempts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_login_attempts"); else _explicitNullProperties?.Remove("max_login_attempts"); } }
-        private string? _explicitNullValueMaxLoginAttempts = default!;
-#nullable restore
-#else
-        public string MaxLoginAttempts { get => _explicitNullValueMaxLoginAttempts; set { _explicitNullValueMaxLoginAttempts = value; AdditionalData?.Remove("max_login_attempts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_login_attempts"); else _explicitNullProperties?.Remove("max_login_attempts"); } }
-        private string _explicitNullValueMaxLoginAttempts = default!;
-#endif
+        public int? MaxLoginAttempts { get => _explicitNullValueMaxLoginAttempts; set { _explicitNullValueMaxLoginAttempts = value; AdditionalData?.Remove("max_login_attempts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_login_attempts"); else _explicitNullProperties?.Remove("max_login_attempts"); } }
+        private int? _explicitNullValueMaxLoginAttempts = default!;
         /// <summary>Maximum number of unique repositories a user can download in the specified time period before they are banned. Default: 0, Maximum: 10,000 repositories. GitLab Self-Managed, Ultimate only.</summary>
         public int? MaxNumberOfRepositoryDownloads { get => _explicitNullValueMaxNumberOfRepositoryDownloads; set { _explicitNullValueMaxNumberOfRepositoryDownloads = value; AdditionalData?.Remove("max_number_of_repository_downloads"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_number_of_repository_downloads"); else _explicitNullProperties?.Remove("max_number_of_repository_downloads"); } }
         private int? _explicitNullValueMaxNumberOfRepositoryDownloads = default!;
@@ -4869,51 +4134,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? MaxPagesSize { get => _explicitNullValueMaxPagesSize; set { _explicitNullValueMaxPagesSize = value; AdditionalData?.Remove("max_pages_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_pages_size"); else _explicitNullProperties?.Remove("max_pages_size"); } }
         private int? _explicitNullValueMaxPagesSize = default!;
         /// <summary>Maximum allowable lifetime for access tokens in days. When left blank, default value of 365 is applied. When set, value must be 365 or less. When changed, existing access tokens with an expiration date beyond the maximum allowable lifetime are revoked. GitLab Self-Managed, Ultimate only. In GitLab 17.6 or later, the maximum lifetime limit can be [extended to 400 days](https://gitlab.com/gitlab-org/gitlab/-/issues/461901) by enabling a [feature flag](https://docs.gitlab.com/administration/feature_flags/) named `buffered_token_expiration_limit`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxPersonalAccessTokenLifetime { get => _explicitNullValueMaxPersonalAccessTokenLifetime; set { _explicitNullValueMaxPersonalAccessTokenLifetime = value; AdditionalData?.Remove("max_personal_access_token_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_personal_access_token_lifetime"); else _explicitNullProperties?.Remove("max_personal_access_token_lifetime"); } }
-        private string? _explicitNullValueMaxPersonalAccessTokenLifetime = default!;
-#nullable restore
-#else
-        public string MaxPersonalAccessTokenLifetime { get => _explicitNullValueMaxPersonalAccessTokenLifetime; set { _explicitNullValueMaxPersonalAccessTokenLifetime = value; AdditionalData?.Remove("max_personal_access_token_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_personal_access_token_lifetime"); else _explicitNullProperties?.Remove("max_personal_access_token_lifetime"); } }
-        private string _explicitNullValueMaxPersonalAccessTokenLifetime = default!;
-#endif
+        public int? MaxPersonalAccessTokenLifetime { get => _explicitNullValueMaxPersonalAccessTokenLifetime; set { _explicitNullValueMaxPersonalAccessTokenLifetime = value; AdditionalData?.Remove("max_personal_access_token_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_personal_access_token_lifetime"); else _explicitNullProperties?.Remove("max_personal_access_token_lifetime"); } }
+        private int? _explicitNullValueMaxPersonalAccessTokenLifetime = default!;
         /// <summary>Maximum number of refs (branches or tags) a single Git push can create, update, or delete. Set to `0` for unlimited. Behind a feature flag named `git_push_ref_limit_enforce`, disabled by default. While the flag is disabled, pushes over the limit are logged but not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271573) in GitLab 19.7.</summary>
         public int? MaxRefsPerPush { get => _explicitNullValueMaxRefsPerPush; set { _explicitNullValueMaxRefsPerPush = value; AdditionalData?.Remove("max_refs_per_push"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_refs_per_push"); else _explicitNullProperties?.Remove("max_refs_per_push"); } }
         private int? _explicitNullValueMaxRefsPerPush = default!;
         /// <summary>Maximum allowable lifetime for SSH keys in days. GitLab Self-Managed, Ultimate only. In GitLab 17.6 or later, the maximum lifetime limit can be [extended to 400 days](https://gitlab.com/gitlab-org/gitlab/-/issues/461901) by enabling a [feature flag](https://docs.gitlab.com/administration/feature_flags/) named `buffered_token_expiration_limit`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxSshKeyLifetime { get => _explicitNullValueMaxSshKeyLifetime; set { _explicitNullValueMaxSshKeyLifetime = value; AdditionalData?.Remove("max_ssh_key_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_ssh_key_lifetime"); else _explicitNullProperties?.Remove("max_ssh_key_lifetime"); } }
-        private string? _explicitNullValueMaxSshKeyLifetime = default!;
-#nullable restore
-#else
-        public string MaxSshKeyLifetime { get => _explicitNullValueMaxSshKeyLifetime; set { _explicitNullValueMaxSshKeyLifetime = value; AdditionalData?.Remove("max_ssh_key_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_ssh_key_lifetime"); else _explicitNullProperties?.Remove("max_ssh_key_lifetime"); } }
-        private string _explicitNullValueMaxSshKeyLifetime = default!;
-#endif
+        public int? MaxSshKeyLifetime { get => _explicitNullValueMaxSshKeyLifetime; set { _explicitNullValueMaxSshKeyLifetime = value; AdditionalData?.Remove("max_ssh_key_lifetime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_ssh_key_lifetime"); else _explicitNullProperties?.Remove("max_ssh_key_lifetime"); } }
+        private int? _explicitNullValueMaxSshKeyLifetime = default!;
         /// <summary>Maximum size of the Terraform state file in bytes. Set to `0` for unlimited size.</summary>
         public int? MaxTerraformStateSizeBytes { get => _explicitNullValueMaxTerraformStateSizeBytes; set { _explicitNullValueMaxTerraformStateSizeBytes = value; AdditionalData?.Remove("max_terraform_state_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_terraform_state_size_bytes"); else _explicitNullProperties?.Remove("max_terraform_state_size_bytes"); } }
         private int? _explicitNullValueMaxTerraformStateSizeBytes = default!;
         /// <summary>Maximum depth of nested CI/CD configuration added with the [`include` keyword](https://docs.gitlab.com/ci/yaml/#include). Default: `100`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxYamlDepth { get => _explicitNullValueMaxYamlDepth; set { _explicitNullValueMaxYamlDepth = value; AdditionalData?.Remove("max_yaml_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_depth"); else _explicitNullProperties?.Remove("max_yaml_depth"); } }
-        private string? _explicitNullValueMaxYamlDepth = default!;
-#nullable restore
-#else
-        public string MaxYamlDepth { get => _explicitNullValueMaxYamlDepth; set { _explicitNullValueMaxYamlDepth = value; AdditionalData?.Remove("max_yaml_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_depth"); else _explicitNullProperties?.Remove("max_yaml_depth"); } }
-        private string _explicitNullValueMaxYamlDepth = default!;
-#endif
+        public int? MaxYamlDepth { get => _explicitNullValueMaxYamlDepth; set { _explicitNullValueMaxYamlDepth = value; AdditionalData?.Remove("max_yaml_depth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_depth"); else _explicitNullProperties?.Remove("max_yaml_depth"); } }
+        private int? _explicitNullValueMaxYamlDepth = default!;
         /// <summary>Maximum size in bytes of a single CI/CD configuration file. Default: `2097152`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MaxYamlSizeBytes { get => _explicitNullValueMaxYamlSizeBytes; set { _explicitNullValueMaxYamlSizeBytes = value; AdditionalData?.Remove("max_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_size_bytes"); else _explicitNullProperties?.Remove("max_yaml_size_bytes"); } }
-        private string? _explicitNullValueMaxYamlSizeBytes = default!;
-#nullable restore
-#else
-        public string MaxYamlSizeBytes { get => _explicitNullValueMaxYamlSizeBytes; set { _explicitNullValueMaxYamlSizeBytes = value; AdditionalData?.Remove("max_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_size_bytes"); else _explicitNullProperties?.Remove("max_yaml_size_bytes"); } }
-        private string _explicitNullValueMaxYamlSizeBytes = default!;
-#endif
+        public int? MaxYamlSizeBytes { get => _explicitNullValueMaxYamlSizeBytes; set { _explicitNullValueMaxYamlSizeBytes = value; AdditionalData?.Remove("max_yaml_size_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_yaml_size_bytes"); else _explicitNullProperties?.Remove("max_yaml_size_bytes"); } }
+        private int? _explicitNullValueMaxYamlSizeBytes = default!;
         /// <summary>The mcp_server_enabled property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -4925,15 +4162,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueMcpServerEnabled = default!;
 #endif
         /// <summary>Maximum number of member deletions every minute for each user in each project or group. Default: `60`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MembersDeleteLimit { get => _explicitNullValueMembersDeleteLimit; set { _explicitNullValueMembersDeleteLimit = value; AdditionalData?.Remove("members_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("members_delete_limit"); else _explicitNullProperties?.Remove("members_delete_limit"); } }
-        private string? _explicitNullValueMembersDeleteLimit = default!;
-#nullable restore
-#else
-        public string MembersDeleteLimit { get => _explicitNullValueMembersDeleteLimit; set { _explicitNullValueMembersDeleteLimit = value; AdditionalData?.Remove("members_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("members_delete_limit"); else _explicitNullProperties?.Remove("members_delete_limit"); } }
-        private string _explicitNullValueMembersDeleteLimit = default!;
-#endif
+        public int? MembersDeleteLimit { get => _explicitNullValueMembersDeleteLimit; set { _explicitNullValueMembersDeleteLimit = value; AdditionalData?.Remove("members_delete_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("members_delete_limit"); else _explicitNullProperties?.Remove("members_delete_limit"); } }
+        private int? _explicitNullValueMembersDeleteLimit = default!;
         /// <summary>Maximum number of merge request source and target branch autocomplete requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.</summary>
         public int? MergeRequestBranchesAutocompleteRequestLimit { get => _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit; set { _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = value; AdditionalData?.Remove("merge_request_branches_autocomplete_request_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merge_request_branches_autocomplete_request_limit"); else _explicitNullProperties?.Remove("merge_request_branches_autocomplete_request_limit"); } }
         private int? _explicitNullValueMergeRequestBranchesAutocompleteRequestLimit = default!;
@@ -5025,55 +4255,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueMinimumLanguageServerVersion = default!;
 #endif
         /// <summary>Indicates whether passwords require a minimum length. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MinimumPasswordLength { get => _explicitNullValueMinimumPasswordLength; set { _explicitNullValueMinimumPasswordLength = value; AdditionalData?.Remove("minimum_password_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimum_password_length"); else _explicitNullProperties?.Remove("minimum_password_length"); } }
-        private string? _explicitNullValueMinimumPasswordLength = default!;
-#nullable restore
-#else
-        public string MinimumPasswordLength { get => _explicitNullValueMinimumPasswordLength; set { _explicitNullValueMinimumPasswordLength = value; AdditionalData?.Remove("minimum_password_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimum_password_length"); else _explicitNullProperties?.Remove("minimum_password_length"); } }
-        private string _explicitNullValueMinimumPasswordLength = default!;
-#endif
+        public int? MinimumPasswordLength { get => _explicitNullValueMinimumPasswordLength; set { _explicitNullValueMinimumPasswordLength = value; AdditionalData?.Remove("minimum_password_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimum_password_length"); else _explicitNullProperties?.Remove("minimum_password_length"); } }
+        private int? _explicitNullValueMinimumPasswordLength = default!;
         /// <summary>If `true`, project Maintainers can configure repository mirroring. If `false`, only administrators can configure repository mirroring.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MirrorAvailable { get => _explicitNullValueMirrorAvailable; set { _explicitNullValueMirrorAvailable = value; AdditionalData?.Remove("mirror_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_available"); else _explicitNullProperties?.Remove("mirror_available"); } }
-        private string? _explicitNullValueMirrorAvailable = default!;
-#nullable restore
-#else
-        public string MirrorAvailable { get => _explicitNullValueMirrorAvailable; set { _explicitNullValueMirrorAvailable = value; AdditionalData?.Remove("mirror_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_available"); else _explicitNullProperties?.Remove("mirror_available"); } }
-        private string _explicitNullValueMirrorAvailable = default!;
-#endif
+        public bool? MirrorAvailable { get => _explicitNullValueMirrorAvailable; set { _explicitNullValueMirrorAvailable = value; AdditionalData?.Remove("mirror_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_available"); else _explicitNullProperties?.Remove("mirror_available"); } }
+        private bool? _explicitNullValueMirrorAvailable = default!;
         /// <summary>Minimum capacity to be available before scheduling more mirrors preemptively. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MirrorCapacityThreshold { get => _explicitNullValueMirrorCapacityThreshold; set { _explicitNullValueMirrorCapacityThreshold = value; AdditionalData?.Remove("mirror_capacity_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_capacity_threshold"); else _explicitNullProperties?.Remove("mirror_capacity_threshold"); } }
-        private string? _explicitNullValueMirrorCapacityThreshold = default!;
-#nullable restore
-#else
-        public string MirrorCapacityThreshold { get => _explicitNullValueMirrorCapacityThreshold; set { _explicitNullValueMirrorCapacityThreshold = value; AdditionalData?.Remove("mirror_capacity_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_capacity_threshold"); else _explicitNullProperties?.Remove("mirror_capacity_threshold"); } }
-        private string _explicitNullValueMirrorCapacityThreshold = default!;
-#endif
+        public int? MirrorCapacityThreshold { get => _explicitNullValueMirrorCapacityThreshold; set { _explicitNullValueMirrorCapacityThreshold = value; AdditionalData?.Remove("mirror_capacity_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_capacity_threshold"); else _explicitNullProperties?.Remove("mirror_capacity_threshold"); } }
+        private int? _explicitNullValueMirrorCapacityThreshold = default!;
         /// <summary>Maximum number of mirrors that can be synchronizing at the same time. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MirrorMaxCapacity { get => _explicitNullValueMirrorMaxCapacity; set { _explicitNullValueMirrorMaxCapacity = value; AdditionalData?.Remove("mirror_max_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_capacity"); else _explicitNullProperties?.Remove("mirror_max_capacity"); } }
-        private string? _explicitNullValueMirrorMaxCapacity = default!;
-#nullable restore
-#else
-        public string MirrorMaxCapacity { get => _explicitNullValueMirrorMaxCapacity; set { _explicitNullValueMirrorMaxCapacity = value; AdditionalData?.Remove("mirror_max_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_capacity"); else _explicitNullProperties?.Remove("mirror_max_capacity"); } }
-        private string _explicitNullValueMirrorMaxCapacity = default!;
-#endif
+        public int? MirrorMaxCapacity { get => _explicitNullValueMirrorMaxCapacity; set { _explicitNullValueMirrorMaxCapacity = value; AdditionalData?.Remove("mirror_max_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_capacity"); else _explicitNullProperties?.Remove("mirror_max_capacity"); } }
+        private int? _explicitNullValueMirrorMaxCapacity = default!;
         /// <summary>Maximum time (in minutes) between updates that a mirror can have when scheduled to synchronize. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MirrorMaxDelay { get => _explicitNullValueMirrorMaxDelay; set { _explicitNullValueMirrorMaxDelay = value; AdditionalData?.Remove("mirror_max_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_delay"); else _explicitNullProperties?.Remove("mirror_max_delay"); } }
-        private string? _explicitNullValueMirrorMaxDelay = default!;
-#nullable restore
-#else
-        public string MirrorMaxDelay { get => _explicitNullValueMirrorMaxDelay; set { _explicitNullValueMirrorMaxDelay = value; AdditionalData?.Remove("mirror_max_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_delay"); else _explicitNullProperties?.Remove("mirror_max_delay"); } }
-        private string _explicitNullValueMirrorMaxDelay = default!;
-#endif
+        public int? MirrorMaxDelay { get => _explicitNullValueMirrorMaxDelay; set { _explicitNullValueMirrorMaxDelay = value; AdditionalData?.Remove("mirror_max_delay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mirror_max_delay"); else _explicitNullProperties?.Remove("mirror_max_delay"); } }
+        private int? _explicitNullValueMirrorMaxDelay = default!;
         /// <summary>Minimum allowed size of uploaded MLDSA44_ED25519 keys, in bits (key length for RSA and DSA, curve size for the others). A value of -1 disables all MLDSA44_ED25519 keys. Default is `0` (no restriction).</summary>
         public int? Mldsa44Ed25519KeyRestriction { get => _explicitNullValueMldsa44Ed25519KeyRestriction; set { _explicitNullValueMldsa44Ed25519KeyRestriction = value; AdditionalData?.Remove("mldsa44_ed25519_key_restriction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mldsa44_ed25519_key_restriction"); else _explicitNullProperties?.Remove("mldsa44_ed25519_key_restriction"); } }
         private int? _explicitNullValueMldsa44Ed25519KeyRestriction = default!;
@@ -5094,15 +4289,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? NamespaceAggregationScheduleLeaseDurationInSeconds { get => _explicitNullValueNamespaceAggregationScheduleLeaseDurationInSeconds; set { _explicitNullValueNamespaceAggregationScheduleLeaseDurationInSeconds = value; AdditionalData?.Remove("namespace_aggregation_schedule_lease_duration_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("namespace_aggregation_schedule_lease_duration_in_seconds"); else _explicitNullProperties?.Remove("namespace_aggregation_schedule_lease_duration_in_seconds"); } }
         private int? _explicitNullValueNamespaceAggregationScheduleLeaseDurationInSeconds = default!;
         /// <summary>Maximum number of note creation requests every minute for each user. Default: `300`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NotesCreateLimit { get => _explicitNullValueNotesCreateLimit; set { _explicitNullValueNotesCreateLimit = value; AdditionalData?.Remove("notes_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes_create_limit"); else _explicitNullProperties?.Remove("notes_create_limit"); } }
-        private string? _explicitNullValueNotesCreateLimit = default!;
-#nullable restore
-#else
-        public string NotesCreateLimit { get => _explicitNullValueNotesCreateLimit; set { _explicitNullValueNotesCreateLimit = value; AdditionalData?.Remove("notes_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes_create_limit"); else _explicitNullProperties?.Remove("notes_create_limit"); } }
-        private string _explicitNullValueNotesCreateLimit = default!;
-#endif
+        public int? NotesCreateLimit { get => _explicitNullValueNotesCreateLimit; set { _explicitNullValueNotesCreateLimit = value; AdditionalData?.Remove("notes_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes_create_limit"); else _explicitNullProperties?.Remove("notes_create_limit"); } }
+        private int? _explicitNullValueNotesCreateLimit = default!;
         /// <summary>Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5117,28 +4305,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? NotesUpdateLimit { get => _explicitNullValueNotesUpdateLimit; set { _explicitNullValueNotesUpdateLimit = value; AdditionalData?.Remove("notes_update_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes_update_limit"); else _explicitNullProperties?.Remove("notes_update_limit"); } }
         private int? _explicitNullValueNotesUpdateLimit = default!;
         /// <summary>If `true`, sends a notification when a sign-in from an unknown IP address occurs.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NotifyOnUnknownSignIn { get => _explicitNullValueNotifyOnUnknownSignIn; set { _explicitNullValueNotifyOnUnknownSignIn = value; AdditionalData?.Remove("notify_on_unknown_sign_in"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notify_on_unknown_sign_in"); else _explicitNullProperties?.Remove("notify_on_unknown_sign_in"); } }
-        private string? _explicitNullValueNotifyOnUnknownSignIn = default!;
-#nullable restore
-#else
-        public string NotifyOnUnknownSignIn { get => _explicitNullValueNotifyOnUnknownSignIn; set { _explicitNullValueNotifyOnUnknownSignIn = value; AdditionalData?.Remove("notify_on_unknown_sign_in"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notify_on_unknown_sign_in"); else _explicitNullProperties?.Remove("notify_on_unknown_sign_in"); } }
-        private string _explicitNullValueNotifyOnUnknownSignIn = default!;
-#endif
+        public bool? NotifyOnUnknownSignIn { get => _explicitNullValueNotifyOnUnknownSignIn; set { _explicitNullValueNotifyOnUnknownSignIn = value; AdditionalData?.Remove("notify_on_unknown_sign_in"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notify_on_unknown_sign_in"); else _explicitNullProperties?.Remove("notify_on_unknown_sign_in"); } }
+        private bool? _explicitNullValueNotifyOnUnknownSignIn = default!;
         /// <summary>If `true`, forwards npm package requests to `npmjs.org` when not found in the GitLab package registry. Premium and Ultimate only.</summary>
         public bool? NpmPackageRequestsForwarding { get => _explicitNullValueNpmPackageRequestsForwarding; set { _explicitNullValueNpmPackageRequestsForwarding = value; AdditionalData?.Remove("npm_package_requests_forwarding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("npm_package_requests_forwarding"); else _explicitNullProperties?.Remove("npm_package_requests_forwarding"); } }
         private bool? _explicitNullValueNpmPackageRequestsForwarding = default!;
         /// <summary>If `true`, skips metadata URL validation for NuGet packages. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/145887) in GitLab 17.0.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NugetSkipMetadataUrlValidation { get => _explicitNullValueNugetSkipMetadataUrlValidation; set { _explicitNullValueNugetSkipMetadataUrlValidation = value; AdditionalData?.Remove("nuget_skip_metadata_url_validation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nuget_skip_metadata_url_validation"); else _explicitNullProperties?.Remove("nuget_skip_metadata_url_validation"); } }
-        private string? _explicitNullValueNugetSkipMetadataUrlValidation = default!;
-#nullable restore
-#else
-        public string NugetSkipMetadataUrlValidation { get => _explicitNullValueNugetSkipMetadataUrlValidation; set { _explicitNullValueNugetSkipMetadataUrlValidation = value; AdditionalData?.Remove("nuget_skip_metadata_url_validation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nuget_skip_metadata_url_validation"); else _explicitNullProperties?.Remove("nuget_skip_metadata_url_validation"); } }
-        private string _explicitNullValueNugetSkipMetadataUrlValidation = default!;
-#endif
+        public bool? NugetSkipMetadataUrlValidation { get => _explicitNullValueNugetSkipMetadataUrlValidation; set { _explicitNullValueNugetSkipMetadataUrlValidation = value; AdditionalData?.Remove("nuget_skip_metadata_url_validation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nuget_skip_metadata_url_validation"); else _explicitNullProperties?.Remove("nuget_skip_metadata_url_validation"); } }
+        private bool? _explicitNullValueNugetSkipMetadataUrlValidation = default!;
         /// <summary>API key GitLab sends to the Observability provisioner. GitLab.com only. Not returned in responses. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322) in GitLab 19.6.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5173,25 +4347,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueObservabilityBackendSslVerificationEnabled = default!;
 #endif
         /// <summary>If `true`, enables exporting GitLab groups and projects by offline transfer. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/588971) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OfflineTransferExportsEnabled { get => _explicitNullValueOfflineTransferExportsEnabled; set { _explicitNullValueOfflineTransferExportsEnabled = value; AdditionalData?.Remove("offline_transfer_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_exports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_exports_enabled"); } }
-        private string? _explicitNullValueOfflineTransferExportsEnabled = default!;
-#nullable restore
-#else
-        public string OfflineTransferExportsEnabled { get => _explicitNullValueOfflineTransferExportsEnabled; set { _explicitNullValueOfflineTransferExportsEnabled = value; AdditionalData?.Remove("offline_transfer_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_exports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_exports_enabled"); } }
-        private string _explicitNullValueOfflineTransferExportsEnabled = default!;
-#endif
+        public bool? OfflineTransferExportsEnabled { get => _explicitNullValueOfflineTransferExportsEnabled; set { _explicitNullValueOfflineTransferExportsEnabled = value; AdditionalData?.Remove("offline_transfer_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_exports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_exports_enabled"); } }
+        private bool? _explicitNullValueOfflineTransferExportsEnabled = default!;
         /// <summary>If `true`, enables importing GitLab groups and projects by offline transfer. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/588971) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OfflineTransferImportsEnabled { get => _explicitNullValueOfflineTransferImportsEnabled; set { _explicitNullValueOfflineTransferImportsEnabled = value; AdditionalData?.Remove("offline_transfer_imports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_imports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_imports_enabled"); } }
-        private string? _explicitNullValueOfflineTransferImportsEnabled = default!;
-#nullable restore
-#else
-        public string OfflineTransferImportsEnabled { get => _explicitNullValueOfflineTransferImportsEnabled; set { _explicitNullValueOfflineTransferImportsEnabled = value; AdditionalData?.Remove("offline_transfer_imports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_imports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_imports_enabled"); } }
-        private string _explicitNullValueOfflineTransferImportsEnabled = default!;
-#endif
+        public bool? OfflineTransferImportsEnabled { get => _explicitNullValueOfflineTransferImportsEnabled; set { _explicitNullValueOfflineTransferImportsEnabled = value; AdditionalData?.Remove("offline_transfer_imports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("offline_transfer_imports_enabled"); else _explicitNullProperties?.Remove("offline_transfer_imports_enabled"); } }
+        private bool? _explicitNullValueOfflineTransferImportsEnabled = default!;
         /// <summary>The orbit_auto_index_root_namespace property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5264,56 +4424,28 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Ultimate only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PackageMetadataPurlTypes { get => _explicitNullValuePackageMetadataPurlTypes; set { _explicitNullValuePackageMetadataPurlTypes = value; AdditionalData?.Remove("package_metadata_purl_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_metadata_purl_types"); else _explicitNullProperties?.Remove("package_metadata_purl_types"); } }
-        private string? _explicitNullValuePackageMetadataPurlTypes = default!;
+        public List<int?>? PackageMetadataPurlTypes { get => _explicitNullValuePackageMetadataPurlTypes; set { _explicitNullValuePackageMetadataPurlTypes = value; AdditionalData?.Remove("package_metadata_purl_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_metadata_purl_types"); else _explicitNullProperties?.Remove("package_metadata_purl_types"); } }
+        private List<int?>? _explicitNullValuePackageMetadataPurlTypes = default!;
 #nullable restore
 #else
-        public string PackageMetadataPurlTypes { get => _explicitNullValuePackageMetadataPurlTypes; set { _explicitNullValuePackageMetadataPurlTypes = value; AdditionalData?.Remove("package_metadata_purl_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_metadata_purl_types"); else _explicitNullProperties?.Remove("package_metadata_purl_types"); } }
-        private string _explicitNullValuePackageMetadataPurlTypes = default!;
+        public List<int?> PackageMetadataPurlTypes { get => _explicitNullValuePackageMetadataPurlTypes; set { _explicitNullValuePackageMetadataPurlTypes = value; AdditionalData?.Remove("package_metadata_purl_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_metadata_purl_types"); else _explicitNullProperties?.Remove("package_metadata_purl_types"); } }
+        private List<int?> _explicitNullValuePackageMetadataPurlTypes = default!;
 #endif
         /// <summary>If `true`, makes the option to [allow anyone to pull from the package registry](https://docs.gitlab.com/user/packages/package_registry/#allow-anyone-to-pull-from-package-registry) visible and changeable in project settings.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PackageRegistryAllowAnyoneToPullOption { get => _explicitNullValuePackageRegistryAllowAnyoneToPullOption; set { _explicitNullValuePackageRegistryAllowAnyoneToPullOption = value; AdditionalData?.Remove("package_registry_allow_anyone_to_pull_option"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_allow_anyone_to_pull_option"); else _explicitNullProperties?.Remove("package_registry_allow_anyone_to_pull_option"); } }
-        private string? _explicitNullValuePackageRegistryAllowAnyoneToPullOption = default!;
-#nullable restore
-#else
-        public string PackageRegistryAllowAnyoneToPullOption { get => _explicitNullValuePackageRegistryAllowAnyoneToPullOption; set { _explicitNullValuePackageRegistryAllowAnyoneToPullOption = value; AdditionalData?.Remove("package_registry_allow_anyone_to_pull_option"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_allow_anyone_to_pull_option"); else _explicitNullProperties?.Remove("package_registry_allow_anyone_to_pull_option"); } }
-        private string _explicitNullValuePackageRegistryAllowAnyoneToPullOption = default!;
-#endif
+        public bool? PackageRegistryAllowAnyoneToPullOption { get => _explicitNullValuePackageRegistryAllowAnyoneToPullOption; set { _explicitNullValuePackageRegistryAllowAnyoneToPullOption = value; AdditionalData?.Remove("package_registry_allow_anyone_to_pull_option"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_allow_anyone_to_pull_option"); else _explicitNullProperties?.Remove("package_registry_allow_anyone_to_pull_option"); } }
+        private bool? _explicitNullValuePackageRegistryAllowAnyoneToPullOption = default!;
         /// <summary>Number of workers assigned to the packages cleanup policies.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PackageRegistryCleanupPoliciesWorkerCapacity { get => _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity; set { _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = value; AdditionalData?.Remove("package_registry_cleanup_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_cleanup_policies_worker_capacity"); else _explicitNullProperties?.Remove("package_registry_cleanup_policies_worker_capacity"); } }
-        private string? _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = default!;
-#nullable restore
-#else
-        public string PackageRegistryCleanupPoliciesWorkerCapacity { get => _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity; set { _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = value; AdditionalData?.Remove("package_registry_cleanup_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_cleanup_policies_worker_capacity"); else _explicitNullProperties?.Remove("package_registry_cleanup_policies_worker_capacity"); } }
-        private string _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = default!;
-#endif
+        public int? PackageRegistryCleanupPoliciesWorkerCapacity { get => _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity; set { _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = value; AdditionalData?.Remove("package_registry_cleanup_policies_worker_capacity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("package_registry_cleanup_policies_worker_capacity"); else _explicitNullProperties?.Remove("package_registry_cleanup_policies_worker_capacity"); } }
+        private int? _explicitNullValuePackageRegistryCleanupPoliciesWorkerCapacity = default!;
         /// <summary>Maximum number of times every minute the GraphQL `pagesDeployments` field can be resolved for each user. Each project a query resolves the field for counts once. Unauthenticated requests are limited for each IP address. Default: `2000`. Set to `0` to disable the rate limit. Behind a feature flag named `pages_deployments_api_rate_limit`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PagesDeploymentsApiLimit { get => _explicitNullValuePagesDeploymentsApiLimit; set { _explicitNullValuePagesDeploymentsApiLimit = value; AdditionalData?.Remove("pages_deployments_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_deployments_api_limit"); else _explicitNullProperties?.Remove("pages_deployments_api_limit"); } }
-        private string? _explicitNullValuePagesDeploymentsApiLimit = default!;
-#nullable restore
-#else
-        public string PagesDeploymentsApiLimit { get => _explicitNullValuePagesDeploymentsApiLimit; set { _explicitNullValuePagesDeploymentsApiLimit = value; AdditionalData?.Remove("pages_deployments_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_deployments_api_limit"); else _explicitNullProperties?.Remove("pages_deployments_api_limit"); } }
-        private string _explicitNullValuePagesDeploymentsApiLimit = default!;
-#endif
+        public int? PagesDeploymentsApiLimit { get => _explicitNullValuePagesDeploymentsApiLimit; set { _explicitNullValuePagesDeploymentsApiLimit = value; AdditionalData?.Remove("pages_deployments_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_deployments_api_limit"); else _explicitNullProperties?.Remove("pages_deployments_api_limit"); } }
+        private int? _explicitNullValuePagesDeploymentsApiLimit = default!;
         /// <summary>Maximum number of Pages custom domains each user can create per day. Default: `50`. Set to `0` to disable the rate limit. Behind a feature flag named `pages_domain_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.</summary>
         public int? PagesDomainCreateLimit { get => _explicitNullValuePagesDomainCreateLimit; set { _explicitNullValuePagesDomainCreateLimit = value; AdditionalData?.Remove("pages_domain_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_domain_create_limit"); else _explicitNullProperties?.Remove("pages_domain_create_limit"); } }
         private int? _explicitNullValuePagesDomainCreateLimit = default!;
         /// <summary>If `true`, requires users to prove ownership of custom domains. Domain verification is an essential security measure for public GitLab sites. Users are required to demonstrate they control a domain before it is enabled.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PagesDomainVerificationEnabled { get => _explicitNullValuePagesDomainVerificationEnabled; set { _explicitNullValuePagesDomainVerificationEnabled = value; AdditionalData?.Remove("pages_domain_verification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_domain_verification_enabled"); else _explicitNullProperties?.Remove("pages_domain_verification_enabled"); } }
-        private string? _explicitNullValuePagesDomainVerificationEnabled = default!;
-#nullable restore
-#else
-        public string PagesDomainVerificationEnabled { get => _explicitNullValuePagesDomainVerificationEnabled; set { _explicitNullValuePagesDomainVerificationEnabled = value; AdditionalData?.Remove("pages_domain_verification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_domain_verification_enabled"); else _explicitNullProperties?.Remove("pages_domain_verification_enabled"); } }
-        private string _explicitNullValuePagesDomainVerificationEnabled = default!;
-#endif
+        public bool? PagesDomainVerificationEnabled { get => _explicitNullValuePagesDomainVerificationEnabled; set { _explicitNullValuePagesDomainVerificationEnabled = value; AdditionalData?.Remove("pages_domain_verification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_domain_verification_enabled"); else _explicitNullProperties?.Remove("pages_domain_verification_enabled"); } }
+        private bool? _explicitNullValuePagesDomainVerificationEnabled = default!;
         /// <summary>Maximum number of Pages custom domain verification requests per minute for each user. Default: `5`. Set to `0` to disable the rate limit. Behind a feature flag named `pages_domain_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633) in GitLab 19.6.</summary>
         public int? PagesDomainVerifyLimit { get => _explicitNullValuePagesDomainVerifyLimit; set { _explicitNullValuePagesDomainVerifyLimit = value; AdditionalData?.Remove("pages_domain_verify_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_domain_verify_limit"); else _explicitNullProperties?.Remove("pages_domain_verify_limit"); } }
         private int? _explicitNullValuePagesDomainVerifyLimit = default!;
@@ -5328,15 +4460,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValuePagesExtraDeploymentsDefaultExpirySeconds = default!;
 #endif
         /// <summary>If `true`, enables unique domains by default for Pages sites to avoid cookie sharing between sites under a given namespace. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PagesUniqueDomainDefaultEnabled { get => _explicitNullValuePagesUniqueDomainDefaultEnabled; set { _explicitNullValuePagesUniqueDomainDefaultEnabled = value; AdditionalData?.Remove("pages_unique_domain_default_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_unique_domain_default_enabled"); else _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); } }
-        private string? _explicitNullValuePagesUniqueDomainDefaultEnabled = default!;
-#nullable restore
-#else
-        public string PagesUniqueDomainDefaultEnabled { get => _explicitNullValuePagesUniqueDomainDefaultEnabled; set { _explicitNullValuePagesUniqueDomainDefaultEnabled = value; AdditionalData?.Remove("pages_unique_domain_default_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_unique_domain_default_enabled"); else _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); } }
-        private string _explicitNullValuePagesUniqueDomainDefaultEnabled = default!;
-#endif
+        public bool? PagesUniqueDomainDefaultEnabled { get => _explicitNullValuePagesUniqueDomainDefaultEnabled; set { _explicitNullValuePagesUniqueDomainDefaultEnabled = value; AdditionalData?.Remove("pages_unique_domain_default_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pages_unique_domain_default_enabled"); else _explicitNullProperties?.Remove("pages_unique_domain_default_enabled"); } }
+        private bool? _explicitNullValuePagesUniqueDomainDefaultEnabled = default!;
         /// <summary>Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `120`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7.</summary>
         public int? ParticipantWalkSecondsLimit { get => _explicitNullValueParticipantWalkSecondsLimit; set { _explicitNullValueParticipantWalkSecondsLimit = value; AdditionalData?.Remove("participant_walk_seconds_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_walk_seconds_limit"); else _explicitNullProperties?.Remove("participant_walk_seconds_limit"); } }
         private int? _explicitNullValueParticipantWalkSecondsLimit = default!;
@@ -5350,45 +4475,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? PasswordAuthenticationEnabledForWeb { get => _explicitNullValuePasswordAuthenticationEnabledForWeb; set { _explicitNullValuePasswordAuthenticationEnabledForWeb = value; AdditionalData?.Remove("password_authentication_enabled_for_web"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_authentication_enabled_for_web"); else _explicitNullProperties?.Remove("password_authentication_enabled_for_web"); } }
         private bool? _explicitNullValuePasswordAuthenticationEnabledForWeb = default!;
         /// <summary>If `true`, passwords require at least one lowercase letter. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PasswordLowercaseRequired { get => _explicitNullValuePasswordLowercaseRequired; set { _explicitNullValuePasswordLowercaseRequired = value; AdditionalData?.Remove("password_lowercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_lowercase_required"); else _explicitNullProperties?.Remove("password_lowercase_required"); } }
-        private string? _explicitNullValuePasswordLowercaseRequired = default!;
-#nullable restore
-#else
-        public string PasswordLowercaseRequired { get => _explicitNullValuePasswordLowercaseRequired; set { _explicitNullValuePasswordLowercaseRequired = value; AdditionalData?.Remove("password_lowercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_lowercase_required"); else _explicitNullProperties?.Remove("password_lowercase_required"); } }
-        private string _explicitNullValuePasswordLowercaseRequired = default!;
-#endif
+        public bool? PasswordLowercaseRequired { get => _explicitNullValuePasswordLowercaseRequired; set { _explicitNullValuePasswordLowercaseRequired = value; AdditionalData?.Remove("password_lowercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_lowercase_required"); else _explicitNullProperties?.Remove("password_lowercase_required"); } }
+        private bool? _explicitNullValuePasswordLowercaseRequired = default!;
         /// <summary>If `true`, passwords require at least one number. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PasswordNumberRequired { get => _explicitNullValuePasswordNumberRequired; set { _explicitNullValuePasswordNumberRequired = value; AdditionalData?.Remove("password_number_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_number_required"); else _explicitNullProperties?.Remove("password_number_required"); } }
-        private string? _explicitNullValuePasswordNumberRequired = default!;
-#nullable restore
-#else
-        public string PasswordNumberRequired { get => _explicitNullValuePasswordNumberRequired; set { _explicitNullValuePasswordNumberRequired = value; AdditionalData?.Remove("password_number_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_number_required"); else _explicitNullProperties?.Remove("password_number_required"); } }
-        private string _explicitNullValuePasswordNumberRequired = default!;
-#endif
+        public bool? PasswordNumberRequired { get => _explicitNullValuePasswordNumberRequired; set { _explicitNullValuePasswordNumberRequired = value; AdditionalData?.Remove("password_number_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_number_required"); else _explicitNullProperties?.Remove("password_number_required"); } }
+        private bool? _explicitNullValuePasswordNumberRequired = default!;
         /// <summary>If `true`, passwords require at least one symbol character. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PasswordSymbolRequired { get => _explicitNullValuePasswordSymbolRequired; set { _explicitNullValuePasswordSymbolRequired = value; AdditionalData?.Remove("password_symbol_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_symbol_required"); else _explicitNullProperties?.Remove("password_symbol_required"); } }
-        private string? _explicitNullValuePasswordSymbolRequired = default!;
-#nullable restore
-#else
-        public string PasswordSymbolRequired { get => _explicitNullValuePasswordSymbolRequired; set { _explicitNullValuePasswordSymbolRequired = value; AdditionalData?.Remove("password_symbol_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_symbol_required"); else _explicitNullProperties?.Remove("password_symbol_required"); } }
-        private string _explicitNullValuePasswordSymbolRequired = default!;
-#endif
+        public bool? PasswordSymbolRequired { get => _explicitNullValuePasswordSymbolRequired; set { _explicitNullValuePasswordSymbolRequired = value; AdditionalData?.Remove("password_symbol_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_symbol_required"); else _explicitNullProperties?.Remove("password_symbol_required"); } }
+        private bool? _explicitNullValuePasswordSymbolRequired = default!;
         /// <summary>If `true`, passwords require at least one uppercase letter. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PasswordUppercaseRequired { get => _explicitNullValuePasswordUppercaseRequired; set { _explicitNullValuePasswordUppercaseRequired = value; AdditionalData?.Remove("password_uppercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_uppercase_required"); else _explicitNullProperties?.Remove("password_uppercase_required"); } }
-        private string? _explicitNullValuePasswordUppercaseRequired = default!;
-#nullable restore
-#else
-        public string PasswordUppercaseRequired { get => _explicitNullValuePasswordUppercaseRequired; set { _explicitNullValuePasswordUppercaseRequired = value; AdditionalData?.Remove("password_uppercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_uppercase_required"); else _explicitNullProperties?.Remove("password_uppercase_required"); } }
-        private string _explicitNullValuePasswordUppercaseRequired = default!;
-#endif
+        public bool? PasswordUppercaseRequired { get => _explicitNullValuePasswordUppercaseRequired; set { _explicitNullValuePasswordUppercaseRequired = value; AdditionalData?.Remove("password_uppercase_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("password_uppercase_required"); else _explicitNullProperties?.Remove("password_uppercase_required"); } }
+        private bool? _explicitNullValuePasswordUppercaseRequired = default!;
         /// <summary>Path of the group that is allowed to toggle the performance bar. Deprecated. Use `performance_bar_allowed_group_path` instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5430,25 +4527,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValuePersonalAccessTokenPrefix = default!;
 #endif
         /// <summary>Seconds between active session history samples. Must be between `1` and `60`. Default is `1`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PgAshSampleIntervalSeconds { get => _explicitNullValuePgAshSampleIntervalSeconds; set { _explicitNullValuePgAshSampleIntervalSeconds = value; AdditionalData?.Remove("pg_ash_sample_interval_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sample_interval_seconds"); else _explicitNullProperties?.Remove("pg_ash_sample_interval_seconds"); } }
-        private string? _explicitNullValuePgAshSampleIntervalSeconds = default!;
-#nullable restore
-#else
-        public string PgAshSampleIntervalSeconds { get => _explicitNullValuePgAshSampleIntervalSeconds; set { _explicitNullValuePgAshSampleIntervalSeconds = value; AdditionalData?.Remove("pg_ash_sample_interval_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sample_interval_seconds"); else _explicitNullProperties?.Remove("pg_ash_sample_interval_seconds"); } }
-        private string _explicitNullValuePgAshSampleIntervalSeconds = default!;
-#endif
+        public int? PgAshSampleIntervalSeconds { get => _explicitNullValuePgAshSampleIntervalSeconds; set { _explicitNullValuePgAshSampleIntervalSeconds = value; AdditionalData?.Remove("pg_ash_sample_interval_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sample_interval_seconds"); else _explicitNullProperties?.Remove("pg_ash_sample_interval_seconds"); } }
+        private int? _explicitNullValuePgAshSampleIntervalSeconds = default!;
         /// <summary>If `true`, samples active session history. Has no effect until pg_ash is installed. Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PgAshSamplingEnabled { get => _explicitNullValuePgAshSamplingEnabled; set { _explicitNullValuePgAshSamplingEnabled = value; AdditionalData?.Remove("pg_ash_sampling_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sampling_enabled"); else _explicitNullProperties?.Remove("pg_ash_sampling_enabled"); } }
-        private string? _explicitNullValuePgAshSamplingEnabled = default!;
-#nullable restore
-#else
-        public string PgAshSamplingEnabled { get => _explicitNullValuePgAshSamplingEnabled; set { _explicitNullValuePgAshSamplingEnabled = value; AdditionalData?.Remove("pg_ash_sampling_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sampling_enabled"); else _explicitNullProperties?.Remove("pg_ash_sampling_enabled"); } }
-        private string _explicitNullValuePgAshSamplingEnabled = default!;
-#endif
+        public bool? PgAshSamplingEnabled { get => _explicitNullValuePgAshSamplingEnabled; set { _explicitNullValuePgAshSamplingEnabled = value; AdditionalData?.Remove("pg_ash_sampling_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pg_ash_sampling_enabled"); else _explicitNullProperties?.Remove("pg_ash_sampling_enabled"); } }
+        private bool? _explicitNullValuePgAshSamplingEnabled = default!;
         /// <summary>Maximum number of pipeline cancellations allowed per minute for a given project. Default: `120`.</summary>
         public int? PipelineCancelLimitPerUserProject { get => _explicitNullValuePipelineCancelLimitPerUserProject; set { _explicitNullValuePipelineCancelLimitPerUserProject = value; AdditionalData?.Remove("pipeline_cancel_limit_per_user_project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_cancel_limit_per_user_project"); else _explicitNullProperties?.Remove("pipeline_cancel_limit_per_user_project"); } }
         private int? _explicitNullValuePipelineCancelLimitPerUserProject = default!;
@@ -5456,15 +4539,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? PipelineDeleteLimitPerUserProject { get => _explicitNullValuePipelineDeleteLimitPerUserProject; set { _explicitNullValuePipelineDeleteLimitPerUserProject = value; AdditionalData?.Remove("pipeline_delete_limit_per_user_project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_delete_limit_per_user_project"); else _explicitNullProperties?.Remove("pipeline_delete_limit_per_user_project"); } }
         private int? _explicitNullValuePipelineDeleteLimitPerUserProject = default!;
         /// <summary>Maximum number of pipeline execution policies allowed for each security policy configuration. Default: `5`. Maximum: `20`. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PipelineExecutionPoliciesPerConfigurationLimit { get => _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit; set { _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("pipeline_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("pipeline_execution_policies_per_configuration_limit"); } }
-        private string? _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = default!;
-#nullable restore
-#else
-        public string PipelineExecutionPoliciesPerConfigurationLimit { get => _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit; set { _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("pipeline_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("pipeline_execution_policies_per_configuration_limit"); } }
-        private string _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = default!;
-#endif
+        public int? PipelineExecutionPoliciesPerConfigurationLimit { get => _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit; set { _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("pipeline_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("pipeline_execution_policies_per_configuration_limit"); } }
+        private int? _explicitNullValuePipelineExecutionPoliciesPerConfigurationLimit = default!;
         /// <summary>Maximum number of pipeline creation requests per minute per user and commit. Set to `0` for unlimited requests. Disabled by default.</summary>
         public int? PipelineLimitPerProjectUserSha { get => _explicitNullValuePipelineLimitPerProjectUserSha; set { _explicitNullValuePipelineLimitPerProjectUserSha = value; AdditionalData?.Remove("pipeline_limit_per_project_user_sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_limit_per_project_user_sha"); else _explicitNullProperties?.Remove("pipeline_limit_per_project_user_sha"); } }
         private int? _explicitNullValuePipelineLimitPerProjectUserSha = default!;
@@ -5481,15 +4557,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? PipelineTriggerManagementLimitPerUser { get => _explicitNullValuePipelineTriggerManagementLimitPerUser; set { _explicitNullValuePipelineTriggerManagementLimitPerUser = value; AdditionalData?.Remove("pipeline_trigger_management_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pipeline_trigger_management_limit_per_user"); else _explicitNullProperties?.Remove("pipeline_trigger_management_limit_per_user"); } }
         private int? _explicitNullValuePipelineTriggerManagementLimitPerUser = default!;
         /// <summary>Enable PlantUML diagram proxy. Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PlantumlDiagramProxyEnabled { get => _explicitNullValuePlantumlDiagramProxyEnabled; set { _explicitNullValuePlantumlDiagramProxyEnabled = value; AdditionalData?.Remove("plantuml_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plantuml_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("plantuml_diagram_proxy_enabled"); } }
-        private string? _explicitNullValuePlantumlDiagramProxyEnabled = default!;
-#nullable restore
-#else
-        public string PlantumlDiagramProxyEnabled { get => _explicitNullValuePlantumlDiagramProxyEnabled; set { _explicitNullValuePlantumlDiagramProxyEnabled = value; AdditionalData?.Remove("plantuml_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plantuml_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("plantuml_diagram_proxy_enabled"); } }
-        private string _explicitNullValuePlantumlDiagramProxyEnabled = default!;
-#endif
+        public bool? PlantumlDiagramProxyEnabled { get => _explicitNullValuePlantumlDiagramProxyEnabled; set { _explicitNullValuePlantumlDiagramProxyEnabled = value; AdditionalData?.Remove("plantuml_diagram_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plantuml_diagram_proxy_enabled"); else _explicitNullProperties?.Remove("plantuml_diagram_proxy_enabled"); } }
+        private bool? _explicitNullValuePlantumlDiagramProxyEnabled = default!;
         /// <summary>If `true`, enables [PlantUML integration](https://docs.gitlab.com/administration/integration/plantuml/). Default is `false`. Requires `plantuml_url`.</summary>
         public bool? PlantumlEnabled { get => _explicitNullValuePlantumlEnabled; set { _explicitNullValuePlantumlEnabled = value; AdditionalData?.Remove("plantuml_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plantuml_enabled"); else _explicitNullProperties?.Remove("plantuml_enabled"); } }
         private bool? _explicitNullValuePlantumlEnabled = default!;
@@ -5556,97 +4625,41 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueProductAnalyticsEnabled = default!;
 #endif
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /projects/:id`. Default: `400`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectApiLimit { get => _explicitNullValueProjectApiLimit; set { _explicitNullValueProjectApiLimit = value; AdditionalData?.Remove("project_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_api_limit"); else _explicitNullProperties?.Remove("project_api_limit"); } }
-        private string? _explicitNullValueProjectApiLimit = default!;
-#nullable restore
-#else
-        public string ProjectApiLimit { get => _explicitNullValueProjectApiLimit; set { _explicitNullValueProjectApiLimit = value; AdditionalData?.Remove("project_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_api_limit"); else _explicitNullProperties?.Remove("project_api_limit"); } }
-        private string _explicitNullValueProjectApiLimit = default!;
-#endif
+        public int? ProjectApiLimit { get => _explicitNullValueProjectApiLimit; set { _explicitNullValueProjectApiLimit = value; AdditionalData?.Remove("project_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_api_limit"); else _explicitNullProperties?.Remove("project_api_limit"); } }
+        private int? _explicitNullValueProjectApiLimit = default!;
         /// <summary>Maximum number of requests per minute per user per project to the project audit events API. Default: `200`. Set to `0` to disable the rate limit. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253781) in GitLab 19.5.</summary>
         public int? ProjectAuditEventsApiLimit { get => _explicitNullValueProjectAuditEventsApiLimit; set { _explicitNullValueProjectAuditEventsApiLimit = value; AdditionalData?.Remove("project_audit_events_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_audit_events_api_limit"); else _explicitNullProperties?.Remove("project_audit_events_api_limit"); } }
         private int? _explicitNullValueProjectAuditEventsApiLimit = default!;
         /// <summary>Maximum number of requests every day for each user to `POST /projects`. Default: `200`. Set to `0` to disable the rate limit. Behind a feature flag named `namespace_create_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245318) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectCreateLimit { get => _explicitNullValueProjectCreateLimit; set { _explicitNullValueProjectCreateLimit = value; AdditionalData?.Remove("project_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_create_limit"); else _explicitNullProperties?.Remove("project_create_limit"); } }
-        private string? _explicitNullValueProjectCreateLimit = default!;
-#nullable restore
-#else
-        public string ProjectCreateLimit { get => _explicitNullValueProjectCreateLimit; set { _explicitNullValueProjectCreateLimit = value; AdditionalData?.Remove("project_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_create_limit"); else _explicitNullProperties?.Remove("project_create_limit"); } }
-        private string _explicitNullValueProjectCreateLimit = default!;
-#endif
+        public int? ProjectCreateLimit { get => _explicitNullValueProjectCreateLimit; set { _explicitNullValueProjectCreateLimit = value; AdditionalData?.Remove("project_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_create_limit"); else _explicitNullProperties?.Remove("project_create_limit"); } }
+        private int? _explicitNullValueProjectCreateLimit = default!;
         /// <summary>Maximum number of project export downloads every minute for each user and project. Default: `1`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectDownloadExportLimit { get => _explicitNullValueProjectDownloadExportLimit; set { _explicitNullValueProjectDownloadExportLimit = value; AdditionalData?.Remove("project_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_download_export_limit"); else _explicitNullProperties?.Remove("project_download_export_limit"); } }
-        private string? _explicitNullValueProjectDownloadExportLimit = default!;
-#nullable restore
-#else
-        public string ProjectDownloadExportLimit { get => _explicitNullValueProjectDownloadExportLimit; set { _explicitNullValueProjectDownloadExportLimit = value; AdditionalData?.Remove("project_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_download_export_limit"); else _explicitNullProperties?.Remove("project_download_export_limit"); } }
-        private string _explicitNullValueProjectDownloadExportLimit = default!;
-#endif
+        public int? ProjectDownloadExportLimit { get => _explicitNullValueProjectDownloadExportLimit; set { _explicitNullValueProjectDownloadExportLimit = value; AdditionalData?.Remove("project_download_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_download_export_limit"); else _explicitNullProperties?.Remove("project_download_export_limit"); } }
+        private int? _explicitNullValueProjectDownloadExportLimit = default!;
         /// <summary>If `true`, enables project export.</summary>
         public bool? ProjectExportEnabled { get => _explicitNullValueProjectExportEnabled; set { _explicitNullValueProjectExportEnabled = value; AdditionalData?.Remove("project_export_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_export_enabled"); else _explicitNullProperties?.Remove("project_export_enabled"); } }
         private bool? _explicitNullValueProjectExportEnabled = default!;
         /// <summary>Maximum number of project exports every minute for each user. Default: `6`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectExportLimit { get => _explicitNullValueProjectExportLimit; set { _explicitNullValueProjectExportLimit = value; AdditionalData?.Remove("project_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_export_limit"); else _explicitNullProperties?.Remove("project_export_limit"); } }
-        private string? _explicitNullValueProjectExportLimit = default!;
-#nullable restore
-#else
-        public string ProjectExportLimit { get => _explicitNullValueProjectExportLimit; set { _explicitNullValueProjectExportLimit = value; AdditionalData?.Remove("project_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_export_limit"); else _explicitNullProperties?.Remove("project_export_limit"); } }
-        private string _explicitNullValueProjectExportLimit = default!;
-#endif
+        public int? ProjectExportLimit { get => _explicitNullValueProjectExportLimit; set { _explicitNullValueProjectExportLimit = value; AdditionalData?.Remove("project_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_export_limit"); else _explicitNullProperties?.Remove("project_export_limit"); } }
+        private int? _explicitNullValueProjectExportLimit = default!;
         /// <summary>Maximum number of project export requests every 10 minutes for each top-level group or personal namespace, across all its projects. Default: 0. Set to `0` for no limit. Behind a feature flag named `project_export_by_root_namespace_rate_limit`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269619) in GitLab 19.7.</summary>
         public int? ProjectExportLimitPerRootNamespace { get => _explicitNullValueProjectExportLimitPerRootNamespace; set { _explicitNullValueProjectExportLimitPerRootNamespace = value; AdditionalData?.Remove("project_export_limit_per_root_namespace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_export_limit_per_root_namespace"); else _explicitNullProperties?.Remove("project_export_limit_per_root_namespace"); } }
         private int? _explicitNullValueProjectExportLimitPerRootNamespace = default!;
         /// <summary>Maximum number of project webhooks a user can create per minute for a given project. Default: `5`. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263931) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectHooksCreateLimit { get => _explicitNullValueProjectHooksCreateLimit; set { _explicitNullValueProjectHooksCreateLimit = value; AdditionalData?.Remove("project_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_hooks_create_limit"); else _explicitNullProperties?.Remove("project_hooks_create_limit"); } }
-        private string? _explicitNullValueProjectHooksCreateLimit = default!;
-#nullable restore
-#else
-        public string ProjectHooksCreateLimit { get => _explicitNullValueProjectHooksCreateLimit; set { _explicitNullValueProjectHooksCreateLimit = value; AdditionalData?.Remove("project_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_hooks_create_limit"); else _explicitNullProperties?.Remove("project_hooks_create_limit"); } }
-        private string _explicitNullValueProjectHooksCreateLimit = default!;
-#endif
+        public int? ProjectHooksCreateLimit { get => _explicitNullValueProjectHooksCreateLimit; set { _explicitNullValueProjectHooksCreateLimit = value; AdditionalData?.Remove("project_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_hooks_create_limit"); else _explicitNullProperties?.Remove("project_hooks_create_limit"); } }
+        private int? _explicitNullValueProjectHooksCreateLimit = default!;
         /// <summary>Maximum number of project imports every minute for each user. Default: `6`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectImportLimit { get => _explicitNullValueProjectImportLimit; set { _explicitNullValueProjectImportLimit = value; AdditionalData?.Remove("project_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_import_limit"); else _explicitNullProperties?.Remove("project_import_limit"); } }
-        private string? _explicitNullValueProjectImportLimit = default!;
-#nullable restore
-#else
-        public string ProjectImportLimit { get => _explicitNullValueProjectImportLimit; set { _explicitNullValueProjectImportLimit = value; AdditionalData?.Remove("project_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_import_limit"); else _explicitNullProperties?.Remove("project_import_limit"); } }
-        private string _explicitNullValueProjectImportLimit = default!;
-#endif
+        public int? ProjectImportLimit { get => _explicitNullValueProjectImportLimit; set { _explicitNullValueProjectImportLimit = value; AdditionalData?.Remove("project_import_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_import_limit"); else _explicitNullProperties?.Remove("project_import_limit"); } }
+        private int? _explicitNullValueProjectImportLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /projects/:id/invited_groups`. Default: `60`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectInvitedGroupsApiLimit { get => _explicitNullValueProjectInvitedGroupsApiLimit; set { _explicitNullValueProjectInvitedGroupsApiLimit = value; AdditionalData?.Remove("project_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_invited_groups_api_limit"); else _explicitNullProperties?.Remove("project_invited_groups_api_limit"); } }
-        private string? _explicitNullValueProjectInvitedGroupsApiLimit = default!;
-#nullable restore
-#else
-        public string ProjectInvitedGroupsApiLimit { get => _explicitNullValueProjectInvitedGroupsApiLimit; set { _explicitNullValueProjectInvitedGroupsApiLimit = value; AdditionalData?.Remove("project_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_invited_groups_api_limit"); else _explicitNullProperties?.Remove("project_invited_groups_api_limit"); } }
-        private string _explicitNullValueProjectInvitedGroupsApiLimit = default!;
-#endif
+        public int? ProjectInvitedGroupsApiLimit { get => _explicitNullValueProjectInvitedGroupsApiLimit; set { _explicitNullValueProjectInvitedGroupsApiLimit = value; AdditionalData?.Remove("project_invited_groups_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_invited_groups_api_limit"); else _explicitNullProperties?.Remove("project_invited_groups_api_limit"); } }
+        private int? _explicitNullValueProjectInvitedGroupsApiLimit = default!;
         /// <summary>Maximum authenticated requests to /project/:id/jobs per minute. Default: `600`.</summary>
         public int? ProjectJobsApiRateLimit { get => _explicitNullValueProjectJobsApiRateLimit; set { _explicitNullValueProjectJobsApiRateLimit = value; AdditionalData?.Remove("project_jobs_api_rate_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_jobs_api_rate_limit"); else _explicitNullProperties?.Remove("project_jobs_api_rate_limit"); } }
         private int? _explicitNullValueProjectJobsApiRateLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /projects/:id/members/all` and `GET /groups/:id/members/all`. Default: `200`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/211239) in GitLab 18.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectMembersApiLimit { get => _explicitNullValueProjectMembersApiLimit; set { _explicitNullValueProjectMembersApiLimit = value; AdditionalData?.Remove("project_members_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_members_api_limit"); else _explicitNullProperties?.Remove("project_members_api_limit"); } }
-        private string? _explicitNullValueProjectMembersApiLimit = default!;
-#nullable restore
-#else
-        public string ProjectMembersApiLimit { get => _explicitNullValueProjectMembersApiLimit; set { _explicitNullValueProjectMembersApiLimit = value; AdditionalData?.Remove("project_members_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_members_api_limit"); else _explicitNullProperties?.Remove("project_members_api_limit"); } }
-        private string _explicitNullValueProjectMembersApiLimit = default!;
-#endif
+        public int? ProjectMembersApiLimit { get => _explicitNullValueProjectMembersApiLimit; set { _explicitNullValueProjectMembersApiLimit = value; AdditionalData?.Remove("project_members_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_members_api_limit"); else _explicitNullProperties?.Remove("project_members_api_limit"); } }
+        private int? _explicitNullValueProjectMembersApiLimit = default!;
         /// <summary>Maximum number of project relations export downloads per minute per user for each project during direct transfer migrations. Default: `100`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264070) in GitLab 19.6.</summary>
         public int? ProjectRelationsExportDownloadLimit { get => _explicitNullValueProjectRelationsExportDownloadLimit; set { _explicitNullValueProjectRelationsExportDownloadLimit = value; AdditionalData?.Remove("project_relations_export_download_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_relations_export_download_limit"); else _explicitNullProperties?.Remove("project_relations_export_download_limit"); } }
         private int? _explicitNullValueProjectRelationsExportDownloadLimit = default!;
@@ -5674,35 +4687,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueProjectRepositoriesArchiveUnauthenticatedLimit = default!;
 #endif
         /// <summary>Maximum number of authenticated requests every minute to the file blame API (`GET /projects/:id/repository/files/:file_path/blame`) and the GraphQL `blame` field, for each user and project. Default: `400`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectRepositoriesBlameLimit { get => _explicitNullValueProjectRepositoriesBlameLimit; set { _explicitNullValueProjectRepositoriesBlameLimit = value; AdditionalData?.Remove("project_repositories_blame_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_limit"); } }
-        private string? _explicitNullValueProjectRepositoriesBlameLimit = default!;
-#nullable restore
-#else
-        public string ProjectRepositoriesBlameLimit { get => _explicitNullValueProjectRepositoriesBlameLimit; set { _explicitNullValueProjectRepositoriesBlameLimit = value; AdditionalData?.Remove("project_repositories_blame_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_limit"); } }
-        private string _explicitNullValueProjectRepositoriesBlameLimit = default!;
-#endif
+        public int? ProjectRepositoriesBlameLimit { get => _explicitNullValueProjectRepositoriesBlameLimit; set { _explicitNullValueProjectRepositoriesBlameLimit = value; AdditionalData?.Remove("project_repositories_blame_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_limit"); } }
+        private int? _explicitNullValueProjectRepositoriesBlameLimit = default!;
         /// <summary>Maximum number of unauthenticated requests every minute to the file blame API (`GET /projects/:id/repository/files/:file_path/blame`) and the GraphQL `blame` field, for each IP address. Default: `400`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectRepositoriesBlameUnauthenticatedLimit { get => _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit; set { _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = value; AdditionalData?.Remove("project_repositories_blame_unauthenticated_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_unauthenticated_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_unauthenticated_limit"); } }
-        private string? _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = default!;
-#nullable restore
-#else
-        public string ProjectRepositoriesBlameUnauthenticatedLimit { get => _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit; set { _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = value; AdditionalData?.Remove("project_repositories_blame_unauthenticated_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_unauthenticated_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_unauthenticated_limit"); } }
-        private string _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = default!;
-#endif
+        public int? ProjectRepositoriesBlameUnauthenticatedLimit { get => _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit; set { _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = value; AdditionalData?.Remove("project_repositories_blame_unauthenticated_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blame_unauthenticated_limit"); else _explicitNullProperties?.Remove("project_repositories_blame_unauthenticated_limit"); } }
+        private int? _explicitNullValueProjectRepositoriesBlameUnauthenticatedLimit = default!;
         /// <summary>Maximum number of requests every minute for each user and project to `POST /projects/:id/repository/blobs/batch`. Default: `5`. Set to `0` to disable the rate limit. The endpoint is behind a feature flag named `repository_blobs_batch_api`, disabled by default.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectRepositoriesBlobsBatchLimit { get => _explicitNullValueProjectRepositoriesBlobsBatchLimit; set { _explicitNullValueProjectRepositoriesBlobsBatchLimit = value; AdditionalData?.Remove("project_repositories_blobs_batch_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blobs_batch_limit"); else _explicitNullProperties?.Remove("project_repositories_blobs_batch_limit"); } }
-        private string? _explicitNullValueProjectRepositoriesBlobsBatchLimit = default!;
-#nullable restore
-#else
-        public string ProjectRepositoriesBlobsBatchLimit { get => _explicitNullValueProjectRepositoriesBlobsBatchLimit; set { _explicitNullValueProjectRepositoriesBlobsBatchLimit = value; AdditionalData?.Remove("project_repositories_blobs_batch_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blobs_batch_limit"); else _explicitNullProperties?.Remove("project_repositories_blobs_batch_limit"); } }
-        private string _explicitNullValueProjectRepositoriesBlobsBatchLimit = default!;
-#endif
+        public int? ProjectRepositoriesBlobsBatchLimit { get => _explicitNullValueProjectRepositoriesBlobsBatchLimit; set { _explicitNullValueProjectRepositoriesBlobsBatchLimit = value; AdditionalData?.Remove("project_repositories_blobs_batch_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_repositories_blobs_batch_limit"); else _explicitNullProperties?.Remove("project_repositories_blobs_batch_limit"); } }
+        private int? _explicitNullValueProjectRepositoriesBlobsBatchLimit = default!;
         /// <summary>The project_repositories_compare_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5737,35 +4729,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ProjectRunnerTokenExpirationInterval { get => _explicitNullValueProjectRunnerTokenExpirationInterval; set { _explicitNullValueProjectRunnerTokenExpirationInterval = value; AdditionalData?.Remove("project_runner_token_expiration_interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_runner_token_expiration_interval"); else _explicitNullProperties?.Remove("project_runner_token_expiration_interval"); } }
         private int? _explicitNullValueProjectRunnerTokenExpirationInterval = default!;
         /// <summary>Maximum number of authenticated requests every 10 minutes for each user to `GET /projects`. Default: `2000`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectsApiLimit { get => _explicitNullValueProjectsApiLimit; set { _explicitNullValueProjectsApiLimit = value; AdditionalData?.Remove("projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_limit"); else _explicitNullProperties?.Remove("projects_api_limit"); } }
-        private string? _explicitNullValueProjectsApiLimit = default!;
-#nullable restore
-#else
-        public string ProjectsApiLimit { get => _explicitNullValueProjectsApiLimit; set { _explicitNullValueProjectsApiLimit = value; AdditionalData?.Remove("projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_limit"); else _explicitNullProperties?.Remove("projects_api_limit"); } }
-        private string _explicitNullValueProjectsApiLimit = default!;
-#endif
+        public int? ProjectsApiLimit { get => _explicitNullValueProjectsApiLimit; set { _explicitNullValueProjectsApiLimit = value; AdditionalData?.Remove("projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_limit"); else _explicitNullProperties?.Remove("projects_api_limit"); } }
+        private int? _explicitNullValueProjectsApiLimit = default!;
         /// <summary>Maximum number of requests per 10 minutes per IP address for unauthenticated requests to the [list all projects API](https://docs.gitlab.com/api/projects/#list-all-projects). Default: `400`. To disable throttling, set to `0`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectsApiRateLimitUnauthenticated { get => _explicitNullValueProjectsApiRateLimitUnauthenticated; set { _explicitNullValueProjectsApiRateLimitUnauthenticated = value; AdditionalData?.Remove("projects_api_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("projects_api_rate_limit_unauthenticated"); } }
-        private string? _explicitNullValueProjectsApiRateLimitUnauthenticated = default!;
-#nullable restore
-#else
-        public string ProjectsApiRateLimitUnauthenticated { get => _explicitNullValueProjectsApiRateLimitUnauthenticated; set { _explicitNullValueProjectsApiRateLimitUnauthenticated = value; AdditionalData?.Remove("projects_api_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("projects_api_rate_limit_unauthenticated"); } }
-        private string _explicitNullValueProjectsApiRateLimitUnauthenticated = default!;
-#endif
+        public int? ProjectsApiRateLimitUnauthenticated { get => _explicitNullValueProjectsApiRateLimitUnauthenticated; set { _explicitNullValueProjectsApiRateLimitUnauthenticated = value; AdditionalData?.Remove("projects_api_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projects_api_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("projects_api_rate_limit_unauthenticated"); } }
+        private int? _explicitNullValueProjectsApiRateLimitUnauthenticated = default!;
         /// <summary>Maximum number of secrets allowed per project in Secrets Manager. Default: 100. To disable the limit, set to `0`. Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/219436) in GitLab 18.9.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectSecretsLimit { get => _explicitNullValueProjectSecretsLimit; set { _explicitNullValueProjectSecretsLimit = value; AdditionalData?.Remove("project_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_secrets_limit"); else _explicitNullProperties?.Remove("project_secrets_limit"); } }
-        private string? _explicitNullValueProjectSecretsLimit = default!;
-#nullable restore
-#else
-        public string ProjectSecretsLimit { get => _explicitNullValueProjectSecretsLimit; set { _explicitNullValueProjectSecretsLimit = value; AdditionalData?.Remove("project_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_secrets_limit"); else _explicitNullProperties?.Remove("project_secrets_limit"); } }
-        private string _explicitNullValueProjectSecretsLimit = default!;
-#endif
+        public int? ProjectSecretsLimit { get => _explicitNullValueProjectSecretsLimit; set { _explicitNullValueProjectSecretsLimit = value; AdditionalData?.Remove("project_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_secrets_limit"); else _explicitNullProperties?.Remove("project_secrets_limit"); } }
+        private int? _explicitNullValueProjectSecretsLimit = default!;
         /// <summary>Maximum number of project value stream analytics requests per minute for each user and project, or for each IP address and project for unauthenticated requests. Default: `0`, which disables the rate limit. On GitLab.com, the limit is `60`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568) in GitLab 19.7.</summary>
         public int? ProjectValueStreamAnalyticsLimit { get => _explicitNullValueProjectValueStreamAnalyticsLimit; set { _explicitNullValueProjectValueStreamAnalyticsLimit = value; AdditionalData?.Remove("project_value_stream_analytics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_value_stream_analytics_limit"); else _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); } }
         private int? _explicitNullValueProjectValueStreamAnalyticsLimit = default!;
@@ -5783,15 +4754,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueProtectedBranchWriteLimit = default!;
 #endif
         /// <summary>If `true`, CI/CD variables are protected by default.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProtectedCiVariables { get => _explicitNullValueProtectedCiVariables; set { _explicitNullValueProtectedCiVariables = value; AdditionalData?.Remove("protected_ci_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected_ci_variables"); else _explicitNullProperties?.Remove("protected_ci_variables"); } }
-        private string? _explicitNullValueProtectedCiVariables = default!;
-#nullable restore
-#else
-        public string ProtectedCiVariables { get => _explicitNullValueProtectedCiVariables; set { _explicitNullValueProtectedCiVariables = value; AdditionalData?.Remove("protected_ci_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected_ci_variables"); else _explicitNullProperties?.Remove("protected_ci_variables"); } }
-        private string _explicitNullValueProtectedCiVariables = default!;
-#endif
+        public bool? ProtectedCiVariables { get => _explicitNullValueProtectedCiVariables; set { _explicitNullValueProtectedCiVariables = value; AdditionalData?.Remove("protected_ci_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protected_ci_variables"); else _explicitNullProperties?.Remove("protected_ci_variables"); } }
+        private bool? _explicitNullValueProtectedCiVariables = default!;
         /// <summary>The protected_paths_for_get_request_raw property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -5861,15 +4825,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueRecaptchaSiteKey = default!;
 #endif
         /// <summary>Maximum push size (MB).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ReceiveMaxInputSize { get => _explicitNullValueReceiveMaxInputSize; set { _explicitNullValueReceiveMaxInputSize = value; AdditionalData?.Remove("receive_max_input_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("receive_max_input_size"); else _explicitNullProperties?.Remove("receive_max_input_size"); } }
-        private string? _explicitNullValueReceiveMaxInputSize = default!;
-#nullable restore
-#else
-        public string ReceiveMaxInputSize { get => _explicitNullValueReceiveMaxInputSize; set { _explicitNullValueReceiveMaxInputSize = value; AdditionalData?.Remove("receive_max_input_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("receive_max_input_size"); else _explicitNullProperties?.Remove("receive_max_input_size"); } }
-        private string _explicitNullValueReceiveMaxInputSize = default!;
-#endif
+        public int? ReceiveMaxInputSize { get => _explicitNullValueReceiveMaxInputSize; set { _explicitNullValueReceiveMaxInputSize = value; AdditionalData?.Remove("receive_max_input_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("receive_max_input_size"); else _explicitNullProperties?.Remove("receive_max_input_size"); } }
+        private int? _explicitNullValueReceiveMaxInputSize = default!;
         /// <summary>If `true`, enables receptive mode for GitLab agents for Kubernetes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463427) in GitLab 17.4.</summary>
         public bool? ReceptiveClusterAgentsEnabled { get => _explicitNullValueReceptiveClusterAgentsEnabled; set { _explicitNullValueReceptiveClusterAgentsEnabled = value; AdditionalData?.Remove("receptive_cluster_agents_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("receptive_cluster_agents_enabled"); else _explicitNullProperties?.Remove("receptive_cluster_agents_enabled"); } }
         private bool? _explicitNullValueReceptiveClusterAgentsEnabled = default!;
@@ -5894,15 +4851,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueReindexingMinimumRelativeBloatSize = default!;
 #endif
         /// <summary>Size of each batch when exporting batched relations. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/194607) in GitLab 18.2.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RelationExportBatchSize { get => _explicitNullValueRelationExportBatchSize; set { _explicitNullValueRelationExportBatchSize = value; AdditionalData?.Remove("relation_export_batch_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relation_export_batch_size"); else _explicitNullProperties?.Remove("relation_export_batch_size"); } }
-        private string? _explicitNullValueRelationExportBatchSize = default!;
-#nullable restore
-#else
-        public string RelationExportBatchSize { get => _explicitNullValueRelationExportBatchSize; set { _explicitNullValueRelationExportBatchSize = value; AdditionalData?.Remove("relation_export_batch_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relation_export_batch_size"); else _explicitNullProperties?.Remove("relation_export_batch_size"); } }
-        private string _explicitNullValueRelationExportBatchSize = default!;
-#endif
+        public int? RelationExportBatchSize { get => _explicitNullValueRelationExportBatchSize; set { _explicitNullValueRelationExportBatchSize = value; AdditionalData?.Remove("relation_export_batch_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relation_export_batch_size"); else _explicitNullProperties?.Remove("relation_export_batch_size"); } }
+        private int? _explicitNullValueRelationExportBatchSize = default!;
         /// <summary>Maximum number of release evidence collection requests a user can make per minute. Default: `10`. Set to `0` to disable the limit. Behind a feature flag named `rate_limit_release_evidence_collections_per_user`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269672) in GitLab 19.6.</summary>
         public int? ReleaseEvidenceCollectionsLimitPerUser { get => _explicitNullValueReleaseEvidenceCollectionsLimitPerUser; set { _explicitNullValueReleaseEvidenceCollectionsLimitPerUser = value; AdditionalData?.Remove("release_evidence_collections_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("release_evidence_collections_limit_per_user"); else _explicitNullProperties?.Remove("release_evidence_collections_limit_per_user"); } }
         private int? _explicitNullValueReleaseEvidenceCollectionsLimitPerUser = default!;
@@ -5916,15 +4866,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ReleaseWritesLimitPerUser { get => _explicitNullValueReleaseWritesLimitPerUser; set { _explicitNullValueReleaseWritesLimitPerUser = value; AdditionalData?.Remove("release_writes_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("release_writes_limit_per_user"); else _explicitNullProperties?.Remove("release_writes_limit_per_user"); } }
         private int? _explicitNullValueReleaseWritesLimitPerUser = default!;
         /// <summary>If `true`, enables the [**Remember me** setting](https://docs.gitlab.com/administration/settings/account_and_limit_settings/#configure-the-remember-me-option).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RememberMeEnabled { get => _explicitNullValueRememberMeEnabled; set { _explicitNullValueRememberMeEnabled = value; AdditionalData?.Remove("remember_me_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remember_me_enabled"); else _explicitNullProperties?.Remove("remember_me_enabled"); } }
-        private string? _explicitNullValueRememberMeEnabled = default!;
-#nullable restore
-#else
-        public string RememberMeEnabled { get => _explicitNullValueRememberMeEnabled; set { _explicitNullValueRememberMeEnabled = value; AdditionalData?.Remove("remember_me_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remember_me_enabled"); else _explicitNullProperties?.Remove("remember_me_enabled"); } }
-        private string _explicitNullValueRememberMeEnabled = default!;
-#endif
+        public bool? RememberMeEnabled { get => _explicitNullValueRememberMeEnabled; set { _explicitNullValueRememberMeEnabled = value; AdditionalData?.Remove("remember_me_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remember_me_enabled"); else _explicitNullProperties?.Remove("remember_me_enabled"); } }
+        private bool? _explicitNullValueRememberMeEnabled = default!;
         /// <summary>If `true`, GitLab periodically runs `git fsck` in all project and wiki repositories to look for silent disk corruption issues.</summary>
         public bool? RepositoryChecksEnabled { get => _explicitNullValueRepositoryChecksEnabled; set { _explicitNullValueRepositoryChecksEnabled = value; AdditionalData?.Remove("repository_checks_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repository_checks_enabled"); else _explicitNullProperties?.Remove("repository_checks_enabled"); } }
         private bool? _explicitNullValueRepositoryChecksEnabled = default!;
@@ -5954,38 +4897,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? RequireAdminApprovalAfterUserSignup { get => _explicitNullValueRequireAdminApprovalAfterUserSignup; set { _explicitNullValueRequireAdminApprovalAfterUserSignup = value; AdditionalData?.Remove("require_admin_approval_after_user_signup"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_admin_approval_after_user_signup"); else _explicitNullProperties?.Remove("require_admin_approval_after_user_signup"); } }
         private bool? _explicitNullValueRequireAdminApprovalAfterUserSignup = default!;
         /// <summary>Allow administrators to require 2FA for all administrators on the instance.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RequireAdminTwoFactorAuthentication { get => _explicitNullValueRequireAdminTwoFactorAuthentication; set { _explicitNullValueRequireAdminTwoFactorAuthentication = value; AdditionalData?.Remove("require_admin_two_factor_authentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_admin_two_factor_authentication"); else _explicitNullProperties?.Remove("require_admin_two_factor_authentication"); } }
-        private string? _explicitNullValueRequireAdminTwoFactorAuthentication = default!;
-#nullable restore
-#else
-        public string RequireAdminTwoFactorAuthentication { get => _explicitNullValueRequireAdminTwoFactorAuthentication; set { _explicitNullValueRequireAdminTwoFactorAuthentication = value; AdditionalData?.Remove("require_admin_two_factor_authentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_admin_two_factor_authentication"); else _explicitNullProperties?.Remove("require_admin_two_factor_authentication"); } }
-        private string _explicitNullValueRequireAdminTwoFactorAuthentication = default!;
-#endif
+        public bool? RequireAdminTwoFactorAuthentication { get => _explicitNullValueRequireAdminTwoFactorAuthentication; set { _explicitNullValueRequireAdminTwoFactorAuthentication = value; AdditionalData?.Remove("require_admin_two_factor_authentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_admin_two_factor_authentication"); else _explicitNullProperties?.Remove("require_admin_two_factor_authentication"); } }
+        private bool? _explicitNullValueRequireAdminTwoFactorAuthentication = default!;
         /// <summary>If `true`, all users on the instance must verify their identity after suspicious sign-in activity is detected.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RequireEmailVerificationOnAccountLocked { get => _explicitNullValueRequireEmailVerificationOnAccountLocked; set { _explicitNullValueRequireEmailVerificationOnAccountLocked = value; AdditionalData?.Remove("require_email_verification_on_account_locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_email_verification_on_account_locked"); else _explicitNullProperties?.Remove("require_email_verification_on_account_locked"); } }
-        private string? _explicitNullValueRequireEmailVerificationOnAccountLocked = default!;
-#nullable restore
-#else
-        public string RequireEmailVerificationOnAccountLocked { get => _explicitNullValueRequireEmailVerificationOnAccountLocked; set { _explicitNullValueRequireEmailVerificationOnAccountLocked = value; AdditionalData?.Remove("require_email_verification_on_account_locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_email_verification_on_account_locked"); else _explicitNullProperties?.Remove("require_email_verification_on_account_locked"); } }
-        private string _explicitNullValueRequireEmailVerificationOnAccountLocked = default!;
-#endif
+        public bool? RequireEmailVerificationOnAccountLocked { get => _explicitNullValueRequireEmailVerificationOnAccountLocked; set { _explicitNullValueRequireEmailVerificationOnAccountLocked = value; AdditionalData?.Remove("require_email_verification_on_account_locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_email_verification_on_account_locked"); else _explicitNullProperties?.Remove("require_email_verification_on_account_locked"); } }
+        private bool? _explicitNullValueRequireEmailVerificationOnAccountLocked = default!;
         /// <summary>If `true`, requires an expiration date on group and project access tokens, and on personal access tokens not owned by service accounts. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/470192) in GitLab 17.3.</summary>
         public bool? RequirePersonalAccessTokenExpiry { get => _explicitNullValueRequirePersonalAccessTokenExpiry; set { _explicitNullValueRequirePersonalAccessTokenExpiry = value; AdditionalData?.Remove("require_personal_access_token_expiry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_personal_access_token_expiry"); else _explicitNullProperties?.Remove("require_personal_access_token_expiry"); } }
         private bool? _explicitNullValueRequirePersonalAccessTokenExpiry = default!;
         /// <summary>If `true`, requires a valid commit `sha` for calls to the [merge a merge request](https://docs.gitlab.com/api/merge_requests/#merge-a-merge-request) endpoint. Sets the instance default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/236732) in GitLab 19.2.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RequireShaForMerge { get => _explicitNullValueRequireShaForMerge; set { _explicitNullValueRequireShaForMerge = value; AdditionalData?.Remove("require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_sha_for_merge"); else _explicitNullProperties?.Remove("require_sha_for_merge"); } }
-        private string? _explicitNullValueRequireShaForMerge = default!;
-#nullable restore
-#else
-        public string RequireShaForMerge { get => _explicitNullValueRequireShaForMerge; set { _explicitNullValueRequireShaForMerge = value; AdditionalData?.Remove("require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_sha_for_merge"); else _explicitNullProperties?.Remove("require_sha_for_merge"); } }
-        private string _explicitNullValueRequireShaForMerge = default!;
-#endif
+        public bool? RequireShaForMerge { get => _explicitNullValueRequireShaForMerge; set { _explicitNullValueRequireShaForMerge = value; AdditionalData?.Remove("require_sha_for_merge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_sha_for_merge"); else _explicitNullProperties?.Remove("require_sha_for_merge"); } }
+        private bool? _explicitNullValueRequireShaForMerge = default!;
         /// <summary>If `true`, requires all users to set up two-factor authentication. Requires `two_factor_grace_period`.</summary>
         public bool? RequireTwoFactorAuthentication { get => _explicitNullValueRequireTwoFactorAuthentication; set { _explicitNullValueRequireTwoFactorAuthentication = value; AdditionalData?.Remove("require_two_factor_authentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_two_factor_authentication"); else _explicitNullProperties?.Remove("require_two_factor_authentication"); } }
         private bool? _explicitNullValueRequireTwoFactorAuthentication = default!;
@@ -6042,45 +4964,17 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? RunnerJobListProjectFilteredLimitPerUser { get => _explicitNullValueRunnerJobListProjectFilteredLimitPerUser; set { _explicitNullValueRunnerJobListProjectFilteredLimitPerUser = value; AdditionalData?.Remove("runner_job_list_project_filtered_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_job_list_project_filtered_limit_per_user"); else _explicitNullProperties?.Remove("runner_job_list_project_filtered_limit_per_user"); } }
         private int? _explicitNullValueRunnerJobListProjectFilteredLimitPerUser = default!;
         /// <summary>Maximum number of requests per minute per job token for requests to the `/jobs/*` runner jobs API endpoints. Default: `200`. To disable throttling, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/206712) in GitLab 18.5.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RunnerJobsEndpointsApiLimit { get => _explicitNullValueRunnerJobsEndpointsApiLimit; set { _explicitNullValueRunnerJobsEndpointsApiLimit = value; AdditionalData?.Remove("runner_jobs_endpoints_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_endpoints_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_endpoints_api_limit"); } }
-        private string? _explicitNullValueRunnerJobsEndpointsApiLimit = default!;
-#nullable restore
-#else
-        public string RunnerJobsEndpointsApiLimit { get => _explicitNullValueRunnerJobsEndpointsApiLimit; set { _explicitNullValueRunnerJobsEndpointsApiLimit = value; AdditionalData?.Remove("runner_jobs_endpoints_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_endpoints_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_endpoints_api_limit"); } }
-        private string _explicitNullValueRunnerJobsEndpointsApiLimit = default!;
-#endif
+        public int? RunnerJobsEndpointsApiLimit { get => _explicitNullValueRunnerJobsEndpointsApiLimit; set { _explicitNullValueRunnerJobsEndpointsApiLimit = value; AdditionalData?.Remove("runner_jobs_endpoints_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_endpoints_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_endpoints_api_limit"); } }
+        private int? _explicitNullValueRunnerJobsEndpointsApiLimit = default!;
         /// <summary>Maximum number of requests per minute per runner token for requests to the `PATCH /jobs/:id/trace` runner jobs API endpoint. Default: 2000. To disable throttling, set to 0. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/206712) in GitLab 18.5.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RunnerJobsPatchTraceApiLimit { get => _explicitNullValueRunnerJobsPatchTraceApiLimit; set { _explicitNullValueRunnerJobsPatchTraceApiLimit = value; AdditionalData?.Remove("runner_jobs_patch_trace_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_patch_trace_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_patch_trace_api_limit"); } }
-        private string? _explicitNullValueRunnerJobsPatchTraceApiLimit = default!;
-#nullable restore
-#else
-        public string RunnerJobsPatchTraceApiLimit { get => _explicitNullValueRunnerJobsPatchTraceApiLimit; set { _explicitNullValueRunnerJobsPatchTraceApiLimit = value; AdditionalData?.Remove("runner_jobs_patch_trace_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_patch_trace_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_patch_trace_api_limit"); } }
-        private string _explicitNullValueRunnerJobsPatchTraceApiLimit = default!;
-#endif
+        public int? RunnerJobsPatchTraceApiLimit { get => _explicitNullValueRunnerJobsPatchTraceApiLimit; set { _explicitNullValueRunnerJobsPatchTraceApiLimit = value; AdditionalData?.Remove("runner_jobs_patch_trace_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_patch_trace_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_patch_trace_api_limit"); } }
+        private int? _explicitNullValueRunnerJobsPatchTraceApiLimit = default!;
         /// <summary>Maximum number of requests per minute per runner token for requests to the `/jobs/request` runner jobs API endpoint. Default: `2000`. To disable throttling, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/206712) in GitLab 18.5.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RunnerJobsRequestApiLimit { get => _explicitNullValueRunnerJobsRequestApiLimit; set { _explicitNullValueRunnerJobsRequestApiLimit = value; AdditionalData?.Remove("runner_jobs_request_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_request_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_request_api_limit"); } }
-        private string? _explicitNullValueRunnerJobsRequestApiLimit = default!;
-#nullable restore
-#else
-        public string RunnerJobsRequestApiLimit { get => _explicitNullValueRunnerJobsRequestApiLimit; set { _explicitNullValueRunnerJobsRequestApiLimit = value; AdditionalData?.Remove("runner_jobs_request_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_request_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_request_api_limit"); } }
-        private string _explicitNullValueRunnerJobsRequestApiLimit = default!;
-#endif
+        public int? RunnerJobsRequestApiLimit { get => _explicitNullValueRunnerJobsRequestApiLimit; set { _explicitNullValueRunnerJobsRequestApiLimit = value; AdditionalData?.Remove("runner_jobs_request_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_jobs_request_api_limit"); else _explicitNullProperties?.Remove("runner_jobs_request_api_limit"); } }
+        private int? _explicitNullValueRunnerJobsRequestApiLimit = default!;
         /// <summary>Maximum number of runner managers each runner can create every 10 minutes. Default: `1000`. To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267108) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RunnerManagerCreationLimit { get => _explicitNullValueRunnerManagerCreationLimit; set { _explicitNullValueRunnerManagerCreationLimit = value; AdditionalData?.Remove("runner_manager_creation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_manager_creation_limit"); else _explicitNullProperties?.Remove("runner_manager_creation_limit"); } }
-        private string? _explicitNullValueRunnerManagerCreationLimit = default!;
-#nullable restore
-#else
-        public string RunnerManagerCreationLimit { get => _explicitNullValueRunnerManagerCreationLimit; set { _explicitNullValueRunnerManagerCreationLimit = value; AdditionalData?.Remove("runner_manager_creation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_manager_creation_limit"); else _explicitNullProperties?.Remove("runner_manager_creation_limit"); } }
-        private string _explicitNullValueRunnerManagerCreationLimit = default!;
-#endif
+        public int? RunnerManagerCreationLimit { get => _explicitNullValueRunnerManagerCreationLimit; set { _explicitNullValueRunnerManagerCreationLimit = value; AdditionalData?.Remove("runner_manager_creation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_manager_creation_limit"); else _explicitNullProperties?.Remove("runner_manager_creation_limit"); } }
+        private int? _explicitNullValueRunnerManagerCreationLimit = default!;
         /// <summary>Maximum number of runner managers a user can list per minute. Default: `300000`. Behind a feature flag named `ci_rate_limit_rest_runner_manager_list`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269229) in GitLab 19.6.</summary>
         public int? RunnerManagerListLimitPerUser { get => _explicitNullValueRunnerManagerListLimitPerUser; set { _explicitNullValueRunnerManagerListLimitPerUser = value; AdditionalData?.Remove("runner_manager_list_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_manager_list_limit_per_user"); else _explicitNullProperties?.Remove("runner_manager_list_limit_per_user"); } }
         private int? _explicitNullValueRunnerManagerListLimitPerUser = default!;
@@ -6088,35 +4982,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? RunnerTokenExpirationInterval { get => _explicitNullValueRunnerTokenExpirationInterval; set { _explicitNullValueRunnerTokenExpirationInterval = value; AdditionalData?.Remove("runner_token_expiration_interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runner_token_expiration_interval"); else _explicitNullProperties?.Remove("runner_token_expiration_interval"); } }
         private int? _explicitNullValueRunnerTokenExpirationInterval = default!;
         /// <summary>Maximum number of `actions` per scan execution policy. Defaults to `0` and cannot be set above `20`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ScanExecutionPoliciesActionLimit { get => _explicitNullValueScanExecutionPoliciesActionLimit; set { _explicitNullValueScanExecutionPoliciesActionLimit = value; AdditionalData?.Remove("scan_execution_policies_action_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_action_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_action_limit"); } }
-        private string? _explicitNullValueScanExecutionPoliciesActionLimit = default!;
-#nullable restore
-#else
-        public string ScanExecutionPoliciesActionLimit { get => _explicitNullValueScanExecutionPoliciesActionLimit; set { _explicitNullValueScanExecutionPoliciesActionLimit = value; AdditionalData?.Remove("scan_execution_policies_action_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_action_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_action_limit"); } }
-        private string _explicitNullValueScanExecutionPoliciesActionLimit = default!;
-#endif
+        public int? ScanExecutionPoliciesActionLimit { get => _explicitNullValueScanExecutionPoliciesActionLimit; set { _explicitNullValueScanExecutionPoliciesActionLimit = value; AdditionalData?.Remove("scan_execution_policies_action_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_action_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_action_limit"); } }
+        private int? _explicitNullValueScanExecutionPoliciesActionLimit = default!;
         /// <summary>Maximum number of scan execution policies allowed for each security policy configuration. Default: `5`. Maximum: `20`. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ScanExecutionPoliciesPerConfigurationLimit { get => _explicitNullValueScanExecutionPoliciesPerConfigurationLimit; set { _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("scan_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_per_configuration_limit"); } }
-        private string? _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = default!;
-#nullable restore
-#else
-        public string ScanExecutionPoliciesPerConfigurationLimit { get => _explicitNullValueScanExecutionPoliciesPerConfigurationLimit; set { _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("scan_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_per_configuration_limit"); } }
-        private string _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = default!;
-#endif
+        public int? ScanExecutionPoliciesPerConfigurationLimit { get => _explicitNullValueScanExecutionPoliciesPerConfigurationLimit; set { _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("scan_execution_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_per_configuration_limit"); } }
+        private int? _explicitNullValueScanExecutionPoliciesPerConfigurationLimit = default!;
         /// <summary>Maximum number of `type: schedule` rules per scan execution policy. Defaults to `0` and cannot be set above `20`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ScanExecutionPoliciesScheduleLimit { get => _explicitNullValueScanExecutionPoliciesScheduleLimit; set { _explicitNullValueScanExecutionPoliciesScheduleLimit = value; AdditionalData?.Remove("scan_execution_policies_schedule_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_schedule_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_schedule_limit"); } }
-        private string? _explicitNullValueScanExecutionPoliciesScheduleLimit = default!;
-#nullable restore
-#else
-        public string ScanExecutionPoliciesScheduleLimit { get => _explicitNullValueScanExecutionPoliciesScheduleLimit; set { _explicitNullValueScanExecutionPoliciesScheduleLimit = value; AdditionalData?.Remove("scan_execution_policies_schedule_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_schedule_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_schedule_limit"); } }
-        private string _explicitNullValueScanExecutionPoliciesScheduleLimit = default!;
-#endif
+        public int? ScanExecutionPoliciesScheduleLimit { get => _explicitNullValueScanExecutionPoliciesScheduleLimit; set { _explicitNullValueScanExecutionPoliciesScheduleLimit = value; AdditionalData?.Remove("scan_execution_policies_schedule_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scan_execution_policies_schedule_limit"); else _explicitNullProperties?.Remove("scan_execution_policies_schedule_limit"); } }
+        private int? _explicitNullValueScanExecutionPoliciesScheduleLimit = default!;
         /// <summary>Maximum number of DAST and API fuzzing artifacts parsed for the scanned resources CSV and the `scannedResources` and `scannedResourcesCount` GraphQL fields of a pipeline. Default: `0`, which disables the limit. GitLab.com uses `100`. Ultimate only. Behind feature flags named `scanned_resources_csv_limits` for the CSV and `scanned_resources_graphql_limits` for the GraphQL fields, both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.</summary>
         public int? ScannedResourcesArtifactsCountLimit { get => _explicitNullValueScannedResourcesArtifactsCountLimit; set { _explicitNullValueScannedResourcesArtifactsCountLimit = value; AdditionalData?.Remove("scanned_resources_artifacts_count_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scanned_resources_artifacts_count_limit"); else _explicitNullProperties?.Remove("scanned_resources_artifacts_count_limit"); } }
         private int? _explicitNullValueScannedResourcesArtifactsCountLimit = default!;
@@ -6130,15 +5003,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ScannedResourcesPipelinesQueryLimit { get => _explicitNullValueScannedResourcesPipelinesQueryLimit; set { _explicitNullValueScannedResourcesPipelinesQueryLimit = value; AdditionalData?.Remove("scanned_resources_pipelines_query_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scanned_resources_pipelines_query_limit"); else _explicitNullProperties?.Remove("scanned_resources_pipelines_query_limit"); } }
         private int? _explicitNullValueScannedResourcesPipelinesQueryLimit = default!;
         /// <summary>Maximum number of requests per minute for performing a search while authenticated. Default: `30`. To disable throttling, set to `0`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SearchRateLimit { get => _explicitNullValueSearchRateLimit; set { _explicitNullValueSearchRateLimit = value; AdditionalData?.Remove("search_rate_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit"); else _explicitNullProperties?.Remove("search_rate_limit"); } }
-        private string? _explicitNullValueSearchRateLimit = default!;
-#nullable restore
-#else
-        public string SearchRateLimit { get => _explicitNullValueSearchRateLimit; set { _explicitNullValueSearchRateLimit = value; AdditionalData?.Remove("search_rate_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit"); else _explicitNullProperties?.Remove("search_rate_limit"); } }
-        private string _explicitNullValueSearchRateLimit = default!;
-#endif
+        public int? SearchRateLimit { get => _explicitNullValueSearchRateLimit; set { _explicitNullValueSearchRateLimit = value; AdditionalData?.Remove("search_rate_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit"); else _explicitNullProperties?.Remove("search_rate_limit"); } }
+        private int? _explicitNullValueSearchRateLimit = default!;
         /// <summary>Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `search_rate_limit` rate limit. Maximum: 100 usernames.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -6150,15 +5016,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueSearchRateLimitAllowlistRaw = default!;
 #endif
         /// <summary>Maximum number of requests per minute for performing a search while unauthenticated. Default: `10`. To disable throttling, set to `0`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SearchRateLimitUnauthenticated { get => _explicitNullValueSearchRateLimitUnauthenticated; set { _explicitNullValueSearchRateLimitUnauthenticated = value; AdditionalData?.Remove("search_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("search_rate_limit_unauthenticated"); } }
-        private string? _explicitNullValueSearchRateLimitUnauthenticated = default!;
-#nullable restore
-#else
-        public string SearchRateLimitUnauthenticated { get => _explicitNullValueSearchRateLimitUnauthenticated; set { _explicitNullValueSearchRateLimitUnauthenticated = value; AdditionalData?.Remove("search_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("search_rate_limit_unauthenticated"); } }
-        private string _explicitNullValueSearchRateLimitUnauthenticated = default!;
-#endif
+        public int? SearchRateLimitUnauthenticated { get => _explicitNullValueSearchRateLimitUnauthenticated; set { _explicitNullValueSearchRateLimitUnauthenticated = value; AdditionalData?.Remove("search_rate_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_rate_limit_unauthenticated"); else _explicitNullProperties?.Remove("search_rate_limit_unauthenticated"); } }
+        private int? _explicitNullValueSearchRateLimitUnauthenticated = default!;
         /// <summary>Maximum number of seat usage CSV exports per hour per user per top-level group. Default: `10`. Set to `0` to disable the rate limit. Behind a feature flag named `enforce_billed_users_scan_rate_limits`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937) in GitLab 19.7.</summary>
         public int? SeatUsageExportLimit { get => _explicitNullValueSeatUsageExportLimit; set { _explicitNullValueSeatUsageExportLimit = value; AdditionalData?.Remove("seat_usage_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seat_usage_export_limit"); else _explicitNullProperties?.Remove("seat_usage_export_limit"); } }
         private int? _explicitNullValueSeatUsageExportLimit = default!;
@@ -6216,35 +5075,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueSecretDetectionTokenRevocationUrl = default!;
 #endif
         /// <summary>If `true`, allows projects to enable secret push protection. This does not enable secret push protection. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SecretPushProtectionAvailable { get => _explicitNullValueSecretPushProtectionAvailable; set { _explicitNullValueSecretPushProtectionAvailable = value; AdditionalData?.Remove("secret_push_protection_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_push_protection_available"); else _explicitNullProperties?.Remove("secret_push_protection_available"); } }
-        private string? _explicitNullValueSecretPushProtectionAvailable = default!;
-#nullable restore
-#else
-        public string SecretPushProtectionAvailable { get => _explicitNullValueSecretPushProtectionAvailable; set { _explicitNullValueSecretPushProtectionAvailable = value; AdditionalData?.Remove("secret_push_protection_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_push_protection_available"); else _explicitNullProperties?.Remove("secret_push_protection_available"); } }
-        private string _explicitNullValueSecretPushProtectionAvailable = default!;
-#endif
+        public bool? SecretPushProtectionAvailable { get => _explicitNullValueSecretPushProtectionAvailable; set { _explicitNullValueSecretPushProtectionAvailable = value; AdditionalData?.Remove("secret_push_protection_available"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_push_protection_available"); else _explicitNullProperties?.Remove("secret_push_protection_available"); } }
+        private bool? _explicitNullValueSecretPushProtectionAvailable = default!;
         /// <summary>Maximum number of active merge request approval policies per security policy project. Defaults to `5` and cannot be set above `20`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SecurityApprovalPoliciesLimit { get => _explicitNullValueSecurityApprovalPoliciesLimit; set { _explicitNullValueSecurityApprovalPoliciesLimit = value; AdditionalData?.Remove("security_approval_policies_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_approval_policies_limit"); else _explicitNullProperties?.Remove("security_approval_policies_limit"); } }
-        private string? _explicitNullValueSecurityApprovalPoliciesLimit = default!;
-#nullable restore
-#else
-        public string SecurityApprovalPoliciesLimit { get => _explicitNullValueSecurityApprovalPoliciesLimit; set { _explicitNullValueSecurityApprovalPoliciesLimit = value; AdditionalData?.Remove("security_approval_policies_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_approval_policies_limit"); else _explicitNullProperties?.Remove("security_approval_policies_limit"); } }
-        private string _explicitNullValueSecurityApprovalPoliciesLimit = default!;
-#endif
+        public int? SecurityApprovalPoliciesLimit { get => _explicitNullValueSecurityApprovalPoliciesLimit; set { _explicitNullValueSecurityApprovalPoliciesLimit = value; AdditionalData?.Remove("security_approval_policies_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_approval_policies_limit"); else _explicitNullProperties?.Remove("security_approval_policies_limit"); } }
+        private int? _explicitNullValueSecurityApprovalPoliciesLimit = default!;
         /// <summary>Number of minutes to cache security reports on merge requests (10-60). Default: 10. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223399) in GitLab 18.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SecurityMrReportCacheLifetimeMinutes { get => _explicitNullValueSecurityMrReportCacheLifetimeMinutes; set { _explicitNullValueSecurityMrReportCacheLifetimeMinutes = value; AdditionalData?.Remove("security_mr_report_cache_lifetime_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_mr_report_cache_lifetime_minutes"); else _explicitNullProperties?.Remove("security_mr_report_cache_lifetime_minutes"); } }
-        private string? _explicitNullValueSecurityMrReportCacheLifetimeMinutes = default!;
-#nullable restore
-#else
-        public string SecurityMrReportCacheLifetimeMinutes { get => _explicitNullValueSecurityMrReportCacheLifetimeMinutes; set { _explicitNullValueSecurityMrReportCacheLifetimeMinutes = value; AdditionalData?.Remove("security_mr_report_cache_lifetime_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_mr_report_cache_lifetime_minutes"); else _explicitNullProperties?.Remove("security_mr_report_cache_lifetime_minutes"); } }
-        private string _explicitNullValueSecurityMrReportCacheLifetimeMinutes = default!;
-#endif
+        public int? SecurityMrReportCacheLifetimeMinutes { get => _explicitNullValueSecurityMrReportCacheLifetimeMinutes; set { _explicitNullValueSecurityMrReportCacheLifetimeMinutes = value; AdditionalData?.Remove("security_mr_report_cache_lifetime_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_mr_report_cache_lifetime_minutes"); else _explicitNullProperties?.Remove("security_mr_report_cache_lifetime_minutes"); } }
+        private int? _explicitNullValueSecurityMrReportCacheLifetimeMinutes = default!;
         /// <summary>If `true`, looks up merge request approval policy approval groups globally. If `false`, looks them up within project hierarchies.</summary>
         public bool? SecurityPolicyGlobalGroupApproversEnabled { get => _explicitNullValueSecurityPolicyGlobalGroupApproversEnabled; set { _explicitNullValueSecurityPolicyGlobalGroupApproversEnabled = value; AdditionalData?.Remove("security_policy_global_group_approvers_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security_policy_global_group_approvers_enabled"); else _explicitNullProperties?.Remove("security_policy_global_group_approvers_enabled"); } }
         private bool? _explicitNullValueSecurityPolicyGlobalGroupApproversEnabled = default!;
@@ -6324,15 +5162,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? SharedRunnersEnabled { get => _explicitNullValueSharedRunnersEnabled; set { _explicitNullValueSharedRunnersEnabled = value; AdditionalData?.Remove("shared_runners_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_enabled"); else _explicitNullProperties?.Remove("shared_runners_enabled"); } }
         private bool? _explicitNullValueSharedRunnersEnabled = default!;
         /// <summary>Set the maximum number of compute minutes that a group can use on instance runners per month. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SharedRunnersMinutes { get => _explicitNullValueSharedRunnersMinutes; set { _explicitNullValueSharedRunnersMinutes = value; AdditionalData?.Remove("shared_runners_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes"); else _explicitNullProperties?.Remove("shared_runners_minutes"); } }
-        private string? _explicitNullValueSharedRunnersMinutes = default!;
-#nullable restore
-#else
-        public string SharedRunnersMinutes { get => _explicitNullValueSharedRunnersMinutes; set { _explicitNullValueSharedRunnersMinutes = value; AdditionalData?.Remove("shared_runners_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes"); else _explicitNullProperties?.Remove("shared_runners_minutes"); } }
-        private string _explicitNullValueSharedRunnersMinutes = default!;
-#endif
+        public int? SharedRunnersMinutes { get => _explicitNullValueSharedRunnersMinutes; set { _explicitNullValueSharedRunnersMinutes = value; AdditionalData?.Remove("shared_runners_minutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_runners_minutes"); else _explicitNullProperties?.Remove("shared_runners_minutes"); } }
+        private int? _explicitNullValueSharedRunnersMinutes = default!;
         /// <summary>Shared runners text. Must be provided when `shared_runners_enabled` has a certain value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -6347,25 +5178,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? ShowMigrateFromJenkinsBanner { get => _explicitNullValueShowMigrateFromJenkinsBanner; set { _explicitNullValueShowMigrateFromJenkinsBanner = value; AdditionalData?.Remove("show_migrate_from_jenkins_banner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("show_migrate_from_jenkins_banner"); else _explicitNullProperties?.Remove("show_migrate_from_jenkins_banner"); } }
         private bool? _explicitNullValueShowMigrateFromJenkinsBanner = default!;
         /// <summary>Threshold in bytes at which Sidekiq jobs are compressed before being stored in Redis. Default: 100,000 bytes (100 KB).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SidekiqJobLimiterCompressionThresholdBytes { get => _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes; set { _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_compression_threshold_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); } }
-        private string? _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = default!;
-#nullable restore
-#else
-        public string SidekiqJobLimiterCompressionThresholdBytes { get => _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes; set { _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_compression_threshold_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); } }
-        private string _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = default!;
-#endif
+        public int? SidekiqJobLimiterCompressionThresholdBytes { get => _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes; set { _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_compression_threshold_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_compression_threshold_bytes"); } }
+        private int? _explicitNullValueSidekiqJobLimiterCompressionThresholdBytes = default!;
         /// <summary>Threshold in bytes at which Sidekiq jobs are rejected. Default: 0 bytes (doesn&apos;t reject any job).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SidekiqJobLimiterLimitBytes { get => _explicitNullValueSidekiqJobLimiterLimitBytes; set { _explicitNullValueSidekiqJobLimiterLimitBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_limit_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_limit_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_limit_bytes"); } }
-        private string? _explicitNullValueSidekiqJobLimiterLimitBytes = default!;
-#nullable restore
-#else
-        public string SidekiqJobLimiterLimitBytes { get => _explicitNullValueSidekiqJobLimiterLimitBytes; set { _explicitNullValueSidekiqJobLimiterLimitBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_limit_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_limit_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_limit_bytes"); } }
-        private string _explicitNullValueSidekiqJobLimiterLimitBytes = default!;
-#endif
+        public int? SidekiqJobLimiterLimitBytes { get => _explicitNullValueSidekiqJobLimiterLimitBytes; set { _explicitNullValueSidekiqJobLimiterLimitBytes = value; AdditionalData?.Remove("sidekiq_job_limiter_limit_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_limit_bytes"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_limit_bytes"); } }
+        private int? _explicitNullValueSidekiqJobLimiterLimitBytes = default!;
         /// <summary>Sets the behavior for Sidekiq job size limits. Default: &apos;compress&apos;.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSidekiqJobLimiterMode? SidekiqJobLimiterMode { get => _explicitNullValueSidekiqJobLimiterMode; set { _explicitNullValueSidekiqJobLimiterMode = value; AdditionalData?.Remove("sidekiq_job_limiter_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sidekiq_job_limiter_mode"); else _explicitNullProperties?.Remove("sidekiq_job_limiter_mode"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSidekiqJobLimiterMode? _explicitNullValueSidekiqJobLimiterMode = default!;
@@ -6385,36 +5202,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Application sign in restrictions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? SignInRestrictions { get => _explicitNullValueSignInRestrictions; set { _explicitNullValueSignInRestrictions = value; AdditionalData?.Remove("sign_in_restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sign_in_restrictions"); else _explicitNullProperties?.Remove("sign_in_restrictions"); } }
-        private string? _explicitNullValueSignInRestrictions = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty? SignInRestrictions { get => _explicitNullValueSignInRestrictions; set { _explicitNullValueSignInRestrictions = value; AdditionalData?.Remove("sign_in_restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sign_in_restrictions"); else _explicitNullProperties?.Remove("sign_in_restrictions"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty? _explicitNullValueSignInRestrictions = default!;
 #nullable restore
 #else
-        public string SignInRestrictions { get => _explicitNullValueSignInRestrictions; set { _explicitNullValueSignInRestrictions = value; AdditionalData?.Remove("sign_in_restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sign_in_restrictions"); else _explicitNullProperties?.Remove("sign_in_restrictions"); } }
-        private string _explicitNullValueSignInRestrictions = default!;
+        public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty SignInRestrictions { get => _explicitNullValueSignInRestrictions; set { _explicitNullValueSignInRestrictions = value; AdditionalData?.Remove("sign_in_restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sign_in_restrictions"); else _explicitNullProperties?.Remove("sign_in_restrictions"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty _explicitNullValueSignInRestrictions = default!;
 #endif
         /// <summary>If `true`, enables registration. Defaults to `true`.</summary>
         public bool? SignupEnabled { get => _explicitNullValueSignupEnabled; set { _explicitNullValueSignupEnabled = value; AdditionalData?.Remove("signup_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signup_enabled"); else _explicitNullProperties?.Remove("signup_enabled"); } }
         private bool? _explicitNullValueSignupEnabled = default!;
         /// <summary>If `true`, enables [Silent administrator exports](https://docs.gitlab.com/administration/settings/import_and_export_settings/#enable-silent-admin-exports). Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SilentAdminExportsEnabled { get => _explicitNullValueSilentAdminExportsEnabled; set { _explicitNullValueSilentAdminExportsEnabled = value; AdditionalData?.Remove("silent_admin_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_admin_exports_enabled"); else _explicitNullProperties?.Remove("silent_admin_exports_enabled"); } }
-        private string? _explicitNullValueSilentAdminExportsEnabled = default!;
-#nullable restore
-#else
-        public string SilentAdminExportsEnabled { get => _explicitNullValueSilentAdminExportsEnabled; set { _explicitNullValueSilentAdminExportsEnabled = value; AdditionalData?.Remove("silent_admin_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_admin_exports_enabled"); else _explicitNullProperties?.Remove("silent_admin_exports_enabled"); } }
-        private string _explicitNullValueSilentAdminExportsEnabled = default!;
-#endif
+        public bool? SilentAdminExportsEnabled { get => _explicitNullValueSilentAdminExportsEnabled; set { _explicitNullValueSilentAdminExportsEnabled = value; AdditionalData?.Remove("silent_admin_exports_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_admin_exports_enabled"); else _explicitNullProperties?.Remove("silent_admin_exports_enabled"); } }
+        private bool? _explicitNullValueSilentAdminExportsEnabled = default!;
         /// <summary>If `true`, enables [Silent mode](https://docs.gitlab.com/administration/silent_mode/). Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SilentModeEnabled { get => _explicitNullValueSilentModeEnabled; set { _explicitNullValueSilentModeEnabled = value; AdditionalData?.Remove("silent_mode_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_mode_enabled"); else _explicitNullProperties?.Remove("silent_mode_enabled"); } }
-        private string? _explicitNullValueSilentModeEnabled = default!;
-#nullable restore
-#else
-        public string SilentModeEnabled { get => _explicitNullValueSilentModeEnabled; set { _explicitNullValueSilentModeEnabled = value; AdditionalData?.Remove("silent_mode_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_mode_enabled"); else _explicitNullProperties?.Remove("silent_mode_enabled"); } }
-        private string _explicitNullValueSilentModeEnabled = default!;
-#endif
+        public bool? SilentModeEnabled { get => _explicitNullValueSilentModeEnabled; set { _explicitNullValueSilentModeEnabled = value; AdditionalData?.Remove("silent_mode_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("silent_mode_enabled"); else _explicitNullProperties?.Remove("silent_mode_enabled"); } }
+        private bool? _explicitNullValueSilentModeEnabled = default!;
         /// <summary>If `true`, enables the GitLab for Slack app. Requires `slack_app_id`, `slack_app_secret`, `slack_app_signing_secret`, and `slack_app_verification_token`.</summary>
         public bool? SlackAppEnabled { get => _explicitNullValueSlackAppEnabled; set { _explicitNullValueSlackAppEnabled = value; AdditionalData?.Remove("slack_app_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_app_enabled"); else _explicitNullProperties?.Remove("slack_app_enabled"); } }
         private bool? _explicitNullValueSlackAppEnabled = default!;
@@ -6459,15 +5262,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueSlackAppVerificationToken = default!;
 #endif
         /// <summary>Maximum snippet content size in bytes. Default: 52428800 bytes (50 MB).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SnippetSizeLimit { get => _explicitNullValueSnippetSizeLimit; set { _explicitNullValueSnippetSizeLimit = value; AdditionalData?.Remove("snippet_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippet_size_limit"); else _explicitNullProperties?.Remove("snippet_size_limit"); } }
-        private string? _explicitNullValueSnippetSizeLimit = default!;
-#nullable restore
-#else
-        public string SnippetSizeLimit { get => _explicitNullValueSnippetSizeLimit; set { _explicitNullValueSnippetSizeLimit = value; AdditionalData?.Remove("snippet_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippet_size_limit"); else _explicitNullProperties?.Remove("snippet_size_limit"); } }
-        private string _explicitNullValueSnippetSizeLimit = default!;
-#endif
+        public int? SnippetSizeLimit { get => _explicitNullValueSnippetSizeLimit; set { _explicitNullValueSnippetSizeLimit = value; AdditionalData?.Remove("snippet_size_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snippet_size_limit"); else _explicitNullProperties?.Remove("snippet_size_limit"); } }
+        private int? _explicitNullValueSnippetSizeLimit = default!;
         /// <summary>Snowplow site name or application ID, for example `gitlab`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -6586,25 +5382,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? SubscriptionUsagePerMinuteLimit { get => _explicitNullValueSubscriptionUsagePerMinuteLimit; set { _explicitNullValueSubscriptionUsagePerMinuteLimit = value; AdditionalData?.Remove("subscription_usage_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subscription_usage_per_minute_limit"); else _explicitNullProperties?.Remove("subscription_usage_per_minute_limit"); } }
         private int? _explicitNullValueSubscriptionUsagePerMinuteLimit = default!;
         /// <summary>Maximum number of system hooks a user can create per minute. Default: `5`. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264311) in GitLab 19.6.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SystemHooksCreateLimit { get => _explicitNullValueSystemHooksCreateLimit; set { _explicitNullValueSystemHooksCreateLimit = value; AdditionalData?.Remove("system_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system_hooks_create_limit"); else _explicitNullProperties?.Remove("system_hooks_create_limit"); } }
-        private string? _explicitNullValueSystemHooksCreateLimit = default!;
-#nullable restore
-#else
-        public string SystemHooksCreateLimit { get => _explicitNullValueSystemHooksCreateLimit; set { _explicitNullValueSystemHooksCreateLimit = value; AdditionalData?.Remove("system_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system_hooks_create_limit"); else _explicitNullProperties?.Remove("system_hooks_create_limit"); } }
-        private string _explicitNullValueSystemHooksCreateLimit = default!;
-#endif
+        public int? SystemHooksCreateLimit { get => _explicitNullValueSystemHooksCreateLimit; set { _explicitNullValueSystemHooksCreateLimit = value; AdditionalData?.Remove("system_hooks_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("system_hooks_create_limit"); else _explicitNullProperties?.Remove("system_hooks_create_limit"); } }
+        private int? _explicitNullValueSystemHooksCreateLimit = default!;
         /// <summary>Maximum number of tag creation requests allowed every 30 minutes for each project. Applies to the REST API endpoint for creating a tag, the GraphQL `tagCreate` mutation, tag creation in the UI, and the `/tag` quick action. Default: `100`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TagsCreateLimit { get => _explicitNullValueTagsCreateLimit; set { _explicitNullValueTagsCreateLimit = value; AdditionalData?.Remove("tags_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags_create_limit"); else _explicitNullProperties?.Remove("tags_create_limit"); } }
-        private string? _explicitNullValueTagsCreateLimit = default!;
-#nullable restore
-#else
-        public string TagsCreateLimit { get => _explicitNullValueTagsCreateLimit; set { _explicitNullValueTagsCreateLimit = value; AdditionalData?.Remove("tags_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags_create_limit"); else _explicitNullProperties?.Remove("tags_create_limit"); } }
-        private string _explicitNullValueTagsCreateLimit = default!;
-#endif
+        public int? TagsCreateLimit { get => _explicitNullValueTagsCreateLimit; set { _explicitNullValueTagsCreateLimit = value; AdditionalData?.Remove("tags_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags_create_limit"); else _explicitNullProperties?.Remove("tags_create_limit"); } }
+        private int? _explicitNullValueTagsCreateLimit = default!;
         /// <summary>Maximum time for a web terminal WebSocket connection, in seconds. Set to `0` for unlimited time.</summary>
         public int? TerminalMaxSessionTime { get => _explicitNullValueTerminalMaxSessionTime; set { _explicitNullValueTerminalMaxSessionTime = value; AdditionalData?.Remove("terminal_max_session_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("terminal_max_session_time"); else _explicitNullProperties?.Remove("terminal_max_session_time"); } }
         private int? _explicitNullValueTerminalMaxSessionTime = default!;
@@ -6625,565 +5407,173 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ThirdPartyAgentsDirectAccessLimit { get => _explicitNullValueThirdPartyAgentsDirectAccessLimit; set { _explicitNullValueThirdPartyAgentsDirectAccessLimit = value; AdditionalData?.Remove("third_party_agents_direct_access_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("third_party_agents_direct_access_limit"); else _explicitNullProperties?.Remove("third_party_agents_direct_access_limit"); } }
         private int? _explicitNullValueThirdPartyAgentsDirectAccessLimit = default!;
         /// <summary>If `true`, enables the authenticated API request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_authenticated_api_period_in_seconds` and `throttle_authenticated_api_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_api_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_api_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedApiEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_api_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedApiEnabled = default!;
         /// <summary>Rate limit period in seconds.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedApiPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the authenticated dependency proxy request rate limit. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDependencyProxyEnabled { get => _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled; set { _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDependencyProxyEnabled { get => _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled; set { _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedDependencyProxyEnabled { get => _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled; set { _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedDependencyProxyEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_dependency_proxy_enabled` must be `true`. Default value: `15`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDependencyProxyPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDependencyProxyPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedDependencyProxyPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedDependencyProxyPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user. `throttle_authenticated_dependency_proxy_enabled` must be `true`. Default value: `1000`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDependencyProxyRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDependencyProxyRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedDependencyProxyRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_dependency_proxy_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_dependency_proxy_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedDependencyProxyRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the authenticated request rate limit for deprecated API endpoints. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedDeprecatedApiEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_deprecated_api_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedDeprecatedApiPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each user. `throttle_authenticated_deprecated_api_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_deprecated_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the authenticated request rate limit for the Repository files API. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedFilesApiEnabled { get => _explicitNullValueThrottleAuthenticatedFilesApiEnabled; set { _explicitNullValueThrottleAuthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedFilesApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedFilesApiEnabled { get => _explicitNullValueThrottleAuthenticatedFilesApiEnabled; set { _explicitNullValueThrottleAuthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedFilesApiEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedFilesApiEnabled { get => _explicitNullValueThrottleAuthenticatedFilesApiEnabled; set { _explicitNullValueThrottleAuthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedFilesApiEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_files_api_enabled` must be `true`. Default value: `15`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedFilesApiPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each user. `throttle_authenticated_files_api_enabled` must be `true`. Default value: `500`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_files_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedFilesApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the authenticated Git HTTP request rate limit. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitHttpEnabled { get => _explicitNullValueThrottleAuthenticatedGitHttpEnabled; set { _explicitNullValueThrottleAuthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitHttpEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitHttpEnabled { get => _explicitNullValueThrottleAuthenticatedGitHttpEnabled; set { _explicitNullValueThrottleAuthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitHttpEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedGitHttpEnabled { get => _explicitNullValueThrottleAuthenticatedGitHttpEnabled; set { _explicitNullValueThrottleAuthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedGitHttpEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_git_http_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedGitHttpPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user. `throttle_authenticated_git_http_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_http_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedGitHttpRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the authenticated Git LFS request rate limit. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitLfsEnabled { get => _explicitNullValueThrottleAuthenticatedGitLfsEnabled; set { _explicitNullValueThrottleAuthenticatedGitLfsEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitLfsEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitLfsEnabled { get => _explicitNullValueThrottleAuthenticatedGitLfsEnabled; set { _explicitNullValueThrottleAuthenticatedGitLfsEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitLfsEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedGitLfsEnabled { get => _explicitNullValueThrottleAuthenticatedGitLfsEnabled; set { _explicitNullValueThrottleAuthenticatedGitLfsEnabled = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedGitLfsEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_git_lfs_enabled` must be `true`. Default value: `60`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitLfsPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitLfsPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedGitLfsPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedGitLfsPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each user. `throttle_authenticated_git_lfs_enabled` must be `true`. Default value: `1000`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedGitLfsRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedGitLfsRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedGitLfsRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_git_lfs_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_git_lfs_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_git_lfs_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedGitLfsRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the rate limit on requests to the MCP Server endpoint, `/api/v4/mcp`, for any HTTP method. Does not apply to other MCP endpoints. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedMcpEnabled { get => _explicitNullValueThrottleAuthenticatedMcpEnabled; set { _explicitNullValueThrottleAuthenticatedMcpEnabled = value; AdditionalData?.Remove("throttle_authenticated_mcp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedMcpEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedMcpEnabled { get => _explicitNullValueThrottleAuthenticatedMcpEnabled; set { _explicitNullValueThrottleAuthenticatedMcpEnabled = value; AdditionalData?.Remove("throttle_authenticated_mcp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedMcpEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedMcpEnabled { get => _explicitNullValueThrottleAuthenticatedMcpEnabled; set { _explicitNullValueThrottleAuthenticatedMcpEnabled = value; AdditionalData?.Remove("throttle_authenticated_mcp_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedMcpEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_authenticated_mcp_enabled` must be `true`. Default value: `60`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedMcpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_mcp_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedMcpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_mcp_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedMcpPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_mcp_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedMcpPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user. `throttle_authenticated_mcp_enabled` must be `true`. Default value: `600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedMcpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_mcp_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedMcpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_mcp_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedMcpRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_mcp_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_mcp_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_mcp_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedMcpRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the authenticated package registry API request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details. Requires `throttle_authenticated_packages_api_period_in_seconds` and `throttle_authenticated_packages_api_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleAuthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleAuthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleAuthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_authenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedPackagesApiEnabled = default!;
         /// <summary>Rate limit period in seconds. View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedPackagesApiPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user. View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_packages_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedPackagesApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the authenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_authenticated_web_period_in_seconds` and `throttle_authenticated_web_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedWebEnabled { get => _explicitNullValueThrottleAuthenticatedWebEnabled; set { _explicitNullValueThrottleAuthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_authenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_web_enabled"); } }
-        private string? _explicitNullValueThrottleAuthenticatedWebEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedWebEnabled { get => _explicitNullValueThrottleAuthenticatedWebEnabled; set { _explicitNullValueThrottleAuthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_authenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_web_enabled"); } }
-        private string _explicitNullValueThrottleAuthenticatedWebEnabled = default!;
-#endif
+        public bool? ThrottleAuthenticatedWebEnabled { get => _explicitNullValueThrottleAuthenticatedWebEnabled; set { _explicitNullValueThrottleAuthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_authenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_authenticated_web_enabled"); } }
+        private bool? _explicitNullValueThrottleAuthenticatedWebEnabled = default!;
         /// <summary>Rate limit period in seconds.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_web_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_web_period_in_seconds"); } }
-        private string _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = default!;
-#endif
+        public int? ThrottleAuthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_authenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_authenticated_web_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleAuthenticatedWebPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per user.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleAuthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_web_requests_per_period"); } }
-        private string? _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleAuthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_web_requests_per_period"); } }
-        private string _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleAuthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_authenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_authenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_authenticated_web_requests_per_period"); } }
+        private int? _explicitNullValueThrottleAuthenticatedWebRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the inbound incident management alert rate limit for each project. Default value: `false`. GitLab Self-Managed and GitLab Dedicated, Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleIncidentManagementNotificationEnabled { get => _explicitNullValueThrottleIncidentManagementNotificationEnabled; set { _explicitNullValueThrottleIncidentManagementNotificationEnabled = value; AdditionalData?.Remove("throttle_incident_management_notification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_enabled"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_enabled"); } }
-        private string? _explicitNullValueThrottleIncidentManagementNotificationEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleIncidentManagementNotificationEnabled { get => _explicitNullValueThrottleIncidentManagementNotificationEnabled; set { _explicitNullValueThrottleIncidentManagementNotificationEnabled = value; AdditionalData?.Remove("throttle_incident_management_notification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_enabled"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_enabled"); } }
-        private string _explicitNullValueThrottleIncidentManagementNotificationEnabled = default!;
-#endif
+        public bool? ThrottleIncidentManagementNotificationEnabled { get => _explicitNullValueThrottleIncidentManagementNotificationEnabled; set { _explicitNullValueThrottleIncidentManagementNotificationEnabled = value; AdditionalData?.Remove("throttle_incident_management_notification_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_enabled"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_enabled"); } }
+        private bool? _explicitNullValueThrottleIncidentManagementNotificationEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_incident_management_notification_enabled` must be `true`. Default value: `3600`. GitLab Self-Managed and GitLab Dedicated, Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleIncidentManagementNotificationPeriodInSeconds { get => _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds; set { _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = value; AdditionalData?.Remove("throttle_incident_management_notification_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleIncidentManagementNotificationPeriodInSeconds { get => _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds; set { _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = value; AdditionalData?.Remove("throttle_incident_management_notification_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_period_in_seconds"); } }
-        private string _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = default!;
-#endif
+        public int? ThrottleIncidentManagementNotificationPeriodInSeconds { get => _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds; set { _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = value; AdditionalData?.Remove("throttle_incident_management_notification_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleIncidentManagementNotificationPeriodInSeconds = default!;
         /// <summary>Maximum inbound alert requests in each period for each project. `throttle_incident_management_notification_enabled` must be `true`. Default value: `3600`. GitLab Self-Managed and GitLab Dedicated, Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleIncidentManagementNotificationPerPeriod { get => _explicitNullValueThrottleIncidentManagementNotificationPerPeriod; set { _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = value; AdditionalData?.Remove("throttle_incident_management_notification_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_per_period"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_per_period"); } }
-        private string? _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleIncidentManagementNotificationPerPeriod { get => _explicitNullValueThrottleIncidentManagementNotificationPerPeriod; set { _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = value; AdditionalData?.Remove("throttle_incident_management_notification_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_per_period"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_per_period"); } }
-        private string _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = default!;
-#endif
+        public int? ThrottleIncidentManagementNotificationPerPeriod { get => _explicitNullValueThrottleIncidentManagementNotificationPerPeriod; set { _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = value; AdditionalData?.Remove("throttle_incident_management_notification_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_incident_management_notification_per_period"); else _explicitNullProperties?.Remove("throttle_incident_management_notification_per_period"); } }
+        private int? _explicitNullValueThrottleIncidentManagementNotificationPerPeriod = default!;
         /// <summary>If `true`, enforces the rate limit on protected paths. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleProtectedPathsEnabled { get => _explicitNullValueThrottleProtectedPathsEnabled; set { _explicitNullValueThrottleProtectedPathsEnabled = value; AdditionalData?.Remove("throttle_protected_paths_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_enabled"); else _explicitNullProperties?.Remove("throttle_protected_paths_enabled"); } }
-        private string? _explicitNullValueThrottleProtectedPathsEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleProtectedPathsEnabled { get => _explicitNullValueThrottleProtectedPathsEnabled; set { _explicitNullValueThrottleProtectedPathsEnabled = value; AdditionalData?.Remove("throttle_protected_paths_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_enabled"); else _explicitNullProperties?.Remove("throttle_protected_paths_enabled"); } }
-        private string _explicitNullValueThrottleProtectedPathsEnabled = default!;
-#endif
+        public bool? ThrottleProtectedPathsEnabled { get => _explicitNullValueThrottleProtectedPathsEnabled; set { _explicitNullValueThrottleProtectedPathsEnabled = value; AdditionalData?.Remove("throttle_protected_paths_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_enabled"); else _explicitNullProperties?.Remove("throttle_protected_paths_enabled"); } }
+        private bool? _explicitNullValueThrottleProtectedPathsEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_protected_paths_enabled` must be `true`. Default value: `60`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleProtectedPathsPeriodInSeconds { get => _explicitNullValueThrottleProtectedPathsPeriodInSeconds; set { _explicitNullValueThrottleProtectedPathsPeriodInSeconds = value; AdditionalData?.Remove("throttle_protected_paths_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_protected_paths_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleProtectedPathsPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleProtectedPathsPeriodInSeconds { get => _explicitNullValueThrottleProtectedPathsPeriodInSeconds; set { _explicitNullValueThrottleProtectedPathsPeriodInSeconds = value; AdditionalData?.Remove("throttle_protected_paths_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_protected_paths_period_in_seconds"); } }
-        private string _explicitNullValueThrottleProtectedPathsPeriodInSeconds = default!;
-#endif
+        public int? ThrottleProtectedPathsPeriodInSeconds { get => _explicitNullValueThrottleProtectedPathsPeriodInSeconds; set { _explicitNullValueThrottleProtectedPathsPeriodInSeconds = value; AdditionalData?.Remove("throttle_protected_paths_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_protected_paths_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleProtectedPathsPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each IP address. `throttle_protected_paths_enabled` must be `true`. Default value: `10`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleProtectedPathsRequestsPerPeriod { get => _explicitNullValueThrottleProtectedPathsRequestsPerPeriod; set { _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_protected_paths_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_requests_per_period"); else _explicitNullProperties?.Remove("throttle_protected_paths_requests_per_period"); } }
-        private string? _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleProtectedPathsRequestsPerPeriod { get => _explicitNullValueThrottleProtectedPathsRequestsPerPeriod; set { _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_protected_paths_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_requests_per_period"); else _explicitNullProperties?.Remove("throttle_protected_paths_requests_per_period"); } }
-        private string _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleProtectedPathsRequestsPerPeriod { get => _explicitNullValueThrottleProtectedPathsRequestsPerPeriod; set { _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = value; AdditionalData?.Remove("throttle_protected_paths_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_protected_paths_requests_per_period"); else _explicitNullProperties?.Remove("throttle_protected_paths_requests_per_period"); } }
+        private int? _explicitNullValueThrottleProtectedPathsRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the unauthenticated API request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_unauthenticated_api_period_in_seconds` and `throttle_unauthenticated_api_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedApiEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedApiEnabled = default!;
         /// <summary>Rate limit period in seconds.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedApiPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per IP.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the unauthenticated request rate limit for deprecated API endpoints. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedDeprecatedApiEnabled { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedDeprecatedApiEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_unauthenticated_deprecated_api_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each IP address. `throttle_unauthenticated_deprecated_api_enabled` must be `true`. Default value: `1800`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_deprecated_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_deprecated_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the unauthenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_unauthenticated_period_in_seconds` and `throttle_unauthenticated_requests_per_period`. [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/335300) in GitLab 14.3. Use `throttle_unauthenticated_web_enabled` or `throttle_unauthenticated_api_enabled` instead.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedEnabled { get => _explicitNullValueThrottleUnauthenticatedEnabled; set { _explicitNullValueThrottleUnauthenticatedEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedEnabled { get => _explicitNullValueThrottleUnauthenticatedEnabled; set { _explicitNullValueThrottleUnauthenticatedEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedEnabled { get => _explicitNullValueThrottleUnauthenticatedEnabled; set { _explicitNullValueThrottleUnauthenticatedEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedEnabled = default!;
         /// <summary>If `true`, enforces the unauthenticated request rate limit for the Repository files API. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedFilesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedFilesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedFilesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedFilesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedFilesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedFilesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedFilesApiEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_unauthenticated_files_api_enabled` must be `true`. Default value: `15`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedFilesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedFilesApiPeriodInSeconds = default!;
         /// <summary>Maximum requests in each period for each IP address. `throttle_unauthenticated_files_api_enabled` must be `true`. Default value: `125`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedFilesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_files_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_files_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_files_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedFilesApiRequestsPerPeriod = default!;
         /// <summary>If `true`, enforces the unauthenticated Git HTTP request rate limit. Default value: `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedGitHttpEnabled { get => _explicitNullValueThrottleUnauthenticatedGitHttpEnabled; set { _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedGitHttpEnabled { get => _explicitNullValueThrottleUnauthenticatedGitHttpEnabled; set { _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedGitHttpEnabled { get => _explicitNullValueThrottleUnauthenticatedGitHttpEnabled; set { _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedGitHttpEnabled = default!;
         /// <summary>Rate limit period in seconds. `throttle_unauthenticated_git_http_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedGitHttpPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedGitHttpPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per IP. `throttle_unauthenticated_git_http_enabled` must be `true`. Default value: `3600`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedGitHttpRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_git_http_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_git_http_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_git_http_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedGitHttpRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the unauthenticated package registry API request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details. Requires `throttle_unauthenticated_packages_api_period_in_seconds` and `throttle_unauthenticated_packages_api_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedPackagesApiEnabled { get => _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled; set { _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedPackagesApiEnabled = default!;
         /// <summary>Rate limit period in seconds. View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedPackagesApiPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedPackagesApiPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per IP. View [package registry rate limits](https://docs.gitlab.com/rate_limits/api/package-registry/) for more details.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedPackagesApiRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_packages_api_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_packages_api_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedPackagesApiRequestsPerPeriod = default!;
         /// <summary>Rate limit period in seconds. [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/335300) in GitLab 14.3. Use `throttle_unauthenticated_web_period_in_seconds` or `throttle_unauthenticated_api_period_in_seconds` instead.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per IP. [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/335300) in GitLab 14.3. Use `throttle_unauthenticated_web_requests_per_period` or `throttle_unauthenticated_api_requests_per_period` instead.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedRequestsPerPeriod = default!;
         /// <summary>If `true`, enables the unauthenticated web request rate limit. Helps reduce request volume (for example, from crawlers or abusive bots). Requires `throttle_unauthenticated_web_period_in_seconds` and `throttle_unauthenticated_web_requests_per_period`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedWebEnabled { get => _explicitNullValueThrottleUnauthenticatedWebEnabled; set { _explicitNullValueThrottleUnauthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_enabled"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedWebEnabled = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedWebEnabled { get => _explicitNullValueThrottleUnauthenticatedWebEnabled; set { _explicitNullValueThrottleUnauthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_enabled"); } }
-        private string _explicitNullValueThrottleUnauthenticatedWebEnabled = default!;
-#endif
+        public bool? ThrottleUnauthenticatedWebEnabled { get => _explicitNullValueThrottleUnauthenticatedWebEnabled; set { _explicitNullValueThrottleUnauthenticatedWebEnabled = value; AdditionalData?.Remove("throttle_unauthenticated_web_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_enabled"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_enabled"); } }
+        private bool? _explicitNullValueThrottleUnauthenticatedWebEnabled = default!;
         /// <summary>Rate limit period in seconds.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_period_in_seconds"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_period_in_seconds"); } }
-        private string _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = default!;
-#endif
+        public int? ThrottleUnauthenticatedWebPeriodInSeconds { get => _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds; set { _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = value; AdditionalData?.Remove("throttle_unauthenticated_web_period_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_period_in_seconds"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_period_in_seconds"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedWebPeriodInSeconds = default!;
         /// <summary>Maximum requests per period per IP.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ThrottleUnauthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_requests_per_period"); } }
-        private string? _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = default!;
-#nullable restore
-#else
-        public string ThrottleUnauthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_requests_per_period"); } }
-        private string _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = default!;
-#endif
+        public int? ThrottleUnauthenticatedWebRequestsPerPeriod { get => _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod; set { _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = value; AdditionalData?.Remove("throttle_unauthenticated_web_requests_per_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("throttle_unauthenticated_web_requests_per_period"); else _explicitNullProperties?.Remove("throttle_unauthenticated_web_requests_per_period"); } }
+        private int? _explicitNullValueThrottleUnauthenticatedWebRequestsPerPeriod = default!;
         /// <summary>If `true`, limits display of time tracking units to hours. Default is `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TimeTrackingLimitToHours { get => _explicitNullValueTimeTrackingLimitToHours; set { _explicitNullValueTimeTrackingLimitToHours = value; AdditionalData?.Remove("time_tracking_limit_to_hours"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_tracking_limit_to_hours"); else _explicitNullProperties?.Remove("time_tracking_limit_to_hours"); } }
-        private string? _explicitNullValueTimeTrackingLimitToHours = default!;
-#nullable restore
-#else
-        public string TimeTrackingLimitToHours { get => _explicitNullValueTimeTrackingLimitToHours; set { _explicitNullValueTimeTrackingLimitToHours = value; AdditionalData?.Remove("time_tracking_limit_to_hours"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_tracking_limit_to_hours"); else _explicitNullProperties?.Remove("time_tracking_limit_to_hours"); } }
-        private string _explicitNullValueTimeTrackingLimitToHours = default!;
-#endif
+        public bool? TimeTrackingLimitToHours { get => _explicitNullValueTimeTrackingLimitToHours; set { _explicitNullValueTimeTrackingLimitToHours = value; AdditionalData?.Remove("time_tracking_limit_to_hours"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_tracking_limit_to_hours"); else _explicitNullProperties?.Remove("time_tracking_limit_to_hours"); } }
+        private bool? _explicitNullValueTimeTrackingLimitToHours = default!;
         /// <summary>Maximum number of requests every minute for each user to `GET /todos`. Default: `300`. Set to `0` to turn off the rate limit. Behind a feature flag named `todos_list_api_rate_limit`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TodosListApiLimit { get => _explicitNullValueTodosListApiLimit; set { _explicitNullValueTodosListApiLimit = value; AdditionalData?.Remove("todos_list_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("todos_list_api_limit"); else _explicitNullProperties?.Remove("todos_list_api_limit"); } }
-        private string? _explicitNullValueTodosListApiLimit = default!;
-#nullable restore
-#else
-        public string TodosListApiLimit { get => _explicitNullValueTodosListApiLimit; set { _explicitNullValueTodosListApiLimit = value; AdditionalData?.Remove("todos_list_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("todos_list_api_limit"); else _explicitNullProperties?.Remove("todos_list_api_limit"); } }
-        private string _explicitNullValueTodosListApiLimit = default!;
-#endif
+        public int? TodosListApiLimit { get => _explicitNullValueTodosListApiLimit; set { _explicitNullValueTodosListApiLimit = value; AdditionalData?.Remove("todos_list_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("todos_list_api_limit"); else _explicitNullProperties?.Remove("todos_list_api_limit"); } }
+        private int? _explicitNullValueTodosListApiLimit = default!;
         /// <summary>The tool_approval_for_session_availability property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7205,15 +5595,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueToolApprovalForSessionEnabled = default!;
 #endif
         /// <summary>If `true`, users can create top-level groups with the API. Defaults to `true`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TopLevelGroupCreationEnabled { get => _explicitNullValueTopLevelGroupCreationEnabled; set { _explicitNullValueTopLevelGroupCreationEnabled = value; AdditionalData?.Remove("top_level_group_creation_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("top_level_group_creation_enabled"); else _explicitNullProperties?.Remove("top_level_group_creation_enabled"); } }
-        private string? _explicitNullValueTopLevelGroupCreationEnabled = default!;
-#nullable restore
-#else
-        public string TopLevelGroupCreationEnabled { get => _explicitNullValueTopLevelGroupCreationEnabled; set { _explicitNullValueTopLevelGroupCreationEnabled = value; AdditionalData?.Remove("top_level_group_creation_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("top_level_group_creation_enabled"); else _explicitNullProperties?.Remove("top_level_group_creation_enabled"); } }
-        private string _explicitNullValueTopLevelGroupCreationEnabled = default!;
-#endif
+        public bool? TopLevelGroupCreationEnabled { get => _explicitNullValueTopLevelGroupCreationEnabled; set { _explicitNullValueTopLevelGroupCreationEnabled = value; AdditionalData?.Remove("top_level_group_creation_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("top_level_group_creation_enabled"); else _explicitNullProperties?.Remove("top_level_group_creation_enabled"); } }
+        private bool? _explicitNullValueTopLevelGroupCreationEnabled = default!;
         /// <summary>The track_namespace_visits_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7231,55 +5614,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? TwoFactorGracePeriod { get => _explicitNullValueTwoFactorGracePeriod; set { _explicitNullValueTwoFactorGracePeriod = value; AdditionalData?.Remove("two_factor_grace_period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("two_factor_grace_period"); else _explicitNullProperties?.Remove("two_factor_grace_period"); } }
         private int? _explicitNullValueTwoFactorGracePeriod = default!;
         /// <summary>Specifies how many days after account creation to delete users who have not confirmed their email. Only applicable if `delete_unconfirmed_users` is set to `true`. Must be `1` or greater. Default is `7`. GitLab Self-Managed, Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UnconfirmedUsersDeleteAfterDays { get => _explicitNullValueUnconfirmedUsersDeleteAfterDays; set { _explicitNullValueUnconfirmedUsersDeleteAfterDays = value; AdditionalData?.Remove("unconfirmed_users_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unconfirmed_users_delete_after_days"); else _explicitNullProperties?.Remove("unconfirmed_users_delete_after_days"); } }
-        private string? _explicitNullValueUnconfirmedUsersDeleteAfterDays = default!;
-#nullable restore
-#else
-        public string UnconfirmedUsersDeleteAfterDays { get => _explicitNullValueUnconfirmedUsersDeleteAfterDays; set { _explicitNullValueUnconfirmedUsersDeleteAfterDays = value; AdditionalData?.Remove("unconfirmed_users_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unconfirmed_users_delete_after_days"); else _explicitNullProperties?.Remove("unconfirmed_users_delete_after_days"); } }
-        private string _explicitNullValueUnconfirmedUsersDeleteAfterDays = default!;
-#endif
+        public int? UnconfirmedUsersDeleteAfterDays { get => _explicitNullValueUnconfirmedUsersDeleteAfterDays; set { _explicitNullValueUnconfirmedUsersDeleteAfterDays = value; AdditionalData?.Remove("unconfirmed_users_delete_after_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unconfirmed_users_delete_after_days"); else _explicitNullProperties?.Remove("unconfirmed_users_delete_after_days"); } }
+        private int? _explicitNullValueUnconfirmedUsersDeleteAfterDays = default!;
         /// <summary>If `true`, limits sign-ins from multiple IP addresses. Requires `unique_ips_limit_per_user` and `unique_ips_limit_time_window`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueIpsLimitEnabled { get => _explicitNullValueUniqueIpsLimitEnabled; set { _explicitNullValueUniqueIpsLimitEnabled = value; AdditionalData?.Remove("unique_ips_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_enabled"); else _explicitNullProperties?.Remove("unique_ips_limit_enabled"); } }
-        private string? _explicitNullValueUniqueIpsLimitEnabled = default!;
-#nullable restore
-#else
-        public string UniqueIpsLimitEnabled { get => _explicitNullValueUniqueIpsLimitEnabled; set { _explicitNullValueUniqueIpsLimitEnabled = value; AdditionalData?.Remove("unique_ips_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_enabled"); else _explicitNullProperties?.Remove("unique_ips_limit_enabled"); } }
-        private string _explicitNullValueUniqueIpsLimitEnabled = default!;
-#endif
+        public bool? UniqueIpsLimitEnabled { get => _explicitNullValueUniqueIpsLimitEnabled; set { _explicitNullValueUniqueIpsLimitEnabled = value; AdditionalData?.Remove("unique_ips_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_enabled"); else _explicitNullProperties?.Remove("unique_ips_limit_enabled"); } }
+        private bool? _explicitNullValueUniqueIpsLimitEnabled = default!;
         /// <summary>Maximum number of IPs per user.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueIpsLimitPerUser { get => _explicitNullValueUniqueIpsLimitPerUser; set { _explicitNullValueUniqueIpsLimitPerUser = value; AdditionalData?.Remove("unique_ips_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_per_user"); else _explicitNullProperties?.Remove("unique_ips_limit_per_user"); } }
-        private string? _explicitNullValueUniqueIpsLimitPerUser = default!;
-#nullable restore
-#else
-        public string UniqueIpsLimitPerUser { get => _explicitNullValueUniqueIpsLimitPerUser; set { _explicitNullValueUniqueIpsLimitPerUser = value; AdditionalData?.Remove("unique_ips_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_per_user"); else _explicitNullProperties?.Remove("unique_ips_limit_per_user"); } }
-        private string _explicitNullValueUniqueIpsLimitPerUser = default!;
-#endif
+        public int? UniqueIpsLimitPerUser { get => _explicitNullValueUniqueIpsLimitPerUser; set { _explicitNullValueUniqueIpsLimitPerUser = value; AdditionalData?.Remove("unique_ips_limit_per_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_per_user"); else _explicitNullProperties?.Remove("unique_ips_limit_per_user"); } }
+        private int? _explicitNullValueUniqueIpsLimitPerUser = default!;
         /// <summary>How many seconds an IP is counted towards the limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueIpsLimitTimeWindow { get => _explicitNullValueUniqueIpsLimitTimeWindow; set { _explicitNullValueUniqueIpsLimitTimeWindow = value; AdditionalData?.Remove("unique_ips_limit_time_window"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_time_window"); else _explicitNullProperties?.Remove("unique_ips_limit_time_window"); } }
-        private string? _explicitNullValueUniqueIpsLimitTimeWindow = default!;
-#nullable restore
-#else
-        public string UniqueIpsLimitTimeWindow { get => _explicitNullValueUniqueIpsLimitTimeWindow; set { _explicitNullValueUniqueIpsLimitTimeWindow = value; AdditionalData?.Remove("unique_ips_limit_time_window"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_time_window"); else _explicitNullProperties?.Remove("unique_ips_limit_time_window"); } }
-        private string _explicitNullValueUniqueIpsLimitTimeWindow = default!;
-#endif
+        public int? UniqueIpsLimitTimeWindow { get => _explicitNullValueUniqueIpsLimitTimeWindow; set { _explicitNullValueUniqueIpsLimitTimeWindow = value; AdditionalData?.Remove("unique_ips_limit_time_window"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unique_ips_limit_time_window"); else _explicitNullProperties?.Remove("unique_ips_limit_time_window"); } }
+        private int? _explicitNullValueUniqueIpsLimitTimeWindow = default!;
         /// <summary>If `true`, fetches GitLab Runner release version data from GitLab.com. For more information, see how to [determine which runners need to be upgraded](https://docs.gitlab.com/ci/runners/runners_scope/#determine-which-runners-need-to-be-upgraded).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UpdateRunnerVersionsEnabled { get => _explicitNullValueUpdateRunnerVersionsEnabled; set { _explicitNullValueUpdateRunnerVersionsEnabled = value; AdditionalData?.Remove("update_runner_versions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_runner_versions_enabled"); else _explicitNullProperties?.Remove("update_runner_versions_enabled"); } }
-        private string? _explicitNullValueUpdateRunnerVersionsEnabled = default!;
-#nullable restore
-#else
-        public string UpdateRunnerVersionsEnabled { get => _explicitNullValueUpdateRunnerVersionsEnabled; set { _explicitNullValueUpdateRunnerVersionsEnabled = value; AdditionalData?.Remove("update_runner_versions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_runner_versions_enabled"); else _explicitNullProperties?.Remove("update_runner_versions_enabled"); } }
-        private string _explicitNullValueUpdateRunnerVersionsEnabled = default!;
-#endif
+        public bool? UpdateRunnerVersionsEnabled { get => _explicitNullValueUpdateRunnerVersionsEnabled; set { _explicitNullValueUpdateRunnerVersionsEnabled = value; AdditionalData?.Remove("update_runner_versions_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_runner_versions_enabled"); else _explicitNullProperties?.Remove("update_runner_versions_enabled"); } }
+        private bool? _explicitNullValueUpdateRunnerVersionsEnabled = default!;
         /// <summary>If `true`, prevents users from updating their profile name.</summary>
         public bool? UpdatingNameDisabledForUsers { get => _explicitNullValueUpdatingNameDisabledForUsers; set { _explicitNullValueUpdatingNameDisabledForUsers = value; AdditionalData?.Remove("updating_name_disabled_for_users"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updating_name_disabled_for_users"); else _explicitNullProperties?.Remove("updating_name_disabled_for_users"); } }
         private bool? _explicitNullValueUpdatingNameDisabledForUsers = default!;
@@ -7307,15 +5655,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueUsagePingGenerationEnabled = default!;
 #endif
         /// <summary>If `true`, enables ClickHouse as a data source for analytics reports. ClickHouse must be configured for this setting to take effect. Premium and Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UseClickhouseForAnalytics { get => _explicitNullValueUseClickhouseForAnalytics; set { _explicitNullValueUseClickhouseForAnalytics = value; AdditionalData?.Remove("use_clickhouse_for_analytics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_clickhouse_for_analytics"); else _explicitNullProperties?.Remove("use_clickhouse_for_analytics"); } }
-        private string? _explicitNullValueUseClickhouseForAnalytics = default!;
-#nullable restore
-#else
-        public string UseClickhouseForAnalytics { get => _explicitNullValueUseClickhouseForAnalytics; set { _explicitNullValueUseClickhouseForAnalytics = value; AdditionalData?.Remove("use_clickhouse_for_analytics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_clickhouse_for_analytics"); else _explicitNullProperties?.Remove("use_clickhouse_for_analytics"); } }
-        private string _explicitNullValueUseClickhouseForAnalytics = default!;
-#endif
+        public bool? UseClickhouseForAnalytics { get => _explicitNullValueUseClickhouseForAnalytics; set { _explicitNullValueUseClickhouseForAnalytics = value; AdditionalData?.Remove("use_clickhouse_for_analytics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_clickhouse_for_analytics"); else _explicitNullProperties?.Remove("use_clickhouse_for_analytics"); } }
+        private bool? _explicitNullValueUseClickhouseForAnalytics = default!;
         /// <summary>If `true`, routes audit event streaming through NATS JetStream. NATS must be configured for this setting to take effect. Premium and Ultimate only.</summary>
         public bool? UseNatsForAuditStreaming { get => _explicitNullValueUseNatsForAuditStreaming; set { _explicitNullValueUseNatsForAuditStreaming = value; AdditionalData?.Remove("use_nats_for_audit_streaming"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_nats_for_audit_streaming"); else _explicitNullProperties?.Remove("use_nats_for_audit_streaming"); } }
         private bool? _explicitNullValueUseNatsForAuditStreaming = default!;
@@ -7323,28 +5664,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? UserAddOnAssignmentBulkCreateLimit { get => _explicitNullValueUserAddOnAssignmentBulkCreateLimit; set { _explicitNullValueUserAddOnAssignmentBulkCreateLimit = value; AdditionalData?.Remove("user_add_on_assignment_bulk_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_add_on_assignment_bulk_create_limit"); else _explicitNullProperties?.Remove("user_add_on_assignment_bulk_create_limit"); } }
         private int? _explicitNullValueUserAddOnAssignmentBulkCreateLimit = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /users/:user_id/contributed_projects`. Default: `100`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserContributedProjectsApiLimit { get => _explicitNullValueUserContributedProjectsApiLimit; set { _explicitNullValueUserContributedProjectsApiLimit = value; AdditionalData?.Remove("user_contributed_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_contributed_projects_api_limit"); else _explicitNullProperties?.Remove("user_contributed_projects_api_limit"); } }
-        private string? _explicitNullValueUserContributedProjectsApiLimit = default!;
-#nullable restore
-#else
-        public string UserContributedProjectsApiLimit { get => _explicitNullValueUserContributedProjectsApiLimit; set { _explicitNullValueUserContributedProjectsApiLimit = value; AdditionalData?.Remove("user_contributed_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_contributed_projects_api_limit"); else _explicitNullProperties?.Remove("user_contributed_projects_api_limit"); } }
-        private string _explicitNullValueUserContributedProjectsApiLimit = default!;
-#endif
+        public int? UserContributedProjectsApiLimit { get => _explicitNullValueUserContributedProjectsApiLimit; set { _explicitNullValueUserContributedProjectsApiLimit = value; AdditionalData?.Remove("user_contributed_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_contributed_projects_api_limit"); else _explicitNullProperties?.Remove("user_contributed_projects_api_limit"); } }
+        private int? _explicitNullValueUserContributedProjectsApiLimit = default!;
         /// <summary>If `true`, sends emails to users when their account is deactivated.</summary>
         public bool? UserDeactivationEmailsEnabled { get => _explicitNullValueUserDeactivationEmailsEnabled; set { _explicitNullValueUserDeactivationEmailsEnabled = value; AdditionalData?.Remove("user_deactivation_emails_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_deactivation_emails_enabled"); else _explicitNullProperties?.Remove("user_deactivation_emails_enabled"); } }
         private bool? _explicitNullValueUserDeactivationEmailsEnabled = default!;
         /// <summary>If `true`, newly registered users are external by default.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserDefaultExternal { get => _explicitNullValueUserDefaultExternal; set { _explicitNullValueUserDefaultExternal = value; AdditionalData?.Remove("user_default_external"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_default_external"); else _explicitNullProperties?.Remove("user_default_external"); } }
-        private string? _explicitNullValueUserDefaultExternal = default!;
-#nullable restore
-#else
-        public string UserDefaultExternal { get => _explicitNullValueUserDefaultExternal; set { _explicitNullValueUserDefaultExternal = value; AdditionalData?.Remove("user_default_external"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_default_external"); else _explicitNullProperties?.Remove("user_default_external"); } }
-        private string _explicitNullValueUserDefaultExternal = default!;
-#endif
+        public bool? UserDefaultExternal { get => _explicitNullValueUserDefaultExternal; set { _explicitNullValueUserDefaultExternal = value; AdditionalData?.Remove("user_default_external"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_default_external"); else _explicitNullProperties?.Remove("user_default_external"); } }
+        private bool? _explicitNullValueUserDefaultExternal = default!;
         /// <summary>Specify an email address regex pattern to identify default internal users.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7356,105 +5683,35 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueUserDefaultInternalRegex = default!;
 #endif
         /// <summary>If `true`, newly created users have a private profile by default. Defaults to `false`.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserDefaultsToPrivateProfile { get => _explicitNullValueUserDefaultsToPrivateProfile; set { _explicitNullValueUserDefaultsToPrivateProfile = value; AdditionalData?.Remove("user_defaults_to_private_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_defaults_to_private_profile"); else _explicitNullProperties?.Remove("user_defaults_to_private_profile"); } }
-        private string? _explicitNullValueUserDefaultsToPrivateProfile = default!;
-#nullable restore
-#else
-        public string UserDefaultsToPrivateProfile { get => _explicitNullValueUserDefaultsToPrivateProfile; set { _explicitNullValueUserDefaultsToPrivateProfile = value; AdditionalData?.Remove("user_defaults_to_private_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_defaults_to_private_profile"); else _explicitNullProperties?.Remove("user_defaults_to_private_profile"); } }
-        private string _explicitNullValueUserDefaultsToPrivateProfile = default!;
-#endif
+        public bool? UserDefaultsToPrivateProfile { get => _explicitNullValueUserDefaultsToPrivateProfile; set { _explicitNullValueUserDefaultsToPrivateProfile = value; AdditionalData?.Remove("user_defaults_to_private_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_defaults_to_private_profile"); else _explicitNullProperties?.Remove("user_defaults_to_private_profile"); } }
+        private bool? _explicitNullValueUserDefaultsToPrivateProfile = default!;
         /// <summary>If `true`, allows users to register any application to use GitLab as an OAuth provider. This setting does not affect group-level OAuth applications.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserOauthApplications { get => _explicitNullValueUserOauthApplications; set { _explicitNullValueUserOauthApplications = value; AdditionalData?.Remove("user_oauth_applications"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_oauth_applications"); else _explicitNullProperties?.Remove("user_oauth_applications"); } }
-        private string? _explicitNullValueUserOauthApplications = default!;
-#nullable restore
-#else
-        public string UserOauthApplications { get => _explicitNullValueUserOauthApplications; set { _explicitNullValueUserOauthApplications = value; AdditionalData?.Remove("user_oauth_applications"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_oauth_applications"); else _explicitNullProperties?.Remove("user_oauth_applications"); } }
-        private string _explicitNullValueUserOauthApplications = default!;
-#endif
+        public bool? UserOauthApplications { get => _explicitNullValueUserOauthApplications; set { _explicitNullValueUserOauthApplications = value; AdditionalData?.Remove("user_oauth_applications"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_oauth_applications"); else _explicitNullProperties?.Remove("user_oauth_applications"); } }
+        private bool? _explicitNullValueUserOauthApplications = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /users/:user_id/projects`. Default: `300`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserProjectsApiLimit { get => _explicitNullValueUserProjectsApiLimit; set { _explicitNullValueUserProjectsApiLimit = value; AdditionalData?.Remove("user_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_projects_api_limit"); else _explicitNullProperties?.Remove("user_projects_api_limit"); } }
-        private string? _explicitNullValueUserProjectsApiLimit = default!;
-#nullable restore
-#else
-        public string UserProjectsApiLimit { get => _explicitNullValueUserProjectsApiLimit; set { _explicitNullValueUserProjectsApiLimit = value; AdditionalData?.Remove("user_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_projects_api_limit"); else _explicitNullProperties?.Remove("user_projects_api_limit"); } }
-        private string _explicitNullValueUserProjectsApiLimit = default!;
-#endif
+        public int? UserProjectsApiLimit { get => _explicitNullValueUserProjectsApiLimit; set { _explicitNullValueUserProjectsApiLimit = value; AdditionalData?.Remove("user_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_projects_api_limit"); else _explicitNullProperties?.Remove("user_projects_api_limit"); } }
+        private int? _explicitNullValueUserProjectsApiLimit = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 100. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitFollowers { get => _explicitNullValueUsersApiLimitFollowers; set { _explicitNullValueUsersApiLimitFollowers = value; AdditionalData?.Remove("users_api_limit_followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_followers"); else _explicitNullProperties?.Remove("users_api_limit_followers"); } }
-        private string? _explicitNullValueUsersApiLimitFollowers = default!;
-#nullable restore
-#else
-        public string UsersApiLimitFollowers { get => _explicitNullValueUsersApiLimitFollowers; set { _explicitNullValueUsersApiLimitFollowers = value; AdditionalData?.Remove("users_api_limit_followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_followers"); else _explicitNullProperties?.Remove("users_api_limit_followers"); } }
-        private string _explicitNullValueUsersApiLimitFollowers = default!;
-#endif
+        public int? UsersApiLimitFollowers { get => _explicitNullValueUsersApiLimitFollowers; set { _explicitNullValueUsersApiLimitFollowers = value; AdditionalData?.Remove("users_api_limit_followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_followers"); else _explicitNullProperties?.Remove("users_api_limit_followers"); } }
+        private int? _explicitNullValueUsersApiLimitFollowers = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 100. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitFollowing { get => _explicitNullValueUsersApiLimitFollowing; set { _explicitNullValueUsersApiLimitFollowing = value; AdditionalData?.Remove("users_api_limit_following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_following"); else _explicitNullProperties?.Remove("users_api_limit_following"); } }
-        private string? _explicitNullValueUsersApiLimitFollowing = default!;
-#nullable restore
-#else
-        public string UsersApiLimitFollowing { get => _explicitNullValueUsersApiLimitFollowing; set { _explicitNullValueUsersApiLimitFollowing = value; AdditionalData?.Remove("users_api_limit_following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_following"); else _explicitNullProperties?.Remove("users_api_limit_following"); } }
-        private string _explicitNullValueUsersApiLimitFollowing = default!;
-#endif
+        public int? UsersApiLimitFollowing { get => _explicitNullValueUsersApiLimitFollowing; set { _explicitNullValueUsersApiLimitFollowing = value; AdditionalData?.Remove("users_api_limit_following"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_following"); else _explicitNullProperties?.Remove("users_api_limit_following"); } }
+        private int? _explicitNullValueUsersApiLimitFollowing = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 120. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitGpgKey { get => _explicitNullValueUsersApiLimitGpgKey; set { _explicitNullValueUsersApiLimitGpgKey = value; AdditionalData?.Remove("users_api_limit_gpg_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_key"); else _explicitNullProperties?.Remove("users_api_limit_gpg_key"); } }
-        private string? _explicitNullValueUsersApiLimitGpgKey = default!;
-#nullable restore
-#else
-        public string UsersApiLimitGpgKey { get => _explicitNullValueUsersApiLimitGpgKey; set { _explicitNullValueUsersApiLimitGpgKey = value; AdditionalData?.Remove("users_api_limit_gpg_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_key"); else _explicitNullProperties?.Remove("users_api_limit_gpg_key"); } }
-        private string _explicitNullValueUsersApiLimitGpgKey = default!;
-#endif
+        public int? UsersApiLimitGpgKey { get => _explicitNullValueUsersApiLimitGpgKey; set { _explicitNullValueUsersApiLimitGpgKey = value; AdditionalData?.Remove("users_api_limit_gpg_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_key"); else _explicitNullProperties?.Remove("users_api_limit_gpg_key"); } }
+        private int? _explicitNullValueUsersApiLimitGpgKey = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 120. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitGpgKeys { get => _explicitNullValueUsersApiLimitGpgKeys; set { _explicitNullValueUsersApiLimitGpgKeys = value; AdditionalData?.Remove("users_api_limit_gpg_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_keys"); else _explicitNullProperties?.Remove("users_api_limit_gpg_keys"); } }
-        private string? _explicitNullValueUsersApiLimitGpgKeys = default!;
-#nullable restore
-#else
-        public string UsersApiLimitGpgKeys { get => _explicitNullValueUsersApiLimitGpgKeys; set { _explicitNullValueUsersApiLimitGpgKeys = value; AdditionalData?.Remove("users_api_limit_gpg_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_keys"); else _explicitNullProperties?.Remove("users_api_limit_gpg_keys"); } }
-        private string _explicitNullValueUsersApiLimitGpgKeys = default!;
-#endif
+        public int? UsersApiLimitGpgKeys { get => _explicitNullValueUsersApiLimitGpgKeys; set { _explicitNullValueUsersApiLimitGpgKeys = value; AdditionalData?.Remove("users_api_limit_gpg_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_gpg_keys"); else _explicitNullProperties?.Remove("users_api_limit_gpg_keys"); } }
+        private int? _explicitNullValueUsersApiLimitGpgKeys = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 120. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitSshKey { get => _explicitNullValueUsersApiLimitSshKey; set { _explicitNullValueUsersApiLimitSshKey = value; AdditionalData?.Remove("users_api_limit_ssh_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_key"); else _explicitNullProperties?.Remove("users_api_limit_ssh_key"); } }
-        private string? _explicitNullValueUsersApiLimitSshKey = default!;
-#nullable restore
-#else
-        public string UsersApiLimitSshKey { get => _explicitNullValueUsersApiLimitSshKey; set { _explicitNullValueUsersApiLimitSshKey = value; AdditionalData?.Remove("users_api_limit_ssh_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_key"); else _explicitNullProperties?.Remove("users_api_limit_ssh_key"); } }
-        private string _explicitNullValueUsersApiLimitSshKey = default!;
-#endif
+        public int? UsersApiLimitSshKey { get => _explicitNullValueUsersApiLimitSshKey; set { _explicitNullValueUsersApiLimitSshKey = value; AdditionalData?.Remove("users_api_limit_ssh_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_key"); else _explicitNullProperties?.Remove("users_api_limit_ssh_key"); } }
+        private int? _explicitNullValueUsersApiLimitSshKey = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 120. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitSshKeys { get => _explicitNullValueUsersApiLimitSshKeys; set { _explicitNullValueUsersApiLimitSshKeys = value; AdditionalData?.Remove("users_api_limit_ssh_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_keys"); else _explicitNullProperties?.Remove("users_api_limit_ssh_keys"); } }
-        private string? _explicitNullValueUsersApiLimitSshKeys = default!;
-#nullable restore
-#else
-        public string UsersApiLimitSshKeys { get => _explicitNullValueUsersApiLimitSshKeys; set { _explicitNullValueUsersApiLimitSshKeys = value; AdditionalData?.Remove("users_api_limit_ssh_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_keys"); else _explicitNullProperties?.Remove("users_api_limit_ssh_keys"); } }
-        private string _explicitNullValueUsersApiLimitSshKeys = default!;
-#endif
+        public int? UsersApiLimitSshKeys { get => _explicitNullValueUsersApiLimitSshKeys; set { _explicitNullValueUsersApiLimitSshKeys = value; AdditionalData?.Remove("users_api_limit_ssh_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_ssh_keys"); else _explicitNullProperties?.Remove("users_api_limit_ssh_keys"); } }
+        private int? _explicitNullValueUsersApiLimitSshKeys = default!;
         /// <summary>Maximum number of requests per minute, per user or IP address. Default: 240. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181054) in GitLab 17.10.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsersApiLimitStatus { get => _explicitNullValueUsersApiLimitStatus; set { _explicitNullValueUsersApiLimitStatus = value; AdditionalData?.Remove("users_api_limit_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_status"); else _explicitNullProperties?.Remove("users_api_limit_status"); } }
-        private string? _explicitNullValueUsersApiLimitStatus = default!;
-#nullable restore
-#else
-        public string UsersApiLimitStatus { get => _explicitNullValueUsersApiLimitStatus; set { _explicitNullValueUsersApiLimitStatus = value; AdditionalData?.Remove("users_api_limit_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_status"); else _explicitNullProperties?.Remove("users_api_limit_status"); } }
-        private string _explicitNullValueUsersApiLimitStatus = default!;
-#endif
+        public int? UsersApiLimitStatus { get => _explicitNullValueUsersApiLimitStatus; set { _explicitNullValueUsersApiLimitStatus = value; AdditionalData?.Remove("users_api_limit_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_api_limit_status"); else _explicitNullProperties?.Remove("users_api_limit_status"); } }
+        private int? _explicitNullValueUsersApiLimitStatus = default!;
         /// <summary>Maximum number of calls to the `/users/:id` API per 10 minutes per user. Set to `0` for unlimited requests. Default: `300`.</summary>
         public int? UsersGetByIdLimit { get => _explicitNullValueUsersGetByIdLimit; set { _explicitNullValueUsersGetByIdLimit = value; AdditionalData?.Remove("users_get_by_id_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("users_get_by_id_limit"); else _explicitNullProperties?.Remove("users_get_by_id_limit"); } }
         private int? _explicitNullValueUsersGetByIdLimit = default!;
@@ -7469,25 +5726,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueUsersGetByIdLimitAllowlistRaw = default!;
 #endif
         /// <summary>When set to `false` disable the `You won&apos;t be able to pull or push repositories via SSH until you add an SSH key to your profile` warning shown to users with no uploaded SSH key.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserShowAddSshKeyMessage { get => _explicitNullValueUserShowAddSshKeyMessage; set { _explicitNullValueUserShowAddSshKeyMessage = value; AdditionalData?.Remove("user_show_add_ssh_key_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_show_add_ssh_key_message"); else _explicitNullProperties?.Remove("user_show_add_ssh_key_message"); } }
-        private string? _explicitNullValueUserShowAddSshKeyMessage = default!;
-#nullable restore
-#else
-        public string UserShowAddSshKeyMessage { get => _explicitNullValueUserShowAddSshKeyMessage; set { _explicitNullValueUserShowAddSshKeyMessage = value; AdditionalData?.Remove("user_show_add_ssh_key_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_show_add_ssh_key_message"); else _explicitNullProperties?.Remove("user_show_add_ssh_key_message"); } }
-        private string _explicitNullValueUserShowAddSshKeyMessage = default!;
-#endif
+        public bool? UserShowAddSshKeyMessage { get => _explicitNullValueUserShowAddSshKeyMessage; set { _explicitNullValueUserShowAddSshKeyMessage = value; AdditionalData?.Remove("user_show_add_ssh_key_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_show_add_ssh_key_message"); else _explicitNullProperties?.Remove("user_show_add_ssh_key_message"); } }
+        private bool? _explicitNullValueUserShowAddSshKeyMessage = default!;
         /// <summary>Maximum number of requests every minute for each user or IP address to `GET /users/:user_id/starred_projects`. Default: `100`. Set to `0` to disable the rate limit.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UserStarredProjectsApiLimit { get => _explicitNullValueUserStarredProjectsApiLimit; set { _explicitNullValueUserStarredProjectsApiLimit = value; AdditionalData?.Remove("user_starred_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_starred_projects_api_limit"); else _explicitNullProperties?.Remove("user_starred_projects_api_limit"); } }
-        private string? _explicitNullValueUserStarredProjectsApiLimit = default!;
-#nullable restore
-#else
-        public string UserStarredProjectsApiLimit { get => _explicitNullValueUserStarredProjectsApiLimit; set { _explicitNullValueUserStarredProjectsApiLimit = value; AdditionalData?.Remove("user_starred_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_starred_projects_api_limit"); else _explicitNullProperties?.Remove("user_starred_projects_api_limit"); } }
-        private string _explicitNullValueUserStarredProjectsApiLimit = default!;
-#endif
+        public int? UserStarredProjectsApiLimit { get => _explicitNullValueUserStarredProjectsApiLimit; set { _explicitNullValueUserStarredProjectsApiLimit = value; AdditionalData?.Remove("user_starred_projects_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_starred_projects_api_limit"); else _explicitNullProperties?.Remove("user_starred_projects_api_limit"); } }
+        private int? _explicitNullValueUserStarredProjectsApiLimit = default!;
         /// <summary>The vac_project_ids_raw property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7512,15 +5755,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? ValueStreamStageMetricsLimit { get => _explicitNullValueValueStreamStageMetricsLimit; set { _explicitNullValueValueStreamStageMetricsLimit = value; AdditionalData?.Remove("value_stream_stage_metrics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value_stream_stage_metrics_limit"); else _explicitNullProperties?.Remove("value_stream_stage_metrics_limit"); } }
         private int? _explicitNullValueValueStreamStageMetricsLimit = default!;
         /// <summary>If `true`, GitLab informs you when an update is available.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? VersionCheckEnabled { get => _explicitNullValueVersionCheckEnabled; set { _explicitNullValueVersionCheckEnabled = value; AdditionalData?.Remove("version_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version_check_enabled"); else _explicitNullProperties?.Remove("version_check_enabled"); } }
-        private string? _explicitNullValueVersionCheckEnabled = default!;
-#nullable restore
-#else
-        public string VersionCheckEnabled { get => _explicitNullValueVersionCheckEnabled; set { _explicitNullValueVersionCheckEnabled = value; AdditionalData?.Remove("version_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version_check_enabled"); else _explicitNullProperties?.Remove("version_check_enabled"); } }
-        private string _explicitNullValueVersionCheckEnabled = default!;
-#endif
+        public bool? VersionCheckEnabled { get => _explicitNullValueVersionCheckEnabled; set { _explicitNullValueVersionCheckEnabled = value; AdditionalData?.Remove("version_check_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version_check_enabled"); else _explicitNullProperties?.Remove("version_check_enabled"); } }
+        private bool? _explicitNullValueVersionCheckEnabled = default!;
         /// <summary>Maximum number of requests on virtual registries endpoints, per IP address, per 15 seconds. Default: 4000. To disable limits, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/521692) in GitLab 17.11.</summary>
         public int? VirtualRegistriesEndpointsApiLimit { get => _explicitNullValueVirtualRegistriesEndpointsApiLimit; set { _explicitNullValueVirtualRegistriesEndpointsApiLimit = value; AdditionalData?.Remove("virtual_registries_endpoints_api_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("virtual_registries_endpoints_api_limit"); else _explicitNullProperties?.Remove("virtual_registries_endpoints_api_limit"); } }
         private int? _explicitNullValueVirtualRegistriesEndpointsApiLimit = default!;
@@ -7571,15 +5807,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? VulnerabilityBulkDismissPerMinuteLimit { get => _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit; set { _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = value; AdditionalData?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_bulk_dismiss_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_bulk_dismiss_per_minute_limit"); } }
         private int? _explicitNullValueVulnerabilityBulkDismissPerMinuteLimit = default!;
         /// <summary>Maximum number of vulnerability management policies allowed for each security policy configuration. Default: `5`. Maximum: `20`. Ultimate only.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? VulnerabilityManagementPoliciesPerConfigurationLimit { get => _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit; set { _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("vulnerability_management_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_management_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("vulnerability_management_policies_per_configuration_limit"); } }
-        private string? _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = default!;
-#nullable restore
-#else
-        public string VulnerabilityManagementPoliciesPerConfigurationLimit { get => _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit; set { _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("vulnerability_management_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_management_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("vulnerability_management_policies_per_configuration_limit"); } }
-        private string _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = default!;
-#endif
+        public int? VulnerabilityManagementPoliciesPerConfigurationLimit { get => _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit; set { _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = value; AdditionalData?.Remove("vulnerability_management_policies_per_configuration_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_management_policies_per_configuration_limit"); else _explicitNullProperties?.Remove("vulnerability_management_policies_per_configuration_limit"); } }
+        private int? _explicitNullValueVulnerabilityManagementPoliciesPerConfigurationLimit = default!;
         /// <summary>Maximum number of `vulnerabilitiesSeverityOverride` GraphQL mutation calls per hour for each user. Default: `0`, which disables the rate limit.</summary>
         public int? VulnerabilitySeverityOverridePerHourLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerHourLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_hour_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_hour_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_hour_limit"); } }
         private int? _explicitNullValueVulnerabilitySeverityOverridePerHourLimit = default!;
@@ -7587,25 +5816,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? VulnerabilitySeverityOverridePerMinuteLimit { get => _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit; set { _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = value; AdditionalData?.Remove("vulnerability_severity_override_per_minute_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vulnerability_severity_override_per_minute_limit"); else _explicitNullProperties?.Remove("vulnerability_severity_override_per_minute_limit"); } }
         private int? _explicitNullValueVulnerabilitySeverityOverridePerMinuteLimit = default!;
         /// <summary>Maximum number of webhook event resend requests per minute, per user, for a given project or group. Default: `5`. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/587887) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WebHookEventResendLimit { get => _explicitNullValueWebHookEventResendLimit; set { _explicitNullValueWebHookEventResendLimit = value; AdditionalData?.Remove("web_hook_event_resend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_event_resend_limit"); else _explicitNullProperties?.Remove("web_hook_event_resend_limit"); } }
-        private string? _explicitNullValueWebHookEventResendLimit = default!;
-#nullable restore
-#else
-        public string WebHookEventResendLimit { get => _explicitNullValueWebHookEventResendLimit; set { _explicitNullValueWebHookEventResendLimit = value; AdditionalData?.Remove("web_hook_event_resend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_event_resend_limit"); else _explicitNullProperties?.Remove("web_hook_event_resend_limit"); } }
-        private string _explicitNullValueWebHookEventResendLimit = default!;
-#endif
+        public int? WebHookEventResendLimit { get => _explicitNullValueWebHookEventResendLimit; set { _explicitNullValueWebHookEventResendLimit = value; AdditionalData?.Remove("web_hook_event_resend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_event_resend_limit"); else _explicitNullProperties?.Remove("web_hook_event_resend_limit"); } }
+        private int? _explicitNullValueWebHookEventResendLimit = default!;
         /// <summary>Maximum number of webhook test requests per minute, per user, for a given project, group, or organization. Default: `5`. Set to `0` to disable limits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/587887) in GitLab 19.3.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WebHookTestLimit { get => _explicitNullValueWebHookTestLimit; set { _explicitNullValueWebHookTestLimit = value; AdditionalData?.Remove("web_hook_test_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_test_limit"); else _explicitNullProperties?.Remove("web_hook_test_limit"); } }
-        private string? _explicitNullValueWebHookTestLimit = default!;
-#nullable restore
-#else
-        public string WebHookTestLimit { get => _explicitNullValueWebHookTestLimit; set { _explicitNullValueWebHookTestLimit = value; AdditionalData?.Remove("web_hook_test_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_test_limit"); else _explicitNullProperties?.Remove("web_hook_test_limit"); } }
-        private string _explicitNullValueWebHookTestLimit = default!;
-#endif
+        public int? WebHookTestLimit { get => _explicitNullValueWebHookTestLimit; set { _explicitNullValueWebHookTestLimit = value; AdditionalData?.Remove("web_hook_test_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("web_hook_test_limit"); else _explicitNullProperties?.Remove("web_hook_test_limit"); } }
+        private int? _explicitNullValueWebHookTestLimit = default!;
         /// <summary>Which features [What&apos;s new](https://docs.gitlab.com/administration/whats-new/) shows. `all_tiers` shows features for all tiers, `current_tier` shows only features for the instance&apos;s tier, and `disabled` hides What&apos;s new.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestWhatsNewVariant? WhatsNewVariant { get => _explicitNullValueWhatsNewVariant; set { _explicitNullValueWhatsNewVariant = value; AdditionalData?.Remove("whats_new_variant"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whats_new_variant"); else _explicitNullProperties?.Remove("whats_new_variant"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestWhatsNewVariant? _explicitNullValueWhatsNewVariant = default!;
@@ -7616,25 +5831,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public int? WikiPageMaxContentBytes { get => _explicitNullValueWikiPageMaxContentBytes; set { _explicitNullValueWikiPageMaxContentBytes = value; AdditionalData?.Remove("wiki_page_max_content_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_page_max_content_bytes"); else _explicitNullProperties?.Remove("wiki_page_max_content_bytes"); } }
         private int? _explicitNullValueWikiPageMaxContentBytes = default!;
         /// <summary>Maximum number of requests every minute from unauthenticated users to read a project or group wiki. Applies to the wiki pages in the UI and to the REST API endpoints that list and retrieve wiki pages. Default: `500`. Set to `0` to turn off the rate limit. Behind a feature flag named `wiki_read_unauthenticated_rate_limit_enforce`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WikiReadRequestLimitUnauthenticated { get => _explicitNullValueWikiReadRequestLimitUnauthenticated; set { _explicitNullValueWikiReadRequestLimitUnauthenticated = value; AdditionalData?.Remove("wiki_read_request_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_read_request_limit_unauthenticated"); else _explicitNullProperties?.Remove("wiki_read_request_limit_unauthenticated"); } }
-        private string? _explicitNullValueWikiReadRequestLimitUnauthenticated = default!;
-#nullable restore
-#else
-        public string WikiReadRequestLimitUnauthenticated { get => _explicitNullValueWikiReadRequestLimitUnauthenticated; set { _explicitNullValueWikiReadRequestLimitUnauthenticated = value; AdditionalData?.Remove("wiki_read_request_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_read_request_limit_unauthenticated"); else _explicitNullProperties?.Remove("wiki_read_request_limit_unauthenticated"); } }
-        private string _explicitNullValueWikiReadRequestLimitUnauthenticated = default!;
-#endif
+        public int? WikiReadRequestLimitUnauthenticated { get => _explicitNullValueWikiReadRequestLimitUnauthenticated; set { _explicitNullValueWikiReadRequestLimitUnauthenticated = value; AdditionalData?.Remove("wiki_read_request_limit_unauthenticated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wiki_read_request_limit_unauthenticated"); else _explicitNullProperties?.Remove("wiki_read_request_limit_unauthenticated"); } }
+        private int? _explicitNullValueWikiReadRequestLimitUnauthenticated = default!;
         /// <summary>Maximum number of child items each user can add to work items or epics every minute. Applies to the `workItemHierarchyAddChildrenItems` GraphQL mutation, `childrenIds` in the `workItemUpdate` GraphQL mutation, the `/add_child` quick action, and the REST API endpoints for assigning an issue to an epic and assigning a child epic. Default: `300`. Set to `0` to disable the rate limit. Behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WorkItemHierarchyAddChildrenLimit { get => _explicitNullValueWorkItemHierarchyAddChildrenLimit; set { _explicitNullValueWorkItemHierarchyAddChildrenLimit = value; AdditionalData?.Remove("work_item_hierarchy_add_children_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_hierarchy_add_children_limit"); else _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); } }
-        private string? _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!;
-#nullable restore
-#else
-        public string WorkItemHierarchyAddChildrenLimit { get => _explicitNullValueWorkItemHierarchyAddChildrenLimit; set { _explicitNullValueWorkItemHierarchyAddChildrenLimit = value; AdditionalData?.Remove("work_item_hierarchy_add_children_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_hierarchy_add_children_limit"); else _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); } }
-        private string _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!;
-#endif
+        public int? WorkItemHierarchyAddChildrenLimit { get => _explicitNullValueWorkItemHierarchyAddChildrenLimit; set { _explicitNullValueWorkItemHierarchyAddChildrenLimit = value; AdditionalData?.Remove("work_item_hierarchy_add_children_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_hierarchy_add_children_limit"); else _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); } }
+        private int? _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!;
         /// <summary>The work_item_move_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -7885,25 +6086,25 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ai_governance_mcp_auditing_enabled", n => { AiGovernanceMcpAuditingEnabled = n.GetBoolValue(); } },
                 { "akismet_api_key", n => { AkismetApiKey = n.GetStringValue(); } },
                 { "akismet_enabled", n => { AkismetEnabled = n.GetBoolValue(); } },
-                { "allow_account_deletion", n => { AllowAccountDeletion = n.GetStringValue(); } },
-                { "allow_all_integrations", n => { AllowAllIntegrations = n.GetStringValue(); } },
-                { "allow_application_default_credentials_for_offline_transfer", n => { AllowApplicationDefaultCredentialsForOfflineTransfer = n.GetStringValue(); } },
-                { "allow_bypass_placeholder_confirmation", n => { AllowBypassPlaceholderConfirmation = n.GetStringValue(); } },
+                { "allow_account_deletion", n => { AllowAccountDeletion = n.GetBoolValue(); } },
+                { "allow_all_integrations", n => { AllowAllIntegrations = n.GetBoolValue(); } },
+                { "allow_application_default_credentials_for_offline_transfer", n => { AllowApplicationDefaultCredentialsForOfflineTransfer = n.GetBoolValue(); } },
+                { "allow_bypass_placeholder_confirmation", n => { AllowBypassPlaceholderConfirmation = n.GetBoolValue(); } },
                 { "allow_contribution_mapping_to_admins", n => { AllowContributionMappingToAdmins = n.GetStringValue(); } },
                 { "allow_deploy_tokens_and_keys_with_external_authn", n => { AllowDeployTokensAndKeysWithExternalAuthn = n.GetStringValue(); } },
-                { "allow_group_owners_to_manage_ldap", n => { AllowGroupOwnersToManageLdap = n.GetStringValue(); } },
+                { "allow_group_owners_to_manage_ldap", n => { AllowGroupOwnersToManageLdap = n.GetBoolValue(); } },
                 { "allow_local_requests_from_hooks_and_services", n => { AllowLocalRequestsFromHooksAndServices = n.GetBoolValue(); } },
-                { "allow_local_requests_from_system_hooks", n => { AllowLocalRequestsFromSystemHooks = n.GetStringValue(); } },
-                { "allow_local_requests_from_web_hooks_and_services", n => { AllowLocalRequestsFromWebHooksAndServices = n.GetStringValue(); } },
+                { "allow_local_requests_from_system_hooks", n => { AllowLocalRequestsFromSystemHooks = n.GetBoolValue(); } },
+                { "allow_local_requests_from_web_hooks_and_services", n => { AllowLocalRequestsFromWebHooksAndServices = n.GetBoolValue(); } },
                 { "allow_possible_spam", n => { AllowPossibleSpam = n.GetStringValue(); } },
-                { "allow_project_creation_for_guest_and_below", n => { AllowProjectCreationForGuestAndBelow = n.GetStringValue(); } },
+                { "allow_project_creation_for_guest_and_below", n => { AllowProjectCreationForGuestAndBelow = n.GetBoolValue(); } },
                 { "allow_runner_registration_token", n => { AllowRunnerRegistrationToken = n.GetBoolValue(); } },
-                { "allow_s3_compatible_storage_for_offline_transfer", n => { AllowS3CompatibleStorageForOfflineTransfer = n.GetStringValue(); } },
+                { "allow_s3_compatible_storage_for_offline_transfer", n => { AllowS3CompatibleStorageForOfflineTransfer = n.GetBoolValue(); } },
                 { "allow_top_level_group_owners_to_create_service_accounts", n => { AllowTopLevelGroupOwnersToCreateServiceAccounts = n.GetStringValue(); } },
-                { "allowed_integrations", n => { AllowedIntegrations = n.GetStringValue(); } },
+                { "allowed_integrations", n => { AllowedIntegrations = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "anonymous_searches_allowed", n => { AnonymousSearchesAllowed = n.GetStringValue(); } },
                 { "archive_builds_in_human_readable", n => { ArchiveBuildsInHumanReadable = n.GetStringValue(); } },
-                { "asciidoc_max_includes", n => { AsciidocMaxIncludes = n.GetStringValue(); } },
+                { "asciidoc_max_includes", n => { AsciidocMaxIncludes = n.GetIntValue(); } },
                 { "asset_proxy_allowlist", n => { AssetProxyAllowlist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "asset_proxy_enabled", n => { AssetProxyEnabled = n.GetBoolValue(); } },
                 { "asset_proxy_secret_key", n => { AssetProxySecretKey = n.GetStringValue(); } },
@@ -7911,22 +6112,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "asset_proxy_whitelist", n => { AssetProxyWhitelist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "audit_events_api_limit", n => { AuditEventsApiLimit = n.GetIntValue(); } },
                 { "authn_data_retention_cleanup_enabled", n => { AuthnDataRetentionCleanupEnabled = n.GetBoolValue(); } },
-                { "authorized_keys_enabled", n => { AuthorizedKeysEnabled = n.GetStringValue(); } },
-                { "auto_accept_awarded_achievements", n => { AutoAcceptAwardedAchievements = n.GetStringValue(); } },
+                { "authorized_keys_enabled", n => { AuthorizedKeysEnabled = n.GetBoolValue(); } },
+                { "auto_accept_awarded_achievements", n => { AutoAcceptAwardedAchievements = n.GetBoolValue(); } },
                 { "auto_ban_user_on_excessive_projects_download", n => { AutoBanUserOnExcessiveProjectsDownload = n.GetBoolValue(); } },
                 { "auto_devops_domain", n => { AutoDevopsDomain = n.GetStringValue(); } },
-                { "auto_devops_enabled", n => { AutoDevopsEnabled = n.GetStringValue(); } },
+                { "auto_devops_enabled", n => { AutoDevopsEnabled = n.GetBoolValue(); } },
                 { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetBoolValue(); } },
                 { "auto_duo_code_review_on_push_enabled", n => { AutoDuoCodeReviewOnPushEnabled = n.GetStringValue(); } },
                 { "autocomplete_users_limit", n => { AutocompleteUsersLimit = n.GetIntValue(); } },
                 { "autocomplete_users_unauthenticated_limit", n => { AutocompleteUsersUnauthenticatedLimit = n.GetIntValue(); } },
-                { "automatic_purchased_storage_allocation", n => { AutomaticPurchasedStorageAllocation = n.GetStringValue(); } },
+                { "automatic_purchased_storage_allocation", n => { AutomaticPurchasedStorageAllocation = n.GetBoolValue(); } },
                 { "background_operations_max_jobs", n => { BackgroundOperationsMaxJobs = n.GetStringValue(); } },
                 { "billed_users_scan_per_day_limit", n => { BilledUsersScanPerDayLimit = n.GetIntValue(); } },
                 { "billed_users_scan_per_hour_limit", n => { BilledUsersScanPerHourLimit = n.GetIntValue(); } },
                 { "billed_users_scan_per_minute_limit", n => { BilledUsersScanPerMinuteLimit = n.GetIntValue(); } },
                 { "bitbucket_server_import_limit", n => { BitbucketServerImportLimit = n.GetIntValue(); } },
-                { "block_jwt_for_reclaimed_paths", n => { BlockJwtForReclaimedPaths = n.GetStringValue(); } },
+                { "block_jwt_for_reclaimed_paths", n => { BlockJwtForReclaimedPaths = n.GetBoolValue(); } },
                 { "budget_cap_update_per_day_limit", n => { BudgetCapUpdatePerDayLimit = n.GetIntValue(); } },
                 { "budget_cap_update_per_hour_limit", n => { BudgetCapUpdatePerHourLimit = n.GetIntValue(); } },
                 { "budget_cap_update_per_minute_limit", n => { BudgetCapUpdatePerMinuteLimit = n.GetIntValue(); } },
@@ -7934,10 +6135,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "bulk_import_concurrent_pipeline_batch_limit", n => { BulkImportConcurrentPipelineBatchLimit = n.GetIntValue(); } },
                 { "bulk_import_enabled", n => { BulkImportEnabled = n.GetBoolValue(); } },
                 { "bulk_import_max_download_file", n => { BulkImportMaxDownloadFile = n.GetIntValue(); } },
-                { "bulk_import_max_download_file_size", n => { BulkImportMaxDownloadFileSize = n.GetStringValue(); } },
-                { "can_create_group", n => { CanCreateGroup = n.GetStringValue(); } },
+                { "bulk_import_max_download_file_size", n => { BulkImportMaxDownloadFileSize = n.GetIntValue(); } },
+                { "can_create_group", n => { CanCreateGroup = n.GetBoolValue(); } },
                 { "can_create_organization", n => { CanCreateOrganization = n.GetStringValue(); } },
-                { "check_namespace_plan", n => { CheckNamespacePlan = n.GetStringValue(); } },
+                { "check_namespace_plan", n => { CheckNamespacePlan = n.GetBoolValue(); } },
                 { "ci_cd_catalog_projects_allowlist", n => { CiCdCatalogProjectsAllowlist = n.GetStringValue(); } },
                 { "ci_cd_catalog_projects_allowlist_raw", n => { CiCdCatalogProjectsAllowlistRaw = n.GetStringValue(); } },
                 { "ci_delete_pipelines_in_seconds_limit_human_readable", n => { CiDeletePipelinesInSecondsLimitHumanReadable = n.GetStringValue(); } },
@@ -7951,10 +6152,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_max_includes", n => { CiMaxIncludes = n.GetIntValue(); } },
                 { "ci_max_job_candidates_per_pipeline", n => { CiMaxJobCandidatesPerPipeline = n.GetIntValue(); } },
                 { "ci_max_runner_managers_per_runner", n => { CiMaxRunnerManagersPerRunner = n.GetIntValue(); } },
-                { "ci_max_total_yaml_size_bytes", n => { CiMaxTotalYamlSizeBytes = n.GetStringValue(); } },
+                { "ci_max_total_yaml_size_bytes", n => { CiMaxTotalYamlSizeBytes = n.GetIntValue(); } },
                 { "ci_minutes_usage_projects_per_hour_limit", n => { CiMinutesUsageProjectsPerHourLimit = n.GetIntValue(); } },
                 { "ci_minutes_usage_projects_per_minute_limit", n => { CiMinutesUsageProjectsPerMinuteLimit = n.GetIntValue(); } },
-                { "ci_partitions_in_seconds_limit", n => { CiPartitionsInSecondsLimit = n.GetStringValue(); } },
+                { "ci_partitions_in_seconds_limit", n => { CiPartitionsInSecondsLimit = n.GetIntValue(); } },
                 { "ci_partitions_in_seconds_limit_human_readable", n => { CiPartitionsInSecondsLimitHumanReadable = n.GetStringValue(); } },
                 { "ci_runner_manager_cap_cleanup_backlog_limit", n => { CiRunnerManagerCapCleanupBacklogLimit = n.GetIntValue(); } },
                 { "ci_runner_manager_cap_deletions_per_run", n => { CiRunnerManagerCapDeletionsPerRun = n.GetIntValue(); } },
@@ -7970,14 +6171,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "concurrent_github_import_jobs_limit", n => { ConcurrentGithubImportJobsLimit = n.GetIntValue(); } },
                 { "concurrent_pull_request_import_jobs_limit", n => { ConcurrentPullRequestImportJobsLimit = n.GetIntValue(); } },
                 { "concurrent_relation_batch_export_limit", n => { ConcurrentRelationBatchExportLimit = n.GetIntValue(); } },
-                { "concurrent_relation_export_limit", n => { ConcurrentRelationExportLimit = n.GetStringValue(); } },
-                { "container_expiration_policies_enable_historic_entries", n => { ContainerExpirationPoliciesEnableHistoricEntries = n.GetStringValue(); } },
-                { "container_registry_cleanup_tags_service_max_list_size", n => { ContainerRegistryCleanupTagsServiceMaxListSize = n.GetStringValue(); } },
-                { "container_registry_delete_tags_service_timeout", n => { ContainerRegistryDeleteTagsServiceTimeout = n.GetStringValue(); } },
-                { "container_registry_expiration_policies_caching", n => { ContainerRegistryExpirationPoliciesCaching = n.GetStringValue(); } },
-                { "container_registry_expiration_policies_worker_capacity", n => { ContainerRegistryExpirationPoliciesWorkerCapacity = n.GetStringValue(); } },
+                { "concurrent_relation_export_limit", n => { ConcurrentRelationExportLimit = n.GetIntValue(); } },
+                { "container_expiration_policies_enable_historic_entries", n => { ContainerExpirationPoliciesEnableHistoricEntries = n.GetBoolValue(); } },
+                { "container_registry_cleanup_tags_service_max_list_size", n => { ContainerRegistryCleanupTagsServiceMaxListSize = n.GetIntValue(); } },
+                { "container_registry_delete_tags_service_timeout", n => { ContainerRegistryDeleteTagsServiceTimeout = n.GetIntValue(); } },
+                { "container_registry_expiration_policies_caching", n => { ContainerRegistryExpirationPoliciesCaching = n.GetBoolValue(); } },
+                { "container_registry_expiration_policies_worker_capacity", n => { ContainerRegistryExpirationPoliciesWorkerCapacity = n.GetIntValue(); } },
                 { "container_registry_token_expire_delay", n => { ContainerRegistryTokenExpireDelay = n.GetIntValue(); } },
-                { "create_organization_api_limit", n => { CreateOrganizationApiLimit = n.GetStringValue(); } },
+                { "create_organization_api_limit", n => { CreateOrganizationApiLimit = n.GetIntValue(); } },
                 { "credits_usage_per_day_limit", n => { CreditsUsagePerDayLimit = n.GetIntValue(); } },
                 { "credits_usage_per_hour_limit", n => { CreditsUsagePerHourLimit = n.GetIntValue(); } },
                 { "credits_usage_per_minute_limit", n => { CreditsUsagePerMinuteLimit = n.GetIntValue(); } },
@@ -7995,7 +6196,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "default_branch_protection", n => { DefaultBranchProtection = n.GetIntValue(); } },
                 { "default_branch_protection_defaults", n => { DefaultBranchProtectionDefaults = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultBranchProtectionDefaults>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultBranchProtectionDefaults.CreateFromDiscriminatorValue); } },
                 { "default_ci_config_path", n => { DefaultCiConfigPath = n.GetStringValue(); } },
-                { "default_dark_syntax_highlighting_theme", n => { DefaultDarkSyntaxHighlightingTheme = n.GetStringValue(); } },
+                { "default_dark_syntax_highlighting_theme", n => { DefaultDarkSyntaxHighlightingTheme = n.GetIntValue(); } },
                 { "default_group_visibility", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultGroupVisibility>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultGroupVisibility = default; _explicitNullProperties?.Remove("default_group_visibility"); AdditionalData["default_group_visibility"] = unknown; } else { DefaultGroupVisibility = parsed; AdditionalData.Remove("default_group_visibility"); } } },
                 { "default_preferred_language", n => { DefaultPreferredLanguage = n.GetStringValue(); } },
                 { "default_project_creation", n => { DefaultProjectCreation = n.GetIntValue(); } },
@@ -8005,36 +6206,36 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "default_remove_source_branch_after_merge", n => { DefaultRemoveSourceBranchAfterMerge = n.GetBoolValue(); } },
                 { "default_search_scope", n => { DefaultSearchScope = n.GetStringValue(); } },
                 { "default_snippet_visibility", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultSnippetVisibility>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultSnippetVisibility = default; _explicitNullProperties?.Remove("default_snippet_visibility"); AdditionalData["default_snippet_visibility"] = unknown; } else { DefaultSnippetVisibility = parsed; AdditionalData.Remove("default_snippet_visibility"); } } },
-                { "default_syntax_highlighting_theme", n => { DefaultSyntaxHighlightingTheme = n.GetStringValue(); } },
+                { "default_syntax_highlighting_theme", n => { DefaultSyntaxHighlightingTheme = n.GetIntValue(); } },
                 { "delay_user_account_self_deletion", n => { DelayUserAccountSelfDeletion = n.GetStringValue(); } },
-                { "delete_inactive_projects", n => { DeleteInactiveProjects = n.GetStringValue(); } },
+                { "delete_inactive_projects", n => { DeleteInactiveProjects = n.GetBoolValue(); } },
                 { "delete_merged_branches_limit", n => { DeleteMergedBranchesLimit = n.GetStringValue(); } },
-                { "delete_unconfirmed_users", n => { DeleteUnconfirmedUsers = n.GetStringValue(); } },
-                { "deletion_adjourned_period", n => { DeletionAdjournedPeriod = n.GetStringValue(); } },
+                { "delete_unconfirmed_users", n => { DeleteUnconfirmedUsers = n.GetBoolValue(); } },
+                { "deletion_adjourned_period", n => { DeletionAdjournedPeriod = n.GetIntValue(); } },
                 { "deny_all_requests_except_allowed", n => { DenyAllRequestsExceptAllowed = n.GetStringValue(); } },
-                { "dependency_firewall_policies_per_configuration_limit", n => { DependencyFirewallPoliciesPerConfigurationLimit = n.GetStringValue(); } },
+                { "dependency_firewall_policies_per_configuration_limit", n => { DependencyFirewallPoliciesPerConfigurationLimit = n.GetIntValue(); } },
                 { "dependency_management_settings", n => { DependencyManagementSettings = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDependencyManagementSettings>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDependencyManagementSettings.CreateFromDiscriminatorValue); } },
-                { "dependency_scanning_sbom_scan_api_download_limit", n => { DependencyScanningSbomScanApiDownloadLimit = n.GetStringValue(); } },
-                { "dependency_scanning_sbom_scan_api_upload_limit", n => { DependencyScanningSbomScanApiUploadLimit = n.GetStringValue(); } },
+                { "dependency_scanning_sbom_scan_api_download_limit", n => { DependencyScanningSbomScanApiDownloadLimit = n.GetIntValue(); } },
+                { "dependency_scanning_sbom_scan_api_upload_limit", n => { DependencyScanningSbomScanApiUploadLimit = n.GetIntValue(); } },
                 { "description_and_note_max_size", n => { DescriptionAndNoteMaxSize = n.GetIntValue(); } },
                 { "diagramsnet_enabled", n => { DiagramsnetEnabled = n.GetBoolValue(); } },
                 { "diagramsnet_url", n => { DiagramsnetUrl = n.GetStringValue(); } },
-                { "diff_max_commits", n => { DiffMaxCommits = n.GetStringValue(); } },
-                { "diff_max_files", n => { DiffMaxFiles = n.GetStringValue(); } },
-                { "diff_max_lines", n => { DiffMaxLines = n.GetStringValue(); } },
-                { "diff_max_patch_bytes", n => { DiffMaxPatchBytes = n.GetStringValue(); } },
-                { "diff_max_versions", n => { DiffMaxVersions = n.GetStringValue(); } },
+                { "diff_max_commits", n => { DiffMaxCommits = n.GetIntValue(); } },
+                { "diff_max_files", n => { DiffMaxFiles = n.GetIntValue(); } },
+                { "diff_max_lines", n => { DiffMaxLines = n.GetIntValue(); } },
+                { "diff_max_patch_bytes", n => { DiffMaxPatchBytes = n.GetIntValue(); } },
+                { "diff_max_versions", n => { DiffMaxVersions = n.GetIntValue(); } },
                 { "disable_admin_oauth_scopes", n => { DisableAdminOauthScopes = n.GetBoolValue(); } },
                 { "disable_feed_token", n => { DisableFeedToken = n.GetBoolValue(); } },
-                { "disable_invite_members", n => { DisableInviteMembers = n.GetStringValue(); } },
+                { "disable_invite_members", n => { DisableInviteMembers = n.GetBoolValue(); } },
                 { "disable_overriding_approvers_per_merge_request", n => { DisableOverridingApproversPerMergeRequest = n.GetBoolValue(); } },
-                { "disable_password_authentication_for_users_with_sso_identities", n => { DisablePasswordAuthenticationForUsersWithSsoIdentities = n.GetStringValue(); } },
+                { "disable_password_authentication_for_users_with_sso_identities", n => { DisablePasswordAuthenticationForUsersWithSsoIdentities = n.GetBoolValue(); } },
                 { "disable_personal_access_tokens", n => { DisablePersonalAccessTokens = n.GetBoolValue(); } },
                 { "disabled_direct_code_suggestions", n => { DisabledDirectCodeSuggestions = n.GetBoolValue(); } },
                 { "disabled_oauth_sign_in_sources", n => { DisabledOauthSignInSources = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "discussions_resolve_limit", n => { DiscussionsResolveLimit = n.GetIntValue(); } },
                 { "display_gitlab_credits_user_data", n => { DisplayGitlabCreditsUserData = n.GetStringValue(); } },
-                { "dns_rebinding_protection_enabled", n => { DnsRebindingProtectionEnabled = n.GetStringValue(); } },
+                { "dns_rebinding_protection_enabled", n => { DnsRebindingProtectionEnabled = n.GetBoolValue(); } },
                 { "domain_allowlist", n => { DomainAllowlist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "domain_allowlist_raw", n => { DomainAllowlistRaw = n.GetStringValue(); } },
                 { "domain_denylist", n => { DomainDenylist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -8044,7 +6245,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "draft_notes_create_limit", n => { DraftNotesCreateLimit = n.GetIntValue(); } },
                 { "dsa_key_restriction", n => { DsaKeyRestriction = n.GetIntValue(); } },
                 { "duo_agent_platform_concurrent_sessions_limit", n => { DuoAgentPlatformConcurrentSessionsLimit = n.GetIntValue(); } },
-                { "duo_agent_platform_enabled", n => { DuoAgentPlatformEnabled = n.GetStringValue(); } },
+                { "duo_agent_platform_enabled", n => { DuoAgentPlatformEnabled = n.GetBoolValue(); } },
                 { "duo_auto_mode_availability", n => { DuoAutoModeAvailability = n.GetStringValue(); } },
                 { "duo_auto_mode_enabled", n => { DuoAutoModeEnabled = n.GetStringValue(); } },
                 { "duo_availability", n => { DuoAvailability = n.GetStringValue(); } },
@@ -8071,8 +6272,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "duo_scheduled_automations_availability", n => { DuoScheduledAutomationsAvailability = n.GetStringValue(); } },
                 { "duo_scheduled_automations_enabled", n => { DuoScheduledAutomationsEnabled = n.GetBoolValue(); } },
                 { "duo_template_project_id", n => { DuoTemplateProjectId = n.GetIntValue(); } },
-                { "duo_token_usage_tracking_enabled", n => { DuoTokenUsageTrackingEnabled = n.GetStringValue(); } },
-                { "duo_workflow_file_attachments_enabled", n => { DuoWorkflowFileAttachmentsEnabled = n.GetStringValue(); } },
+                { "duo_token_usage_tracking_enabled", n => { DuoTokenUsageTrackingEnabled = n.GetBoolValue(); } },
+                { "duo_workflow_file_attachments_enabled", n => { DuoWorkflowFileAttachmentsEnabled = n.GetBoolValue(); } },
                 { "duo_workflow_oauth_application_id", n => { DuoWorkflowOauthApplicationId = n.GetStringValue(); } },
                 { "duo_workflows_default_image_registry", n => { DuoWorkflowsDefaultImageRegistry = n.GetStringValue(); } },
                 { "dynamic_client_registration_enabled", n => { DynamicClientRegistrationEnabled = n.GetStringValue(); } },
@@ -8098,32 +6299,32 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "elasticsearch_client_adapter", n => { ElasticsearchClientAdapter = n.GetStringValue(); } },
                 { "elasticsearch_client_request_timeout", n => { ElasticsearchClientRequestTimeout = n.GetStringValue(); } },
                 { "elasticsearch_code_scope", n => { ElasticsearchCodeScope = n.GetStringValue(); } },
-                { "elasticsearch_indexed_field_length_limit", n => { ElasticsearchIndexedFieldLengthLimit = n.GetStringValue(); } },
-                { "elasticsearch_indexed_file_size_limit_kb", n => { ElasticsearchIndexedFileSizeLimitKb = n.GetStringValue(); } },
+                { "elasticsearch_indexed_field_length_limit", n => { ElasticsearchIndexedFieldLengthLimit = n.GetIntValue(); } },
+                { "elasticsearch_indexed_file_size_limit_kb", n => { ElasticsearchIndexedFileSizeLimitKb = n.GetIntValue(); } },
                 { "elasticsearch_indexing", n => { ElasticsearchIndexing = n.GetBoolValue(); } },
                 { "elasticsearch_indexing_timeout_minutes", n => { ElasticsearchIndexingTimeoutMinutes = n.GetStringValue(); } },
                 { "elasticsearch_limit_indexing", n => { ElasticsearchLimitIndexing = n.GetBoolValue(); } },
-                { "elasticsearch_max_bulk_concurrency", n => { ElasticsearchMaxBulkConcurrency = n.GetStringValue(); } },
-                { "elasticsearch_max_bulk_size_mb", n => { ElasticsearchMaxBulkSizeMb = n.GetStringValue(); } },
-                { "elasticsearch_max_code_indexing_concurrency", n => { ElasticsearchMaxCodeIndexingConcurrency = n.GetStringValue(); } },
+                { "elasticsearch_max_bulk_concurrency", n => { ElasticsearchMaxBulkConcurrency = n.GetIntValue(); } },
+                { "elasticsearch_max_bulk_size_mb", n => { ElasticsearchMaxBulkSizeMb = n.GetIntValue(); } },
+                { "elasticsearch_max_code_indexing_concurrency", n => { ElasticsearchMaxCodeIndexingConcurrency = n.GetIntValue(); } },
                 { "elasticsearch_namespace_ids", n => { ElasticsearchNamespaceIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "elasticsearch_password", n => { ElasticsearchPassword = n.GetStringValue(); } },
                 { "elasticsearch_pause_indexing", n => { ElasticsearchPauseIndexing = n.GetBoolValue(); } },
                 { "elasticsearch_project_ids", n => { ElasticsearchProjectIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
-                { "elasticsearch_replicas", n => { ElasticsearchReplicas = n.GetStringValue(); } },
-                { "elasticsearch_requeue_workers", n => { ElasticsearchRequeueWorkers = n.GetStringValue(); } },
-                { "elasticsearch_retry_on_failure", n => { ElasticsearchRetryOnFailure = n.GetStringValue(); } },
+                { "elasticsearch_replicas", n => { ElasticsearchReplicas = n.GetIntValue(); } },
+                { "elasticsearch_requeue_workers", n => { ElasticsearchRequeueWorkers = n.GetBoolValue(); } },
+                { "elasticsearch_retry_on_failure", n => { ElasticsearchRetryOnFailure = n.GetIntValue(); } },
                 { "elasticsearch_search", n => { ElasticsearchSearch = n.GetBoolValue(); } },
-                { "elasticsearch_shards", n => { ElasticsearchShards = n.GetStringValue(); } },
+                { "elasticsearch_shards", n => { ElasticsearchShards = n.GetIntValue(); } },
                 { "elasticsearch_url", n => { ElasticsearchUrl = n.GetStringValue(); } },
                 { "elasticsearch_username", n => { ElasticsearchUsername = n.GetStringValue(); } },
-                { "elasticsearch_worker_number_of_shards", n => { ElasticsearchWorkerNumberOfShards = n.GetStringValue(); } },
+                { "elasticsearch_worker_number_of_shards", n => { ElasticsearchWorkerNumberOfShards = n.GetIntValue(); } },
                 { "email_additional_text", n => { EmailAdditionalText = n.GetStringValue(); } },
                 { "email_author_in_body", n => { EmailAuthorInBody = n.GetBoolValue(); } },
                 { "email_confirmation_setting", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestEmailConfirmationSetting>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEmailConfirmationSetting = default; _explicitNullProperties?.Remove("email_confirmation_setting"); AdditionalData["email_confirmation_setting"] = unknown; } else { EmailConfirmationSetting = parsed; AdditionalData.Remove("email_confirmation_setting"); } } },
                 { "email_otp_enabled", n => { EmailOtpEnabled = n.GetBoolValue(); } },
                 { "email_restrictions", n => { EmailRestrictions = n.GetStringValue(); } },
-                { "email_restrictions_enabled", n => { EmailRestrictionsEnabled = n.GetStringValue(); } },
+                { "email_restrictions_enabled", n => { EmailRestrictionsEnabled = n.GetBoolValue(); } },
                 { "enable_artifact_external_redirect_warning_page", n => { EnableArtifactExternalRedirectWarningPage = n.GetBoolValue(); } },
                 { "enable_language_server_restrictions", n => { EnableLanguageServerRestrictions = n.GetBoolValue(); } },
                 { "enable_member_promotion_management", n => { EnableMemberPromotionManagement = n.GetStringValue(); } },
@@ -8132,9 +6333,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "enforce_ci_inbound_job_token_scope_enabled", n => { EnforceCiInboundJobTokenScopeEnabled = n.GetStringValue(); } },
                 { "enforce_email_subaddress_restrictions", n => { EnforceEmailSubaddressRestrictions = n.GetStringValue(); } },
                 { "enforce_granular_tokens", n => { EnforceGranularTokens = n.GetStringValue(); } },
-                { "enforce_namespace_storage_limit", n => { EnforceNamespaceStorageLimit = n.GetStringValue(); } },
-                { "enforce_pipl_compliance", n => { EnforcePiplCompliance = n.GetStringValue(); } },
-                { "enforce_terms", n => { EnforceTerms = n.GetStringValue(); } },
+                { "enforce_namespace_storage_limit", n => { EnforceNamespaceStorageLimit = n.GetBoolValue(); } },
+                { "enforce_pipl_compliance", n => { EnforcePiplCompliance = n.GetBoolValue(); } },
+                { "enforce_terms", n => { EnforceTerms = n.GetBoolValue(); } },
                 { "environment_delete_rows_limit_per_user", n => { EnvironmentDeleteRowsLimitPerUser = n.GetIntValue(); } },
                 { "epic_move_list_limit", n => { EpicMoveListLimit = n.GetStringValue(); } },
                 { "error_tracking_api_url", n => { ErrorTrackingApiUrl = n.GetStringValue(); } },
@@ -8143,23 +6344,23 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "external_auth_client_key", n => { ExternalAuthClientKey = n.GetStringValue(); } },
                 { "external_auth_client_key_pass", n => { ExternalAuthClientKeyPass = n.GetStringValue(); } },
                 { "external_authorization_service_default_label", n => { ExternalAuthorizationServiceDefaultLabel = n.GetStringValue(); } },
-                { "external_authorization_service_enabled", n => { ExternalAuthorizationServiceEnabled = n.GetStringValue(); } },
-                { "external_authorization_service_timeout", n => { ExternalAuthorizationServiceTimeout = n.GetStringValue(); } },
+                { "external_authorization_service_enabled", n => { ExternalAuthorizationServiceEnabled = n.GetBoolValue(); } },
+                { "external_authorization_service_timeout", n => { ExternalAuthorizationServiceTimeout = n.GetDoubleValue(); } },
                 { "external_authorization_service_url", n => { ExternalAuthorizationServiceUrl = n.GetStringValue(); } },
-                { "external_pipeline_validation_service_timeout", n => { ExternalPipelineValidationServiceTimeout = n.GetStringValue(); } },
+                { "external_pipeline_validation_service_timeout", n => { ExternalPipelineValidationServiceTimeout = n.GetIntValue(); } },
                 { "external_pipeline_validation_service_token", n => { ExternalPipelineValidationServiceToken = n.GetStringValue(); } },
                 { "external_pipeline_validation_service_url", n => { ExternalPipelineValidationServiceUrl = n.GetStringValue(); } },
-                { "failed_login_attempts_unlock_period_in_minutes", n => { FailedLoginAttemptsUnlockPeriodInMinutes = n.GetStringValue(); } },
+                { "failed_login_attempts_unlock_period_in_minutes", n => { FailedLoginAttemptsUnlockPeriodInMinutes = n.GetIntValue(); } },
                 { "feature_flag_user_list_write_bytes_limit_per_user", n => { FeatureFlagUserListWriteBytesLimitPerUser = n.GetIntValue(); } },
                 { "fetch_observability_alerts_from_cloud", n => { FetchObservabilityAlertsFromCloud = n.GetStringValue(); } },
                 { "file_template_project_id", n => { FileTemplateProjectId = n.GetIntValue(); } },
-                { "first_day_of_week", n => { FirstDayOfWeek = n.GetStringValue(); } },
+                { "first_day_of_week", n => { FirstDayOfWeek = n.GetIntValue(); } },
                 { "floc_enabled", n => { FlocEnabled = n.GetBoolValue(); } },
                 { "force_pages_access_control", n => { ForcePagesAccessControl = n.GetStringValue(); } },
                 { "foundational_agents_default_enabled", n => { FoundationalAgentsDefaultEnabled = n.GetStringValue(); } },
                 { "foundational_agents_statuses", n => { FoundationalAgentsStatuses = n.GetStringValue(); } },
                 { "geo_node_allowed_ips", n => { GeoNodeAllowedIps = n.GetStringValue(); } },
-                { "geo_status_timeout", n => { GeoStatusTimeout = n.GetStringValue(); } },
+                { "geo_status_timeout", n => { GeoStatusTimeout = n.GetIntValue(); } },
                 { "git_push_per_project_limit", n => { GitPushPerProjectLimit = n.GetIntValue(); } },
                 { "git_push_pipeline_limit", n => { GitPushPipelineLimit = n.GetIntValue(); } },
                 { "git_rate_limit_users_alertlist", n => { GitRateLimitUsersAlertlist = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -8169,11 +6370,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "gitaly_timeout_fast", n => { GitalyTimeoutFast = n.GetIntValue(); } },
                 { "gitaly_timeout_medium", n => { GitalyTimeoutMedium = n.GetIntValue(); } },
                 { "gitea_import_limit", n => { GiteaImportLimit = n.GetIntValue(); } },
-                { "github_gists_import_limit", n => { GithubGistsImportLimit = n.GetStringValue(); } },
-                { "gitlab_dedicated_instance", n => { GitlabDedicatedInstance = n.GetStringValue(); } },
-                { "gitlab_environment_toolkit_instance", n => { GitlabEnvironmentToolkitInstance = n.GetStringValue(); } },
-                { "gitlab_product_usage_data_enabled", n => { GitlabProductUsageDataEnabled = n.GetStringValue(); } },
-                { "gitlab_shell_operation_limit", n => { GitlabShellOperationLimit = n.GetStringValue(); } },
+                { "github_gists_import_limit", n => { GithubGistsImportLimit = n.GetIntValue(); } },
+                { "gitlab_dedicated_instance", n => { GitlabDedicatedInstance = n.GetBoolValue(); } },
+                { "gitlab_environment_toolkit_instance", n => { GitlabEnvironmentToolkitInstance = n.GetBoolValue(); } },
+                { "gitlab_product_usage_data_enabled", n => { GitlabProductUsageDataEnabled = n.GetBoolValue(); } },
+                { "gitlab_shell_operation_limit", n => { GitlabShellOperationLimit = n.GetIntValue(); } },
                 { "gitlab_shell_operation_per_actor_limit", n => { GitlabShellOperationPerActorLimit = n.GetIntValue(); } },
                 { "gitpod_enabled", n => { GitpodEnabled = n.GetBoolValue(); } },
                 { "gitpod_url", n => { GitpodUrl = n.GetStringValue(); } },
@@ -8197,31 +6398,31 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "granular_tokens_enforced_after", n => { GranularTokensEnforcedAfter = n.GetStringValue(); } },
                 { "graphql_participant_fields_request_limit", n => { GraphqlParticipantFieldsRequestLimit = n.GetIntValue(); } },
                 { "gravatar_enabled", n => { GravatarEnabled = n.GetBoolValue(); } },
-                { "group_api_limit", n => { GroupApiLimit = n.GetStringValue(); } },
-                { "group_archive_unarchive_api_limit", n => { GroupArchiveUnarchiveApiLimit = n.GetStringValue(); } },
+                { "group_api_limit", n => { GroupApiLimit = n.GetIntValue(); } },
+                { "group_archive_unarchive_api_limit", n => { GroupArchiveUnarchiveApiLimit = n.GetIntValue(); } },
                 { "group_audit_events_api_limit", n => { GroupAuditEventsApiLimit = n.GetIntValue(); } },
-                { "group_create_limit", n => { GroupCreateLimit = n.GetStringValue(); } },
-                { "group_download_export_limit", n => { GroupDownloadExportLimit = n.GetStringValue(); } },
-                { "group_export_limit", n => { GroupExportLimit = n.GetStringValue(); } },
-                { "group_hooks_create_limit", n => { GroupHooksCreateLimit = n.GetStringValue(); } },
-                { "group_import_limit", n => { GroupImportLimit = n.GetStringValue(); } },
-                { "group_invited_groups_api_limit", n => { GroupInvitedGroupsApiLimit = n.GetStringValue(); } },
+                { "group_create_limit", n => { GroupCreateLimit = n.GetIntValue(); } },
+                { "group_download_export_limit", n => { GroupDownloadExportLimit = n.GetIntValue(); } },
+                { "group_export_limit", n => { GroupExportLimit = n.GetIntValue(); } },
+                { "group_hooks_create_limit", n => { GroupHooksCreateLimit = n.GetIntValue(); } },
+                { "group_import_limit", n => { GroupImportLimit = n.GetIntValue(); } },
+                { "group_invited_groups_api_limit", n => { GroupInvitedGroupsApiLimit = n.GetIntValue(); } },
                 { "group_owners_can_manage_default_branch_protection", n => { GroupOwnersCanManageDefaultBranchProtection = n.GetBoolValue(); } },
-                { "group_projects_api_limit", n => { GroupProjectsApiLimit = n.GetStringValue(); } },
+                { "group_projects_api_limit", n => { GroupProjectsApiLimit = n.GetIntValue(); } },
                 { "group_relations_export_download_limit", n => { GroupRelationsExportDownloadLimit = n.GetIntValue(); } },
                 { "group_relations_export_limit", n => { GroupRelationsExportLimit = n.GetIntValue(); } },
                 { "group_runner_token_expiration_interval", n => { GroupRunnerTokenExpirationInterval = n.GetIntValue(); } },
-                { "group_secrets_limit", n => { GroupSecretsLimit = n.GetStringValue(); } },
-                { "group_shared_groups_api_limit", n => { GroupSharedGroupsApiLimit = n.GetStringValue(); } },
-                { "groups_api_limit", n => { GroupsApiLimit = n.GetStringValue(); } },
+                { "group_secrets_limit", n => { GroupSecretsLimit = n.GetIntValue(); } },
+                { "group_shared_groups_api_limit", n => { GroupSharedGroupsApiLimit = n.GetIntValue(); } },
+                { "groups_api_limit", n => { GroupsApiLimit = n.GetIntValue(); } },
                 { "hand_raise_lead_create_limit", n => { HandRaiseLeadCreateLimit = n.GetIntValue(); } },
-                { "hashed_storage_enabled", n => { HashedStorageEnabled = n.GetStringValue(); } },
-                { "helm_max_packages_count", n => { HelmMaxPackagesCount = n.GetStringValue(); } },
+                { "hashed_storage_enabled", n => { HashedStorageEnabled = n.GetBoolValue(); } },
+                { "helm_max_packages_count", n => { HelmMaxPackagesCount = n.GetIntValue(); } },
                 { "help_page_documentation_base_url", n => { HelpPageDocumentationBaseUrl = n.GetStringValue(); } },
                 { "help_page_hide_commercial_content", n => { HelpPageHideCommercialContent = n.GetBoolValue(); } },
                 { "help_page_support_url", n => { HelpPageSupportUrl = n.GetStringValue(); } },
                 { "help_page_text", n => { HelpPageText = n.GetStringValue(); } },
-                { "hide_third_party_offers", n => { HideThirdPartyOffers = n.GetStringValue(); } },
+                { "hide_third_party_offers", n => { HideThirdPartyOffers = n.GetBoolValue(); } },
                 { "home_page_url", n => { HomePageUrl = n.GetStringValue(); } },
                 { "housekeeping_enabled", n => { HousekeepingEnabled = n.GetBoolValue(); } },
                 { "housekeeping_full_repack_period", n => { HousekeepingFullRepackPeriod = n.GetIntValue(); } },
@@ -8232,20 +6433,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "iframe_rendering_allowlist", n => { IframeRenderingAllowlist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "iframe_rendering_allowlist_raw", n => { IframeRenderingAllowlistRaw = n.GetStringValue(); } },
                 { "iframe_rendering_enabled", n => { IframeRenderingEnabled = n.GetBoolValue(); } },
-                { "import_jobs_concurrency_limit", n => { ImportJobsConcurrencyLimit = n.GetStringValue(); } },
+                { "import_jobs_concurrency_limit", n => { ImportJobsConcurrencyLimit = n.GetIntValue(); } },
                 { "import_sources", n => { ImportSources = n.GetCollectionOfEnumValues<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestImportSourcesItem>()?.AsList(); } },
-                { "inactive_projects_delete_after_months", n => { InactiveProjectsDeleteAfterMonths = n.GetStringValue(); } },
-                { "inactive_projects_min_size_mb", n => { InactiveProjectsMinSizeMb = n.GetStringValue(); } },
-                { "inactive_projects_send_warning_email_after_months", n => { InactiveProjectsSendWarningEmailAfterMonths = n.GetStringValue(); } },
-                { "inactive_resource_access_tokens_delete_after_days", n => { InactiveResourceAccessTokensDeleteAfterDays = n.GetStringValue(); } },
-                { "include_optional_metrics_in_service_ping", n => { IncludeOptionalMetricsInServicePing = n.GetStringValue(); } },
+                { "inactive_projects_delete_after_months", n => { InactiveProjectsDeleteAfterMonths = n.GetIntValue(); } },
+                { "inactive_projects_min_size_mb", n => { InactiveProjectsMinSizeMb = n.GetIntValue(); } },
+                { "inactive_projects_send_warning_email_after_months", n => { InactiveProjectsSendWarningEmailAfterMonths = n.GetIntValue(); } },
+                { "inactive_resource_access_tokens_delete_after_days", n => { InactiveResourceAccessTokensDeleteAfterDays = n.GetIntValue(); } },
+                { "include_optional_metrics_in_service_ping", n => { IncludeOptionalMetricsInServicePing = n.GetBoolValue(); } },
                 { "insights_query_limit", n => { InsightsQueryLimit = n.GetIntValue(); } },
                 { "instance_level_ai_beta_features_enabled", n => { InstanceLevelAiBetaFeaturesEnabled = n.GetStringValue(); } },
                 { "instance_token_prefix", n => { InstanceTokenPrefix = n.GetStringValue(); } },
                 { "invisible_captcha_enabled", n => { InvisibleCaptchaEnabled = n.GetBoolValue(); } },
                 { "invitation_flow_enforcement", n => { InvitationFlowEnforcement = n.GetStringValue(); } },
                 { "ipv6_rate_limit_prefix_length", n => { Ipv6RateLimitPrefixLength = n.GetStringValue(); } },
-                { "issuable_csv_import_limit", n => { IssuableCsvImportLimit = n.GetStringValue(); } },
+                { "issuable_csv_import_limit", n => { IssuableCsvImportLimit = n.GetIntValue(); } },
                 { "issues_analytics_limit", n => { IssuesAnalyticsLimit = n.GetIntValue(); } },
                 { "issues_create_limit", n => { IssuesCreateLimit = n.GetIntValue(); } },
                 { "jira_connect_additional_audience_url", n => { JiraConnectAdditionalAudienceUrl = n.GetStringValue(); } },
@@ -8259,12 +6460,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "job_erase_limit_per_user_project", n => { JobEraseLimitPerUserProject = n.GetIntValue(); } },
                 { "job_play_limit_per_user_project", n => { JobPlayLimitPerUserProject = n.GetIntValue(); } },
                 { "job_retry_limit_per_user_project", n => { JobRetryLimitPerUserProject = n.GetIntValue(); } },
-                { "keep_latest_artifact", n => { KeepLatestArtifact = n.GetStringValue(); } },
-                { "kroki_diagram_proxy_enabled", n => { KrokiDiagramProxyEnabled = n.GetStringValue(); } },
+                { "keep_latest_artifact", n => { KeepLatestArtifact = n.GetBoolValue(); } },
+                { "kroki_diagram_proxy_enabled", n => { KrokiDiagramProxyEnabled = n.GetBoolValue(); } },
                 { "kroki_enabled", n => { KrokiEnabled = n.GetBoolValue(); } },
-                { "kroki_formats", n => { KrokiFormats = n.GetStringValue(); } },
+                { "kroki_formats", n => { KrokiFormats = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty.CreateFromDiscriminatorValue); } },
                 { "kroki_url", n => { KrokiUrl = n.GetStringValue(); } },
-                { "label_delete_limit", n => { LabelDeleteLimit = n.GetStringValue(); } },
+                { "label_delete_limit", n => { LabelDeleteLimit = n.GetIntValue(); } },
                 { "local_markdown_version", n => { LocalMarkdownVersion = n.GetIntValue(); } },
                 { "lock_ai_audit_events_storage_enabled", n => { LockAiAuditEventsStorageEnabled = n.GetBoolValue(); } },
                 { "lock_ai_governance_dap_dashboard_enabled", n => { LockAiGovernanceDapDashboardEnabled = n.GetBoolValue(); } },
@@ -8280,9 +6481,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "lock_duo_remote_flows_enabled", n => { LockDuoRemoteFlowsEnabled = n.GetBoolValue(); } },
                 { "lock_duo_scheduled_automations_enabled", n => { LockDuoScheduledAutomationsEnabled = n.GetBoolValue(); } },
                 { "lock_memberships_to_ldap", n => { LockMembershipsToLdap = n.GetStringValue(); } },
-                { "lock_memberships_to_saml", n => { LockMembershipsToSaml = n.GetStringValue(); } },
+                { "lock_memberships_to_saml", n => { LockMembershipsToSaml = n.GetBoolValue(); } },
                 { "lock_model_prompt_cache_enabled", n => { LockModelPromptCacheEnabled = n.GetStringValue(); } },
-                { "lock_require_sha_for_merge", n => { LockRequireShaForMerge = n.GetStringValue(); } },
+                { "lock_require_sha_for_merge", n => { LockRequireShaForMerge = n.GetBoolValue(); } },
                 { "lock_resource_access_token_notify_inherited", n => { LockResourceAccessTokenNotifyInherited = n.GetStringValue(); } },
                 { "logging_field_dual_emit_target", n => { LoggingFieldDualEmitTarget = n.GetIntValue(); } },
                 { "logging_field_schema_version", n => { LoggingFieldSchemaVersion = n.GetIntValue(); } },
@@ -8302,28 +6503,28 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "max_export_size", n => { MaxExportSize = n.GetIntValue(); } },
                 { "max_github_response_json_value_count", n => { MaxGithubResponseJsonValueCount = n.GetIntValue(); } },
                 { "max_github_response_size_limit", n => { MaxGithubResponseSizeLimit = n.GetIntValue(); } },
-                { "max_http_decompressed_size", n => { MaxHttpDecompressedSize = n.GetStringValue(); } },
-                { "max_http_response_csv_structural_chars", n => { MaxHttpResponseCsvStructuralChars = n.GetStringValue(); } },
-                { "max_http_response_json_depth", n => { MaxHttpResponseJsonDepth = n.GetStringValue(); } },
-                { "max_http_response_json_structural_chars", n => { MaxHttpResponseJsonStructuralChars = n.GetStringValue(); } },
-                { "max_http_response_size_limit", n => { MaxHttpResponseSizeLimit = n.GetStringValue(); } },
-                { "max_http_response_xml_structural_chars", n => { MaxHttpResponseXmlStructuralChars = n.GetStringValue(); } },
+                { "max_http_decompressed_size", n => { MaxHttpDecompressedSize = n.GetIntValue(); } },
+                { "max_http_response_csv_structural_chars", n => { MaxHttpResponseCsvStructuralChars = n.GetIntValue(); } },
+                { "max_http_response_json_depth", n => { MaxHttpResponseJsonDepth = n.GetIntValue(); } },
+                { "max_http_response_json_structural_chars", n => { MaxHttpResponseJsonStructuralChars = n.GetIntValue(); } },
+                { "max_http_response_size_limit", n => { MaxHttpResponseSizeLimit = n.GetIntValue(); } },
+                { "max_http_response_xml_structural_chars", n => { MaxHttpResponseXmlStructuralChars = n.GetIntValue(); } },
                 { "max_import_record_size", n => { MaxImportRecordSize = n.GetIntValue(); } },
                 { "max_import_remote_file_size", n => { MaxImportRemoteFileSize = n.GetIntValue(); } },
                 { "max_import_size", n => { MaxImportSize = n.GetIntValue(); } },
-                { "max_login_attempts", n => { MaxLoginAttempts = n.GetStringValue(); } },
+                { "max_login_attempts", n => { MaxLoginAttempts = n.GetIntValue(); } },
                 { "max_number_of_repository_downloads", n => { MaxNumberOfRepositoryDownloads = n.GetIntValue(); } },
                 { "max_number_of_repository_downloads_within_time_period", n => { MaxNumberOfRepositoryDownloadsWithinTimePeriod = n.GetIntValue(); } },
                 { "max_pages_custom_domains_per_project", n => { MaxPagesCustomDomainsPerProject = n.GetIntValue(); } },
                 { "max_pages_size", n => { MaxPagesSize = n.GetIntValue(); } },
-                { "max_personal_access_token_lifetime", n => { MaxPersonalAccessTokenLifetime = n.GetStringValue(); } },
+                { "max_personal_access_token_lifetime", n => { MaxPersonalAccessTokenLifetime = n.GetIntValue(); } },
                 { "max_refs_per_push", n => { MaxRefsPerPush = n.GetIntValue(); } },
-                { "max_ssh_key_lifetime", n => { MaxSshKeyLifetime = n.GetStringValue(); } },
+                { "max_ssh_key_lifetime", n => { MaxSshKeyLifetime = n.GetIntValue(); } },
                 { "max_terraform_state_size_bytes", n => { MaxTerraformStateSizeBytes = n.GetIntValue(); } },
-                { "max_yaml_depth", n => { MaxYamlDepth = n.GetStringValue(); } },
-                { "max_yaml_size_bytes", n => { MaxYamlSizeBytes = n.GetStringValue(); } },
+                { "max_yaml_depth", n => { MaxYamlDepth = n.GetIntValue(); } },
+                { "max_yaml_size_bytes", n => { MaxYamlSizeBytes = n.GetIntValue(); } },
                 { "mcp_server_enabled", n => { McpServerEnabled = n.GetStringValue(); } },
-                { "members_delete_limit", n => { MembersDeleteLimit = n.GetStringValue(); } },
+                { "members_delete_limit", n => { MembersDeleteLimit = n.GetIntValue(); } },
                 { "merge_request_branches_autocomplete_request_limit", n => { MergeRequestBranchesAutocompleteRequestLimit = n.GetIntValue(); } },
                 { "merge_request_branches_autocomplete_unauthenticated_request_limit", n => { MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit = n.GetIntValue(); } },
                 { "merge_request_closes_issues_request_limit", n => { MergeRequestClosesIssuesRequestLimit = n.GetIntValue(); } },
@@ -8340,27 +6541,27 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "metrics_method_call_threshold", n => { MetricsMethodCallThreshold = n.GetIntValue(); } },
                 { "milestone_destroy_limit", n => { MilestoneDestroyLimit = n.GetStringValue(); } },
                 { "minimum_language_server_version", n => { MinimumLanguageServerVersion = n.GetStringValue(); } },
-                { "minimum_password_length", n => { MinimumPasswordLength = n.GetStringValue(); } },
-                { "mirror_available", n => { MirrorAvailable = n.GetStringValue(); } },
-                { "mirror_capacity_threshold", n => { MirrorCapacityThreshold = n.GetStringValue(); } },
-                { "mirror_max_capacity", n => { MirrorMaxCapacity = n.GetStringValue(); } },
-                { "mirror_max_delay", n => { MirrorMaxDelay = n.GetStringValue(); } },
+                { "minimum_password_length", n => { MinimumPasswordLength = n.GetIntValue(); } },
+                { "mirror_available", n => { MirrorAvailable = n.GetBoolValue(); } },
+                { "mirror_capacity_threshold", n => { MirrorCapacityThreshold = n.GetIntValue(); } },
+                { "mirror_max_capacity", n => { MirrorMaxCapacity = n.GetIntValue(); } },
+                { "mirror_max_delay", n => { MirrorMaxDelay = n.GetIntValue(); } },
                 { "ml_experiment_tracking_run_retention_days", n => { MlExperimentTrackingRunRetentionDays = n.GetIntValue(); } },
                 { "mldsa44_ed25519_key_restriction", n => { Mldsa44Ed25519KeyRestriction = n.GetIntValue(); } },
                 { "model_prompt_cache_enabled", n => { ModelPromptCacheEnabled = n.GetStringValue(); } },
                 { "namespace_aggregation_schedule_lease_duration_in_seconds", n => { NamespaceAggregationScheduleLeaseDurationInSeconds = n.GetIntValue(); } },
-                { "notes_create_limit", n => { NotesCreateLimit = n.GetStringValue(); } },
+                { "notes_create_limit", n => { NotesCreateLimit = n.GetIntValue(); } },
                 { "notes_create_limit_allowlist_raw", n => { NotesCreateLimitAllowlistRaw = n.GetStringValue(); } },
                 { "notes_update_limit", n => { NotesUpdateLimit = n.GetIntValue(); } },
-                { "notify_on_unknown_sign_in", n => { NotifyOnUnknownSignIn = n.GetStringValue(); } },
+                { "notify_on_unknown_sign_in", n => { NotifyOnUnknownSignIn = n.GetBoolValue(); } },
                 { "npm_package_requests_forwarding", n => { NpmPackageRequestsForwarding = n.GetBoolValue(); } },
-                { "nuget_skip_metadata_url_validation", n => { NugetSkipMetadataUrlValidation = n.GetStringValue(); } },
+                { "nuget_skip_metadata_url_validation", n => { NugetSkipMetadataUrlValidation = n.GetBoolValue(); } },
                 { "o11y_provisioner_api_key", n => { O11yProvisionerApiKey = n.GetStringValue(); } },
                 { "o11y_provisioner_url", n => { O11yProvisionerUrl = n.GetStringValue(); } },
                 { "oauth_access_token_expires_in", n => { OauthAccessTokenExpiresIn = n.GetIntValue(); } },
                 { "observability_backend_ssl_verification_enabled", n => { ObservabilityBackendSslVerificationEnabled = n.GetStringValue(); } },
-                { "offline_transfer_exports_enabled", n => { OfflineTransferExportsEnabled = n.GetStringValue(); } },
-                { "offline_transfer_imports_enabled", n => { OfflineTransferImportsEnabled = n.GetStringValue(); } },
+                { "offline_transfer_exports_enabled", n => { OfflineTransferExportsEnabled = n.GetBoolValue(); } },
+                { "offline_transfer_imports_enabled", n => { OfflineTransferImportsEnabled = n.GetBoolValue(); } },
                 { "orbit_auto_index_root_namespace", n => { OrbitAutoIndexRootNamespace = n.GetStringValue(); } },
                 { "orbit_dap_enabled_by_default", n => { OrbitDapEnabledByDefault = n.GetStringValue(); } },
                 { "orbit_indexing_status_limit", n => { OrbitIndexingStatusLimit = n.GetIntValue(); } },
@@ -8370,38 +6571,38 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "organization_cluster_agent_authorization_enabled", n => { OrganizationClusterAgentAuthorizationEnabled = n.GetStringValue(); } },
                 { "outbound_local_requests_allowlist_raw", n => { OutboundLocalRequestsAllowlistRaw = n.GetStringValue(); } },
                 { "outbound_local_requests_whitelist", n => { OutboundLocalRequestsWhitelist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "package_metadata_purl_types", n => { PackageMetadataPurlTypes = n.GetStringValue(); } },
-                { "package_registry_allow_anyone_to_pull_option", n => { PackageRegistryAllowAnyoneToPullOption = n.GetStringValue(); } },
-                { "package_registry_cleanup_policies_worker_capacity", n => { PackageRegistryCleanupPoliciesWorkerCapacity = n.GetStringValue(); } },
-                { "pages_deployments_api_limit", n => { PagesDeploymentsApiLimit = n.GetStringValue(); } },
+                { "package_metadata_purl_types", n => { PackageMetadataPurlTypes = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "package_registry_allow_anyone_to_pull_option", n => { PackageRegistryAllowAnyoneToPullOption = n.GetBoolValue(); } },
+                { "package_registry_cleanup_policies_worker_capacity", n => { PackageRegistryCleanupPoliciesWorkerCapacity = n.GetIntValue(); } },
+                { "pages_deployments_api_limit", n => { PagesDeploymentsApiLimit = n.GetIntValue(); } },
                 { "pages_domain_create_limit", n => { PagesDomainCreateLimit = n.GetIntValue(); } },
-                { "pages_domain_verification_enabled", n => { PagesDomainVerificationEnabled = n.GetStringValue(); } },
+                { "pages_domain_verification_enabled", n => { PagesDomainVerificationEnabled = n.GetBoolValue(); } },
                 { "pages_domain_verify_limit", n => { PagesDomainVerifyLimit = n.GetIntValue(); } },
                 { "pages_extra_deployments_default_expiry_seconds", n => { PagesExtraDeploymentsDefaultExpirySeconds = n.GetStringValue(); } },
-                { "pages_unique_domain_default_enabled", n => { PagesUniqueDomainDefaultEnabled = n.GetStringValue(); } },
+                { "pages_unique_domain_default_enabled", n => { PagesUniqueDomainDefaultEnabled = n.GetBoolValue(); } },
                 { "participant_walk_seconds_limit", n => { ParticipantWalkSecondsLimit = n.GetIntValue(); } },
                 { "password_authentication_enabled", n => { PasswordAuthenticationEnabled = n.GetBoolValue(); } },
                 { "password_authentication_enabled_for_git", n => { PasswordAuthenticationEnabledForGit = n.GetBoolValue(); } },
                 { "password_authentication_enabled_for_web", n => { PasswordAuthenticationEnabledForWeb = n.GetBoolValue(); } },
-                { "password_lowercase_required", n => { PasswordLowercaseRequired = n.GetStringValue(); } },
-                { "password_number_required", n => { PasswordNumberRequired = n.GetStringValue(); } },
-                { "password_symbol_required", n => { PasswordSymbolRequired = n.GetStringValue(); } },
-                { "password_uppercase_required", n => { PasswordUppercaseRequired = n.GetStringValue(); } },
+                { "password_lowercase_required", n => { PasswordLowercaseRequired = n.GetBoolValue(); } },
+                { "password_number_required", n => { PasswordNumberRequired = n.GetBoolValue(); } },
+                { "password_symbol_required", n => { PasswordSymbolRequired = n.GetBoolValue(); } },
+                { "password_uppercase_required", n => { PasswordUppercaseRequired = n.GetBoolValue(); } },
                 { "performance_bar_allowed_group_id", n => { PerformanceBarAllowedGroupId = n.GetStringValue(); } },
                 { "performance_bar_allowed_group_path", n => { PerformanceBarAllowedGroupPath = n.GetStringValue(); } },
                 { "performance_bar_enabled", n => { PerformanceBarEnabled = n.GetStringValue(); } },
                 { "personal_access_token_prefix", n => { PersonalAccessTokenPrefix = n.GetStringValue(); } },
-                { "pg_ash_sample_interval_seconds", n => { PgAshSampleIntervalSeconds = n.GetStringValue(); } },
-                { "pg_ash_sampling_enabled", n => { PgAshSamplingEnabled = n.GetStringValue(); } },
+                { "pg_ash_sample_interval_seconds", n => { PgAshSampleIntervalSeconds = n.GetIntValue(); } },
+                { "pg_ash_sampling_enabled", n => { PgAshSamplingEnabled = n.GetBoolValue(); } },
                 { "pipeline_cancel_limit_per_user_project", n => { PipelineCancelLimitPerUserProject = n.GetIntValue(); } },
                 { "pipeline_delete_limit_per_user_project", n => { PipelineDeleteLimitPerUserProject = n.GetIntValue(); } },
-                { "pipeline_execution_policies_per_configuration_limit", n => { PipelineExecutionPoliciesPerConfigurationLimit = n.GetStringValue(); } },
+                { "pipeline_execution_policies_per_configuration_limit", n => { PipelineExecutionPoliciesPerConfigurationLimit = n.GetIntValue(); } },
                 { "pipeline_limit_per_project_user_sha", n => { PipelineLimitPerProjectUserSha = n.GetIntValue(); } },
                 { "pipeline_limit_per_user", n => { PipelineLimitPerUser = n.GetIntValue(); } },
                 { "pipeline_retry_limit_per_user_project", n => { PipelineRetryLimitPerUserProject = n.GetIntValue(); } },
                 { "pipeline_schedule_management_limit_per_user", n => { PipelineScheduleManagementLimitPerUser = n.GetIntValue(); } },
                 { "pipeline_trigger_management_limit_per_user", n => { PipelineTriggerManagementLimitPerUser = n.GetIntValue(); } },
-                { "plantuml_diagram_proxy_enabled", n => { PlantumlDiagramProxyEnabled = n.GetStringValue(); } },
+                { "plantuml_diagram_proxy_enabled", n => { PlantumlDiagramProxyEnabled = n.GetBoolValue(); } },
                 { "plantuml_enabled", n => { PlantumlEnabled = n.GetBoolValue(); } },
                 { "plantuml_url", n => { PlantumlUrl = n.GetStringValue(); } },
                 { "policy_store_experiment_enabled", n => { PolicyStoreExperimentEnabled = n.GetStringValue(); } },
@@ -8412,36 +6613,36 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "product_analytics_configurator_connection_string", n => { ProductAnalyticsConfiguratorConnectionString = n.GetStringValue(); } },
                 { "product_analytics_data_collector_host", n => { ProductAnalyticsDataCollectorHost = n.GetStringValue(); } },
                 { "product_analytics_enabled", n => { ProductAnalyticsEnabled = n.GetStringValue(); } },
-                { "project_api_limit", n => { ProjectApiLimit = n.GetStringValue(); } },
+                { "project_api_limit", n => { ProjectApiLimit = n.GetIntValue(); } },
                 { "project_audit_events_api_limit", n => { ProjectAuditEventsApiLimit = n.GetIntValue(); } },
-                { "project_create_limit", n => { ProjectCreateLimit = n.GetStringValue(); } },
-                { "project_download_export_limit", n => { ProjectDownloadExportLimit = n.GetStringValue(); } },
+                { "project_create_limit", n => { ProjectCreateLimit = n.GetIntValue(); } },
+                { "project_download_export_limit", n => { ProjectDownloadExportLimit = n.GetIntValue(); } },
                 { "project_export_enabled", n => { ProjectExportEnabled = n.GetBoolValue(); } },
-                { "project_export_limit", n => { ProjectExportLimit = n.GetStringValue(); } },
+                { "project_export_limit", n => { ProjectExportLimit = n.GetIntValue(); } },
                 { "project_export_limit_per_root_namespace", n => { ProjectExportLimitPerRootNamespace = n.GetIntValue(); } },
-                { "project_hooks_create_limit", n => { ProjectHooksCreateLimit = n.GetStringValue(); } },
-                { "project_import_limit", n => { ProjectImportLimit = n.GetStringValue(); } },
-                { "project_invited_groups_api_limit", n => { ProjectInvitedGroupsApiLimit = n.GetStringValue(); } },
+                { "project_hooks_create_limit", n => { ProjectHooksCreateLimit = n.GetIntValue(); } },
+                { "project_import_limit", n => { ProjectImportLimit = n.GetIntValue(); } },
+                { "project_invited_groups_api_limit", n => { ProjectInvitedGroupsApiLimit = n.GetIntValue(); } },
                 { "project_jobs_api_rate_limit", n => { ProjectJobsApiRateLimit = n.GetIntValue(); } },
-                { "project_members_api_limit", n => { ProjectMembersApiLimit = n.GetStringValue(); } },
+                { "project_members_api_limit", n => { ProjectMembersApiLimit = n.GetIntValue(); } },
                 { "project_relations_export_download_limit", n => { ProjectRelationsExportDownloadLimit = n.GetIntValue(); } },
                 { "project_relations_export_limit", n => { ProjectRelationsExportLimit = n.GetIntValue(); } },
                 { "project_repositories_archive_limit", n => { ProjectRepositoriesArchiveLimit = n.GetStringValue(); } },
                 { "project_repositories_archive_unauthenticated_limit", n => { ProjectRepositoriesArchiveUnauthenticatedLimit = n.GetStringValue(); } },
-                { "project_repositories_blame_limit", n => { ProjectRepositoriesBlameLimit = n.GetStringValue(); } },
-                { "project_repositories_blame_unauthenticated_limit", n => { ProjectRepositoriesBlameUnauthenticatedLimit = n.GetStringValue(); } },
-                { "project_repositories_blobs_batch_limit", n => { ProjectRepositoriesBlobsBatchLimit = n.GetStringValue(); } },
+                { "project_repositories_blame_limit", n => { ProjectRepositoriesBlameLimit = n.GetIntValue(); } },
+                { "project_repositories_blame_unauthenticated_limit", n => { ProjectRepositoriesBlameUnauthenticatedLimit = n.GetIntValue(); } },
+                { "project_repositories_blobs_batch_limit", n => { ProjectRepositoriesBlobsBatchLimit = n.GetIntValue(); } },
                 { "project_repositories_compare_limit", n => { ProjectRepositoriesCompareLimit = n.GetStringValue(); } },
                 { "project_repositories_compare_unauthenticated_limit", n => { ProjectRepositoriesCompareUnauthenticatedLimit = n.GetStringValue(); } },
                 { "project_repository_commits_api_limit", n => { ProjectRepositoryCommitsApiLimit = n.GetStringValue(); } },
                 { "project_runner_token_expiration_interval", n => { ProjectRunnerTokenExpirationInterval = n.GetIntValue(); } },
-                { "project_secrets_limit", n => { ProjectSecretsLimit = n.GetStringValue(); } },
+                { "project_secrets_limit", n => { ProjectSecretsLimit = n.GetIntValue(); } },
                 { "project_value_stream_analytics_limit", n => { ProjectValueStreamAnalyticsLimit = n.GetIntValue(); } },
-                { "projects_api_limit", n => { ProjectsApiLimit = n.GetStringValue(); } },
-                { "projects_api_rate_limit_unauthenticated", n => { ProjectsApiRateLimitUnauthenticated = n.GetStringValue(); } },
+                { "projects_api_limit", n => { ProjectsApiLimit = n.GetIntValue(); } },
+                { "projects_api_rate_limit_unauthenticated", n => { ProjectsApiRateLimitUnauthenticated = n.GetIntValue(); } },
                 { "prometheus_metrics_enabled", n => { PrometheusMetricsEnabled = n.GetBoolValue(); } },
                 { "protected_branch_write_limit", n => { ProtectedBranchWriteLimit = n.GetStringValue(); } },
-                { "protected_ci_variables", n => { ProtectedCiVariables = n.GetStringValue(); } },
+                { "protected_ci_variables", n => { ProtectedCiVariables = n.GetBoolValue(); } },
                 { "protected_paths_for_get_request_raw", n => { ProtectedPathsForGetRequestRaw = n.GetStringValue(); } },
                 { "protected_paths_raw", n => { ProtectedPathsRaw = n.GetStringValue(); } },
                 { "push_event_activities_limit", n => { PushEventActivitiesLimit = n.GetIntValue(); } },
@@ -8453,16 +6654,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "recaptcha_enabled", n => { RecaptchaEnabled = n.GetBoolValue(); } },
                 { "recaptcha_private_key", n => { RecaptchaPrivateKey = n.GetStringValue(); } },
                 { "recaptcha_site_key", n => { RecaptchaSiteKey = n.GetStringValue(); } },
-                { "receive_max_input_size", n => { ReceiveMaxInputSize = n.GetStringValue(); } },
+                { "receive_max_input_size", n => { ReceiveMaxInputSize = n.GetIntValue(); } },
                 { "receptive_cluster_agents_enabled", n => { ReceptiveClusterAgentsEnabled = n.GetBoolValue(); } },
                 { "reindexing_minimum_index_size", n => { ReindexingMinimumIndexSize = n.GetStringValue(); } },
                 { "reindexing_minimum_relative_bloat_size", n => { ReindexingMinimumRelativeBloatSize = n.GetStringValue(); } },
-                { "relation_export_batch_size", n => { RelationExportBatchSize = n.GetStringValue(); } },
+                { "relation_export_batch_size", n => { RelationExportBatchSize = n.GetIntValue(); } },
                 { "release_evidence_collections_limit_per_user", n => { ReleaseEvidenceCollectionsLimitPerUser = n.GetIntValue(); } },
                 { "release_evidence_max_size_bytes", n => { ReleaseEvidenceMaxSizeBytes = n.GetIntValue(); } },
                 { "release_writes_limit_per_project", n => { ReleaseWritesLimitPerProject = n.GetIntValue(); } },
                 { "release_writes_limit_per_user", n => { ReleaseWritesLimitPerUser = n.GetIntValue(); } },
-                { "remember_me_enabled", n => { RememberMeEnabled = n.GetStringValue(); } },
+                { "remember_me_enabled", n => { RememberMeEnabled = n.GetBoolValue(); } },
                 { "repository_checks_enabled", n => { RepositoryChecksEnabled = n.GetBoolValue(); } },
                 { "repository_read_request_limit", n => { RepositoryReadRequestLimit = n.GetIntValue(); } },
                 { "repository_read_request_limit_unauthenticated", n => { RepositoryReadRequestLimitUnauthenticated = n.GetIntValue(); } },
@@ -8470,10 +6671,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "repository_size_limit", n => { RepositorySizeLimit = n.GetIntValue(); } },
                 { "repository_storages_weighted", n => { RepositoryStoragesWeighted = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty.CreateFromDiscriminatorValue); } },
                 { "require_admin_approval_after_user_signup", n => { RequireAdminApprovalAfterUserSignup = n.GetBoolValue(); } },
-                { "require_admin_two_factor_authentication", n => { RequireAdminTwoFactorAuthentication = n.GetStringValue(); } },
-                { "require_email_verification_on_account_locked", n => { RequireEmailVerificationOnAccountLocked = n.GetStringValue(); } },
+                { "require_admin_two_factor_authentication", n => { RequireAdminTwoFactorAuthentication = n.GetBoolValue(); } },
+                { "require_email_verification_on_account_locked", n => { RequireEmailVerificationOnAccountLocked = n.GetBoolValue(); } },
                 { "require_personal_access_token_expiry", n => { RequirePersonalAccessTokenExpiry = n.GetBoolValue(); } },
-                { "require_sha_for_merge", n => { RequireShaForMerge = n.GetStringValue(); } },
+                { "require_sha_for_merge", n => { RequireShaForMerge = n.GetBoolValue(); } },
                 { "require_two_factor_authentication", n => { RequireTwoFactorAuthentication = n.GetBoolValue(); } },
                 { "resource_access_token_notify_inherited", n => { ResourceAccessTokenNotifyInherited = n.GetStringValue(); } },
                 { "resource_usage_limits", n => { ResourceUsageLimits = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestResourceUsageLimitsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestResourceUsageLimitsProperty.CreateFromDiscriminatorValue); } },
@@ -8483,22 +6684,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "rubygems_package_requests_forwarding", n => { RubygemsPackageRequestsForwarding = n.GetBoolValue(); } },
                 { "runner_job_list_completed_statuses_limit_per_user", n => { RunnerJobListCompletedStatusesLimitPerUser = n.GetIntValue(); } },
                 { "runner_job_list_project_filtered_limit_per_user", n => { RunnerJobListProjectFilteredLimitPerUser = n.GetIntValue(); } },
-                { "runner_jobs_endpoints_api_limit", n => { RunnerJobsEndpointsApiLimit = n.GetStringValue(); } },
-                { "runner_jobs_patch_trace_api_limit", n => { RunnerJobsPatchTraceApiLimit = n.GetStringValue(); } },
-                { "runner_jobs_request_api_limit", n => { RunnerJobsRequestApiLimit = n.GetStringValue(); } },
-                { "runner_manager_creation_limit", n => { RunnerManagerCreationLimit = n.GetStringValue(); } },
+                { "runner_jobs_endpoints_api_limit", n => { RunnerJobsEndpointsApiLimit = n.GetIntValue(); } },
+                { "runner_jobs_patch_trace_api_limit", n => { RunnerJobsPatchTraceApiLimit = n.GetIntValue(); } },
+                { "runner_jobs_request_api_limit", n => { RunnerJobsRequestApiLimit = n.GetIntValue(); } },
+                { "runner_manager_creation_limit", n => { RunnerManagerCreationLimit = n.GetIntValue(); } },
                 { "runner_manager_list_limit_per_user", n => { RunnerManagerListLimitPerUser = n.GetIntValue(); } },
                 { "runner_token_expiration_interval", n => { RunnerTokenExpirationInterval = n.GetIntValue(); } },
-                { "scan_execution_policies_action_limit", n => { ScanExecutionPoliciesActionLimit = n.GetStringValue(); } },
-                { "scan_execution_policies_per_configuration_limit", n => { ScanExecutionPoliciesPerConfigurationLimit = n.GetStringValue(); } },
-                { "scan_execution_policies_schedule_limit", n => { ScanExecutionPoliciesScheduleLimit = n.GetStringValue(); } },
+                { "scan_execution_policies_action_limit", n => { ScanExecutionPoliciesActionLimit = n.GetIntValue(); } },
+                { "scan_execution_policies_per_configuration_limit", n => { ScanExecutionPoliciesPerConfigurationLimit = n.GetIntValue(); } },
+                { "scan_execution_policies_schedule_limit", n => { ScanExecutionPoliciesScheduleLimit = n.GetIntValue(); } },
                 { "scanned_resources_artifacts_count_limit", n => { ScannedResourcesArtifactsCountLimit = n.GetIntValue(); } },
                 { "scanned_resources_artifacts_size_limit_megabytes", n => { ScannedResourcesArtifactsSizeLimitMegabytes = n.GetIntValue(); } },
                 { "scanned_resources_csv_download_limit", n => { ScannedResourcesCsvDownloadLimit = n.GetIntValue(); } },
                 { "scanned_resources_pipelines_query_limit", n => { ScannedResourcesPipelinesQueryLimit = n.GetIntValue(); } },
-                { "search_rate_limit", n => { SearchRateLimit = n.GetStringValue(); } },
+                { "search_rate_limit", n => { SearchRateLimit = n.GetIntValue(); } },
                 { "search_rate_limit_allowlist_raw", n => { SearchRateLimitAllowlistRaw = n.GetStringValue(); } },
-                { "search_rate_limit_unauthenticated", n => { SearchRateLimitUnauthenticated = n.GetStringValue(); } },
+                { "search_rate_limit_unauthenticated", n => { SearchRateLimitUnauthenticated = n.GetIntValue(); } },
                 { "seat_usage_export_limit", n => { SeatUsageExportLimit = n.GetIntValue(); } },
                 { "secret_detection_revocation_token_types_url", n => { SecretDetectionRevocationTokenTypesUrl = n.GetStringValue(); } },
                 { "secret_detection_service_auth_token", n => { SecretDetectionServiceAuthToken = n.GetStringValue(); } },
@@ -8506,9 +6707,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "secret_detection_token_revocation_enabled", n => { SecretDetectionTokenRevocationEnabled = n.GetBoolValue(); } },
                 { "secret_detection_token_revocation_token", n => { SecretDetectionTokenRevocationToken = n.GetStringValue(); } },
                 { "secret_detection_token_revocation_url", n => { SecretDetectionTokenRevocationUrl = n.GetStringValue(); } },
-                { "secret_push_protection_available", n => { SecretPushProtectionAvailable = n.GetStringValue(); } },
-                { "security_approval_policies_limit", n => { SecurityApprovalPoliciesLimit = n.GetStringValue(); } },
-                { "security_mr_report_cache_lifetime_minutes", n => { SecurityMrReportCacheLifetimeMinutes = n.GetStringValue(); } },
+                { "secret_push_protection_available", n => { SecretPushProtectionAvailable = n.GetBoolValue(); } },
+                { "security_approval_policies_limit", n => { SecurityApprovalPoliciesLimit = n.GetIntValue(); } },
+                { "security_mr_report_cache_lifetime_minutes", n => { SecurityMrReportCacheLifetimeMinutes = n.GetIntValue(); } },
                 { "security_policy_global_group_approvers_enabled", n => { SecurityPolicyGlobalGroupApproversEnabled = n.GetBoolValue(); } },
                 { "security_scan_stale_after_days", n => { SecurityScanStaleAfterDays = n.GetIntValue(); } },
                 { "security_txt_content", n => { SecurityTxtContent = n.GetStringValue(); } },
@@ -8521,24 +6722,24 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "session_expire_delay", n => { SessionExpireDelay = n.GetIntValue(); } },
                 { "session_expire_from_init", n => { SessionExpireFromInit = n.GetBoolValue(); } },
                 { "shared_runners_enabled", n => { SharedRunnersEnabled = n.GetBoolValue(); } },
-                { "shared_runners_minutes", n => { SharedRunnersMinutes = n.GetStringValue(); } },
+                { "shared_runners_minutes", n => { SharedRunnersMinutes = n.GetIntValue(); } },
                 { "shared_runners_text", n => { SharedRunnersText = n.GetStringValue(); } },
                 { "show_migrate_from_jenkins_banner", n => { ShowMigrateFromJenkinsBanner = n.GetBoolValue(); } },
-                { "sidekiq_job_limiter_compression_threshold_bytes", n => { SidekiqJobLimiterCompressionThresholdBytes = n.GetStringValue(); } },
-                { "sidekiq_job_limiter_limit_bytes", n => { SidekiqJobLimiterLimitBytes = n.GetStringValue(); } },
+                { "sidekiq_job_limiter_compression_threshold_bytes", n => { SidekiqJobLimiterCompressionThresholdBytes = n.GetIntValue(); } },
+                { "sidekiq_job_limiter_limit_bytes", n => { SidekiqJobLimiterLimitBytes = n.GetIntValue(); } },
                 { "sidekiq_job_limiter_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSidekiqJobLimiterMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSidekiqJobLimiterMode = default; _explicitNullProperties?.Remove("sidekiq_job_limiter_mode"); AdditionalData["sidekiq_job_limiter_mode"] = unknown; } else { SidekiqJobLimiterMode = parsed; AdditionalData.Remove("sidekiq_job_limiter_mode"); } } },
                 { "sidekiq_timezone_override", n => { SidekiqTimezoneOverride = n.GetStringValue(); } },
-                { "sign_in_restrictions", n => { SignInRestrictions = n.GetStringValue(); } },
+                { "sign_in_restrictions", n => { SignInRestrictions = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty.CreateFromDiscriminatorValue); } },
                 { "signin_enabled", n => { SigninEnabled = n.GetBoolValue(); } },
                 { "signup_enabled", n => { SignupEnabled = n.GetBoolValue(); } },
-                { "silent_admin_exports_enabled", n => { SilentAdminExportsEnabled = n.GetStringValue(); } },
-                { "silent_mode_enabled", n => { SilentModeEnabled = n.GetStringValue(); } },
+                { "silent_admin_exports_enabled", n => { SilentAdminExportsEnabled = n.GetBoolValue(); } },
+                { "silent_mode_enabled", n => { SilentModeEnabled = n.GetBoolValue(); } },
                 { "slack_app_enabled", n => { SlackAppEnabled = n.GetBoolValue(); } },
                 { "slack_app_id", n => { SlackAppId = n.GetStringValue(); } },
                 { "slack_app_secret", n => { SlackAppSecret = n.GetStringValue(); } },
                 { "slack_app_signing_secret", n => { SlackAppSigningSecret = n.GetStringValue(); } },
                 { "slack_app_verification_token", n => { SlackAppVerificationToken = n.GetStringValue(); } },
-                { "snippet_size_limit", n => { SnippetSizeLimit = n.GetStringValue(); } },
+                { "snippet_size_limit", n => { SnippetSizeLimit = n.GetIntValue(); } },
                 { "snowplow_app_id", n => { SnowplowAppId = n.GetStringValue(); } },
                 { "snowplow_collector_hostname", n => { SnowplowCollectorHostname = n.GetStringValue(); } },
                 { "snowplow_cookie_domain", n => { SnowplowCookieDomain = n.GetStringValue(); } },
@@ -8557,108 +6758,108 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "subscription_usage_per_minute_limit", n => { SubscriptionUsagePerMinuteLimit = n.GetIntValue(); } },
                 { "subscriptions_payment_form_per_hour_limit", n => { SubscriptionsPaymentFormPerHourLimit = n.GetIntValue(); } },
                 { "subscriptions_validate_payment_method_per_hour_limit", n => { SubscriptionsValidatePaymentMethodPerHourLimit = n.GetIntValue(); } },
-                { "system_hooks_create_limit", n => { SystemHooksCreateLimit = n.GetStringValue(); } },
-                { "tags_create_limit", n => { TagsCreateLimit = n.GetStringValue(); } },
+                { "system_hooks_create_limit", n => { SystemHooksCreateLimit = n.GetIntValue(); } },
+                { "tags_create_limit", n => { TagsCreateLimit = n.GetIntValue(); } },
                 { "terminal_max_session_time", n => { TerminalMaxSessionTime = n.GetIntValue(); } },
                 { "terms", n => { Terms = n.GetStringValue(); } },
                 { "terraform_state_encryption_enabled", n => { TerraformStateEncryptionEnabled = n.GetBoolValue(); } },
                 { "third_party_agents_direct_access_limit", n => { ThirdPartyAgentsDirectAccessLimit = n.GetIntValue(); } },
-                { "throttle_authenticated_api_enabled", n => { ThrottleAuthenticatedApiEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_api_period_in_seconds", n => { ThrottleAuthenticatedApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_api_requests_per_period", n => { ThrottleAuthenticatedApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_dependency_proxy_enabled", n => { ThrottleAuthenticatedDependencyProxyEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_dependency_proxy_period_in_seconds", n => { ThrottleAuthenticatedDependencyProxyPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_dependency_proxy_requests_per_period", n => { ThrottleAuthenticatedDependencyProxyRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_deprecated_api_enabled", n => { ThrottleAuthenticatedDeprecatedApiEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_deprecated_api_period_in_seconds", n => { ThrottleAuthenticatedDeprecatedApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_deprecated_api_requests_per_period", n => { ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_files_api_enabled", n => { ThrottleAuthenticatedFilesApiEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_files_api_period_in_seconds", n => { ThrottleAuthenticatedFilesApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_files_api_requests_per_period", n => { ThrottleAuthenticatedFilesApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_git_http_enabled", n => { ThrottleAuthenticatedGitHttpEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_git_http_period_in_seconds", n => { ThrottleAuthenticatedGitHttpPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_git_http_requests_per_period", n => { ThrottleAuthenticatedGitHttpRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_git_lfs_enabled", n => { ThrottleAuthenticatedGitLfsEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_git_lfs_period_in_seconds", n => { ThrottleAuthenticatedGitLfsPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_git_lfs_requests_per_period", n => { ThrottleAuthenticatedGitLfsRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_mcp_enabled", n => { ThrottleAuthenticatedMcpEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_mcp_period_in_seconds", n => { ThrottleAuthenticatedMcpPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_mcp_requests_per_period", n => { ThrottleAuthenticatedMcpRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_packages_api_enabled", n => { ThrottleAuthenticatedPackagesApiEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_packages_api_period_in_seconds", n => { ThrottleAuthenticatedPackagesApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_packages_api_requests_per_period", n => { ThrottleAuthenticatedPackagesApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_authenticated_web_enabled", n => { ThrottleAuthenticatedWebEnabled = n.GetStringValue(); } },
-                { "throttle_authenticated_web_period_in_seconds", n => { ThrottleAuthenticatedWebPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_authenticated_web_requests_per_period", n => { ThrottleAuthenticatedWebRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_incident_management_notification_enabled", n => { ThrottleIncidentManagementNotificationEnabled = n.GetStringValue(); } },
-                { "throttle_incident_management_notification_per_period", n => { ThrottleIncidentManagementNotificationPerPeriod = n.GetStringValue(); } },
-                { "throttle_incident_management_notification_period_in_seconds", n => { ThrottleIncidentManagementNotificationPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_protected_paths_enabled", n => { ThrottleProtectedPathsEnabled = n.GetStringValue(); } },
-                { "throttle_protected_paths_period_in_seconds", n => { ThrottleProtectedPathsPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_protected_paths_requests_per_period", n => { ThrottleProtectedPathsRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_api_enabled", n => { ThrottleUnauthenticatedApiEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_api_period_in_seconds", n => { ThrottleUnauthenticatedApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_api_requests_per_period", n => { ThrottleUnauthenticatedApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_deprecated_api_enabled", n => { ThrottleUnauthenticatedDeprecatedApiEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_deprecated_api_period_in_seconds", n => { ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_deprecated_api_requests_per_period", n => { ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_enabled", n => { ThrottleUnauthenticatedEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_files_api_enabled", n => { ThrottleUnauthenticatedFilesApiEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_files_api_period_in_seconds", n => { ThrottleUnauthenticatedFilesApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_files_api_requests_per_period", n => { ThrottleUnauthenticatedFilesApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_git_http_enabled", n => { ThrottleUnauthenticatedGitHttpEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_git_http_period_in_seconds", n => { ThrottleUnauthenticatedGitHttpPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_git_http_requests_per_period", n => { ThrottleUnauthenticatedGitHttpRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_packages_api_enabled", n => { ThrottleUnauthenticatedPackagesApiEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_packages_api_period_in_seconds", n => { ThrottleUnauthenticatedPackagesApiPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_packages_api_requests_per_period", n => { ThrottleUnauthenticatedPackagesApiRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_period_in_seconds", n => { ThrottleUnauthenticatedPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_requests_per_period", n => { ThrottleUnauthenticatedRequestsPerPeriod = n.GetStringValue(); } },
-                { "throttle_unauthenticated_web_enabled", n => { ThrottleUnauthenticatedWebEnabled = n.GetStringValue(); } },
-                { "throttle_unauthenticated_web_period_in_seconds", n => { ThrottleUnauthenticatedWebPeriodInSeconds = n.GetStringValue(); } },
-                { "throttle_unauthenticated_web_requests_per_period", n => { ThrottleUnauthenticatedWebRequestsPerPeriod = n.GetStringValue(); } },
-                { "time_tracking_limit_to_hours", n => { TimeTrackingLimitToHours = n.GetStringValue(); } },
-                { "todos_list_api_limit", n => { TodosListApiLimit = n.GetStringValue(); } },
+                { "throttle_authenticated_api_enabled", n => { ThrottleAuthenticatedApiEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_api_period_in_seconds", n => { ThrottleAuthenticatedApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_api_requests_per_period", n => { ThrottleAuthenticatedApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_dependency_proxy_enabled", n => { ThrottleAuthenticatedDependencyProxyEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_dependency_proxy_period_in_seconds", n => { ThrottleAuthenticatedDependencyProxyPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_dependency_proxy_requests_per_period", n => { ThrottleAuthenticatedDependencyProxyRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_deprecated_api_enabled", n => { ThrottleAuthenticatedDeprecatedApiEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_deprecated_api_period_in_seconds", n => { ThrottleAuthenticatedDeprecatedApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_deprecated_api_requests_per_period", n => { ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_files_api_enabled", n => { ThrottleAuthenticatedFilesApiEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_files_api_period_in_seconds", n => { ThrottleAuthenticatedFilesApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_files_api_requests_per_period", n => { ThrottleAuthenticatedFilesApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_git_http_enabled", n => { ThrottleAuthenticatedGitHttpEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_git_http_period_in_seconds", n => { ThrottleAuthenticatedGitHttpPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_git_http_requests_per_period", n => { ThrottleAuthenticatedGitHttpRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_git_lfs_enabled", n => { ThrottleAuthenticatedGitLfsEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_git_lfs_period_in_seconds", n => { ThrottleAuthenticatedGitLfsPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_git_lfs_requests_per_period", n => { ThrottleAuthenticatedGitLfsRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_mcp_enabled", n => { ThrottleAuthenticatedMcpEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_mcp_period_in_seconds", n => { ThrottleAuthenticatedMcpPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_mcp_requests_per_period", n => { ThrottleAuthenticatedMcpRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_packages_api_enabled", n => { ThrottleAuthenticatedPackagesApiEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_packages_api_period_in_seconds", n => { ThrottleAuthenticatedPackagesApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_packages_api_requests_per_period", n => { ThrottleAuthenticatedPackagesApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_authenticated_web_enabled", n => { ThrottleAuthenticatedWebEnabled = n.GetBoolValue(); } },
+                { "throttle_authenticated_web_period_in_seconds", n => { ThrottleAuthenticatedWebPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_authenticated_web_requests_per_period", n => { ThrottleAuthenticatedWebRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_incident_management_notification_enabled", n => { ThrottleIncidentManagementNotificationEnabled = n.GetBoolValue(); } },
+                { "throttle_incident_management_notification_per_period", n => { ThrottleIncidentManagementNotificationPerPeriod = n.GetIntValue(); } },
+                { "throttle_incident_management_notification_period_in_seconds", n => { ThrottleIncidentManagementNotificationPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_protected_paths_enabled", n => { ThrottleProtectedPathsEnabled = n.GetBoolValue(); } },
+                { "throttle_protected_paths_period_in_seconds", n => { ThrottleProtectedPathsPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_protected_paths_requests_per_period", n => { ThrottleProtectedPathsRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_api_enabled", n => { ThrottleUnauthenticatedApiEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_api_period_in_seconds", n => { ThrottleUnauthenticatedApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_api_requests_per_period", n => { ThrottleUnauthenticatedApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_deprecated_api_enabled", n => { ThrottleUnauthenticatedDeprecatedApiEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_deprecated_api_period_in_seconds", n => { ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_deprecated_api_requests_per_period", n => { ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_enabled", n => { ThrottleUnauthenticatedEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_files_api_enabled", n => { ThrottleUnauthenticatedFilesApiEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_files_api_period_in_seconds", n => { ThrottleUnauthenticatedFilesApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_files_api_requests_per_period", n => { ThrottleUnauthenticatedFilesApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_git_http_enabled", n => { ThrottleUnauthenticatedGitHttpEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_git_http_period_in_seconds", n => { ThrottleUnauthenticatedGitHttpPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_git_http_requests_per_period", n => { ThrottleUnauthenticatedGitHttpRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_packages_api_enabled", n => { ThrottleUnauthenticatedPackagesApiEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_packages_api_period_in_seconds", n => { ThrottleUnauthenticatedPackagesApiPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_packages_api_requests_per_period", n => { ThrottleUnauthenticatedPackagesApiRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_period_in_seconds", n => { ThrottleUnauthenticatedPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_requests_per_period", n => { ThrottleUnauthenticatedRequestsPerPeriod = n.GetIntValue(); } },
+                { "throttle_unauthenticated_web_enabled", n => { ThrottleUnauthenticatedWebEnabled = n.GetBoolValue(); } },
+                { "throttle_unauthenticated_web_period_in_seconds", n => { ThrottleUnauthenticatedWebPeriodInSeconds = n.GetIntValue(); } },
+                { "throttle_unauthenticated_web_requests_per_period", n => { ThrottleUnauthenticatedWebRequestsPerPeriod = n.GetIntValue(); } },
+                { "time_tracking_limit_to_hours", n => { TimeTrackingLimitToHours = n.GetBoolValue(); } },
+                { "todos_list_api_limit", n => { TodosListApiLimit = n.GetIntValue(); } },
                 { "tool_approval_for_session_availability", n => { ToolApprovalForSessionAvailability = n.GetStringValue(); } },
                 { "tool_approval_for_session_enabled", n => { ToolApprovalForSessionEnabled = n.GetStringValue(); } },
-                { "top_level_group_creation_enabled", n => { TopLevelGroupCreationEnabled = n.GetStringValue(); } },
+                { "top_level_group_creation_enabled", n => { TopLevelGroupCreationEnabled = n.GetBoolValue(); } },
                 { "track_namespace_visits_limit", n => { TrackNamespaceVisitsLimit = n.GetStringValue(); } },
                 { "trial_create_limit", n => { TrialCreateLimit = n.GetIntValue(); } },
                 { "two_factor_grace_period", n => { TwoFactorGracePeriod = n.GetIntValue(); } },
-                { "unconfirmed_users_delete_after_days", n => { UnconfirmedUsersDeleteAfterDays = n.GetStringValue(); } },
-                { "unique_ips_limit_enabled", n => { UniqueIpsLimitEnabled = n.GetStringValue(); } },
-                { "unique_ips_limit_per_user", n => { UniqueIpsLimitPerUser = n.GetStringValue(); } },
-                { "unique_ips_limit_time_window", n => { UniqueIpsLimitTimeWindow = n.GetStringValue(); } },
-                { "update_runner_versions_enabled", n => { UpdateRunnerVersionsEnabled = n.GetStringValue(); } },
+                { "unconfirmed_users_delete_after_days", n => { UnconfirmedUsersDeleteAfterDays = n.GetIntValue(); } },
+                { "unique_ips_limit_enabled", n => { UniqueIpsLimitEnabled = n.GetBoolValue(); } },
+                { "unique_ips_limit_per_user", n => { UniqueIpsLimitPerUser = n.GetIntValue(); } },
+                { "unique_ips_limit_time_window", n => { UniqueIpsLimitTimeWindow = n.GetIntValue(); } },
+                { "update_runner_versions_enabled", n => { UpdateRunnerVersionsEnabled = n.GetBoolValue(); } },
                 { "updating_name_disabled_for_users", n => { UpdatingNameDisabledForUsers = n.GetBoolValue(); } },
                 { "usage_ping_enabled", n => { UsagePingEnabled = n.GetBoolValue(); } },
                 { "usage_ping_features_enabled", n => { UsagePingFeaturesEnabled = n.GetStringValue(); } },
                 { "usage_ping_generation_enabled", n => { UsagePingGenerationEnabled = n.GetStringValue(); } },
-                { "use_clickhouse_for_analytics", n => { UseClickhouseForAnalytics = n.GetStringValue(); } },
+                { "use_clickhouse_for_analytics", n => { UseClickhouseForAnalytics = n.GetBoolValue(); } },
                 { "use_nats_for_audit_streaming", n => { UseNatsForAuditStreaming = n.GetBoolValue(); } },
                 { "user_add_on_assignment_bulk_create_limit", n => { UserAddOnAssignmentBulkCreateLimit = n.GetIntValue(); } },
-                { "user_contributed_projects_api_limit", n => { UserContributedProjectsApiLimit = n.GetStringValue(); } },
+                { "user_contributed_projects_api_limit", n => { UserContributedProjectsApiLimit = n.GetIntValue(); } },
                 { "user_deactivation_emails_enabled", n => { UserDeactivationEmailsEnabled = n.GetBoolValue(); } },
-                { "user_default_external", n => { UserDefaultExternal = n.GetStringValue(); } },
+                { "user_default_external", n => { UserDefaultExternal = n.GetBoolValue(); } },
                 { "user_default_internal_regex", n => { UserDefaultInternalRegex = n.GetStringValue(); } },
-                { "user_defaults_to_private_profile", n => { UserDefaultsToPrivateProfile = n.GetStringValue(); } },
-                { "user_oauth_applications", n => { UserOauthApplications = n.GetStringValue(); } },
-                { "user_projects_api_limit", n => { UserProjectsApiLimit = n.GetStringValue(); } },
-                { "user_show_add_ssh_key_message", n => { UserShowAddSshKeyMessage = n.GetStringValue(); } },
-                { "user_starred_projects_api_limit", n => { UserStarredProjectsApiLimit = n.GetStringValue(); } },
-                { "users_api_limit_followers", n => { UsersApiLimitFollowers = n.GetStringValue(); } },
-                { "users_api_limit_following", n => { UsersApiLimitFollowing = n.GetStringValue(); } },
-                { "users_api_limit_gpg_key", n => { UsersApiLimitGpgKey = n.GetStringValue(); } },
-                { "users_api_limit_gpg_keys", n => { UsersApiLimitGpgKeys = n.GetStringValue(); } },
-                { "users_api_limit_ssh_key", n => { UsersApiLimitSshKey = n.GetStringValue(); } },
-                { "users_api_limit_ssh_keys", n => { UsersApiLimitSshKeys = n.GetStringValue(); } },
-                { "users_api_limit_status", n => { UsersApiLimitStatus = n.GetStringValue(); } },
+                { "user_defaults_to_private_profile", n => { UserDefaultsToPrivateProfile = n.GetBoolValue(); } },
+                { "user_oauth_applications", n => { UserOauthApplications = n.GetBoolValue(); } },
+                { "user_projects_api_limit", n => { UserProjectsApiLimit = n.GetIntValue(); } },
+                { "user_show_add_ssh_key_message", n => { UserShowAddSshKeyMessage = n.GetBoolValue(); } },
+                { "user_starred_projects_api_limit", n => { UserStarredProjectsApiLimit = n.GetIntValue(); } },
+                { "users_api_limit_followers", n => { UsersApiLimitFollowers = n.GetIntValue(); } },
+                { "users_api_limit_following", n => { UsersApiLimitFollowing = n.GetIntValue(); } },
+                { "users_api_limit_gpg_key", n => { UsersApiLimitGpgKey = n.GetIntValue(); } },
+                { "users_api_limit_gpg_keys", n => { UsersApiLimitGpgKeys = n.GetIntValue(); } },
+                { "users_api_limit_ssh_key", n => { UsersApiLimitSshKey = n.GetIntValue(); } },
+                { "users_api_limit_ssh_keys", n => { UsersApiLimitSshKeys = n.GetIntValue(); } },
+                { "users_api_limit_status", n => { UsersApiLimitStatus = n.GetIntValue(); } },
                 { "users_get_by_id_limit", n => { UsersGetByIdLimit = n.GetIntValue(); } },
                 { "users_get_by_id_limit_allowlist_raw", n => { UsersGetByIdLimitAllowlistRaw = n.GetStringValue(); } },
                 { "vac_project_ids_raw", n => { VacProjectIdsRaw = n.GetStringValue(); } },
                 { "valid_runner_registrars", n => { ValidRunnerRegistrars = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "value_stream_stage_metrics_limit", n => { ValueStreamStageMetricsLimit = n.GetIntValue(); } },
-                { "version_check_enabled", n => { VersionCheckEnabled = n.GetStringValue(); } },
+                { "version_check_enabled", n => { VersionCheckEnabled = n.GetBoolValue(); } },
                 { "virtual_registries_endpoints_api_limit", n => { VirtualRegistriesEndpointsApiLimit = n.GetIntValue(); } },
                 { "vscode_extension_marketplace", n => { VscodeExtensionMarketplace = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestVscodeExtensionMarketplace>(global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestVscodeExtensionMarketplace.CreateFromDiscriminatorValue); } },
                 { "vscode_extension_marketplace_enabled", n => { VscodeExtensionMarketplaceEnabled = n.GetStringValue(); } },
@@ -8666,16 +6867,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "vscode_extension_marketplace_single_origin_fallback_enabled", n => { VscodeExtensionMarketplaceSingleOriginFallbackEnabled = n.GetStringValue(); } },
                 { "vulnerability_bulk_dismiss_per_hour_limit", n => { VulnerabilityBulkDismissPerHourLimit = n.GetIntValue(); } },
                 { "vulnerability_bulk_dismiss_per_minute_limit", n => { VulnerabilityBulkDismissPerMinuteLimit = n.GetIntValue(); } },
-                { "vulnerability_management_policies_per_configuration_limit", n => { VulnerabilityManagementPoliciesPerConfigurationLimit = n.GetStringValue(); } },
+                { "vulnerability_management_policies_per_configuration_limit", n => { VulnerabilityManagementPoliciesPerConfigurationLimit = n.GetIntValue(); } },
                 { "vulnerability_severity_override_per_hour_limit", n => { VulnerabilitySeverityOverridePerHourLimit = n.GetIntValue(); } },
                 { "vulnerability_severity_override_per_minute_limit", n => { VulnerabilitySeverityOverridePerMinuteLimit = n.GetIntValue(); } },
-                { "web_hook_event_resend_limit", n => { WebHookEventResendLimit = n.GetStringValue(); } },
-                { "web_hook_test_limit", n => { WebHookTestLimit = n.GetStringValue(); } },
+                { "web_hook_event_resend_limit", n => { WebHookEventResendLimit = n.GetIntValue(); } },
+                { "web_hook_test_limit", n => { WebHookTestLimit = n.GetIntValue(); } },
                 { "whats_new_variant", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestWhatsNewVariant>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhatsNewVariant = default; _explicitNullProperties?.Remove("whats_new_variant"); AdditionalData["whats_new_variant"] = unknown; } else { WhatsNewVariant = parsed; AdditionalData.Remove("whats_new_variant"); } } },
                 { "wiki_asciidoc_allow_uri_includes", n => { WikiAsciidocAllowUriIncludes = n.GetBoolValue(); } },
                 { "wiki_page_max_content_bytes", n => { WikiPageMaxContentBytes = n.GetIntValue(); } },
-                { "wiki_read_request_limit_unauthenticated", n => { WikiReadRequestLimitUnauthenticated = n.GetStringValue(); } },
-                { "work_item_hierarchy_add_children_limit", n => { WorkItemHierarchyAddChildrenLimit = n.GetStringValue(); } },
+                { "wiki_read_request_limit_unauthenticated", n => { WikiReadRequestLimitUnauthenticated = n.GetIntValue(); } },
+                { "work_item_hierarchy_add_children_limit", n => { WorkItemHierarchyAddChildrenLimit = n.GetIntValue(); } },
                 { "work_item_move_limit", n => { WorkItemMoveLimit = n.GetStringValue(); } },
                 { "work_item_update_limit", n => { WorkItemUpdateLimit = n.GetStringValue(); } },
                 { "zoekt_auto_index_root_namespace", n => { ZoektAutoIndexRootNamespace = n.GetStringValue(); } },
@@ -8721,25 +6922,25 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("ai_governance_mcp_auditing_enabled", AiGovernanceMcpAuditingEnabled);
             writer.WriteStringValue("akismet_api_key", AkismetApiKey);
             writer.WriteBoolValue("akismet_enabled", AkismetEnabled);
-            writer.WriteStringValue("allow_account_deletion", AllowAccountDeletion);
-            writer.WriteStringValue("allow_all_integrations", AllowAllIntegrations);
-            writer.WriteStringValue("allow_application_default_credentials_for_offline_transfer", AllowApplicationDefaultCredentialsForOfflineTransfer);
-            writer.WriteStringValue("allow_bypass_placeholder_confirmation", AllowBypassPlaceholderConfirmation);
+            writer.WriteBoolValue("allow_account_deletion", AllowAccountDeletion);
+            writer.WriteBoolValue("allow_all_integrations", AllowAllIntegrations);
+            writer.WriteBoolValue("allow_application_default_credentials_for_offline_transfer", AllowApplicationDefaultCredentialsForOfflineTransfer);
+            writer.WriteBoolValue("allow_bypass_placeholder_confirmation", AllowBypassPlaceholderConfirmation);
             writer.WriteStringValue("allow_contribution_mapping_to_admins", AllowContributionMappingToAdmins);
             writer.WriteStringValue("allow_deploy_tokens_and_keys_with_external_authn", AllowDeployTokensAndKeysWithExternalAuthn);
-            writer.WriteStringValue("allowed_integrations", AllowedIntegrations);
-            writer.WriteStringValue("allow_group_owners_to_manage_ldap", AllowGroupOwnersToManageLdap);
+            writer.WriteCollectionOfPrimitiveValues<string>("allowed_integrations", AllowedIntegrations);
+            writer.WriteBoolValue("allow_group_owners_to_manage_ldap", AllowGroupOwnersToManageLdap);
             writer.WriteBoolValue("allow_local_requests_from_hooks_and_services", AllowLocalRequestsFromHooksAndServices);
-            writer.WriteStringValue("allow_local_requests_from_system_hooks", AllowLocalRequestsFromSystemHooks);
-            writer.WriteStringValue("allow_local_requests_from_web_hooks_and_services", AllowLocalRequestsFromWebHooksAndServices);
+            writer.WriteBoolValue("allow_local_requests_from_system_hooks", AllowLocalRequestsFromSystemHooks);
+            writer.WriteBoolValue("allow_local_requests_from_web_hooks_and_services", AllowLocalRequestsFromWebHooksAndServices);
             writer.WriteStringValue("allow_possible_spam", AllowPossibleSpam);
-            writer.WriteStringValue("allow_project_creation_for_guest_and_below", AllowProjectCreationForGuestAndBelow);
+            writer.WriteBoolValue("allow_project_creation_for_guest_and_below", AllowProjectCreationForGuestAndBelow);
             writer.WriteBoolValue("allow_runner_registration_token", AllowRunnerRegistrationToken);
-            writer.WriteStringValue("allow_s3_compatible_storage_for_offline_transfer", AllowS3CompatibleStorageForOfflineTransfer);
+            writer.WriteBoolValue("allow_s3_compatible_storage_for_offline_transfer", AllowS3CompatibleStorageForOfflineTransfer);
             writer.WriteStringValue("allow_top_level_group_owners_to_create_service_accounts", AllowTopLevelGroupOwnersToCreateServiceAccounts);
             writer.WriteStringValue("anonymous_searches_allowed", AnonymousSearchesAllowed);
             writer.WriteStringValue("archive_builds_in_human_readable", ArchiveBuildsInHumanReadable);
-            writer.WriteStringValue("asciidoc_max_includes", AsciidocMaxIncludes);
+            writer.WriteIntValue("asciidoc_max_includes", AsciidocMaxIncludes);
             writer.WriteCollectionOfPrimitiveValues<string>("asset_proxy_allowlist", AssetProxyAllowlist);
             writer.WriteBoolValue("asset_proxy_enabled", AssetProxyEnabled);
             writer.WriteStringValue("asset_proxy_secret_key", AssetProxySecretKey);
@@ -8747,22 +6948,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("asset_proxy_whitelist", AssetProxyWhitelist);
             writer.WriteIntValue("audit_events_api_limit", AuditEventsApiLimit);
             writer.WriteBoolValue("authn_data_retention_cleanup_enabled", AuthnDataRetentionCleanupEnabled);
-            writer.WriteStringValue("authorized_keys_enabled", AuthorizedKeysEnabled);
-            writer.WriteStringValue("auto_accept_awarded_achievements", AutoAcceptAwardedAchievements);
+            writer.WriteBoolValue("authorized_keys_enabled", AuthorizedKeysEnabled);
+            writer.WriteBoolValue("auto_accept_awarded_achievements", AutoAcceptAwardedAchievements);
             writer.WriteBoolValue("auto_ban_user_on_excessive_projects_download", AutoBanUserOnExcessiveProjectsDownload);
             writer.WriteIntValue("autocomplete_users_limit", AutocompleteUsersLimit);
             writer.WriteIntValue("autocomplete_users_unauthenticated_limit", AutocompleteUsersUnauthenticatedLimit);
             writer.WriteStringValue("auto_devops_domain", AutoDevopsDomain);
-            writer.WriteStringValue("auto_devops_enabled", AutoDevopsEnabled);
+            writer.WriteBoolValue("auto_devops_enabled", AutoDevopsEnabled);
             writer.WriteBoolValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
             writer.WriteStringValue("auto_duo_code_review_on_push_enabled", AutoDuoCodeReviewOnPushEnabled);
-            writer.WriteStringValue("automatic_purchased_storage_allocation", AutomaticPurchasedStorageAllocation);
+            writer.WriteBoolValue("automatic_purchased_storage_allocation", AutomaticPurchasedStorageAllocation);
             writer.WriteStringValue("background_operations_max_jobs", BackgroundOperationsMaxJobs);
             writer.WriteIntValue("billed_users_scan_per_day_limit", BilledUsersScanPerDayLimit);
             writer.WriteIntValue("billed_users_scan_per_hour_limit", BilledUsersScanPerHourLimit);
             writer.WriteIntValue("billed_users_scan_per_minute_limit", BilledUsersScanPerMinuteLimit);
             writer.WriteIntValue("bitbucket_server_import_limit", BitbucketServerImportLimit);
-            writer.WriteStringValue("block_jwt_for_reclaimed_paths", BlockJwtForReclaimedPaths);
+            writer.WriteBoolValue("block_jwt_for_reclaimed_paths", BlockJwtForReclaimedPaths);
             writer.WriteIntValue("budget_cap_update_per_day_limit", BudgetCapUpdatePerDayLimit);
             writer.WriteIntValue("budget_cap_update_per_hour_limit", BudgetCapUpdatePerHourLimit);
             writer.WriteIntValue("budget_cap_update_per_minute_limit", BudgetCapUpdatePerMinuteLimit);
@@ -8770,10 +6971,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("bulk_import_concurrent_pipeline_batch_limit", BulkImportConcurrentPipelineBatchLimit);
             writer.WriteBoolValue("bulk_import_enabled", BulkImportEnabled);
             writer.WriteIntValue("bulk_import_max_download_file", BulkImportMaxDownloadFile);
-            writer.WriteStringValue("bulk_import_max_download_file_size", BulkImportMaxDownloadFileSize);
-            writer.WriteStringValue("can_create_group", CanCreateGroup);
+            writer.WriteIntValue("bulk_import_max_download_file_size", BulkImportMaxDownloadFileSize);
+            writer.WriteBoolValue("can_create_group", CanCreateGroup);
             writer.WriteStringValue("can_create_organization", CanCreateOrganization);
-            writer.WriteStringValue("check_namespace_plan", CheckNamespacePlan);
+            writer.WriteBoolValue("check_namespace_plan", CheckNamespacePlan);
             writer.WriteStringValue("ci_cd_catalog_projects_allowlist", CiCdCatalogProjectsAllowlist);
             writer.WriteStringValue("ci_cd_catalog_projects_allowlist_raw", CiCdCatalogProjectsAllowlistRaw);
             writer.WriteStringValue("ci_delete_pipelines_in_seconds_limit_human_readable", CiDeletePipelinesInSecondsLimitHumanReadable);
@@ -8787,10 +6988,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("ci_max_includes", CiMaxIncludes);
             writer.WriteIntValue("ci_max_job_candidates_per_pipeline", CiMaxJobCandidatesPerPipeline);
             writer.WriteIntValue("ci_max_runner_managers_per_runner", CiMaxRunnerManagersPerRunner);
-            writer.WriteStringValue("ci_max_total_yaml_size_bytes", CiMaxTotalYamlSizeBytes);
+            writer.WriteIntValue("ci_max_total_yaml_size_bytes", CiMaxTotalYamlSizeBytes);
             writer.WriteIntValue("ci_minutes_usage_projects_per_hour_limit", CiMinutesUsageProjectsPerHourLimit);
             writer.WriteIntValue("ci_minutes_usage_projects_per_minute_limit", CiMinutesUsageProjectsPerMinuteLimit);
-            writer.WriteStringValue("ci_partitions_in_seconds_limit", CiPartitionsInSecondsLimit);
+            writer.WriteIntValue("ci_partitions_in_seconds_limit", CiPartitionsInSecondsLimit);
             writer.WriteStringValue("ci_partitions_in_seconds_limit_human_readable", CiPartitionsInSecondsLimitHumanReadable);
             writer.WriteIntValue("ci_runner_manager_cap_cleanup_backlog_limit", CiRunnerManagerCapCleanupBacklogLimit);
             writer.WriteIntValue("ci_runner_manager_cap_deletions_per_run", CiRunnerManagerCapDeletionsPerRun);
@@ -8806,14 +7007,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("concurrent_github_import_jobs_limit", ConcurrentGithubImportJobsLimit);
             writer.WriteIntValue("concurrent_pull_request_import_jobs_limit", ConcurrentPullRequestImportJobsLimit);
             writer.WriteIntValue("concurrent_relation_batch_export_limit", ConcurrentRelationBatchExportLimit);
-            writer.WriteStringValue("concurrent_relation_export_limit", ConcurrentRelationExportLimit);
-            writer.WriteStringValue("container_expiration_policies_enable_historic_entries", ContainerExpirationPoliciesEnableHistoricEntries);
-            writer.WriteStringValue("container_registry_cleanup_tags_service_max_list_size", ContainerRegistryCleanupTagsServiceMaxListSize);
-            writer.WriteStringValue("container_registry_delete_tags_service_timeout", ContainerRegistryDeleteTagsServiceTimeout);
-            writer.WriteStringValue("container_registry_expiration_policies_caching", ContainerRegistryExpirationPoliciesCaching);
-            writer.WriteStringValue("container_registry_expiration_policies_worker_capacity", ContainerRegistryExpirationPoliciesWorkerCapacity);
+            writer.WriteIntValue("concurrent_relation_export_limit", ConcurrentRelationExportLimit);
+            writer.WriteBoolValue("container_expiration_policies_enable_historic_entries", ContainerExpirationPoliciesEnableHistoricEntries);
+            writer.WriteIntValue("container_registry_cleanup_tags_service_max_list_size", ContainerRegistryCleanupTagsServiceMaxListSize);
+            writer.WriteIntValue("container_registry_delete_tags_service_timeout", ContainerRegistryDeleteTagsServiceTimeout);
+            writer.WriteBoolValue("container_registry_expiration_policies_caching", ContainerRegistryExpirationPoliciesCaching);
+            writer.WriteIntValue("container_registry_expiration_policies_worker_capacity", ContainerRegistryExpirationPoliciesWorkerCapacity);
             writer.WriteIntValue("container_registry_token_expire_delay", ContainerRegistryTokenExpireDelay);
-            writer.WriteStringValue("create_organization_api_limit", CreateOrganizationApiLimit);
+            writer.WriteIntValue("create_organization_api_limit", CreateOrganizationApiLimit);
             writer.WriteIntValue("credits_usage_per_day_limit", CreditsUsagePerDayLimit);
             writer.WriteIntValue("credits_usage_per_hour_limit", CreditsUsagePerHourLimit);
             writer.WriteIntValue("credits_usage_per_minute_limit", CreditsUsagePerMinuteLimit);
@@ -8831,7 +7032,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("default_branch_protection", DefaultBranchProtection);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultBranchProtectionDefaults>("default_branch_protection_defaults", DefaultBranchProtectionDefaults);
             writer.WriteStringValue("default_ci_config_path", DefaultCiConfigPath);
-            writer.WriteStringValue("default_dark_syntax_highlighting_theme", DefaultDarkSyntaxHighlightingTheme);
+            writer.WriteIntValue("default_dark_syntax_highlighting_theme", DefaultDarkSyntaxHighlightingTheme);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultGroupVisibility>("default_group_visibility", DefaultGroupVisibility);
             writer.WriteStringValue("default_preferred_language", DefaultPreferredLanguage);
             writer.WriteIntValue("default_project_creation", DefaultProjectCreation);
@@ -8841,36 +7042,36 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("default_remove_source_branch_after_merge", DefaultRemoveSourceBranchAfterMerge);
             writer.WriteStringValue("default_search_scope", DefaultSearchScope);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDefaultSnippetVisibility>("default_snippet_visibility", DefaultSnippetVisibility);
-            writer.WriteStringValue("default_syntax_highlighting_theme", DefaultSyntaxHighlightingTheme);
+            writer.WriteIntValue("default_syntax_highlighting_theme", DefaultSyntaxHighlightingTheme);
             writer.WriteStringValue("delay_user_account_self_deletion", DelayUserAccountSelfDeletion);
-            writer.WriteStringValue("delete_inactive_projects", DeleteInactiveProjects);
+            writer.WriteBoolValue("delete_inactive_projects", DeleteInactiveProjects);
             writer.WriteStringValue("delete_merged_branches_limit", DeleteMergedBranchesLimit);
-            writer.WriteStringValue("delete_unconfirmed_users", DeleteUnconfirmedUsers);
-            writer.WriteStringValue("deletion_adjourned_period", DeletionAdjournedPeriod);
+            writer.WriteBoolValue("delete_unconfirmed_users", DeleteUnconfirmedUsers);
+            writer.WriteIntValue("deletion_adjourned_period", DeletionAdjournedPeriod);
             writer.WriteStringValue("deny_all_requests_except_allowed", DenyAllRequestsExceptAllowed);
-            writer.WriteStringValue("dependency_firewall_policies_per_configuration_limit", DependencyFirewallPoliciesPerConfigurationLimit);
+            writer.WriteIntValue("dependency_firewall_policies_per_configuration_limit", DependencyFirewallPoliciesPerConfigurationLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDependencyManagementSettings>("dependency_management_settings", DependencyManagementSettings);
-            writer.WriteStringValue("dependency_scanning_sbom_scan_api_download_limit", DependencyScanningSbomScanApiDownloadLimit);
-            writer.WriteStringValue("dependency_scanning_sbom_scan_api_upload_limit", DependencyScanningSbomScanApiUploadLimit);
+            writer.WriteIntValue("dependency_scanning_sbom_scan_api_download_limit", DependencyScanningSbomScanApiDownloadLimit);
+            writer.WriteIntValue("dependency_scanning_sbom_scan_api_upload_limit", DependencyScanningSbomScanApiUploadLimit);
             writer.WriteIntValue("description_and_note_max_size", DescriptionAndNoteMaxSize);
             writer.WriteBoolValue("diagramsnet_enabled", DiagramsnetEnabled);
             writer.WriteStringValue("diagramsnet_url", DiagramsnetUrl);
-            writer.WriteStringValue("diff_max_commits", DiffMaxCommits);
-            writer.WriteStringValue("diff_max_files", DiffMaxFiles);
-            writer.WriteStringValue("diff_max_lines", DiffMaxLines);
-            writer.WriteStringValue("diff_max_patch_bytes", DiffMaxPatchBytes);
-            writer.WriteStringValue("diff_max_versions", DiffMaxVersions);
+            writer.WriteIntValue("diff_max_commits", DiffMaxCommits);
+            writer.WriteIntValue("diff_max_files", DiffMaxFiles);
+            writer.WriteIntValue("diff_max_lines", DiffMaxLines);
+            writer.WriteIntValue("diff_max_patch_bytes", DiffMaxPatchBytes);
+            writer.WriteIntValue("diff_max_versions", DiffMaxVersions);
             writer.WriteBoolValue("disable_admin_oauth_scopes", DisableAdminOauthScopes);
             writer.WriteBoolValue("disabled_direct_code_suggestions", DisabledDirectCodeSuggestions);
             writer.WriteCollectionOfPrimitiveValues<string>("disabled_oauth_sign_in_sources", DisabledOauthSignInSources);
             writer.WriteBoolValue("disable_feed_token", DisableFeedToken);
-            writer.WriteStringValue("disable_invite_members", DisableInviteMembers);
+            writer.WriteBoolValue("disable_invite_members", DisableInviteMembers);
             writer.WriteBoolValue("disable_overriding_approvers_per_merge_request", DisableOverridingApproversPerMergeRequest);
-            writer.WriteStringValue("disable_password_authentication_for_users_with_sso_identities", DisablePasswordAuthenticationForUsersWithSsoIdentities);
+            writer.WriteBoolValue("disable_password_authentication_for_users_with_sso_identities", DisablePasswordAuthenticationForUsersWithSsoIdentities);
             writer.WriteBoolValue("disable_personal_access_tokens", DisablePersonalAccessTokens);
             writer.WriteIntValue("discussions_resolve_limit", DiscussionsResolveLimit);
             writer.WriteStringValue("display_gitlab_credits_user_data", DisplayGitlabCreditsUserData);
-            writer.WriteStringValue("dns_rebinding_protection_enabled", DnsRebindingProtectionEnabled);
+            writer.WriteBoolValue("dns_rebinding_protection_enabled", DnsRebindingProtectionEnabled);
             writer.WriteCollectionOfPrimitiveValues<string>("domain_allowlist", DomainAllowlist);
             writer.WriteStringValue("domain_allowlist_raw", DomainAllowlistRaw);
             writer.WriteCollectionOfPrimitiveValues<string>("domain_denylist", DomainDenylist);
@@ -8880,7 +7081,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("draft_notes_create_limit", DraftNotesCreateLimit);
             writer.WriteIntValue("dsa_key_restriction", DsaKeyRestriction);
             writer.WriteIntValue("duo_agent_platform_concurrent_sessions_limit", DuoAgentPlatformConcurrentSessionsLimit);
-            writer.WriteStringValue("duo_agent_platform_enabled", DuoAgentPlatformEnabled);
+            writer.WriteBoolValue("duo_agent_platform_enabled", DuoAgentPlatformEnabled);
             writer.WriteStringValue("duo_auto_mode_availability", DuoAutoModeAvailability);
             writer.WriteStringValue("duo_auto_mode_enabled", DuoAutoModeEnabled);
             writer.WriteStringValue("duo_availability", DuoAvailability);
@@ -8907,8 +7108,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("duo_scheduled_automations_availability", DuoScheduledAutomationsAvailability);
             writer.WriteBoolValue("duo_scheduled_automations_enabled", DuoScheduledAutomationsEnabled);
             writer.WriteIntValue("duo_template_project_id", DuoTemplateProjectId);
-            writer.WriteStringValue("duo_token_usage_tracking_enabled", DuoTokenUsageTrackingEnabled);
-            writer.WriteStringValue("duo_workflow_file_attachments_enabled", DuoWorkflowFileAttachmentsEnabled);
+            writer.WriteBoolValue("duo_token_usage_tracking_enabled", DuoTokenUsageTrackingEnabled);
+            writer.WriteBoolValue("duo_workflow_file_attachments_enabled", DuoWorkflowFileAttachmentsEnabled);
             writer.WriteStringValue("duo_workflow_oauth_application_id", DuoWorkflowOauthApplicationId);
             writer.WriteStringValue("duo_workflows_default_image_registry", DuoWorkflowsDefaultImageRegistry);
             writer.WriteStringValue("dynamic_client_registration_enabled", DynamicClientRegistrationEnabled);
@@ -8934,32 +7135,32 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("elasticsearch_client_adapter", ElasticsearchClientAdapter);
             writer.WriteStringValue("elasticsearch_client_request_timeout", ElasticsearchClientRequestTimeout);
             writer.WriteStringValue("elasticsearch_code_scope", ElasticsearchCodeScope);
-            writer.WriteStringValue("elasticsearch_indexed_field_length_limit", ElasticsearchIndexedFieldLengthLimit);
-            writer.WriteStringValue("elasticsearch_indexed_file_size_limit_kb", ElasticsearchIndexedFileSizeLimitKb);
+            writer.WriteIntValue("elasticsearch_indexed_field_length_limit", ElasticsearchIndexedFieldLengthLimit);
+            writer.WriteIntValue("elasticsearch_indexed_file_size_limit_kb", ElasticsearchIndexedFileSizeLimitKb);
             writer.WriteBoolValue("elasticsearch_indexing", ElasticsearchIndexing);
             writer.WriteStringValue("elasticsearch_indexing_timeout_minutes", ElasticsearchIndexingTimeoutMinutes);
             writer.WriteBoolValue("elasticsearch_limit_indexing", ElasticsearchLimitIndexing);
-            writer.WriteStringValue("elasticsearch_max_bulk_concurrency", ElasticsearchMaxBulkConcurrency);
-            writer.WriteStringValue("elasticsearch_max_bulk_size_mb", ElasticsearchMaxBulkSizeMb);
-            writer.WriteStringValue("elasticsearch_max_code_indexing_concurrency", ElasticsearchMaxCodeIndexingConcurrency);
+            writer.WriteIntValue("elasticsearch_max_bulk_concurrency", ElasticsearchMaxBulkConcurrency);
+            writer.WriteIntValue("elasticsearch_max_bulk_size_mb", ElasticsearchMaxBulkSizeMb);
+            writer.WriteIntValue("elasticsearch_max_code_indexing_concurrency", ElasticsearchMaxCodeIndexingConcurrency);
             writer.WriteCollectionOfPrimitiveValues<int?>("elasticsearch_namespace_ids", ElasticsearchNamespaceIds);
             writer.WriteStringValue("elasticsearch_password", ElasticsearchPassword);
             writer.WriteBoolValue("elasticsearch_pause_indexing", ElasticsearchPauseIndexing);
             writer.WriteCollectionOfPrimitiveValues<int?>("elasticsearch_project_ids", ElasticsearchProjectIds);
-            writer.WriteStringValue("elasticsearch_replicas", ElasticsearchReplicas);
-            writer.WriteStringValue("elasticsearch_requeue_workers", ElasticsearchRequeueWorkers);
-            writer.WriteStringValue("elasticsearch_retry_on_failure", ElasticsearchRetryOnFailure);
+            writer.WriteIntValue("elasticsearch_replicas", ElasticsearchReplicas);
+            writer.WriteBoolValue("elasticsearch_requeue_workers", ElasticsearchRequeueWorkers);
+            writer.WriteIntValue("elasticsearch_retry_on_failure", ElasticsearchRetryOnFailure);
             writer.WriteBoolValue("elasticsearch_search", ElasticsearchSearch);
-            writer.WriteStringValue("elasticsearch_shards", ElasticsearchShards);
+            writer.WriteIntValue("elasticsearch_shards", ElasticsearchShards);
             writer.WriteStringValue("elasticsearch_url", ElasticsearchUrl);
             writer.WriteStringValue("elasticsearch_username", ElasticsearchUsername);
-            writer.WriteStringValue("elasticsearch_worker_number_of_shards", ElasticsearchWorkerNumberOfShards);
+            writer.WriteIntValue("elasticsearch_worker_number_of_shards", ElasticsearchWorkerNumberOfShards);
             writer.WriteStringValue("email_additional_text", EmailAdditionalText);
             writer.WriteBoolValue("email_author_in_body", EmailAuthorInBody);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestEmailConfirmationSetting>("email_confirmation_setting", EmailConfirmationSetting);
             writer.WriteBoolValue("email_otp_enabled", EmailOtpEnabled);
             writer.WriteStringValue("email_restrictions", EmailRestrictions);
-            writer.WriteStringValue("email_restrictions_enabled", EmailRestrictionsEnabled);
+            writer.WriteBoolValue("email_restrictions_enabled", EmailRestrictionsEnabled);
             writer.WriteBoolValue("enable_artifact_external_redirect_warning_page", EnableArtifactExternalRedirectWarningPage);
             writer.WriteStringValue("enabled_expanded_logging", EnabledExpandedLogging);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestEnabledGitAccessProtocol>("enabled_git_access_protocol", EnabledGitAccessProtocol);
@@ -8968,9 +7169,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("enforce_ci_inbound_job_token_scope_enabled", EnforceCiInboundJobTokenScopeEnabled);
             writer.WriteStringValue("enforce_email_subaddress_restrictions", EnforceEmailSubaddressRestrictions);
             writer.WriteStringValue("enforce_granular_tokens", EnforceGranularTokens);
-            writer.WriteStringValue("enforce_namespace_storage_limit", EnforceNamespaceStorageLimit);
-            writer.WriteStringValue("enforce_pipl_compliance", EnforcePiplCompliance);
-            writer.WriteStringValue("enforce_terms", EnforceTerms);
+            writer.WriteBoolValue("enforce_namespace_storage_limit", EnforceNamespaceStorageLimit);
+            writer.WriteBoolValue("enforce_pipl_compliance", EnforcePiplCompliance);
+            writer.WriteBoolValue("enforce_terms", EnforceTerms);
             writer.WriteIntValue("environment_delete_rows_limit_per_user", EnvironmentDeleteRowsLimitPerUser);
             writer.WriteStringValue("epic_move_list_limit", EpicMoveListLimit);
             writer.WriteStringValue("error_tracking_api_url", ErrorTrackingApiUrl);
@@ -8979,32 +7180,32 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("external_auth_client_key", ExternalAuthClientKey);
             writer.WriteStringValue("external_auth_client_key_pass", ExternalAuthClientKeyPass);
             writer.WriteStringValue("external_authorization_service_default_label", ExternalAuthorizationServiceDefaultLabel);
-            writer.WriteStringValue("external_authorization_service_enabled", ExternalAuthorizationServiceEnabled);
-            writer.WriteStringValue("external_authorization_service_timeout", ExternalAuthorizationServiceTimeout);
+            writer.WriteBoolValue("external_authorization_service_enabled", ExternalAuthorizationServiceEnabled);
+            writer.WriteDoubleValue("external_authorization_service_timeout", ExternalAuthorizationServiceTimeout);
             writer.WriteStringValue("external_authorization_service_url", ExternalAuthorizationServiceUrl);
-            writer.WriteStringValue("external_pipeline_validation_service_timeout", ExternalPipelineValidationServiceTimeout);
+            writer.WriteIntValue("external_pipeline_validation_service_timeout", ExternalPipelineValidationServiceTimeout);
             writer.WriteStringValue("external_pipeline_validation_service_token", ExternalPipelineValidationServiceToken);
             writer.WriteStringValue("external_pipeline_validation_service_url", ExternalPipelineValidationServiceUrl);
-            writer.WriteStringValue("failed_login_attempts_unlock_period_in_minutes", FailedLoginAttemptsUnlockPeriodInMinutes);
+            writer.WriteIntValue("failed_login_attempts_unlock_period_in_minutes", FailedLoginAttemptsUnlockPeriodInMinutes);
             writer.WriteIntValue("feature_flag_user_list_write_bytes_limit_per_user", FeatureFlagUserListWriteBytesLimitPerUser);
             writer.WriteStringValue("fetch_observability_alerts_from_cloud", FetchObservabilityAlertsFromCloud);
             writer.WriteIntValue("file_template_project_id", FileTemplateProjectId);
-            writer.WriteStringValue("first_day_of_week", FirstDayOfWeek);
+            writer.WriteIntValue("first_day_of_week", FirstDayOfWeek);
             writer.WriteBoolValue("floc_enabled", FlocEnabled);
             writer.WriteStringValue("force_pages_access_control", ForcePagesAccessControl);
             writer.WriteStringValue("foundational_agents_default_enabled", FoundationalAgentsDefaultEnabled);
             writer.WriteStringValue("foundational_agents_statuses", FoundationalAgentsStatuses);
             writer.WriteStringValue("geo_node_allowed_ips", GeoNodeAllowedIps);
-            writer.WriteStringValue("geo_status_timeout", GeoStatusTimeout);
+            writer.WriteIntValue("geo_status_timeout", GeoStatusTimeout);
             writer.WriteIntValue("gitaly_timeout_default", GitalyTimeoutDefault);
             writer.WriteIntValue("gitaly_timeout_fast", GitalyTimeoutFast);
             writer.WriteIntValue("gitaly_timeout_medium", GitalyTimeoutMedium);
             writer.WriteIntValue("gitea_import_limit", GiteaImportLimit);
-            writer.WriteStringValue("github_gists_import_limit", GithubGistsImportLimit);
-            writer.WriteStringValue("gitlab_dedicated_instance", GitlabDedicatedInstance);
-            writer.WriteStringValue("gitlab_environment_toolkit_instance", GitlabEnvironmentToolkitInstance);
-            writer.WriteStringValue("gitlab_product_usage_data_enabled", GitlabProductUsageDataEnabled);
-            writer.WriteStringValue("gitlab_shell_operation_limit", GitlabShellOperationLimit);
+            writer.WriteIntValue("github_gists_import_limit", GithubGistsImportLimit);
+            writer.WriteBoolValue("gitlab_dedicated_instance", GitlabDedicatedInstance);
+            writer.WriteBoolValue("gitlab_environment_toolkit_instance", GitlabEnvironmentToolkitInstance);
+            writer.WriteBoolValue("gitlab_product_usage_data_enabled", GitlabProductUsageDataEnabled);
+            writer.WriteIntValue("gitlab_shell_operation_limit", GitlabShellOperationLimit);
             writer.WriteIntValue("gitlab_shell_operation_per_actor_limit", GitlabShellOperationPerActorLimit);
             writer.WriteBoolValue("gitpod_enabled", GitpodEnabled);
             writer.WriteStringValue("gitpod_url", GitpodUrl);
@@ -9033,31 +7234,31 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("granular_tokens_enforced_after", GranularTokensEnforcedAfter);
             writer.WriteIntValue("graphql_participant_fields_request_limit", GraphqlParticipantFieldsRequestLimit);
             writer.WriteBoolValue("gravatar_enabled", GravatarEnabled);
-            writer.WriteStringValue("group_api_limit", GroupApiLimit);
-            writer.WriteStringValue("group_archive_unarchive_api_limit", GroupArchiveUnarchiveApiLimit);
+            writer.WriteIntValue("group_api_limit", GroupApiLimit);
+            writer.WriteIntValue("group_archive_unarchive_api_limit", GroupArchiveUnarchiveApiLimit);
             writer.WriteIntValue("group_audit_events_api_limit", GroupAuditEventsApiLimit);
-            writer.WriteStringValue("group_create_limit", GroupCreateLimit);
-            writer.WriteStringValue("group_download_export_limit", GroupDownloadExportLimit);
-            writer.WriteStringValue("group_export_limit", GroupExportLimit);
-            writer.WriteStringValue("group_hooks_create_limit", GroupHooksCreateLimit);
-            writer.WriteStringValue("group_import_limit", GroupImportLimit);
-            writer.WriteStringValue("group_invited_groups_api_limit", GroupInvitedGroupsApiLimit);
+            writer.WriteIntValue("group_create_limit", GroupCreateLimit);
+            writer.WriteIntValue("group_download_export_limit", GroupDownloadExportLimit);
+            writer.WriteIntValue("group_export_limit", GroupExportLimit);
+            writer.WriteIntValue("group_hooks_create_limit", GroupHooksCreateLimit);
+            writer.WriteIntValue("group_import_limit", GroupImportLimit);
+            writer.WriteIntValue("group_invited_groups_api_limit", GroupInvitedGroupsApiLimit);
             writer.WriteBoolValue("group_owners_can_manage_default_branch_protection", GroupOwnersCanManageDefaultBranchProtection);
-            writer.WriteStringValue("group_projects_api_limit", GroupProjectsApiLimit);
+            writer.WriteIntValue("group_projects_api_limit", GroupProjectsApiLimit);
             writer.WriteIntValue("group_relations_export_download_limit", GroupRelationsExportDownloadLimit);
             writer.WriteIntValue("group_relations_export_limit", GroupRelationsExportLimit);
             writer.WriteIntValue("group_runner_token_expiration_interval", GroupRunnerTokenExpirationInterval);
-            writer.WriteStringValue("groups_api_limit", GroupsApiLimit);
-            writer.WriteStringValue("group_secrets_limit", GroupSecretsLimit);
-            writer.WriteStringValue("group_shared_groups_api_limit", GroupSharedGroupsApiLimit);
+            writer.WriteIntValue("groups_api_limit", GroupsApiLimit);
+            writer.WriteIntValue("group_secrets_limit", GroupSecretsLimit);
+            writer.WriteIntValue("group_shared_groups_api_limit", GroupSharedGroupsApiLimit);
             writer.WriteIntValue("hand_raise_lead_create_limit", HandRaiseLeadCreateLimit);
-            writer.WriteStringValue("hashed_storage_enabled", HashedStorageEnabled);
-            writer.WriteStringValue("helm_max_packages_count", HelmMaxPackagesCount);
+            writer.WriteBoolValue("hashed_storage_enabled", HashedStorageEnabled);
+            writer.WriteIntValue("helm_max_packages_count", HelmMaxPackagesCount);
             writer.WriteStringValue("help_page_documentation_base_url", HelpPageDocumentationBaseUrl);
             writer.WriteBoolValue("help_page_hide_commercial_content", HelpPageHideCommercialContent);
             writer.WriteStringValue("help_page_support_url", HelpPageSupportUrl);
             writer.WriteStringValue("help_page_text", HelpPageText);
-            writer.WriteStringValue("hide_third_party_offers", HideThirdPartyOffers);
+            writer.WriteBoolValue("hide_third_party_offers", HideThirdPartyOffers);
             writer.WriteStringValue("home_page_url", HomePageUrl);
             writer.WriteBoolValue("housekeeping_enabled", HousekeepingEnabled);
             writer.WriteIntValue("housekeeping_full_repack_period", HousekeepingFullRepackPeriod);
@@ -9068,20 +7269,20 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("iframe_rendering_allowlist", IframeRenderingAllowlist);
             writer.WriteStringValue("iframe_rendering_allowlist_raw", IframeRenderingAllowlistRaw);
             writer.WriteBoolValue("iframe_rendering_enabled", IframeRenderingEnabled);
-            writer.WriteStringValue("import_jobs_concurrency_limit", ImportJobsConcurrencyLimit);
+            writer.WriteIntValue("import_jobs_concurrency_limit", ImportJobsConcurrencyLimit);
             writer.WriteCollectionOfEnumValues<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestImportSourcesItem>("import_sources", ImportSources);
-            writer.WriteStringValue("inactive_projects_delete_after_months", InactiveProjectsDeleteAfterMonths);
-            writer.WriteStringValue("inactive_projects_min_size_mb", InactiveProjectsMinSizeMb);
-            writer.WriteStringValue("inactive_projects_send_warning_email_after_months", InactiveProjectsSendWarningEmailAfterMonths);
-            writer.WriteStringValue("inactive_resource_access_tokens_delete_after_days", InactiveResourceAccessTokensDeleteAfterDays);
-            writer.WriteStringValue("include_optional_metrics_in_service_ping", IncludeOptionalMetricsInServicePing);
+            writer.WriteIntValue("inactive_projects_delete_after_months", InactiveProjectsDeleteAfterMonths);
+            writer.WriteIntValue("inactive_projects_min_size_mb", InactiveProjectsMinSizeMb);
+            writer.WriteIntValue("inactive_projects_send_warning_email_after_months", InactiveProjectsSendWarningEmailAfterMonths);
+            writer.WriteIntValue("inactive_resource_access_tokens_delete_after_days", InactiveResourceAccessTokensDeleteAfterDays);
+            writer.WriteBoolValue("include_optional_metrics_in_service_ping", IncludeOptionalMetricsInServicePing);
             writer.WriteIntValue("insights_query_limit", InsightsQueryLimit);
             writer.WriteStringValue("instance_level_ai_beta_features_enabled", InstanceLevelAiBetaFeaturesEnabled);
             writer.WriteStringValue("instance_token_prefix", InstanceTokenPrefix);
             writer.WriteBoolValue("invisible_captcha_enabled", InvisibleCaptchaEnabled);
             writer.WriteStringValue("invitation_flow_enforcement", InvitationFlowEnforcement);
             writer.WriteStringValue("ipv6_rate_limit_prefix_length", Ipv6RateLimitPrefixLength);
-            writer.WriteStringValue("issuable_csv_import_limit", IssuableCsvImportLimit);
+            writer.WriteIntValue("issuable_csv_import_limit", IssuableCsvImportLimit);
             writer.WriteIntValue("issues_analytics_limit", IssuesAnalyticsLimit);
             writer.WriteIntValue("issues_create_limit", IssuesCreateLimit);
             writer.WriteStringValue("jira_connect_additional_audience_url", JiraConnectAdditionalAudienceUrl);
@@ -9095,12 +7296,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("job_erase_limit_per_user_project", JobEraseLimitPerUserProject);
             writer.WriteIntValue("job_play_limit_per_user_project", JobPlayLimitPerUserProject);
             writer.WriteIntValue("job_retry_limit_per_user_project", JobRetryLimitPerUserProject);
-            writer.WriteStringValue("keep_latest_artifact", KeepLatestArtifact);
-            writer.WriteStringValue("kroki_diagram_proxy_enabled", KrokiDiagramProxyEnabled);
+            writer.WriteBoolValue("keep_latest_artifact", KeepLatestArtifact);
+            writer.WriteBoolValue("kroki_diagram_proxy_enabled", KrokiDiagramProxyEnabled);
             writer.WriteBoolValue("kroki_enabled", KrokiEnabled);
-            writer.WriteStringValue("kroki_formats", KrokiFormats);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestKrokiFormatsProperty>("kroki_formats", KrokiFormats);
             writer.WriteStringValue("kroki_url", KrokiUrl);
-            writer.WriteStringValue("label_delete_limit", LabelDeleteLimit);
+            writer.WriteIntValue("label_delete_limit", LabelDeleteLimit);
             writer.WriteIntValue("local_markdown_version", LocalMarkdownVersion);
             writer.WriteBoolValue("lock_ai_audit_events_storage_enabled", LockAiAuditEventsStorageEnabled);
             writer.WriteBoolValue("lock_ai_governance_dap_dashboard_enabled", LockAiGovernanceDapDashboardEnabled);
@@ -9116,9 +7317,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("lock_duo_remote_flows_enabled", LockDuoRemoteFlowsEnabled);
             writer.WriteBoolValue("lock_duo_scheduled_automations_enabled", LockDuoScheduledAutomationsEnabled);
             writer.WriteStringValue("lock_memberships_to_ldap", LockMembershipsToLdap);
-            writer.WriteStringValue("lock_memberships_to_saml", LockMembershipsToSaml);
+            writer.WriteBoolValue("lock_memberships_to_saml", LockMembershipsToSaml);
             writer.WriteStringValue("lock_model_prompt_cache_enabled", LockModelPromptCacheEnabled);
-            writer.WriteStringValue("lock_require_sha_for_merge", LockRequireShaForMerge);
+            writer.WriteBoolValue("lock_require_sha_for_merge", LockRequireShaForMerge);
             writer.WriteStringValue("lock_resource_access_token_notify_inherited", LockResourceAccessTokenNotifyInherited);
             writer.WriteIntValue("logging_field_dual_emit_target", LoggingFieldDualEmitTarget);
             writer.WriteIntValue("logging_field_schema_version", LoggingFieldSchemaVersion);
@@ -9138,28 +7339,28 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("max_export_size", MaxExportSize);
             writer.WriteIntValue("max_github_response_json_value_count", MaxGithubResponseJsonValueCount);
             writer.WriteIntValue("max_github_response_size_limit", MaxGithubResponseSizeLimit);
-            writer.WriteStringValue("max_http_decompressed_size", MaxHttpDecompressedSize);
-            writer.WriteStringValue("max_http_response_csv_structural_chars", MaxHttpResponseCsvStructuralChars);
-            writer.WriteStringValue("max_http_response_json_depth", MaxHttpResponseJsonDepth);
-            writer.WriteStringValue("max_http_response_json_structural_chars", MaxHttpResponseJsonStructuralChars);
-            writer.WriteStringValue("max_http_response_size_limit", MaxHttpResponseSizeLimit);
-            writer.WriteStringValue("max_http_response_xml_structural_chars", MaxHttpResponseXmlStructuralChars);
+            writer.WriteIntValue("max_http_decompressed_size", MaxHttpDecompressedSize);
+            writer.WriteIntValue("max_http_response_csv_structural_chars", MaxHttpResponseCsvStructuralChars);
+            writer.WriteIntValue("max_http_response_json_depth", MaxHttpResponseJsonDepth);
+            writer.WriteIntValue("max_http_response_json_structural_chars", MaxHttpResponseJsonStructuralChars);
+            writer.WriteIntValue("max_http_response_size_limit", MaxHttpResponseSizeLimit);
+            writer.WriteIntValue("max_http_response_xml_structural_chars", MaxHttpResponseXmlStructuralChars);
             writer.WriteIntValue("max_import_record_size", MaxImportRecordSize);
             writer.WriteIntValue("max_import_remote_file_size", MaxImportRemoteFileSize);
             writer.WriteIntValue("max_import_size", MaxImportSize);
-            writer.WriteStringValue("max_login_attempts", MaxLoginAttempts);
+            writer.WriteIntValue("max_login_attempts", MaxLoginAttempts);
             writer.WriteIntValue("max_number_of_repository_downloads", MaxNumberOfRepositoryDownloads);
             writer.WriteIntValue("max_number_of_repository_downloads_within_time_period", MaxNumberOfRepositoryDownloadsWithinTimePeriod);
             writer.WriteIntValue("max_pages_custom_domains_per_project", MaxPagesCustomDomainsPerProject);
             writer.WriteIntValue("max_pages_size", MaxPagesSize);
-            writer.WriteStringValue("max_personal_access_token_lifetime", MaxPersonalAccessTokenLifetime);
+            writer.WriteIntValue("max_personal_access_token_lifetime", MaxPersonalAccessTokenLifetime);
             writer.WriteIntValue("max_refs_per_push", MaxRefsPerPush);
-            writer.WriteStringValue("max_ssh_key_lifetime", MaxSshKeyLifetime);
+            writer.WriteIntValue("max_ssh_key_lifetime", MaxSshKeyLifetime);
             writer.WriteIntValue("max_terraform_state_size_bytes", MaxTerraformStateSizeBytes);
-            writer.WriteStringValue("max_yaml_depth", MaxYamlDepth);
-            writer.WriteStringValue("max_yaml_size_bytes", MaxYamlSizeBytes);
+            writer.WriteIntValue("max_yaml_depth", MaxYamlDepth);
+            writer.WriteIntValue("max_yaml_size_bytes", MaxYamlSizeBytes);
             writer.WriteStringValue("mcp_server_enabled", McpServerEnabled);
-            writer.WriteStringValue("members_delete_limit", MembersDeleteLimit);
+            writer.WriteIntValue("members_delete_limit", MembersDeleteLimit);
             writer.WriteIntValue("merge_request_branches_autocomplete_request_limit", MergeRequestBranchesAutocompleteRequestLimit);
             writer.WriteIntValue("merge_request_branches_autocomplete_unauthenticated_request_limit", MergeRequestBranchesAutocompleteUnauthenticatedRequestLimit);
             writer.WriteIntValue("merge_request_closes_issues_request_limit", MergeRequestClosesIssuesRequestLimit);
@@ -9176,27 +7377,27 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("metrics_method_call_threshold", MetricsMethodCallThreshold);
             writer.WriteStringValue("milestone_destroy_limit", MilestoneDestroyLimit);
             writer.WriteStringValue("minimum_language_server_version", MinimumLanguageServerVersion);
-            writer.WriteStringValue("minimum_password_length", MinimumPasswordLength);
-            writer.WriteStringValue("mirror_available", MirrorAvailable);
-            writer.WriteStringValue("mirror_capacity_threshold", MirrorCapacityThreshold);
-            writer.WriteStringValue("mirror_max_capacity", MirrorMaxCapacity);
-            writer.WriteStringValue("mirror_max_delay", MirrorMaxDelay);
+            writer.WriteIntValue("minimum_password_length", MinimumPasswordLength);
+            writer.WriteBoolValue("mirror_available", MirrorAvailable);
+            writer.WriteIntValue("mirror_capacity_threshold", MirrorCapacityThreshold);
+            writer.WriteIntValue("mirror_max_capacity", MirrorMaxCapacity);
+            writer.WriteIntValue("mirror_max_delay", MirrorMaxDelay);
             writer.WriteIntValue("mldsa44_ed25519_key_restriction", Mldsa44Ed25519KeyRestriction);
             writer.WriteIntValue("ml_experiment_tracking_run_retention_days", MlExperimentTrackingRunRetentionDays);
             writer.WriteStringValue("model_prompt_cache_enabled", ModelPromptCacheEnabled);
             writer.WriteIntValue("namespace_aggregation_schedule_lease_duration_in_seconds", NamespaceAggregationScheduleLeaseDurationInSeconds);
-            writer.WriteStringValue("notes_create_limit", NotesCreateLimit);
+            writer.WriteIntValue("notes_create_limit", NotesCreateLimit);
             writer.WriteStringValue("notes_create_limit_allowlist_raw", NotesCreateLimitAllowlistRaw);
             writer.WriteIntValue("notes_update_limit", NotesUpdateLimit);
-            writer.WriteStringValue("notify_on_unknown_sign_in", NotifyOnUnknownSignIn);
+            writer.WriteBoolValue("notify_on_unknown_sign_in", NotifyOnUnknownSignIn);
             writer.WriteBoolValue("npm_package_requests_forwarding", NpmPackageRequestsForwarding);
-            writer.WriteStringValue("nuget_skip_metadata_url_validation", NugetSkipMetadataUrlValidation);
+            writer.WriteBoolValue("nuget_skip_metadata_url_validation", NugetSkipMetadataUrlValidation);
             writer.WriteStringValue("o11y_provisioner_api_key", O11yProvisionerApiKey);
             writer.WriteStringValue("o11y_provisioner_url", O11yProvisionerUrl);
             writer.WriteIntValue("oauth_access_token_expires_in", OauthAccessTokenExpiresIn);
             writer.WriteStringValue("observability_backend_ssl_verification_enabled", ObservabilityBackendSslVerificationEnabled);
-            writer.WriteStringValue("offline_transfer_exports_enabled", OfflineTransferExportsEnabled);
-            writer.WriteStringValue("offline_transfer_imports_enabled", OfflineTransferImportsEnabled);
+            writer.WriteBoolValue("offline_transfer_exports_enabled", OfflineTransferExportsEnabled);
+            writer.WriteBoolValue("offline_transfer_imports_enabled", OfflineTransferImportsEnabled);
             writer.WriteStringValue("orbit_auto_index_root_namespace", OrbitAutoIndexRootNamespace);
             writer.WriteStringValue("orbit_dap_enabled_by_default", OrbitDapEnabledByDefault);
             writer.WriteIntValue("orbit_indexing_status_limit", OrbitIndexingStatusLimit);
@@ -9206,38 +7407,38 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("organization_cluster_agent_authorization_enabled", OrganizationClusterAgentAuthorizationEnabled);
             writer.WriteStringValue("outbound_local_requests_allowlist_raw", OutboundLocalRequestsAllowlistRaw);
             writer.WriteCollectionOfPrimitiveValues<string>("outbound_local_requests_whitelist", OutboundLocalRequestsWhitelist);
-            writer.WriteStringValue("package_metadata_purl_types", PackageMetadataPurlTypes);
-            writer.WriteStringValue("package_registry_allow_anyone_to_pull_option", PackageRegistryAllowAnyoneToPullOption);
-            writer.WriteStringValue("package_registry_cleanup_policies_worker_capacity", PackageRegistryCleanupPoliciesWorkerCapacity);
-            writer.WriteStringValue("pages_deployments_api_limit", PagesDeploymentsApiLimit);
+            writer.WriteCollectionOfPrimitiveValues<int?>("package_metadata_purl_types", PackageMetadataPurlTypes);
+            writer.WriteBoolValue("package_registry_allow_anyone_to_pull_option", PackageRegistryAllowAnyoneToPullOption);
+            writer.WriteIntValue("package_registry_cleanup_policies_worker_capacity", PackageRegistryCleanupPoliciesWorkerCapacity);
+            writer.WriteIntValue("pages_deployments_api_limit", PagesDeploymentsApiLimit);
             writer.WriteIntValue("pages_domain_create_limit", PagesDomainCreateLimit);
-            writer.WriteStringValue("pages_domain_verification_enabled", PagesDomainVerificationEnabled);
+            writer.WriteBoolValue("pages_domain_verification_enabled", PagesDomainVerificationEnabled);
             writer.WriteIntValue("pages_domain_verify_limit", PagesDomainVerifyLimit);
             writer.WriteStringValue("pages_extra_deployments_default_expiry_seconds", PagesExtraDeploymentsDefaultExpirySeconds);
-            writer.WriteStringValue("pages_unique_domain_default_enabled", PagesUniqueDomainDefaultEnabled);
+            writer.WriteBoolValue("pages_unique_domain_default_enabled", PagesUniqueDomainDefaultEnabled);
             writer.WriteIntValue("participant_walk_seconds_limit", ParticipantWalkSecondsLimit);
             writer.WriteBoolValue("password_authentication_enabled", PasswordAuthenticationEnabled);
             writer.WriteBoolValue("password_authentication_enabled_for_git", PasswordAuthenticationEnabledForGit);
             writer.WriteBoolValue("password_authentication_enabled_for_web", PasswordAuthenticationEnabledForWeb);
-            writer.WriteStringValue("password_lowercase_required", PasswordLowercaseRequired);
-            writer.WriteStringValue("password_number_required", PasswordNumberRequired);
-            writer.WriteStringValue("password_symbol_required", PasswordSymbolRequired);
-            writer.WriteStringValue("password_uppercase_required", PasswordUppercaseRequired);
+            writer.WriteBoolValue("password_lowercase_required", PasswordLowercaseRequired);
+            writer.WriteBoolValue("password_number_required", PasswordNumberRequired);
+            writer.WriteBoolValue("password_symbol_required", PasswordSymbolRequired);
+            writer.WriteBoolValue("password_uppercase_required", PasswordUppercaseRequired);
             writer.WriteStringValue("performance_bar_allowed_group_id", PerformanceBarAllowedGroupId);
             writer.WriteStringValue("performance_bar_allowed_group_path", PerformanceBarAllowedGroupPath);
             writer.WriteStringValue("performance_bar_enabled", PerformanceBarEnabled);
             writer.WriteStringValue("personal_access_token_prefix", PersonalAccessTokenPrefix);
-            writer.WriteStringValue("pg_ash_sample_interval_seconds", PgAshSampleIntervalSeconds);
-            writer.WriteStringValue("pg_ash_sampling_enabled", PgAshSamplingEnabled);
+            writer.WriteIntValue("pg_ash_sample_interval_seconds", PgAshSampleIntervalSeconds);
+            writer.WriteBoolValue("pg_ash_sampling_enabled", PgAshSamplingEnabled);
             writer.WriteIntValue("pipeline_cancel_limit_per_user_project", PipelineCancelLimitPerUserProject);
             writer.WriteIntValue("pipeline_delete_limit_per_user_project", PipelineDeleteLimitPerUserProject);
-            writer.WriteStringValue("pipeline_execution_policies_per_configuration_limit", PipelineExecutionPoliciesPerConfigurationLimit);
+            writer.WriteIntValue("pipeline_execution_policies_per_configuration_limit", PipelineExecutionPoliciesPerConfigurationLimit);
             writer.WriteIntValue("pipeline_limit_per_project_user_sha", PipelineLimitPerProjectUserSha);
             writer.WriteIntValue("pipeline_limit_per_user", PipelineLimitPerUser);
             writer.WriteIntValue("pipeline_retry_limit_per_user_project", PipelineRetryLimitPerUserProject);
             writer.WriteIntValue("pipeline_schedule_management_limit_per_user", PipelineScheduleManagementLimitPerUser);
             writer.WriteIntValue("pipeline_trigger_management_limit_per_user", PipelineTriggerManagementLimitPerUser);
-            writer.WriteStringValue("plantuml_diagram_proxy_enabled", PlantumlDiagramProxyEnabled);
+            writer.WriteBoolValue("plantuml_diagram_proxy_enabled", PlantumlDiagramProxyEnabled);
             writer.WriteBoolValue("plantuml_enabled", PlantumlEnabled);
             writer.WriteStringValue("plantuml_url", PlantumlUrl);
             writer.WriteStringValue("policy_store_experiment_enabled", PolicyStoreExperimentEnabled);
@@ -9248,36 +7449,36 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("product_analytics_configurator_connection_string", ProductAnalyticsConfiguratorConnectionString);
             writer.WriteStringValue("product_analytics_data_collector_host", ProductAnalyticsDataCollectorHost);
             writer.WriteStringValue("product_analytics_enabled", ProductAnalyticsEnabled);
-            writer.WriteStringValue("project_api_limit", ProjectApiLimit);
+            writer.WriteIntValue("project_api_limit", ProjectApiLimit);
             writer.WriteIntValue("project_audit_events_api_limit", ProjectAuditEventsApiLimit);
-            writer.WriteStringValue("project_create_limit", ProjectCreateLimit);
-            writer.WriteStringValue("project_download_export_limit", ProjectDownloadExportLimit);
+            writer.WriteIntValue("project_create_limit", ProjectCreateLimit);
+            writer.WriteIntValue("project_download_export_limit", ProjectDownloadExportLimit);
             writer.WriteBoolValue("project_export_enabled", ProjectExportEnabled);
-            writer.WriteStringValue("project_export_limit", ProjectExportLimit);
+            writer.WriteIntValue("project_export_limit", ProjectExportLimit);
             writer.WriteIntValue("project_export_limit_per_root_namespace", ProjectExportLimitPerRootNamespace);
-            writer.WriteStringValue("project_hooks_create_limit", ProjectHooksCreateLimit);
-            writer.WriteStringValue("project_import_limit", ProjectImportLimit);
-            writer.WriteStringValue("project_invited_groups_api_limit", ProjectInvitedGroupsApiLimit);
+            writer.WriteIntValue("project_hooks_create_limit", ProjectHooksCreateLimit);
+            writer.WriteIntValue("project_import_limit", ProjectImportLimit);
+            writer.WriteIntValue("project_invited_groups_api_limit", ProjectInvitedGroupsApiLimit);
             writer.WriteIntValue("project_jobs_api_rate_limit", ProjectJobsApiRateLimit);
-            writer.WriteStringValue("project_members_api_limit", ProjectMembersApiLimit);
+            writer.WriteIntValue("project_members_api_limit", ProjectMembersApiLimit);
             writer.WriteIntValue("project_relations_export_download_limit", ProjectRelationsExportDownloadLimit);
             writer.WriteIntValue("project_relations_export_limit", ProjectRelationsExportLimit);
             writer.WriteStringValue("project_repositories_archive_limit", ProjectRepositoriesArchiveLimit);
             writer.WriteStringValue("project_repositories_archive_unauthenticated_limit", ProjectRepositoriesArchiveUnauthenticatedLimit);
-            writer.WriteStringValue("project_repositories_blame_limit", ProjectRepositoriesBlameLimit);
-            writer.WriteStringValue("project_repositories_blame_unauthenticated_limit", ProjectRepositoriesBlameUnauthenticatedLimit);
-            writer.WriteStringValue("project_repositories_blobs_batch_limit", ProjectRepositoriesBlobsBatchLimit);
+            writer.WriteIntValue("project_repositories_blame_limit", ProjectRepositoriesBlameLimit);
+            writer.WriteIntValue("project_repositories_blame_unauthenticated_limit", ProjectRepositoriesBlameUnauthenticatedLimit);
+            writer.WriteIntValue("project_repositories_blobs_batch_limit", ProjectRepositoriesBlobsBatchLimit);
             writer.WriteStringValue("project_repositories_compare_limit", ProjectRepositoriesCompareLimit);
             writer.WriteStringValue("project_repositories_compare_unauthenticated_limit", ProjectRepositoriesCompareUnauthenticatedLimit);
             writer.WriteStringValue("project_repository_commits_api_limit", ProjectRepositoryCommitsApiLimit);
             writer.WriteIntValue("project_runner_token_expiration_interval", ProjectRunnerTokenExpirationInterval);
-            writer.WriteStringValue("projects_api_limit", ProjectsApiLimit);
-            writer.WriteStringValue("projects_api_rate_limit_unauthenticated", ProjectsApiRateLimitUnauthenticated);
-            writer.WriteStringValue("project_secrets_limit", ProjectSecretsLimit);
+            writer.WriteIntValue("projects_api_limit", ProjectsApiLimit);
+            writer.WriteIntValue("projects_api_rate_limit_unauthenticated", ProjectsApiRateLimitUnauthenticated);
+            writer.WriteIntValue("project_secrets_limit", ProjectSecretsLimit);
             writer.WriteIntValue("project_value_stream_analytics_limit", ProjectValueStreamAnalyticsLimit);
             writer.WriteBoolValue("prometheus_metrics_enabled", PrometheusMetricsEnabled);
             writer.WriteStringValue("protected_branch_write_limit", ProtectedBranchWriteLimit);
-            writer.WriteStringValue("protected_ci_variables", ProtectedCiVariables);
+            writer.WriteBoolValue("protected_ci_variables", ProtectedCiVariables);
             writer.WriteStringValue("protected_paths_for_get_request_raw", ProtectedPathsForGetRequestRaw);
             writer.WriteStringValue("protected_paths_raw", ProtectedPathsRaw);
             writer.WriteIntValue("push_event_activities_limit", PushEventActivitiesLimit);
@@ -9289,16 +7490,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("recaptcha_enabled", RecaptchaEnabled);
             writer.WriteStringValue("recaptcha_private_key", RecaptchaPrivateKey);
             writer.WriteStringValue("recaptcha_site_key", RecaptchaSiteKey);
-            writer.WriteStringValue("receive_max_input_size", ReceiveMaxInputSize);
+            writer.WriteIntValue("receive_max_input_size", ReceiveMaxInputSize);
             writer.WriteBoolValue("receptive_cluster_agents_enabled", ReceptiveClusterAgentsEnabled);
             writer.WriteStringValue("reindexing_minimum_index_size", ReindexingMinimumIndexSize);
             writer.WriteStringValue("reindexing_minimum_relative_bloat_size", ReindexingMinimumRelativeBloatSize);
-            writer.WriteStringValue("relation_export_batch_size", RelationExportBatchSize);
+            writer.WriteIntValue("relation_export_batch_size", RelationExportBatchSize);
             writer.WriteIntValue("release_evidence_collections_limit_per_user", ReleaseEvidenceCollectionsLimitPerUser);
             writer.WriteIntValue("release_evidence_max_size_bytes", ReleaseEvidenceMaxSizeBytes);
             writer.WriteIntValue("release_writes_limit_per_project", ReleaseWritesLimitPerProject);
             writer.WriteIntValue("release_writes_limit_per_user", ReleaseWritesLimitPerUser);
-            writer.WriteStringValue("remember_me_enabled", RememberMeEnabled);
+            writer.WriteBoolValue("remember_me_enabled", RememberMeEnabled);
             writer.WriteBoolValue("repository_checks_enabled", RepositoryChecksEnabled);
             writer.WriteIntValue("repository_read_request_limit", RepositoryReadRequestLimit);
             writer.WriteIntValue("repository_read_request_limit_unauthenticated", RepositoryReadRequestLimitUnauthenticated);
@@ -9306,10 +7507,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("repository_size_limit", RepositorySizeLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestRepositoryStoragesWeightedProperty>("repository_storages_weighted", RepositoryStoragesWeighted);
             writer.WriteBoolValue("require_admin_approval_after_user_signup", RequireAdminApprovalAfterUserSignup);
-            writer.WriteStringValue("require_admin_two_factor_authentication", RequireAdminTwoFactorAuthentication);
-            writer.WriteStringValue("require_email_verification_on_account_locked", RequireEmailVerificationOnAccountLocked);
+            writer.WriteBoolValue("require_admin_two_factor_authentication", RequireAdminTwoFactorAuthentication);
+            writer.WriteBoolValue("require_email_verification_on_account_locked", RequireEmailVerificationOnAccountLocked);
             writer.WriteBoolValue("require_personal_access_token_expiry", RequirePersonalAccessTokenExpiry);
-            writer.WriteStringValue("require_sha_for_merge", RequireShaForMerge);
+            writer.WriteBoolValue("require_sha_for_merge", RequireShaForMerge);
             writer.WriteBoolValue("require_two_factor_authentication", RequireTwoFactorAuthentication);
             writer.WriteStringValue("resource_access_token_notify_inherited", ResourceAccessTokenNotifyInherited);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestResourceUsageLimitsProperty>("resource_usage_limits", ResourceUsageLimits);
@@ -9319,22 +7520,22 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("rubygems_package_requests_forwarding", RubygemsPackageRequestsForwarding);
             writer.WriteIntValue("runner_job_list_completed_statuses_limit_per_user", RunnerJobListCompletedStatusesLimitPerUser);
             writer.WriteIntValue("runner_job_list_project_filtered_limit_per_user", RunnerJobListProjectFilteredLimitPerUser);
-            writer.WriteStringValue("runner_jobs_endpoints_api_limit", RunnerJobsEndpointsApiLimit);
-            writer.WriteStringValue("runner_jobs_patch_trace_api_limit", RunnerJobsPatchTraceApiLimit);
-            writer.WriteStringValue("runner_jobs_request_api_limit", RunnerJobsRequestApiLimit);
-            writer.WriteStringValue("runner_manager_creation_limit", RunnerManagerCreationLimit);
+            writer.WriteIntValue("runner_jobs_endpoints_api_limit", RunnerJobsEndpointsApiLimit);
+            writer.WriteIntValue("runner_jobs_patch_trace_api_limit", RunnerJobsPatchTraceApiLimit);
+            writer.WriteIntValue("runner_jobs_request_api_limit", RunnerJobsRequestApiLimit);
+            writer.WriteIntValue("runner_manager_creation_limit", RunnerManagerCreationLimit);
             writer.WriteIntValue("runner_manager_list_limit_per_user", RunnerManagerListLimitPerUser);
             writer.WriteIntValue("runner_token_expiration_interval", RunnerTokenExpirationInterval);
-            writer.WriteStringValue("scan_execution_policies_action_limit", ScanExecutionPoliciesActionLimit);
-            writer.WriteStringValue("scan_execution_policies_per_configuration_limit", ScanExecutionPoliciesPerConfigurationLimit);
-            writer.WriteStringValue("scan_execution_policies_schedule_limit", ScanExecutionPoliciesScheduleLimit);
+            writer.WriteIntValue("scan_execution_policies_action_limit", ScanExecutionPoliciesActionLimit);
+            writer.WriteIntValue("scan_execution_policies_per_configuration_limit", ScanExecutionPoliciesPerConfigurationLimit);
+            writer.WriteIntValue("scan_execution_policies_schedule_limit", ScanExecutionPoliciesScheduleLimit);
             writer.WriteIntValue("scanned_resources_artifacts_count_limit", ScannedResourcesArtifactsCountLimit);
             writer.WriteIntValue("scanned_resources_artifacts_size_limit_megabytes", ScannedResourcesArtifactsSizeLimitMegabytes);
             writer.WriteIntValue("scanned_resources_csv_download_limit", ScannedResourcesCsvDownloadLimit);
             writer.WriteIntValue("scanned_resources_pipelines_query_limit", ScannedResourcesPipelinesQueryLimit);
-            writer.WriteStringValue("search_rate_limit", SearchRateLimit);
+            writer.WriteIntValue("search_rate_limit", SearchRateLimit);
             writer.WriteStringValue("search_rate_limit_allowlist_raw", SearchRateLimitAllowlistRaw);
-            writer.WriteStringValue("search_rate_limit_unauthenticated", SearchRateLimitUnauthenticated);
+            writer.WriteIntValue("search_rate_limit_unauthenticated", SearchRateLimitUnauthenticated);
             writer.WriteIntValue("seat_usage_export_limit", SeatUsageExportLimit);
             writer.WriteStringValue("secret_detection_revocation_token_types_url", SecretDetectionRevocationTokenTypesUrl);
             writer.WriteStringValue("secret_detection_service_auth_token", SecretDetectionServiceAuthToken);
@@ -9342,9 +7543,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("secret_detection_token_revocation_enabled", SecretDetectionTokenRevocationEnabled);
             writer.WriteStringValue("secret_detection_token_revocation_token", SecretDetectionTokenRevocationToken);
             writer.WriteStringValue("secret_detection_token_revocation_url", SecretDetectionTokenRevocationUrl);
-            writer.WriteStringValue("secret_push_protection_available", SecretPushProtectionAvailable);
-            writer.WriteStringValue("security_approval_policies_limit", SecurityApprovalPoliciesLimit);
-            writer.WriteStringValue("security_mr_report_cache_lifetime_minutes", SecurityMrReportCacheLifetimeMinutes);
+            writer.WriteBoolValue("secret_push_protection_available", SecretPushProtectionAvailable);
+            writer.WriteIntValue("security_approval_policies_limit", SecurityApprovalPoliciesLimit);
+            writer.WriteIntValue("security_mr_report_cache_lifetime_minutes", SecurityMrReportCacheLifetimeMinutes);
             writer.WriteBoolValue("security_policy_global_group_approvers_enabled", SecurityPolicyGlobalGroupApproversEnabled);
             writer.WriteIntValue("security_scan_stale_after_days", SecurityScanStaleAfterDays);
             writer.WriteStringValue("security_txt_content", SecurityTxtContent);
@@ -9357,24 +7558,24 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("session_expire_delay", SessionExpireDelay);
             writer.WriteBoolValue("session_expire_from_init", SessionExpireFromInit);
             writer.WriteBoolValue("shared_runners_enabled", SharedRunnersEnabled);
-            writer.WriteStringValue("shared_runners_minutes", SharedRunnersMinutes);
+            writer.WriteIntValue("shared_runners_minutes", SharedRunnersMinutes);
             writer.WriteStringValue("shared_runners_text", SharedRunnersText);
             writer.WriteBoolValue("show_migrate_from_jenkins_banner", ShowMigrateFromJenkinsBanner);
-            writer.WriteStringValue("sidekiq_job_limiter_compression_threshold_bytes", SidekiqJobLimiterCompressionThresholdBytes);
-            writer.WriteStringValue("sidekiq_job_limiter_limit_bytes", SidekiqJobLimiterLimitBytes);
+            writer.WriteIntValue("sidekiq_job_limiter_compression_threshold_bytes", SidekiqJobLimiterCompressionThresholdBytes);
+            writer.WriteIntValue("sidekiq_job_limiter_limit_bytes", SidekiqJobLimiterLimitBytes);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSidekiqJobLimiterMode>("sidekiq_job_limiter_mode", SidekiqJobLimiterMode);
             writer.WriteStringValue("sidekiq_timezone_override", SidekiqTimezoneOverride);
             writer.WriteBoolValue("signin_enabled", SigninEnabled);
-            writer.WriteStringValue("sign_in_restrictions", SignInRestrictions);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestSignInRestrictionsProperty>("sign_in_restrictions", SignInRestrictions);
             writer.WriteBoolValue("signup_enabled", SignupEnabled);
-            writer.WriteStringValue("silent_admin_exports_enabled", SilentAdminExportsEnabled);
-            writer.WriteStringValue("silent_mode_enabled", SilentModeEnabled);
+            writer.WriteBoolValue("silent_admin_exports_enabled", SilentAdminExportsEnabled);
+            writer.WriteBoolValue("silent_mode_enabled", SilentModeEnabled);
             writer.WriteBoolValue("slack_app_enabled", SlackAppEnabled);
             writer.WriteStringValue("slack_app_id", SlackAppId);
             writer.WriteStringValue("slack_app_secret", SlackAppSecret);
             writer.WriteStringValue("slack_app_signing_secret", SlackAppSigningSecret);
             writer.WriteStringValue("slack_app_verification_token", SlackAppVerificationToken);
-            writer.WriteStringValue("snippet_size_limit", SnippetSizeLimit);
+            writer.WriteIntValue("snippet_size_limit", SnippetSizeLimit);
             writer.WriteStringValue("snowplow_app_id", SnowplowAppId);
             writer.WriteStringValue("snowplow_collector_hostname", SnowplowCollectorHostname);
             writer.WriteStringValue("snowplow_cookie_domain", SnowplowCookieDomain);
@@ -9393,108 +7594,108 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("subscription_usage_per_day_limit", SubscriptionUsagePerDayLimit);
             writer.WriteIntValue("subscription_usage_per_hour_limit", SubscriptionUsagePerHourLimit);
             writer.WriteIntValue("subscription_usage_per_minute_limit", SubscriptionUsagePerMinuteLimit);
-            writer.WriteStringValue("system_hooks_create_limit", SystemHooksCreateLimit);
-            writer.WriteStringValue("tags_create_limit", TagsCreateLimit);
+            writer.WriteIntValue("system_hooks_create_limit", SystemHooksCreateLimit);
+            writer.WriteIntValue("tags_create_limit", TagsCreateLimit);
             writer.WriteIntValue("terminal_max_session_time", TerminalMaxSessionTime);
             writer.WriteStringValue("terms", Terms);
             writer.WriteBoolValue("terraform_state_encryption_enabled", TerraformStateEncryptionEnabled);
             writer.WriteIntValue("third_party_agents_direct_access_limit", ThirdPartyAgentsDirectAccessLimit);
-            writer.WriteStringValue("throttle_authenticated_api_enabled", ThrottleAuthenticatedApiEnabled);
-            writer.WriteStringValue("throttle_authenticated_api_period_in_seconds", ThrottleAuthenticatedApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_api_requests_per_period", ThrottleAuthenticatedApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_dependency_proxy_enabled", ThrottleAuthenticatedDependencyProxyEnabled);
-            writer.WriteStringValue("throttle_authenticated_dependency_proxy_period_in_seconds", ThrottleAuthenticatedDependencyProxyPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_dependency_proxy_requests_per_period", ThrottleAuthenticatedDependencyProxyRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_deprecated_api_enabled", ThrottleAuthenticatedDeprecatedApiEnabled);
-            writer.WriteStringValue("throttle_authenticated_deprecated_api_period_in_seconds", ThrottleAuthenticatedDeprecatedApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_deprecated_api_requests_per_period", ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_files_api_enabled", ThrottleAuthenticatedFilesApiEnabled);
-            writer.WriteStringValue("throttle_authenticated_files_api_period_in_seconds", ThrottleAuthenticatedFilesApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_files_api_requests_per_period", ThrottleAuthenticatedFilesApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_git_http_enabled", ThrottleAuthenticatedGitHttpEnabled);
-            writer.WriteStringValue("throttle_authenticated_git_http_period_in_seconds", ThrottleAuthenticatedGitHttpPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_git_http_requests_per_period", ThrottleAuthenticatedGitHttpRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_git_lfs_enabled", ThrottleAuthenticatedGitLfsEnabled);
-            writer.WriteStringValue("throttle_authenticated_git_lfs_period_in_seconds", ThrottleAuthenticatedGitLfsPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_git_lfs_requests_per_period", ThrottleAuthenticatedGitLfsRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_mcp_enabled", ThrottleAuthenticatedMcpEnabled);
-            writer.WriteStringValue("throttle_authenticated_mcp_period_in_seconds", ThrottleAuthenticatedMcpPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_mcp_requests_per_period", ThrottleAuthenticatedMcpRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_packages_api_enabled", ThrottleAuthenticatedPackagesApiEnabled);
-            writer.WriteStringValue("throttle_authenticated_packages_api_period_in_seconds", ThrottleAuthenticatedPackagesApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_packages_api_requests_per_period", ThrottleAuthenticatedPackagesApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_authenticated_web_enabled", ThrottleAuthenticatedWebEnabled);
-            writer.WriteStringValue("throttle_authenticated_web_period_in_seconds", ThrottleAuthenticatedWebPeriodInSeconds);
-            writer.WriteStringValue("throttle_authenticated_web_requests_per_period", ThrottleAuthenticatedWebRequestsPerPeriod);
-            writer.WriteStringValue("throttle_incident_management_notification_enabled", ThrottleIncidentManagementNotificationEnabled);
-            writer.WriteStringValue("throttle_incident_management_notification_period_in_seconds", ThrottleIncidentManagementNotificationPeriodInSeconds);
-            writer.WriteStringValue("throttle_incident_management_notification_per_period", ThrottleIncidentManagementNotificationPerPeriod);
-            writer.WriteStringValue("throttle_protected_paths_enabled", ThrottleProtectedPathsEnabled);
-            writer.WriteStringValue("throttle_protected_paths_period_in_seconds", ThrottleProtectedPathsPeriodInSeconds);
-            writer.WriteStringValue("throttle_protected_paths_requests_per_period", ThrottleProtectedPathsRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_api_enabled", ThrottleUnauthenticatedApiEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_api_period_in_seconds", ThrottleUnauthenticatedApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_api_requests_per_period", ThrottleUnauthenticatedApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_deprecated_api_enabled", ThrottleUnauthenticatedDeprecatedApiEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_deprecated_api_period_in_seconds", ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_deprecated_api_requests_per_period", ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_enabled", ThrottleUnauthenticatedEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_files_api_enabled", ThrottleUnauthenticatedFilesApiEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_files_api_period_in_seconds", ThrottleUnauthenticatedFilesApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_files_api_requests_per_period", ThrottleUnauthenticatedFilesApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_git_http_enabled", ThrottleUnauthenticatedGitHttpEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_git_http_period_in_seconds", ThrottleUnauthenticatedGitHttpPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_git_http_requests_per_period", ThrottleUnauthenticatedGitHttpRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_packages_api_enabled", ThrottleUnauthenticatedPackagesApiEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_packages_api_period_in_seconds", ThrottleUnauthenticatedPackagesApiPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_packages_api_requests_per_period", ThrottleUnauthenticatedPackagesApiRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_period_in_seconds", ThrottleUnauthenticatedPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_requests_per_period", ThrottleUnauthenticatedRequestsPerPeriod);
-            writer.WriteStringValue("throttle_unauthenticated_web_enabled", ThrottleUnauthenticatedWebEnabled);
-            writer.WriteStringValue("throttle_unauthenticated_web_period_in_seconds", ThrottleUnauthenticatedWebPeriodInSeconds);
-            writer.WriteStringValue("throttle_unauthenticated_web_requests_per_period", ThrottleUnauthenticatedWebRequestsPerPeriod);
-            writer.WriteStringValue("time_tracking_limit_to_hours", TimeTrackingLimitToHours);
-            writer.WriteStringValue("todos_list_api_limit", TodosListApiLimit);
+            writer.WriteBoolValue("throttle_authenticated_api_enabled", ThrottleAuthenticatedApiEnabled);
+            writer.WriteIntValue("throttle_authenticated_api_period_in_seconds", ThrottleAuthenticatedApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_api_requests_per_period", ThrottleAuthenticatedApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_dependency_proxy_enabled", ThrottleAuthenticatedDependencyProxyEnabled);
+            writer.WriteIntValue("throttle_authenticated_dependency_proxy_period_in_seconds", ThrottleAuthenticatedDependencyProxyPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_dependency_proxy_requests_per_period", ThrottleAuthenticatedDependencyProxyRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_deprecated_api_enabled", ThrottleAuthenticatedDeprecatedApiEnabled);
+            writer.WriteIntValue("throttle_authenticated_deprecated_api_period_in_seconds", ThrottleAuthenticatedDeprecatedApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_deprecated_api_requests_per_period", ThrottleAuthenticatedDeprecatedApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_files_api_enabled", ThrottleAuthenticatedFilesApiEnabled);
+            writer.WriteIntValue("throttle_authenticated_files_api_period_in_seconds", ThrottleAuthenticatedFilesApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_files_api_requests_per_period", ThrottleAuthenticatedFilesApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_git_http_enabled", ThrottleAuthenticatedGitHttpEnabled);
+            writer.WriteIntValue("throttle_authenticated_git_http_period_in_seconds", ThrottleAuthenticatedGitHttpPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_git_http_requests_per_period", ThrottleAuthenticatedGitHttpRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_git_lfs_enabled", ThrottleAuthenticatedGitLfsEnabled);
+            writer.WriteIntValue("throttle_authenticated_git_lfs_period_in_seconds", ThrottleAuthenticatedGitLfsPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_git_lfs_requests_per_period", ThrottleAuthenticatedGitLfsRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_mcp_enabled", ThrottleAuthenticatedMcpEnabled);
+            writer.WriteIntValue("throttle_authenticated_mcp_period_in_seconds", ThrottleAuthenticatedMcpPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_mcp_requests_per_period", ThrottleAuthenticatedMcpRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_packages_api_enabled", ThrottleAuthenticatedPackagesApiEnabled);
+            writer.WriteIntValue("throttle_authenticated_packages_api_period_in_seconds", ThrottleAuthenticatedPackagesApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_packages_api_requests_per_period", ThrottleAuthenticatedPackagesApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_authenticated_web_enabled", ThrottleAuthenticatedWebEnabled);
+            writer.WriteIntValue("throttle_authenticated_web_period_in_seconds", ThrottleAuthenticatedWebPeriodInSeconds);
+            writer.WriteIntValue("throttle_authenticated_web_requests_per_period", ThrottleAuthenticatedWebRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_incident_management_notification_enabled", ThrottleIncidentManagementNotificationEnabled);
+            writer.WriteIntValue("throttle_incident_management_notification_period_in_seconds", ThrottleIncidentManagementNotificationPeriodInSeconds);
+            writer.WriteIntValue("throttle_incident_management_notification_per_period", ThrottleIncidentManagementNotificationPerPeriod);
+            writer.WriteBoolValue("throttle_protected_paths_enabled", ThrottleProtectedPathsEnabled);
+            writer.WriteIntValue("throttle_protected_paths_period_in_seconds", ThrottleProtectedPathsPeriodInSeconds);
+            writer.WriteIntValue("throttle_protected_paths_requests_per_period", ThrottleProtectedPathsRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_api_enabled", ThrottleUnauthenticatedApiEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_api_period_in_seconds", ThrottleUnauthenticatedApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_api_requests_per_period", ThrottleUnauthenticatedApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_deprecated_api_enabled", ThrottleUnauthenticatedDeprecatedApiEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_deprecated_api_period_in_seconds", ThrottleUnauthenticatedDeprecatedApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_deprecated_api_requests_per_period", ThrottleUnauthenticatedDeprecatedApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_enabled", ThrottleUnauthenticatedEnabled);
+            writer.WriteBoolValue("throttle_unauthenticated_files_api_enabled", ThrottleUnauthenticatedFilesApiEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_files_api_period_in_seconds", ThrottleUnauthenticatedFilesApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_files_api_requests_per_period", ThrottleUnauthenticatedFilesApiRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_git_http_enabled", ThrottleUnauthenticatedGitHttpEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_git_http_period_in_seconds", ThrottleUnauthenticatedGitHttpPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_git_http_requests_per_period", ThrottleUnauthenticatedGitHttpRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_packages_api_enabled", ThrottleUnauthenticatedPackagesApiEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_packages_api_period_in_seconds", ThrottleUnauthenticatedPackagesApiPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_packages_api_requests_per_period", ThrottleUnauthenticatedPackagesApiRequestsPerPeriod);
+            writer.WriteIntValue("throttle_unauthenticated_period_in_seconds", ThrottleUnauthenticatedPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_requests_per_period", ThrottleUnauthenticatedRequestsPerPeriod);
+            writer.WriteBoolValue("throttle_unauthenticated_web_enabled", ThrottleUnauthenticatedWebEnabled);
+            writer.WriteIntValue("throttle_unauthenticated_web_period_in_seconds", ThrottleUnauthenticatedWebPeriodInSeconds);
+            writer.WriteIntValue("throttle_unauthenticated_web_requests_per_period", ThrottleUnauthenticatedWebRequestsPerPeriod);
+            writer.WriteBoolValue("time_tracking_limit_to_hours", TimeTrackingLimitToHours);
+            writer.WriteIntValue("todos_list_api_limit", TodosListApiLimit);
             writer.WriteStringValue("tool_approval_for_session_availability", ToolApprovalForSessionAvailability);
             writer.WriteStringValue("tool_approval_for_session_enabled", ToolApprovalForSessionEnabled);
-            writer.WriteStringValue("top_level_group_creation_enabled", TopLevelGroupCreationEnabled);
+            writer.WriteBoolValue("top_level_group_creation_enabled", TopLevelGroupCreationEnabled);
             writer.WriteStringValue("track_namespace_visits_limit", TrackNamespaceVisitsLimit);
             writer.WriteIntValue("trial_create_limit", TrialCreateLimit);
             writer.WriteIntValue("two_factor_grace_period", TwoFactorGracePeriod);
-            writer.WriteStringValue("unconfirmed_users_delete_after_days", UnconfirmedUsersDeleteAfterDays);
-            writer.WriteStringValue("unique_ips_limit_enabled", UniqueIpsLimitEnabled);
-            writer.WriteStringValue("unique_ips_limit_per_user", UniqueIpsLimitPerUser);
-            writer.WriteStringValue("unique_ips_limit_time_window", UniqueIpsLimitTimeWindow);
-            writer.WriteStringValue("update_runner_versions_enabled", UpdateRunnerVersionsEnabled);
+            writer.WriteIntValue("unconfirmed_users_delete_after_days", UnconfirmedUsersDeleteAfterDays);
+            writer.WriteBoolValue("unique_ips_limit_enabled", UniqueIpsLimitEnabled);
+            writer.WriteIntValue("unique_ips_limit_per_user", UniqueIpsLimitPerUser);
+            writer.WriteIntValue("unique_ips_limit_time_window", UniqueIpsLimitTimeWindow);
+            writer.WriteBoolValue("update_runner_versions_enabled", UpdateRunnerVersionsEnabled);
             writer.WriteBoolValue("updating_name_disabled_for_users", UpdatingNameDisabledForUsers);
             writer.WriteBoolValue("usage_ping_enabled", UsagePingEnabled);
             writer.WriteStringValue("usage_ping_features_enabled", UsagePingFeaturesEnabled);
             writer.WriteStringValue("usage_ping_generation_enabled", UsagePingGenerationEnabled);
-            writer.WriteStringValue("use_clickhouse_for_analytics", UseClickhouseForAnalytics);
+            writer.WriteBoolValue("use_clickhouse_for_analytics", UseClickhouseForAnalytics);
             writer.WriteBoolValue("use_nats_for_audit_streaming", UseNatsForAuditStreaming);
             writer.WriteIntValue("user_add_on_assignment_bulk_create_limit", UserAddOnAssignmentBulkCreateLimit);
-            writer.WriteStringValue("user_contributed_projects_api_limit", UserContributedProjectsApiLimit);
+            writer.WriteIntValue("user_contributed_projects_api_limit", UserContributedProjectsApiLimit);
             writer.WriteBoolValue("user_deactivation_emails_enabled", UserDeactivationEmailsEnabled);
-            writer.WriteStringValue("user_default_external", UserDefaultExternal);
+            writer.WriteBoolValue("user_default_external", UserDefaultExternal);
             writer.WriteStringValue("user_default_internal_regex", UserDefaultInternalRegex);
-            writer.WriteStringValue("user_defaults_to_private_profile", UserDefaultsToPrivateProfile);
-            writer.WriteStringValue("user_oauth_applications", UserOauthApplications);
-            writer.WriteStringValue("user_projects_api_limit", UserProjectsApiLimit);
-            writer.WriteStringValue("users_api_limit_followers", UsersApiLimitFollowers);
-            writer.WriteStringValue("users_api_limit_following", UsersApiLimitFollowing);
-            writer.WriteStringValue("users_api_limit_gpg_key", UsersApiLimitGpgKey);
-            writer.WriteStringValue("users_api_limit_gpg_keys", UsersApiLimitGpgKeys);
-            writer.WriteStringValue("users_api_limit_ssh_key", UsersApiLimitSshKey);
-            writer.WriteStringValue("users_api_limit_ssh_keys", UsersApiLimitSshKeys);
-            writer.WriteStringValue("users_api_limit_status", UsersApiLimitStatus);
+            writer.WriteBoolValue("user_defaults_to_private_profile", UserDefaultsToPrivateProfile);
+            writer.WriteBoolValue("user_oauth_applications", UserOauthApplications);
+            writer.WriteIntValue("user_projects_api_limit", UserProjectsApiLimit);
+            writer.WriteIntValue("users_api_limit_followers", UsersApiLimitFollowers);
+            writer.WriteIntValue("users_api_limit_following", UsersApiLimitFollowing);
+            writer.WriteIntValue("users_api_limit_gpg_key", UsersApiLimitGpgKey);
+            writer.WriteIntValue("users_api_limit_gpg_keys", UsersApiLimitGpgKeys);
+            writer.WriteIntValue("users_api_limit_ssh_key", UsersApiLimitSshKey);
+            writer.WriteIntValue("users_api_limit_ssh_keys", UsersApiLimitSshKeys);
+            writer.WriteIntValue("users_api_limit_status", UsersApiLimitStatus);
             writer.WriteIntValue("users_get_by_id_limit", UsersGetByIdLimit);
             writer.WriteStringValue("users_get_by_id_limit_allowlist_raw", UsersGetByIdLimitAllowlistRaw);
-            writer.WriteStringValue("user_show_add_ssh_key_message", UserShowAddSshKeyMessage);
-            writer.WriteStringValue("user_starred_projects_api_limit", UserStarredProjectsApiLimit);
+            writer.WriteBoolValue("user_show_add_ssh_key_message", UserShowAddSshKeyMessage);
+            writer.WriteIntValue("user_starred_projects_api_limit", UserStarredProjectsApiLimit);
             writer.WriteStringValue("vac_project_ids_raw", VacProjectIdsRaw);
             writer.WriteCollectionOfPrimitiveValues<string>("valid_runner_registrars", ValidRunnerRegistrars);
             writer.WriteIntValue("value_stream_stage_metrics_limit", ValueStreamStageMetricsLimit);
-            writer.WriteStringValue("version_check_enabled", VersionCheckEnabled);
+            writer.WriteBoolValue("version_check_enabled", VersionCheckEnabled);
             writer.WriteIntValue("virtual_registries_endpoints_api_limit", VirtualRegistriesEndpointsApiLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestVscodeExtensionMarketplace>("vscode_extension_marketplace", VscodeExtensionMarketplace);
             writer.WriteStringValue("vscode_extension_marketplace_enabled", VscodeExtensionMarketplaceEnabled);
@@ -9502,16 +7703,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("vscode_extension_marketplace_single_origin_fallback_enabled", VscodeExtensionMarketplaceSingleOriginFallbackEnabled);
             writer.WriteIntValue("vulnerability_bulk_dismiss_per_hour_limit", VulnerabilityBulkDismissPerHourLimit);
             writer.WriteIntValue("vulnerability_bulk_dismiss_per_minute_limit", VulnerabilityBulkDismissPerMinuteLimit);
-            writer.WriteStringValue("vulnerability_management_policies_per_configuration_limit", VulnerabilityManagementPoliciesPerConfigurationLimit);
+            writer.WriteIntValue("vulnerability_management_policies_per_configuration_limit", VulnerabilityManagementPoliciesPerConfigurationLimit);
             writer.WriteIntValue("vulnerability_severity_override_per_hour_limit", VulnerabilitySeverityOverridePerHourLimit);
             writer.WriteIntValue("vulnerability_severity_override_per_minute_limit", VulnerabilitySeverityOverridePerMinuteLimit);
-            writer.WriteStringValue("web_hook_event_resend_limit", WebHookEventResendLimit);
-            writer.WriteStringValue("web_hook_test_limit", WebHookTestLimit);
+            writer.WriteIntValue("web_hook_event_resend_limit", WebHookEventResendLimit);
+            writer.WriteIntValue("web_hook_test_limit", WebHookTestLimit);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestWhatsNewVariant>("whats_new_variant", WhatsNewVariant);
             writer.WriteBoolValue("wiki_asciidoc_allow_uri_includes", WikiAsciidocAllowUriIncludes);
             writer.WriteIntValue("wiki_page_max_content_bytes", WikiPageMaxContentBytes);
-            writer.WriteStringValue("wiki_read_request_limit_unauthenticated", WikiReadRequestLimitUnauthenticated);
-            writer.WriteStringValue("work_item_hierarchy_add_children_limit", WorkItemHierarchyAddChildrenLimit);
+            writer.WriteIntValue("wiki_read_request_limit_unauthenticated", WikiReadRequestLimitUnauthenticated);
+            writer.WriteIntValue("work_item_hierarchy_add_children_limit", WorkItemHierarchyAddChildrenLimit);
             writer.WriteStringValue("work_item_move_limit", WorkItemMoveLimit);
             writer.WriteStringValue("work_item_update_limit", WorkItemUpdateLimit);
             writer.WriteStringValue("zoekt_auto_index_root_namespace", ZoektAutoIndexRootNamespace);

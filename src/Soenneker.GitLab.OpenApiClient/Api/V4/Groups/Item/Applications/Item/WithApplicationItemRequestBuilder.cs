@@ -69,7 +69,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications.Item
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a specified OAuth application owned by a group. You cannot update the `redirect_uri` and `confidential` attributes of an existing application. To change them, delete the application and create it again.
+        /// Updates a specified OAuth application owned by a group. You cannot update the `redirect_uri` and `confidential` attributes of an existing application. To change them, delete the application and create it again. Sending `granular_scopes` replaces the declared set, and an empty array removes it. GitLab updates the attributes and the set in one step. If GitLab rejects the set, it changes nothing. When the set changes, GitLab revokes each user&apos;s authorization of the application and the tokens issued with that authorization. Each user must authorize the application again. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplication"/></returns>
         /// <param name="body">The request body</param>
@@ -126,7 +126,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Applications.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a specified OAuth application owned by a group. You cannot update the `redirect_uri` and `confidential` attributes of an existing application. To change them, delete the application and create it again.
+        /// Updates a specified OAuth application owned by a group. You cannot update the `redirect_uri` and `confidential` attributes of an existing application. To change them, delete the application and create it again. Sending `granular_scopes` replaces the declared set, and an empty array removes it. GitLab updates the attributes and the set in one step. If GitLab rejects the set, it changes nothing. When the set changes, GitLab revokes each user&apos;s authorization of the application and the tokens issued with that authorization. Each user must authorize the application again. The `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
