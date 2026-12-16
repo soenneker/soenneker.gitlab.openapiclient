@@ -1330,7 +1330,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string SuggestionCommitMessage { get => _explicitNullValueSuggestionCommitMessage; set { _explicitNullValueSuggestionCommitMessage = value; AdditionalData?.Remove("suggestion_commit_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("suggestion_commit_message"); else _explicitNullProperties?.Remove("suggestion_commit_message"); } }
         private string _explicitNullValueSuggestionCommitMessage = default!;
 #endif
-        /// <summary>Deprecated. Use `topics` instead. List of tags for the project.</summary>
+        /// <summary>Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
@@ -1340,7 +1340,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<string> TagList { get => _explicitNullValueTagList; set { _explicitNullValueTagList = value; AdditionalData?.Remove("tag_list"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tag_list"); else _explicitNullProperties?.Remove("tag_list"); } }
         private List<string> _explicitNullValueTagList = default!;
 #endif
-        /// <summary>List of topics for the project.</summary>
+        /// <summary>List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Topics { get => _explicitNullValueTopics; set { _explicitNullValueTopics = value; AdditionalData?.Remove("topics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("topics"); else _explicitNullProperties?.Remove("topics"); } }

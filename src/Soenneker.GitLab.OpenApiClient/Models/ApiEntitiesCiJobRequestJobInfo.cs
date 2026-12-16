@@ -17,12 +17,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allow_failure") is null) { _explicitNullValueAllowFailure = default!; _explicitNullProperties?.Remove("allow_failure"); }
+            else if (parseNode.GetChildNode("allow_failure") is { } nullNodeAllowFailure && nullNodeAllowFailure.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowFailure = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("instance_id") is null) { _explicitNullValueInstanceId = default!; _explicitNullProperties?.Remove("instance_id"); }
             else if (parseNode.GetChildNode("instance_id") is { } nullNodeInstanceId && nullNodeInstanceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceId = null;
             if (parseNode.GetChildNode("instance_uuid") is null) { _explicitNullValueInstanceUuid = default!; _explicitNullProperties?.Remove("instance_uuid"); }
             else if (parseNode.GetChildNode("instance_uuid") is { } nullNodeInstanceUuid && nullNodeInstanceUuid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceUuid = null;
+            if (parseNode.GetChildNode("interruptible") is null) { _explicitNullValueInterruptible = default!; _explicitNullProperties?.Remove("interruptible"); }
+            else if (parseNode.GetChildNode("interruptible") is { } nullNodeInterruptible && nullNodeInterruptible.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interruptible = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("namespace_id") is null) { _explicitNullValueNamespaceId = default!; _explicitNullProperties?.Remove("namespace_id"); }
@@ -43,6 +47,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("queue_depth") is { } nullNodeQueueDepth && nullNodeQueueDepth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueueDepth = null;
             if (parseNode.GetChildNode("queue_size") is null) { _explicitNullValueQueueSize = default!; _explicitNullProperties?.Remove("queue_size"); }
             else if (parseNode.GetChildNode("queue_size") is { } nullNodeQueueSize && nullNodeQueueSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueueSize = null;
+            if (parseNode.GetChildNode("retry") is null) { _explicitNullValueRetry = default!; _explicitNullProperties?.Remove("retry"); }
+            else if (parseNode.GetChildNode("retry") is { } nullNodeRetry && nullNodeRetry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Retry = null;
             if (parseNode.GetChildNode("root_namespace_id") is null) { _explicitNullValueRootNamespaceId = default!; _explicitNullProperties?.Remove("root_namespace_id"); }
             else if (parseNode.GetChildNode("root_namespace_id") is { } nullNodeRootNamespaceId && nullNodeRootNamespaceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RootNamespaceId = null;
             if (parseNode.GetChildNode("scoped_user_id") is null) { _explicitNullValueScopedUserId = default!; _explicitNullProperties?.Remove("scoped_user_id"); }
@@ -59,6 +65,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Value of `allow_failure`. `false` when the job uses `allow_failure:exit_codes`, unless it is a retry of a job that failed with one of those exit codes.</summary>
+        public bool? AllowFailure { get => _explicitNullValueAllowFailure; set { _explicitNullValueAllowFailure = value; AdditionalData?.Remove("allow_failure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_failure"); else _explicitNullProperties?.Remove("allow_failure"); } }
+        private bool? _explicitNullValueAllowFailure = default!;
         /// <summary>The id property</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
@@ -82,6 +91,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string InstanceUuid { get => _explicitNullValueInstanceUuid; set { _explicitNullValueInstanceUuid = value; AdditionalData?.Remove("instance_uuid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_uuid"); else _explicitNullProperties?.Remove("instance_uuid"); } }
         private string _explicitNullValueInstanceUuid = default!;
 #endif
+        /// <summary>The interruptible property</summary>
+        public bool? Interruptible { get => _explicitNullValueInterruptible; set { _explicitNullValueInterruptible = value; AdditionalData?.Remove("interruptible"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interruptible"); else _explicitNullProperties?.Remove("interruptible"); } }
+        private bool? _explicitNullValueInterruptible = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,6 +152,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The queue_size property</summary>
         public int? QueueSize { get => _explicitNullValueQueueSize; set { _explicitNullValueQueueSize = value; AdditionalData?.Remove("queue_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_size"); else _explicitNullProperties?.Remove("queue_size"); } }
         private int? _explicitNullValueQueueSize = default!;
+        /// <summary>The retry property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry? Retry { get => _explicitNullValueRetry; set { _explicitNullValueRetry = value; AdditionalData?.Remove("retry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry"); else _explicitNullProperties?.Remove("retry"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry? _explicitNullValueRetry = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry Retry { get => _explicitNullValueRetry; set { _explicitNullValueRetry = value; AdditionalData?.Remove("retry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry"); else _explicitNullProperties?.Remove("retry"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry _explicitNullValueRetry = default!;
+#endif
         /// <summary>The root_namespace_id property</summary>
         public long? RootNamespaceId { get => _explicitNullValueRootNamespaceId; set { _explicitNullValueRootNamespaceId = value; AdditionalData?.Remove("root_namespace_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("root_namespace_id"); else _explicitNullProperties?.Remove("root_namespace_id"); } }
         private long? _explicitNullValueRootNamespaceId = default!;
@@ -195,11 +217,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
+                { "allow_failure", n => { AllowFailure = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "instance_id", n => { InstanceId = n.GetStringValue(); } },
                 { "instance_uuid", n => { InstanceUuid = n.GetStringValue(); } },
+                { "interruptible", n => { Interruptible = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "namespace_id", n => { NamespaceId = n.GetLongValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetLongValue(); } },
@@ -210,6 +234,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "project_name", n => { ProjectName = n.GetStringValue(); } },
                 { "queue_depth", n => { QueueDepth = n.GetIntValue(); } },
                 { "queue_size", n => { QueueSize = n.GetIntValue(); } },
+                { "retry", n => { Retry = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry.CreateFromDiscriminatorValue); } },
                 { "root_namespace_id", n => { RootNamespaceId = n.GetLongValue(); } },
                 { "scoped_user_id", n => { ScopedUserId = n.GetLongValue(); } },
                 { "stage", n => { Stage = n.GetStringValue(); } },
@@ -225,9 +250,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("allow_failure", AllowFailure);
             writer.WriteLongValue("id", Id);
             writer.WriteStringValue("instance_id", InstanceId);
             writer.WriteStringValue("instance_uuid", InstanceUuid);
+            writer.WriteBoolValue("interruptible", Interruptible);
             writer.WriteStringValue("name", Name);
             writer.WriteLongValue("namespace_id", NamespaceId);
             writer.WriteLongValue("organization_id", OrganizationId);
@@ -238,6 +265,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("project_name", ProjectName);
             writer.WriteIntValue("queue_depth", QueueDepth);
             writer.WriteIntValue("queue_size", QueueSize);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCiJobRequestRetry>("retry", Retry);
             writer.WriteLongValue("root_namespace_id", RootNamespaceId);
             writer.WriteLongValue("scoped_user_id", ScopedUserId);
             writer.WriteStringValue("stage", Stage);

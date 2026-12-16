@@ -169,7 +169,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Environments
             /// <summary>Number of items to list per page.</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Return list of environments matching the search criteria. Must be at least 3 characters. Mutually exclusive with `name`.</summary>
+            /// <summary>Return a list of environments matching the search criteria. Must be at least 3 characters. Cannot be used with `name`. Mutually exclusive with `name`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]

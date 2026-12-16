@@ -151,13 +151,13 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Deployments
             [QueryParameter("environment")]
             public string Environment { get; set; }
 #endif
-            /// <summary>Return deployments finished after the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`)</summary>
+            /// <summary>Return deployments finished after the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`. Cannot be combined with `updated_after` or `updated_before`.</summary>
             [QueryParameter("finished_after")]
             public DateTimeOffset? FinishedAfter { get; set; }
-            /// <summary>Return deployments finished before the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`)</summary>
+            /// <summary>Return deployments finished before the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`. Cannot be combined with `updated_after` or `updated_before`.</summary>
             [QueryParameter("finished_before")]
             public DateTimeOffset? FinishedBefore { get; set; }
-            /// <summary>Sort results by the specified field.</summary>
+            /// <summary>Sort results by the specified field. `order_by=finished_at` requires `finished_after`, `finished_before`, or a `status` of `success`, `failed`, or `canceled`.</summary>
             [QueryParameter("order_by")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDeploymentsOrderByParameter? OrderBy { get; set; }
             /// <summary>Page number of results to retrieve.</summary>
@@ -172,10 +172,10 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Deployments
             /// <summary>Filter deployments by status.</summary>
             [QueryParameter("status")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdDeploymentsStatusParameter? Status { get; set; }
-            /// <summary>Return deployments updated after the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`)</summary>
+            /// <summary>Return deployments updated after the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be combined with `finished_after` or `finished_before`.</summary>
             [QueryParameter("updated_after")]
             public DateTimeOffset? UpdatedAfter { get; set; }
-            /// <summary>Return deployments updated before the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`)</summary>
+            /// <summary>Return deployments updated before the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be combined with `finished_after` or `finished_before`.</summary>
             [QueryParameter("updated_before")]
             public DateTimeOffset? UpdatedBefore { get; set; }
         }

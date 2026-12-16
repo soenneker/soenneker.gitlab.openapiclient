@@ -102,7 +102,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Locale { get => _explicitNullValueLocale; set { _explicitNullValueLocale = value; AdditionalData?.Remove("locale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locale"); else _explicitNullProperties?.Remove("locale"); } }
         private string _explicitNullValueLocale = default!;
 #endif
-        /// <summary>Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.</summary>
+        /// <summary>`full` sends encrypted notification content when a `content_key` is stored. `id_only` sends only record identifiers, for content-free payloads. New registrations default to `full`.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode? PayloadMode { get => _explicitNullValuePayloadMode; set { _explicitNullValuePayloadMode = value; AdditionalData?.Remove("payload_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payload_mode"); else _explicitNullProperties?.Remove("payload_mode"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode? _explicitNullValuePayloadMode = default!;
         /// <summary>The device platform. New registrations default to `ios`.</summary>

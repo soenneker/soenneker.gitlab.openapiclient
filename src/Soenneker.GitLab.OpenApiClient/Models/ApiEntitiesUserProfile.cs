@@ -49,6 +49,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("linkedin") is { } nullNodeLinkedin && nullNodeLinkedin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Linkedin = null;
             if (parseNode.GetChildNode("local_time") is null) { _explicitNullValueLocalTime = default!; _explicitNullProperties?.Remove("local_time"); }
             else if (parseNode.GetChildNode("local_time") is { } nullNodeLocalTime && nullNodeLocalTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalTime = null;
+            if (parseNode.GetChildNode("local_time_iso8601") is null) { _explicitNullValueLocalTimeIso8601 = default!; _explicitNullProperties?.Remove("local_time_iso8601"); }
+            else if (parseNode.GetChildNode("local_time_iso8601") is { } nullNodeLocalTimeIso8601 && nullNodeLocalTimeIso8601.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalTimeIso8601 = null;
             if (parseNode.GetChildNode("location") is null) { _explicitNullValueLocation = default!; _explicitNullProperties?.Remove("location"); }
             else if (parseNode.GetChildNode("location") is { } nullNodeLocation && nullNodeLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Location = null;
             if (parseNode.GetChildNode("locked") is null) { _explicitNullValueLocked = default!; _explicitNullProperties?.Remove("locked"); }
@@ -195,6 +197,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string LocalTime { get => _explicitNullValueLocalTime; set { _explicitNullValueLocalTime = value; AdditionalData?.Remove("local_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_time"); else _explicitNullProperties?.Remove("local_time"); } }
         private string _explicitNullValueLocalTime = default!;
 #endif
+        /// <summary>The user&apos;s local time in ISO 8601 format, without a time zone offset. For example, `2021-07-20T15:30:00`. The value is `null` if the user has no time zone set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LocalTimeIso8601 { get => _explicitNullValueLocalTimeIso8601; set { _explicitNullValueLocalTimeIso8601 = value; AdditionalData?.Remove("local_time_iso8601"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_time_iso8601"); else _explicitNullProperties?.Remove("local_time_iso8601"); } }
+        private string? _explicitNullValueLocalTimeIso8601 = default!;
+#nullable restore
+#else
+        public string LocalTimeIso8601 { get => _explicitNullValueLocalTimeIso8601; set { _explicitNullValueLocalTimeIso8601 = value; AdditionalData?.Remove("local_time_iso8601"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_time_iso8601"); else _explicitNullProperties?.Remove("local_time_iso8601"); } }
+        private string _explicitNullValueLocalTimeIso8601 = default!;
+#endif
         /// <summary>Location of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -331,7 +343,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(28)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "avatar_path", n => { AvatarPath = n.GetStringValue(); } },
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
@@ -349,6 +361,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "job_title", n => { JobTitle = n.GetStringValue(); } },
                 { "linkedin", n => { Linkedin = n.GetStringValue(); } },
                 { "local_time", n => { LocalTime = n.GetStringValue(); } },
+                { "local_time_iso8601", n => { LocalTimeIso8601 = n.GetStringValue(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -386,6 +399,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("job_title", JobTitle);
             writer.WriteStringValue("linkedin", Linkedin);
             writer.WriteStringValue("local_time", LocalTime);
+            writer.WriteStringValue("local_time_iso8601", LocalTimeIso8601);
             writer.WriteStringValue("location", Location);
             writer.WriteBoolValue("locked", Locked);
             writer.WriteStringValue("name", Name);

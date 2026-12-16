@@ -115,7 +115,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Search
             /// <summary>If `true`, includes archived projects in the search. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/493281) in GitLab 18.7.</summary>
             [QueryParameter("include_archived")]
             public bool? IncludeArchived { get; set; }
-            /// <summary>Filter by label name. A result must carry every name that resolves to an existing label; names that match no label are ignored. Maximum 30 names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5.</summary>
+            /// <summary>Filter by label name. Maximum 30 names. For the `issues` and `work_items` scopes, a result must carry every name, and a name that matches no label returns no results. Use `None` to return results with no labels, or `Any` to return results with at least one label. Other names are ignored when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*` to match any label in that scope. For the `merge_requests` scope, a result must carry every name that resolves to an existing label, names that match no label are ignored, and `None`, `Any`, and `::*` wildcards are treated as literal label names. Available with advanced search and the issues, merge_requests and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214) in GitLab 19.5.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("label_name")]

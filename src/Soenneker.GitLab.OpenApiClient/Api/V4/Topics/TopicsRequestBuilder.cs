@@ -53,7 +53,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Topics
         {
         }
         /// <summary>
-        /// Lists all project topics sorted by the number of associated projects.
+        /// Lists all project topics sorted by the number of associated projects. If the `project_topics_require_authentication` setting is enabled, this endpoint requires authentication.
         /// </summary>
         /// <returns>A List&lt;global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectsTopic&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -92,7 +92,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Topics
             return await RequestAdapter.SendAsync<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectsTopic>(requestInfo, global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesProjectsTopic.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all project topics sorted by the number of associated projects.
+        /// Lists all project topics sorted by the number of associated projects. If the `project_topics_require_authentication` setting is enabled, this endpoint requires authentication.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -142,7 +142,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Topics
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Topics.TopicsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all project topics sorted by the number of associated projects.
+        /// Lists all project topics sorted by the number of associated projects. If the `project_topics_require_authentication` setting is enabled, this endpoint requires authentication.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TopicsRequestBuilderGetQueryParameters 

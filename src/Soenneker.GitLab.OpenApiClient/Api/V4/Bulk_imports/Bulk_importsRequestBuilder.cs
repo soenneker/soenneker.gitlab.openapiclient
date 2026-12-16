@@ -72,7 +72,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Bulk_imports
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Starts a group or project migration. To migrate a project, specify `entities[project_entity]`.
+        /// Starts a group or project migration. To migrate a project, set `entities[source_type]` to `project_entity`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesBulkImport"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Bulk_imports
             return requestInfo;
         }
         /// <summary>
-        /// Starts a group or project migration. To migrate a project, specify `entities[project_entity]`.
+        /// Starts a group or project migration. To migrate a project, set `entities[source_type]` to `project_entity`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

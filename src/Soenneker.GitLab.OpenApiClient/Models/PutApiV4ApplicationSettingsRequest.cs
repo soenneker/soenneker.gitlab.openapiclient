@@ -1153,6 +1153,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("projects_api_rate_limit_unauthenticated") is { } nullNodeProjectsApiRateLimitUnauthenticated && nullNodeProjectsApiRateLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectsApiRateLimitUnauthenticated = null;
             if (parseNode.GetChildNode("project_secrets_limit") is null) { _explicitNullValueProjectSecretsLimit = default!; _explicitNullProperties?.Remove("project_secrets_limit"); }
             else if (parseNode.GetChildNode("project_secrets_limit") is { } nullNodeProjectSecretsLimit && nullNodeProjectSecretsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectSecretsLimit = null;
+            if (parseNode.GetChildNode("project_topics_require_authentication") is null) { _explicitNullValueProjectTopicsRequireAuthentication = default!; _explicitNullProperties?.Remove("project_topics_require_authentication"); }
+            else if (parseNode.GetChildNode("project_topics_require_authentication") is { } nullNodeProjectTopicsRequireAuthentication && nullNodeProjectTopicsRequireAuthentication.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectTopicsRequireAuthentication = null;
             if (parseNode.GetChildNode("project_value_stream_analytics_limit") is null) { _explicitNullValueProjectValueStreamAnalyticsLimit = default!; _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); }
             else if (parseNode.GetChildNode("project_value_stream_analytics_limit") is { } nullNodeProjectValueStreamAnalyticsLimit && nullNodeProjectValueStreamAnalyticsLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectValueStreamAnalyticsLimit = null;
             if (parseNode.GetChildNode("prometheus_metrics_enabled") is null) { _explicitNullValuePrometheusMetricsEnabled = default!; _explicitNullProperties?.Remove("prometheus_metrics_enabled"); }
@@ -4254,7 +4256,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string MinimumLanguageServerVersion { get => _explicitNullValueMinimumLanguageServerVersion; set { _explicitNullValueMinimumLanguageServerVersion = value; AdditionalData?.Remove("minimum_language_server_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimum_language_server_version"); else _explicitNullProperties?.Remove("minimum_language_server_version"); } }
         private string _explicitNullValueMinimumLanguageServerVersion = default!;
 #endif
-        /// <summary>Indicates whether passwords require a minimum length. Premium and Ultimate only.</summary>
+        /// <summary>Minimum number of characters in a user password. Must be between `8` and `128`. Default: `8`.</summary>
         public int? MinimumPasswordLength { get => _explicitNullValueMinimumPasswordLength; set { _explicitNullValueMinimumPasswordLength = value; AdditionalData?.Remove("minimum_password_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimum_password_length"); else _explicitNullProperties?.Remove("minimum_password_length"); } }
         private int? _explicitNullValueMinimumPasswordLength = default!;
         /// <summary>If `true`, project Maintainers can configure repository mirroring. If `false`, only administrators can configure repository mirroring.</summary>
@@ -4737,6 +4739,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of secrets allowed per project in Secrets Manager. Default: 100. To disable the limit, set to `0`. Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/219436) in GitLab 18.9.</summary>
         public int? ProjectSecretsLimit { get => _explicitNullValueProjectSecretsLimit; set { _explicitNullValueProjectSecretsLimit = value; AdditionalData?.Remove("project_secrets_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_secrets_limit"); else _explicitNullProperties?.Remove("project_secrets_limit"); } }
         private int? _explicitNullValueProjectSecretsLimit = default!;
+        /// <summary>If `true`, project topics are visible only to authenticated users, including topics on public projects. Default is `false`.</summary>
+        public bool? ProjectTopicsRequireAuthentication { get => _explicitNullValueProjectTopicsRequireAuthentication; set { _explicitNullValueProjectTopicsRequireAuthentication = value; AdditionalData?.Remove("project_topics_require_authentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_topics_require_authentication"); else _explicitNullProperties?.Remove("project_topics_require_authentication"); } }
+        private bool? _explicitNullValueProjectTopicsRequireAuthentication = default!;
         /// <summary>Maximum number of project value stream analytics requests per minute for each user and project, or for each IP address and project for unauthenticated requests. Default: `0`, which disables the rate limit. On GitLab.com, the limit is `60`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568) in GitLab 19.7.</summary>
         public int? ProjectValueStreamAnalyticsLimit { get => _explicitNullValueProjectValueStreamAnalyticsLimit; set { _explicitNullValueProjectValueStreamAnalyticsLimit = value; AdditionalData?.Remove("project_value_stream_analytics_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_value_stream_analytics_limit"); else _explicitNullProperties?.Remove("project_value_stream_analytics_limit"); } }
         private int? _explicitNullValueProjectValueStreamAnalyticsLimit = default!;
@@ -6069,7 +6074,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(827)
+            return new Dictionary<string, Action<IParseNode>>(828)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -6637,6 +6642,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "project_repository_commits_api_limit", n => { ProjectRepositoryCommitsApiLimit = n.GetStringValue(); } },
                 { "project_runner_token_expiration_interval", n => { ProjectRunnerTokenExpirationInterval = n.GetIntValue(); } },
                 { "project_secrets_limit", n => { ProjectSecretsLimit = n.GetIntValue(); } },
+                { "project_topics_require_authentication", n => { ProjectTopicsRequireAuthentication = n.GetBoolValue(); } },
                 { "project_value_stream_analytics_limit", n => { ProjectValueStreamAnalyticsLimit = n.GetIntValue(); } },
                 { "projects_api_limit", n => { ProjectsApiLimit = n.GetIntValue(); } },
                 { "projects_api_rate_limit_unauthenticated", n => { ProjectsApiRateLimitUnauthenticated = n.GetIntValue(); } },
@@ -7475,6 +7481,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("projects_api_limit", ProjectsApiLimit);
             writer.WriteIntValue("projects_api_rate_limit_unauthenticated", ProjectsApiRateLimitUnauthenticated);
             writer.WriteIntValue("project_secrets_limit", ProjectSecretsLimit);
+            writer.WriteBoolValue("project_topics_require_authentication", ProjectTopicsRequireAuthentication);
             writer.WriteIntValue("project_value_stream_analytics_limit", ProjectValueStreamAnalyticsLimit);
             writer.WriteBoolValue("prometheus_metrics_enabled", PrometheusMetricsEnabled);
             writer.WriteStringValue("protected_branch_write_limit", ProtectedBranchWriteLimit);

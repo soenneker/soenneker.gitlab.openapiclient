@@ -21,6 +21,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("branch") is { } nullNodeBranch && nullNodeBranch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Branch = null;
             if (parseNode.GetChildNode("ref") is null) { _explicitNullValueRef = default!; _explicitNullProperties?.Remove("ref"); }
             else if (parseNode.GetChildNode("ref") is { } nullNodeRef && nullNodeRef.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ref = null;
+            if (parseNode.GetChildNode("skip_ci") is null) { _explicitNullValueSkipCi = default!; _explicitNullProperties?.Remove("skip_ci"); }
+            else if (parseNode.GetChildNode("skip_ci") is { } nullNodeSkipCi && nullNodeSkipCi.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipCi = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -45,12 +47,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Ref { get => _explicitNullValueRef; set { _explicitNullValueRef = value; AdditionalData?.Remove("ref"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ref"); else _explicitNullProperties?.Remove("ref"); } }
         private string _explicitNullValueRef = default!;
 #endif
+        /// <summary>Skip CI for the new branch, subject to CI/CD policies.</summary>
+        public bool? SkipCi { get => _explicitNullValueSkipCi; set { _explicitNullValueSkipCi = value; AdditionalData?.Remove("skip_ci"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_ci"); else _explicitNullProperties?.Remove("skip_ci"); } }
+        private bool? _explicitNullValueSkipCi = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdRepositoryBranchesRequest"/> and sets the default values.
         /// </summary>
         public PostApiV4ProjectsIdRepositoryBranchesRequest()
         {
             AdditionalData = new Dictionary<string, object>();
+            SkipCi = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -72,6 +78,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             {
                 { "branch", n => { Branch = n.GetStringValue(); } },
                 { "ref", n => { Ref = n.GetStringValue(); } },
+                { "skip_ci", n => { SkipCi = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -83,6 +90,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("branch", Branch);
             writer.WriteStringValue("ref", Ref);
+            writer.WriteBoolValue("skip_ci", SkipCi);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
