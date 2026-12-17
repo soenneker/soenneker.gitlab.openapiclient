@@ -15,7 +15,7 @@ info:
   title: GitLab REST API
   description: GitLab REST API used to interact with a GitLab installation.
   termsOfService: https://handbook.gitlab.com/handbook/legal/api-terms/
-  version: '19.7'
+  version: '19.8'
   license:
     name: CC BY-SA 4.0
     url: https://gitlab.com/gitlab-org/gitlab/-/blob/master/LICENSE
@@ -319,9 +319,11 @@ tags:
     Use this API to publish a release of a component project to the
     [CI/CD catalog](https://docs.gitlab.com/ci/components/).
 
-    This endpoint is intended for CLI tooling and must be authenticated with a
-    [job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).
+    In a CI/CD job, you can authenticate with a
+    [CI/CD job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).
   x-displayName: CI/CD catalog
+  externalDocs:
+    url: https://docs.gitlab.com/api/ci_catalog/
 - name: CI jobs
   description: |-
     Use this API to interact with [CI/CD jobs](https://docs.gitlab.com/ci/jobs/).
@@ -1406,8 +1408,8 @@ tags:
     url: https://docs.gitlab.com/api/usage_data/
 - name: Migrations
   description: |-
-    Use this API to mark GitLab database migrations as successful, so that a deployment can proceed
-    without re-running them.
+    Use this API to list pending PostgreSQL and ClickHouse migrations, and to mark them as successful
+    so that a deployment can proceed without running them.
 
     These endpoints are available for GitLab Self-Managed and require administrator access to the instance.
   x-displayName: Migrations
@@ -4906,19 +4908,21 @@ paths:
         must complete identity verification before using GitLab Duo Agent Platform.
         If `start_workflow` is `true` and the project has an empty repository, returns
         `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow`
-        is `true`, the flow must have a composite identity service account, either
-        configured for the flow in the AI Catalog or behind the request's composite
-        identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`,
-        disabled by default. If the flow resolves a SAST vulnerability that already
-        has a resolution in progress, returns `409 Conflict` with `reason` set to
-        `resolution_in_progress` or `resolution_merge_request_open`. A resolution
-        is in progress when a session for it is `created` or `running`, or when the
-        vulnerability has an open merge request from a resolution. This check is behind
-        a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
-        by default. If the flow detects SAST false positives and a session of the
-        flow is already running for the vulnerability, returns `409 Conflict` with
-        `reason` set to `session_in_flight`. This check is behind a feature flag named
-        `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
+        is `true` and the flow resolves a SAST vulnerability detected on a branch
+        that was deleted, returns `422 Unprocessable entity` with `reason` set to
+        `branch_deleted`. If `start_workflow` is `true`, the flow must have a composite
+        identity service account, either configured for the flow in the AI Catalog
+        or behind the request's composite identity. This requirement is behind a feature
+        flag named `enforce_composite_identity_for_api_started_workflows`, disabled
+        by default. If the flow resolves a SAST vulnerability that already has a resolution
+        in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress`
+        or `resolution_merge_request_open`. A resolution is in progress when a session
+        for it is `created` or `running`, or when the vulnerability has an open merge
+        request from a resolution. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`,
+        enabled by default. If the flow detects SAST false positives and a session
+        of the flow is already running for the vulnerability, returns `409 Conflict`
+        with `reason` set to `session_in_flight`. This check is behind a feature flag
+        named `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -5184,8 +5188,10 @@ paths:
         a workflow while a restart of it is in progress returns `409 Conflict`, as
         does restarting a SAST vulnerability resolution while another resolution of
         the vulnerability is in progress, or a SAST false positive detection while
-        another session of the flow is running for the vulnerability. The response
-        describes the new session, so `id` is the ID of the new session.
+        another session of the flow is running for the vulnerability. Restarting a
+        SAST vulnerability resolution whose vulnerability was detected on a deleted
+        branch returns `422 Unprocessable entity` with `reason` set to `branch_deleted`.
+        The response describes the new session, so `id` is the ID of the new session.
       tags:
       - GitLab Duo workflows
       responses:
@@ -10856,12 +10862,8 @@ paths:
       tags:
       - Provider identities
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '204':
+          description: Identity was deleted
         '401':
           description: Unauthorized
         '403':
@@ -11000,12 +11002,8 @@ paths:
       tags:
       - Provider identities
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '204':
+          description: Identity was deleted
         '401':
           description: Unauthorized
         '403':
@@ -16647,12 +16645,8 @@ paths:
       tags:
       - Runner controllers
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunnerController"
+        '204':
+          description: Runner controller was deleted
         '403':
           description: Forbidden
         '404':
@@ -19919,12 +19913,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesEmail"
+        '204':
+          description: User was scheduled for deletion
         '404':
           description: Not Found
         '400':
@@ -20121,16 +20111,16 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesUserWithAdmin"
-        '404':
-          description: Not Found
+        '204':
+          description: Two-factor authentication was disabled
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -20147,12 +20137,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesUserWithAdmin"
+        '204':
+          description: Identity was deleted
         '404':
           description: Not Found
         '400':
@@ -20335,12 +20321,8 @@ paths:
       tags:
       - Keys
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSSHKey"
+        '204':
+          description: SSH key was deleted
         '404':
           description: Not Found
         '400':
@@ -20607,12 +20589,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesEmail"
+        '204':
+          description: Email was deleted
         '404':
           description: Not Found
         '400':
@@ -21289,12 +21267,8 @@ paths:
       tags:
       - Keys
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSSHKey"
+        '204':
+          description: SSH key was deleted
         '404':
           description: Not Found
         '400':
@@ -31608,6 +31582,80 @@ paths:
           type: string
           minLength: 1
         in: query
+  "/api/v4/admin/clickhouse/migrations/pending":
+    get:
+      operationId: getApiV4AdminClickhouseMigrationsPending
+      summary: List pending ClickHouse migrations
+      description: Lists the ClickHouse migrations, including post-deployment migrations,
+        that are not recorded as executed.
+      tags:
+      - Migrations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ClickHouseMigrationSupportAPIEntitiesPendingMigrations"
+        '401':
+          description: 401 Unauthorized
+        '403':
+          description: 403 Forbidden
+        '404':
+          description: ClickHouse database is not configured
+        '400':
+          description: Bad Request
+      parameters:
+      - name: database
+        required: false
+        description: ClickHouse database to query.
+        schema:
+          type: string
+          enum:
+          - main
+          nullable: true
+          default: main
+        in: query
+  "/api/v4/admin/clickhouse/migrations/{timestamp}/mark":
+    post:
+      operationId: postApiV4AdminClickhouseMigrationsTimestampMark
+      summary: Mark a ClickHouse migration as successful
+      description: Records a pending ClickHouse migration as executed without running
+        it, so that `gitlab:clickhouse:migrate` skips it. Use this endpoint to skip
+        a failing migration after you determine it is safe to skip. Returns `409`
+        while a ClickHouse migration is running.
+      tags:
+      - Migrations
+      responses:
+        '201':
+          description: 201 Created
+        '400':
+          description: 'Bad request: invalid `timestamp` or `database`'
+        '401':
+          description: 401 Unauthorized
+        '403':
+          description: 403 Forbidden
+        '404':
+          description: ClickHouse database is not configured, or no migration has
+            the version
+        '409':
+          description: A ClickHouse migration is running
+        '422':
+          description: Migration is already marked complete
+      parameters:
+      - name: timestamp
+        required: true
+        description: Version timestamp of the migration.
+        schema:
+          type: integer
+          minimum: 1
+        in: path
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/postApiV4AdminClickhouseMigrationsTimestampMarkRequest"
   "/api/v4/groups/{id}/wikis":
     get:
       operationId: getApiV4GroupsIdWikis
@@ -41729,6 +41777,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '409':
+          description: Conflict
         '422':
           description: Validation failure
         '400':
@@ -42862,12 +42912,8 @@ paths:
       tags:
       - Hooks
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSystemHook"
+        '204':
+          description: System hook was deleted
         '404':
           description: Not found
         '400':
@@ -43442,12 +43488,8 @@ paths:
       tags:
       - Snippets
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesPersonalSnippet"
+        '204':
+          description: Snippet was deleted
         '400':
           description: Validation error
         '404':
@@ -54854,12 +54896,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesClusterProject"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -67675,12 +67713,8 @@ paths:
       tags:
       - Metric images
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIssuableMetricImage"
+        '204':
+          description: Metric image was deleted
         '400':
           description: Bad request
         '401':
@@ -68452,6 +68486,8 @@ paths:
       responses:
         '200':
           description: OK
+        '204':
+          description: An error stopped the options from being retrieved
         '401':
           description: Unauthorized
         '400':
@@ -68467,6 +68503,8 @@ paths:
       responses:
         '200':
           description: OK
+        '204':
+          description: An error stopped the event from being processed
         '401':
           description: Unauthorized
         '400':
@@ -75551,8 +75589,9 @@ paths:
         `min_length`, `max_length`, and `strictly_ascending`. Analytics modes list
         `dimensions` and `metrics` as objects, each with a `name` and, except on GitLab
         Community Edition, a `description`. A metric that needs the query to also
-        group by a dimension names it in `requires_dimension`. This feature was introduced
-        in GitLab 19.3.'
+        group by a dimension names it in `requires_dimension`, and in `or_filter_with_both_bounds`
+        a filter that can stand in for it when the query sets both bounds or uses
+        `=`. This feature was introduced in GitLab 19.3.'
       tags:
       - GLQL
       responses:
@@ -75721,12 +75760,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Group Variable Not Found
         '400':
@@ -76831,12 +76866,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesClusterGroup"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -77963,12 +77994,8 @@ paths:
       tags:
       - Freeze periods
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesFreezePeriod"
+        '204':
+          description: Freeze period was deleted
         '401':
           description: Unauthorized
         '404':
@@ -79473,9 +79500,11 @@ paths:
         in: query
       - name: search
         required: false
-        description: Return a list of environments matching the search criteria. Must
-          be at least 3 characters. Cannot be used with `name`. Mutually exclusive
-          with `name`.
+        description: Return environments with a name that starts with this value.
+          The match is case-insensitive. For environments in a folder, also match
+          the name without the folder prefix. Characters such as `%`, `_`, and `*`
+          match only themselves. Must be at least 3 characters. Cannot be used with
+          `name`. Mutually exclusive with `name`.
         schema:
           type: string
           nullable: true
@@ -88376,12 +88405,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Variable Not Found
         '400':
@@ -90994,12 +91019,8 @@ paths:
       tags:
       - Runners
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunner"
+        '204':
+          description: Runner was deleted
         '401':
           description: Unauthorized
         '403':
@@ -91440,12 +91461,8 @@ paths:
       - Runners
       - Projects
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunner"
+        '204':
+          description: Runner was unassigned from the project
         '400':
           description: Bad Request
         '403':
@@ -98839,11 +98856,7 @@ paths:
       - Alert management
       responses:
         '204':
-          description: No Content
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesMetricImage"
+          description: Metric image was deleted
         '403':
           description: Forbidden
         '422':
@@ -99165,12 +99178,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCluster"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -99378,12 +99387,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Instance Variable Not Found
         '400':
@@ -99528,12 +99533,8 @@ paths:
       tags:
       - Broadcast messages
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
+        '204':
+          description: Broadcast message was deleted
         '400':
           description: Bad request
         '401':
@@ -113750,6 +113751,10 @@ components:
           example: 1
         commit_id:
           type: string
+          description: SHA of the single commit the diff thread was started on, or
+            the commit SHA the thread was imported with. A reply has the same value
+            as the first note in its thread. Null if the thread was started on the
+            full merge request diff. Returned only for diff notes on merge requests.
           example: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
         position:
           type: object
@@ -113780,21 +113785,47 @@ components:
             "$ref": "#/components/schemas/APIEntitiesSuggestion"
         confidential:
           type: boolean
+          description: Earlier name of `internal`, with the same value. Use `internal`
+            instead.
           example: false
         internal:
           type: boolean
+          description: Internal notes are returned only to users who can view internal
+            notes, which needs the Planner, Reporter, Security Manager, Developer,
+            Maintainer, or Owner role, or administrator access. When Admin Mode is
+            enabled, an administrator token also needs the `admin_mode` scope. Set
+            when the note is created, and cannot be changed. A reply has the same
+            value as the first note in its thread. Can be `true` only for notes on
+            issues, work items, merge requests, epics (Premium and Ultimate only),
+            and wiki pages, and never for diff notes.
           example: false
         imported:
           type: boolean
+          description: Whether the note has a recorded import source, such as GitHub
+            or a project export. For the source, see `imported_from`. False for some
+            imported notes with no recorded source, such as FogBugz notes, Bitbucket
+            Server inline comments, and imported approval system notes.
           example: false
         imported_from:
           type: string
+          description: 'Import source recorded for the note: `gitlab_migration` (direct
+            transfer), `gitlab_project` (project export or custom project template),
+            `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or
+            `offline_transfer`. Set to `none` if the note was not imported, or if
+            no source was recorded for it, such as for FogBugz notes, Bitbucket Server
+            inline comments, and imported approval system notes.'
           example: github
         noteable_iid:
           type: integer
+          description: Internal ID of the issue, work item, or merge request the note
+            belongs to. Null for notes on other objects, such as snippets, commits,
+            designs, and wiki pages.
           example: 1
         commands_changes:
           type: object
+          description: Changes made by quick actions in the note, keyed by the attribute
+            they change, such as `label_ids` or `spend_time`. Empty except in the
+            response to creating or editing the note.
     APIEntitiesIssueNoteWithCommandSummary:
       type: object
       properties:
@@ -113847,6 +113878,10 @@ components:
           example: 1
         commit_id:
           type: string
+          description: SHA of the single commit the diff thread was started on, or
+            the commit SHA the thread was imported with. A reply has the same value
+            as the first note in its thread. Null if the thread was started on the
+            full merge request diff. Returned only for diff notes on merge requests.
           example: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
         position:
           type: object
@@ -113877,21 +113912,47 @@ components:
             "$ref": "#/components/schemas/APIEntitiesSuggestion"
         confidential:
           type: boolean
+          description: Earlier name of `internal`, with the same value. Use `internal`
+            instead.
           example: false
         internal:
           type: boolean
+          description: Internal notes are returned only to users who can view internal
+            notes, which needs the Planner, Reporter, Security Manager, Developer,
+            Maintainer, or Owner role, or administrator access. When Admin Mode is
+            enabled, an administrator token also needs the `admin_mode` scope. Set
+            when the note is created, and cannot be changed. A reply has the same
+            value as the first note in its thread. Can be `true` only for notes on
+            issues, work items, merge requests, epics (Premium and Ultimate only),
+            and wiki pages, and never for diff notes.
           example: false
         imported:
           type: boolean
+          description: Whether the note has a recorded import source, such as GitHub
+            or a project export. For the source, see `imported_from`. False for some
+            imported notes with no recorded source, such as FogBugz notes, Bitbucket
+            Server inline comments, and imported approval system notes.
           example: false
         imported_from:
           type: string
+          description: 'Import source recorded for the note: `gitlab_migration` (direct
+            transfer), `gitlab_project` (project export or custom project template),
+            `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or
+            `offline_transfer`. Set to `none` if the note was not imported, or if
+            no source was recorded for it, such as for FogBugz notes, Bitbucket Server
+            inline comments, and imported approval system notes.'
           example: github
         noteable_iid:
           type: integer
+          description: Internal ID of the issue, work item, or merge request the note
+            belongs to. Null for notes on other objects, such as snippets, commits,
+            designs, and wiki pages.
           example: 1
         commands_changes:
           type: object
+          description: Changes made by quick actions in the note, keyed by the attribute
+            they change, such as `label_ids` or `spend_time`. Empty except in the
+            response to creating or editing the note.
         summary:
           type: array
           description: Response messages from quick actions in the note.
@@ -113910,8 +113971,21 @@ components:
           example: false
         resolvable:
           type: boolean
+          description: If `true`, the thread can be resolved. True for a thread that
+            has at least one thread or diff note that is not a system note, on an
+            issue, work item, merge request, design, wiki page, epic (Premium and
+            Ultimate only), or compliance violation (Ultimate only). False for a single
+            note that is not a thread, for threads on commits and snippets, and for
+            threads of older-format diff notes (`type` is `LegacyDiffNote`), such
+            as most diff comments imported from GitHub.
+          example: true
         resolved:
           type: boolean
+          description: If `true`, every note in the thread that can be resolved is
+            resolved. Changes back to `false` when the thread is unresolved. A reply
+            to a resolved thread is resolved too, so it does not change the value.
+            Returned only for resolvable threads.
+          example: false
         notes:
           type: array
           description: Notes in the discussion.
@@ -113969,6 +114043,38 @@ components:
           type: integer
           description: Approximate number of deferred jobs.
           example: 1000
+    ClickHouseMigrationSupportAPIEntitiesMigration:
+      type: object
+      properties:
+        version:
+          type: integer
+          description: Version of the migration.
+          example: 20261203102740
+        name:
+          type: string
+          description: Class name of the migration.
+          example: RebuildAgentPlatformSessionsWithTraversalPathV2
+        filename:
+          type: string
+          description: Filename of the migration.
+          example: 20261203102740_rebuild_agent_platform_sessions_with_traversal_path_v2.rb
+    ClickHouseMigrationSupportAPIEntitiesPendingMigrations:
+      type: object
+      properties:
+        pending_migrations:
+          type: array
+          description: Migrations, including post-deployment migrations, that are
+            not recorded as executed, sorted by `version`.
+          items:
+            "$ref": "#/components/schemas/ClickHouseMigrationSupportAPIEntitiesMigration"
+        database:
+          type: string
+          description: Name of the ClickHouse database.
+          example: main
+        total_pending:
+          type: integer
+          description: Number of pending migrations.
+          example: 1
     APIEntitiesWikiPageBasic:
       type: object
       properties:
@@ -119444,6 +119550,15 @@ components:
             only for users with the Developer, Maintainer, or Owner role, and for
             auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185)
             in GitLab 19.7.
+        ai_governance_external_agents_enabled:
+          type: boolean
+          description: If `true`, external agent sessions are captured for the project.
+            When the `ai_governance_session_gate` feature flag is enabled, `true`
+            when AI Governance and the external agents dashboard setting are both
+            turned on. Otherwise, matches the top-level group's external agents setting.
+            Returned only for users with the Developer, Maintainer, or Owner role,
+            and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696)
+            in GitLab 19.8.
     APIEntitiesProjectsWithCatalogSetting:
       type: object
       properties:
@@ -127909,6 +128024,9 @@ components:
         conan_max_file_size:
           type: integer
           example: 3221225472
+        dap_concurrent_sessions:
+          type: integer
+          example: 0
         dotenv_variables:
           type: integer
           example: 20
@@ -127932,6 +128050,7 @@ components:
           enum:
           - log
           - hard
+          - throttle
           example: hard
         helm_max_file_size:
           type: integer
@@ -128571,7 +128690,9 @@ components:
           type: integer
           description: ID of the organization to mint the token for. Required for
             Artifact Central when the caller belongs to more than one, except from
-            a CI/CD job, which uses its project's organization.
+            a CI/CD job, which uses its project's organization. Outside a CI/CD job,
+            the X-GitLab-Organization-ID header can also pick one of the caller's
+            Artifact Central organizations.
           nullable: true
         resource:
           type: string
@@ -136142,9 +136263,11 @@ components:
         authn_data_retention_cleanup_enabled:
           type: boolean
           description: If `true`, runs cleanup workers that permanently delete authentication
-            login history older than one year, and previously revoked OAuth access
-            tokens and grants older than one month. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002)
-            in GitLab 18.7.
+            login history older than one year, previously revoked OAuth access tokens
+            and grants older than one month, and delivered IAM outbox rows older than
+            seven days. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002)
+            in GitLab 18.7. Deletion of delivered IAM outbox rows [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/648627)
+            in GitLab 19.8.
           nullable: true
         container_registry_token_expire_delay:
           type: integer
@@ -142557,6 +142680,16 @@ components:
           default: 1800
       required:
       - limit
+    postApiV4AdminClickhouseMigrationsTimestampMarkRequest:
+      type: object
+      properties:
+        database:
+          type: string
+          enum:
+          - main
+          description: ClickHouse database for which the migration is skipped.
+          nullable: true
+          default: main
     postApiV4GroupsIdWikisRequest:
       type: object
       properties:
@@ -164850,6 +164983,56 @@ components:
           description: System identifier of the runner. Must be provided if `token`
             starts with `glrt-`.
           nullable: true
+        info:
+          type: object
+          description: Runner's metadata
+          properties:
+            name:
+              type: string
+              description: Runner's name
+              nullable: true
+            version:
+              type: string
+              description: Runner's version
+              nullable: true
+              maxLength: 2048
+            revision:
+              type: string
+              description: Runner's revision
+              nullable: true
+              maxLength: 255
+            platform:
+              type: string
+              description: Runner's platform
+              nullable: true
+              maxLength: 255
+            architecture:
+              type: string
+              description: Runner's architecture
+              nullable: true
+              maxLength: 255
+            executor:
+              type: string
+              description: Runner's executor
+              nullable: true
+            features:
+              type: object
+              description: Runner's features
+              nullable: true
+            config:
+              type: object
+              description: Runner's config
+              properties:
+                gpus:
+                  type: string
+                  description: GPUs enabled
+                  nullable: true
+              nullable: true
+            labels:
+              type: object
+              description: Runner's labels
+              nullable: true
+          nullable: true
       required:
       - token
     postApiV4RunnersResetAuthenticationTokenRequest:
@@ -164858,6 +165041,56 @@ components:
         token:
           type: string
           description: Authentication token of the runner.
+          nullable: true
+        info:
+          type: object
+          description: Runner's metadata
+          properties:
+            name:
+              type: string
+              description: Runner's name
+              nullable: true
+            version:
+              type: string
+              description: Runner's version
+              nullable: true
+              maxLength: 2048
+            revision:
+              type: string
+              description: Runner's revision
+              nullable: true
+              maxLength: 255
+            platform:
+              type: string
+              description: Runner's platform
+              nullable: true
+              maxLength: 255
+            architecture:
+              type: string
+              description: Runner's architecture
+              nullable: true
+              maxLength: 255
+            executor:
+              type: string
+              description: Runner's executor
+              nullable: true
+            features:
+              type: object
+              description: Runner's features
+              nullable: true
+            config:
+              type: object
+              description: Runner's config
+              properties:
+                gpus:
+                  type: string
+                  description: GPUs enabled
+                  nullable: true
+              nullable: true
+            labels:
+              type: object
+              description: Runner's labels
+              nullable: true
           nullable: true
       required:
       - token
@@ -164888,18 +165121,22 @@ components:
               type: string
               description: Runner's version
               nullable: true
+              maxLength: 2048
             revision:
               type: string
               description: Runner's revision
               nullable: true
+              maxLength: 255
             platform:
               type: string
               description: Runner's platform
               nullable: true
+              maxLength: 255
             architecture:
               type: string
               description: Runner's architecture
               nullable: true
+              maxLength: 255
             executor:
               type: string
               description: Runner's executor
@@ -165592,6 +165829,11 @@ components:
               description: Whether Auto model routing is turned on for Duo Developer.
                 Can only be set on top-level groups. GitLab.com only.
               nullable: true
+            auto_mode_classifier_enabled:
+              type: boolean
+              description: Whether the auto mode tool-approval classifier is turned
+                on. Can only be set on top-level groups. GitLab.com only.
+              nullable: true
             minimum_access_level_execute:
               type: integer
               enum:
@@ -166041,6 +166283,11 @@ components:
               type: boolean
               description: Whether Auto model routing is turned on for Duo Developer.
                 Can only be set on top-level groups. GitLab.com only.
+              nullable: true
+            auto_mode_classifier_enabled:
+              type: boolean
+              description: Whether the auto mode tool-approval classifier is turned
+                on. Can only be set on top-level groups. GitLab.com only.
               nullable: true
             minimum_access_level_execute:
               type: integer
@@ -167023,6 +167270,13 @@ components:
           type: integer
           description: Maximum Conan package file size in bytes.
           nullable: true
+        dap_concurrent_sessions:
+          type: integer
+          description: Maximum number of active GitLab Duo Agent Platform sessions
+            per top-level namespace. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067)
+            in GitLab 19.8. This parameter is in beta and might be changed or removed
+            without notice.
+          nullable: true
         dotenv_size:
           type: integer
           description: Maximum size of a dotenv artifact in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529)
@@ -167059,10 +167313,14 @@ components:
           enum:
           - log
           - hard
+          - throttle
           description: What Gitway does with Git requests for a namespace that has
             reached `git_egress_bytes_per_month` this month. `log`, the default, allows
-            them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
-            in GitLab 19.7.
+            them and logs them. `throttle` allows them and slows down clones and fetches
+            over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
+            in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167)
+            in GitLab 19.8.
           nullable: true
         helm_max_file_size:
           type: integer

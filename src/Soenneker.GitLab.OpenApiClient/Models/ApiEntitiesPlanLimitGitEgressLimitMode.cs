@@ -16,5 +16,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         Hard,
         #pragma warning restore CS1591
+        [EnumMember(Value = "throttle")]
+        #pragma warning disable CS1591
+        Throttle,
+        #pragma warning restore CS1591
     }
 }

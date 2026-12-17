@@ -55,6 +55,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_variable_value_size") is { } nullNodeCiVariableValueSize && nullNodeCiVariableValueSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiVariableValueSize = null;
             if (parseNode.GetChildNode("conan_max_file_size") is null) { _explicitNullValueConanMaxFileSize = default!; _explicitNullProperties?.Remove("conan_max_file_size"); }
             else if (parseNode.GetChildNode("conan_max_file_size") is { } nullNodeConanMaxFileSize && nullNodeConanMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConanMaxFileSize = null;
+            if (parseNode.GetChildNode("dap_concurrent_sessions") is null) { _explicitNullValueDapConcurrentSessions = default!; _explicitNullProperties?.Remove("dap_concurrent_sessions"); }
+            else if (parseNode.GetChildNode("dap_concurrent_sessions") is { } nullNodeDapConcurrentSessions && nullNodeDapConcurrentSessions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DapConcurrentSessions = null;
             if (parseNode.GetChildNode("dotenv_size") is null) { _explicitNullValueDotenvSize = default!; _explicitNullProperties?.Remove("dotenv_size"); }
             else if (parseNode.GetChildNode("dotenv_size") is { } nullNodeDotenvSize && nullNodeDotenvSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DotenvSize = null;
             if (parseNode.GetChildNode("dotenv_variables") is null) { _explicitNullValueDotenvVariables = default!; _explicitNullProperties?.Remove("dotenv_variables"); }
@@ -170,6 +172,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The conan_max_file_size property</summary>
         public long? ConanMaxFileSize { get => _explicitNullValueConanMaxFileSize; set { _explicitNullValueConanMaxFileSize = value; AdditionalData?.Remove("conan_max_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conan_max_file_size"); else _explicitNullProperties?.Remove("conan_max_file_size"); } }
         private long? _explicitNullValueConanMaxFileSize = default!;
+        /// <summary>The dap_concurrent_sessions property</summary>
+        public int? DapConcurrentSessions { get => _explicitNullValueDapConcurrentSessions; set { _explicitNullValueDapConcurrentSessions = value; AdditionalData?.Remove("dap_concurrent_sessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dap_concurrent_sessions"); else _explicitNullProperties?.Remove("dap_concurrent_sessions"); } }
+        private int? _explicitNullValueDapConcurrentSessions = default!;
         /// <summary>The dotenv_size property</summary>
         public int? DotenvSize { get => _explicitNullValueDotenvSize; set { _explicitNullValueDotenvSize = value; AdditionalData?.Remove("dotenv_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dotenv_size"); else _explicitNullProperties?.Remove("dotenv_size"); } }
         private int? _explicitNullValueDotenvSize = default!;
@@ -281,7 +286,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(46)
+            return new Dictionary<string, Action<IParseNode>>(47)
             {
                 { "ai_project_memories_per_user", n => { AiProjectMemoriesPerUser = n.GetIntValue(); } },
                 { "cargo_max_file_size", n => { CargoMaxFileSize = n.GetLongValue(); } },
@@ -302,6 +307,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_variable_file_value_size", n => { CiVariableFileValueSize = n.GetIntValue(); } },
                 { "ci_variable_value_size", n => { CiVariableValueSize = n.GetIntValue(); } },
                 { "conan_max_file_size", n => { ConanMaxFileSize = n.GetLongValue(); } },
+                { "dap_concurrent_sessions", n => { DapConcurrentSessions = n.GetIntValue(); } },
                 { "dotenv_size", n => { DotenvSize = n.GetIntValue(); } },
                 { "dotenv_variables", n => { DotenvVariables = n.GetIntValue(); } },
                 { "draft_notes_per_merge_request", n => { DraftNotesPerMergeRequest = n.GetIntValue(); } },
@@ -357,6 +363,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("ci_variable_file_value_size", CiVariableFileValueSize);
             writer.WriteIntValue("ci_variable_value_size", CiVariableValueSize);
             writer.WriteLongValue("conan_max_file_size", ConanMaxFileSize);
+            writer.WriteIntValue("dap_concurrent_sessions", DapConcurrentSessions);
             writer.WriteIntValue("dotenv_size", DotenvSize);
             writer.WriteIntValue("dotenv_variables", DotenvVariables);
             writer.WriteIntValue("draft_notes_per_merge_request", DraftNotesPerMergeRequest);

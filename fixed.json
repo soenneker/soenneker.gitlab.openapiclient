@@ -9,7 +9,7 @@
       "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/master/LICENSE",
       "x-gitlab-description": "The license applies to the OpenAPI specification document itself. For terms governing use of the GitLab API, see the termsOfService field."
     },
-    "version": "19.7"
+    "version": "19.8"
   },
   "servers": [
     {
@@ -3047,7 +3047,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Create a flow",
-        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060session_in_flight\u0060. This check is behind a feature flag named \u0060sast_fp_detection_one_session_per_vulnerability\u0060, disabled by default.",
+        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060 and the flow resolves a SAST vulnerability detected on a branch that was deleted, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060branch_deleted\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060session_in_flight\u0060. This check is behind a feature flag named \u0060sast_fp_detection_one_session_per_vulnerability\u0060, disabled by default.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflows",
         "requestBody": {
           "content": {
@@ -3436,7 +3436,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Restart a failed or stopped workflow as a new session",
-        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress, or a SAST false positive detection while another session of the flow is running for the vulnerability. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
+        "description": "Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its \u0060failed\u0060 or \u0060stopped\u0060 status. Only project-level workflows with a \u0060failed\u0060 or \u0060stopped\u0060 status can be restarted. Other workflows return \u0060403 Forbidden\u0060. Restarting a workflow while a restart of it is in progress returns \u0060409 Conflict\u0060, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress, or a SAST false positive detection while another session of the flow is running for the vulnerability. Restarting a SAST vulnerability resolution whose vulnerability was detected on a deleted branch returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060branch_deleted\u0060. The response describes the new session, so \u0060id\u0060 is the ID of the new session.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflowsWorkflowIdRestart",
         "parameters": [
           {
@@ -11644,15 +11644,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesIdentityDetail"
-                }
-              }
-            }
+          "204": {
+            "description": "Identity was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -11861,15 +11854,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesIdentityDetail"
-                }
-              }
-            }
+          "204": {
+            "description": "Identity was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -20106,15 +20092,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiRunnerController"
-                }
-              }
-            }
+          "204": {
+            "description": "Runner controller was deleted"
           },
           "403": {
             "description": "Forbidden"
@@ -24982,15 +24961,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesEmail"
-                }
-              }
-            }
+          "204": {
+            "description": "User was scheduled for deletion"
           },
           "404": {
             "description": "Not Found"
@@ -25282,21 +25254,20 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesUserWithAdmin"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found"
+          "204": {
+            "description": "Two-factor authentication was disabled"
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
@@ -25330,15 +25301,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesUserWithAdmin"
-                }
-              }
-            }
+          "204": {
+            "description": "Identity was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -25604,15 +25568,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesSshKey"
-                }
-              }
-            }
+          "204": {
+            "description": "SSH key was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -26018,15 +25975,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesEmail"
-                }
-              }
-            }
+          "204": {
+            "description": "Email was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -26950,15 +26900,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesSshKey"
-                }
-              }
-            }
+          "204": {
+            "description": "SSH key was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -42084,6 +42027,104 @@
         }
       }
     },
+    "/api/v4/admin/clickhouse/migrations/pending": {
+      "get": {
+        "tags": [
+          "Migrations"
+        ],
+        "summary": "List pending ClickHouse migrations",
+        "description": "Lists the ClickHouse migrations, including post-deployment migrations, that are not recorded as executed.",
+        "operationId": "GetApiV4AdminClickhouseMigrationsPending",
+        "parameters": [
+          {
+            "name": "database",
+            "in": "query",
+            "description": "ClickHouse database to query.",
+            "schema": {
+              "$ref": "#/components/schemas/MainDatabase"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClickHouseMigrationSupportApiEntitiesPendingMigrations"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 Unauthorized"
+          },
+          "403": {
+            "description": "403 Forbidden"
+          },
+          "404": {
+            "description": "ClickHouse database is not configured"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/v4/admin/clickhouse/migrations/{timestamp}/mark": {
+      "post": {
+        "tags": [
+          "Migrations"
+        ],
+        "summary": "Mark a ClickHouse migration as successful",
+        "description": "Records a pending ClickHouse migration as executed without running it, so that \u0060gitlab:clickhouse:migrate\u0060 skips it. Use this endpoint to skip a failing migration after you determine it is safe to skip. Returns \u0060409\u0060 while a ClickHouse migration is running.",
+        "operationId": "PostApiV4AdminClickhouseMigrationsTimestampMark",
+        "parameters": [
+          {
+            "name": "timestamp",
+            "in": "path",
+            "description": "Version timestamp of the migration.",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostApiV4AdminClickhouseMigrationsTimestampMarkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201 Created"
+          },
+          "400": {
+            "description": "Bad request: invalid \u0060timestamp\u0060 or \u0060database\u0060"
+          },
+          "401": {
+            "description": "401 Unauthorized"
+          },
+          "403": {
+            "description": "403 Forbidden"
+          },
+          "404": {
+            "description": "ClickHouse database is not configured, or no migration has the version"
+          },
+          "409": {
+            "description": "A ClickHouse migration is running"
+          },
+          "422": {
+            "description": "Migration is already marked complete"
+          }
+        }
+      }
+    },
     "/api/v4/groups/{id}/wikis": {
       "get": {
         "tags": [
@@ -55212,6 +55253,9 @@
           "404": {
             "description": "Not found"
           },
+          "409": {
+            "description": "Conflict"
+          },
           "422": {
             "description": "Validation failure"
           },
@@ -56855,15 +56899,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesSystemHook"
-                }
-              }
-            }
+          "204": {
+            "description": "System hook was deleted"
           },
           "404": {
             "description": "Not found"
@@ -57689,15 +57726,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesPersonalSnippet"
-                }
-              }
-            }
+          "204": {
+            "description": "Snippet was deleted"
           },
           "400": {
             "description": "Validation error"
@@ -73234,15 +73264,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesClusterProject"
-                }
-              }
-            }
+          "204": {
+            "description": "Cluster was deleted"
           },
           "403": {
             "description": "Forbidden"
@@ -90516,15 +90539,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesIssuableMetricImage"
-                }
-              }
-            }
+          "204": {
+            "description": "Metric image was deleted"
           },
           "400": {
             "description": "Bad request"
@@ -91682,6 +91698,9 @@
           "200": {
             "description": "OK"
           },
+          "204": {
+            "description": "An error stopped the options from being retrieved"
+          },
           "401": {
             "description": "Unauthorized"
           },
@@ -91703,6 +91722,9 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "204": {
+            "description": "An error stopped the event from being processed"
           },
           "401": {
             "description": "Unauthorized"
@@ -102796,7 +102818,7 @@
           "GLQL"
         ],
         "summary": "Retrieve the GLQL schema",
-        "description": "Retrieves the GLQL schema: data sources with their filter, display and sort fields, the operator, value kind and reference type vocabularies, the available functions, and the display types a query can be rendered as. The document describes the query language. A query against a data source that is not available to the user fails at \u0060POST /glql\u0060. The document changes only when GitLab is upgraded. It is served with an \u0060ETag\u0060, so clients can send \u0060If-None-Match\u0060 to revalidate and receive \u0060304 Not Modified\u0060 instead of the full document. The endpoint takes no parameters and returns the same document for every user. Analytics modes list the arguments their dimensions and metrics accept in \u0060parameterized_fields\u0060, so a query can set them explicitly rather than relying on the default. Each entry has a \u0060name\u0060 and a \u0060parameters\u0060 array. Each parameter has a \u0060name\u0060 and a \u0060kind\u0060, and can have \u0060values\u0060, \u0060min\u0060, \u0060max\u0060, \u0060min_days\u0060, \u0060max_days\u0060, \u0060default\u0060, \u0060optional\u0060, \u0060required\u0060, \u0060requires\u0060, \u0060items\u0060, \u0060min_length\u0060, \u0060max_length\u0060, and \u0060strictly_ascending\u0060. Analytics modes list \u0060dimensions\u0060 and \u0060metrics\u0060 as objects, each with a \u0060name\u0060 and, except on GitLab Community Edition, a \u0060description\u0060. A metric that needs the query to also group by a dimension names it in \u0060requires_dimension\u0060. This feature was introduced in GitLab 19.3.",
+        "description": "Retrieves the GLQL schema: data sources with their filter, display and sort fields, the operator, value kind and reference type vocabularies, the available functions, and the display types a query can be rendered as. The document describes the query language. A query against a data source that is not available to the user fails at \u0060POST /glql\u0060. The document changes only when GitLab is upgraded. It is served with an \u0060ETag\u0060, so clients can send \u0060If-None-Match\u0060 to revalidate and receive \u0060304 Not Modified\u0060 instead of the full document. The endpoint takes no parameters and returns the same document for every user. Analytics modes list the arguments their dimensions and metrics accept in \u0060parameterized_fields\u0060, so a query can set them explicitly rather than relying on the default. Each entry has a \u0060name\u0060 and a \u0060parameters\u0060 array. Each parameter has a \u0060name\u0060 and a \u0060kind\u0060, and can have \u0060values\u0060, \u0060min\u0060, \u0060max\u0060, \u0060min_days\u0060, \u0060max_days\u0060, \u0060default\u0060, \u0060optional\u0060, \u0060required\u0060, \u0060requires\u0060, \u0060items\u0060, \u0060min_length\u0060, \u0060max_length\u0060, and \u0060strictly_ascending\u0060. Analytics modes list \u0060dimensions\u0060 and \u0060metrics\u0060 as objects, each with a \u0060name\u0060 and, except on GitLab Community Edition, a \u0060description\u0060. A metric that needs the query to also group by a dimension names it in \u0060requires_dimension\u0060, and in \u0060or_filter_with_both_bounds\u0060 a filter that can stand in for it when the query sets both bounds or uses \u0060=\u0060. This feature was introduced in GitLab 19.3.",
         "operationId": "GetApiV4GlqlSchema",
         "responses": {
           "200": {
@@ -103063,15 +103085,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiVariable"
-                }
-              }
-            }
+          "204": {
+            "description": "Variable was deleted"
           },
           "404": {
             "description": "Group Variable Not Found"
@@ -104571,15 +104586,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesClusterGroup"
-                }
-              }
-            }
+          "204": {
+            "description": "Cluster was deleted"
           },
           "403": {
             "description": "Forbidden"
@@ -106277,15 +106285,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesFreezePeriod"
-                }
-              }
-            }
+          "204": {
+            "description": "Freeze period was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -108390,7 +108391,7 @@
           {
             "name": "search",
             "in": "query",
-            "description": "Return a list of environments matching the search criteria. Must be at least 3 characters. Cannot be used with \u0060name\u0060. Mutually exclusive with \u0060name\u0060.",
+            "description": "Return environments with a name that starts with this value. The match is case-insensitive. For environments in a folder, also match the name without the folder prefix. Characters such as \u0060%\u0060, \u0060_\u0060, and \u0060*\u0060 match only themselves. Must be at least 3 characters. Cannot be used with \u0060name\u0060. Mutually exclusive with \u0060name\u0060.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -121218,15 +121219,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiVariable"
-                }
-              }
-            }
+          "204": {
+            "description": "Variable was deleted"
           },
           "404": {
             "description": "Variable Not Found"
@@ -124717,15 +124711,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiRunner"
-                }
-              }
-            }
+          "204": {
+            "description": "Runner was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -125266,15 +125253,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiRunner"
-                }
-              }
-            }
+          "204": {
+            "description": "Runner was unassigned from the project"
           },
           "400": {
             "description": "Bad Request"
@@ -135682,14 +135662,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesMetricImage"
-                }
-              }
-            }
+            "description": "Metric image was deleted"
           },
           "403": {
             "description": "Forbidden"
@@ -135702,17 +135675,6 @@
           },
           "400": {
             "description": "Bad Request"
-          },
-          "200": {
-            "description": "No Content",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesMetricImage"
-                }
-              }
-            },
-            "x-client-success-response-status": "204"
           }
         }
       }
@@ -136095,15 +136057,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCluster"
-                }
-              }
-            }
+          "204": {
+            "description": "Cluster was deleted"
           },
           "403": {
             "description": "Forbidden"
@@ -136425,15 +136380,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesCiVariable"
-                }
-              }
-            }
+          "204": {
+            "description": "Variable was deleted"
           },
           "404": {
             "description": "Instance Variable Not Found"
@@ -136652,15 +136600,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesSystemBroadcastMessage"
-                }
-              }
-            }
+          "204": {
+            "description": "Broadcast message was deleted"
           },
           "400": {
             "description": "Bad request"
@@ -155121,6 +155062,7 @@
           },
           "commit_id": {
             "type": "string",
+            "description": "SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests.",
             "example": "7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d"
           },
           "position": {
@@ -155154,22 +155096,27 @@
           },
           "confidential": {
             "type": "boolean",
+            "description": "Earlier name of \u0060internal\u0060, with the same value. Use \u0060internal\u0060 instead.",
             "example": false
           },
           "internal": {
             "type": "boolean",
+            "description": "Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the \u0060admin_mode\u0060 scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be \u0060true\u0060 only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes.",
             "example": false
           },
           "imported": {
             "type": "boolean",
+            "description": "Whether the note has a recorded import source, such as GitHub or a project export. For the source, see \u0060imported_from\u0060. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.",
             "example": false
           },
           "imported_from": {
             "type": "string",
+            "description": "Import source recorded for the note: \u0060gitlab_migration\u0060 (direct transfer), \u0060gitlab_project\u0060 (project export or custom project template), \u0060gitlab_group\u0060, \u0060github\u0060, \u0060bitbucket\u0060, \u0060bitbucket_server\u0060, \u0060gitea\u0060, or \u0060offline_transfer\u0060. Set to \u0060none\u0060 if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.",
             "example": "github"
           },
           "noteable_iid": {
             "type": "integer",
+            "description": "Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages.",
             "example": 1
           },
           "commands_changes": {
@@ -155235,6 +155182,7 @@
           },
           "commit_id": {
             "type": "string",
+            "description": "SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests.",
             "example": "7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d"
           },
           "position": {
@@ -155268,22 +155216,27 @@
           },
           "confidential": {
             "type": "boolean",
+            "description": "Earlier name of \u0060internal\u0060, with the same value. Use \u0060internal\u0060 instead.",
             "example": false
           },
           "internal": {
             "type": "boolean",
+            "description": "Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the \u0060admin_mode\u0060 scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be \u0060true\u0060 only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes.",
             "example": false
           },
           "imported": {
             "type": "boolean",
+            "description": "Whether the note has a recorded import source, such as GitHub or a project export. For the source, see \u0060imported_from\u0060. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.",
             "example": false
           },
           "imported_from": {
             "type": "string",
+            "description": "Import source recorded for the note: \u0060gitlab_migration\u0060 (direct transfer), \u0060gitlab_project\u0060 (project export or custom project template), \u0060gitlab_group\u0060, \u0060github\u0060, \u0060bitbucket\u0060, \u0060bitbucket_server\u0060, \u0060gitea\u0060, or \u0060offline_transfer\u0060. Set to \u0060none\u0060 if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.",
             "example": "github"
           },
           "noteable_iid": {
             "type": "integer",
+            "description": "Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages.",
             "example": 1
           },
           "commands_changes": {
@@ -155312,10 +155265,14 @@
             "example": false
           },
           "resolvable": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the thread can be resolved. True for a thread that has at least one thread or diff note that is not a system note, on an issue, work item, merge request, design, wiki page, epic (Premium and Ultimate only), or compliance violation (Ultimate only). False for a single note that is not a thread, for threads on commits and snippets, and for threads of older-format diff notes (\u0060type\u0060 is \u0060LegacyDiffNote\u0060), such as most diff comments imported from GitHub.",
+            "example": true
           },
           "resolved": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "If \u0060true\u0060, every note in the thread that can be resolved is resolved. Changes back to \u0060false\u0060 when the thread is unresolved. A reply to a resolved thread is resolved too, so it does not change the value. Returned only for resolvable threads.",
+            "example": false
           },
           "notes": {
             "type": "array",
@@ -155383,6 +155340,49 @@
             "type": "integer",
             "description": "Approximate number of deferred jobs.",
             "example": 1000
+          }
+        }
+      },
+      "ClickHouseMigrationSupportApiEntitiesMigration": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "Version of the migration.",
+            "format": "int64",
+            "example": 20261203102740
+          },
+          "name": {
+            "type": "string",
+            "description": "Class name of the migration.",
+            "example": "RebuildAgentPlatformSessionsWithTraversalPathV2"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Filename of the migration.",
+            "example": "20261203102740_rebuild_agent_platform_sessions_with_traversal_path_v2.rb"
+          }
+        }
+      },
+      "ClickHouseMigrationSupportApiEntitiesPendingMigrations": {
+        "type": "object",
+        "properties": {
+          "pending_migrations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClickHouseMigrationSupportApiEntitiesMigration"
+            },
+            "description": "Migrations, including post-deployment migrations, that are not recorded as executed, sorted by \u0060version\u0060."
+          },
+          "database": {
+            "type": "string",
+            "description": "Name of the ClickHouse database.",
+            "example": "main"
+          },
+          "total_pending": {
+            "type": "integer",
+            "description": "Number of pending migrations.",
+            "example": 1
           }
         }
       },
@@ -161249,6 +161249,10 @@
           "ai_governance_enabled": {
             "type": "boolean",
             "description": "If \u0060true\u0060, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7."
+          },
+          "ai_governance_external_agents_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, external agent sessions are captured for the project. When the \u0060ai_governance_session_gate\u0060 feature flag is enabled, \u0060true\u0060 when AI Governance and the external agents dashboard setting are both turned on. Otherwise, matches the top-level group\u0027s external agents setting. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696) in GitLab 19.8."
           }
         }
       },
@@ -171354,6 +171358,10 @@
             "format": "int64",
             "example": 3221225472
           },
+          "dap_concurrent_sessions": {
+            "type": "integer",
+            "example": 0
+          },
           "dotenv_variables": {
             "type": "integer",
             "example": 20
@@ -171939,7 +171947,7 @@
           },
           "organization_id": {
             "type": "integer",
-            "description": "ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one, except from a CI/CD job, which uses its project\u0027s organization.",
+            "description": "ID of the organization to mint the token for. Required for Artifact Central when the caller belongs to more than one, except from a CI/CD job, which uses its project\u0027s organization. Outside a CI/CD job, the X-GitLab-Organization-ID header can also pick one of the caller\u0027s Artifact Central organizations.",
             "nullable": true
           },
           "resource": {
@@ -178250,7 +178258,7 @@
           },
           "authn_data_retention_cleanup_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, runs cleanup workers that permanently delete authentication login history older than one year, and previously revoked OAuth access tokens and grants older than one month. Default is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002) in GitLab 18.7.",
+            "description": "If \u0060true\u0060, runs cleanup workers that permanently delete authentication login history older than one year, previously revoked OAuth access tokens and grants older than one month, and delivered IAM outbox rows older than seven days. Default is \u0060false\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002) in GitLab 18.7. Deletion of delivered IAM outbox rows [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/648627) in GitLab 19.8.",
             "nullable": true
           },
           "container_registry_token_expire_delay": {
@@ -183954,6 +183962,14 @@
             "description": "Override lifetime in seconds.",
             "default": 1800,
             "nullable": true
+          }
+        }
+      },
+      "PostApiV4AdminClickhouseMigrationsTimestampMarkRequest": {
+        "type": "object",
+        "properties": {
+          "database": {
+            "$ref": "#/components/schemas/MainDatabase"
           }
         }
       },
@@ -201773,6 +201789,9 @@
             "type": "string",
             "description": "System identifier of the runner. Must be provided if \u0060token\u0060 starts with \u0060glrt-\u0060.",
             "nullable": true
+          },
+          "info": {
+            "$ref": "#/components/schemas/PostApiV4RunnersVerifyRequestInfo"
           }
         }
       },
@@ -201786,6 +201805,9 @@
             "type": "string",
             "description": "Authentication token of the runner.",
             "nullable": true
+          },
+          "info": {
+            "$ref": "#/components/schemas/PostApiV4RunnersResetAuthenticationTokenRequestInfo"
           }
         }
       },
@@ -203301,6 +203323,11 @@
           "conan_max_file_size": {
             "type": "integer",
             "description": "Maximum Conan package file size in bytes.",
+            "nullable": true
+          },
+          "dap_concurrent_sessions": {
+            "type": "integer",
+            "description": "Maximum number of active GitLab Duo Agent Platform sessions per top-level namespace. Set to \u00600\u0060 for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067) in GitLab 19.8. This parameter is in beta and might be changed or removed without notice.",
             "nullable": true
           },
           "dotenv_size": {
@@ -209742,6 +209769,106 @@
         "description": "Runner\u0027s metadata. Accepts the keys \u0060name\u0060, \u0060version\u0060, \u0060revision\u0060, \u0060platform\u0060, and \u0060architecture\u0060.",
         "nullable": true
       },
+      "PostApiV4RunnersVerifyRequestInfo": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Runner\u0027s name",
+            "nullable": true
+          },
+          "version": {
+            "maxLength": 2048,
+            "type": "string",
+            "description": "Runner\u0027s version",
+            "nullable": true
+          },
+          "revision": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s revision",
+            "nullable": true
+          },
+          "platform": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s platform",
+            "nullable": true
+          },
+          "architecture": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s architecture",
+            "nullable": true
+          },
+          "executor": {
+            "type": "string",
+            "description": "Runner\u0027s executor",
+            "nullable": true
+          },
+          "features": {
+            "$ref": "#/components/schemas/PostApiV4RunnersVerifyRequestInfoFeaturesProperty"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PostApiV4RunnersVerifyRequestInfoConfig"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiV4RunnersVerifyRequestInfoLabelsProperty"
+          }
+        },
+        "description": "Runner\u0027s metadata",
+        "nullable": true
+      },
+      "PostApiV4RunnersResetAuthenticationTokenRequestInfo": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Runner\u0027s name",
+            "nullable": true
+          },
+          "version": {
+            "maxLength": 2048,
+            "type": "string",
+            "description": "Runner\u0027s version",
+            "nullable": true
+          },
+          "revision": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s revision",
+            "nullable": true
+          },
+          "platform": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s platform",
+            "nullable": true
+          },
+          "architecture": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Runner\u0027s architecture",
+            "nullable": true
+          },
+          "executor": {
+            "type": "string",
+            "description": "Runner\u0027s executor",
+            "nullable": true
+          },
+          "features": {
+            "$ref": "#/components/schemas/PostApiV4RunnersResetAuthenticationTokenRequestInfoFeaturesProperty"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PostApiV4RunnersResetAuthenticationTokenRequestInfoConfig"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiV4RunnersResetAuthenticationTokenRequestInfoLabelsProperty"
+          }
+        },
+        "description": "Runner\u0027s metadata",
+        "nullable": true
+      },
       "PostApiV4JobsRequestRequestInfo": {
         "type": "object",
         "properties": {
@@ -209751,21 +209878,25 @@
             "nullable": true
           },
           "version": {
+            "maxLength": 2048,
             "type": "string",
             "description": "Runner\u0027s version",
             "nullable": true
           },
           "revision": {
+            "maxLength": 255,
             "type": "string",
             "description": "Runner\u0027s revision",
             "nullable": true
           },
           "platform": {
+            "maxLength": 255,
             "type": "string",
             "description": "Runner\u0027s platform",
             "nullable": true
           },
           "architecture": {
+            "maxLength": 255,
             "type": "string",
             "description": "Runner\u0027s architecture",
             "nullable": true
@@ -209976,6 +210107,11 @@
             "description": "Whether Auto model routing is turned on for Duo Developer. Can only be set on top-level groups. GitLab.com only.",
             "nullable": true
           },
+          "auto_mode_classifier_enabled": {
+            "type": "boolean",
+            "description": "Whether the auto mode tool-approval classifier is turned on. Can only be set on top-level groups. GitLab.com only.",
+            "nullable": true
+          },
           "minimum_access_level_execute": {
             "$ref": "#/components/schemas/PostApiV4GroupsRequestAiSettingsAttributesMinimumAccessLevelExecute"
           },
@@ -210118,6 +210254,11 @@
           "auto_model_routing_enabled": {
             "type": "boolean",
             "description": "Whether Auto model routing is turned on for Duo Developer. Can only be set on top-level groups. GitLab.com only.",
+            "nullable": true
+          },
+          "auto_mode_classifier_enabled": {
+            "type": "boolean",
+            "description": "Whether the auto mode tool-approval classifier is turned on. Can only be set on top-level groups. GitLab.com only.",
             "nullable": true
           },
           "minimum_access_level_execute": {
@@ -213210,6 +213351,30 @@
           }
         },
         "description": "Line range for a multi-line note.",
+        "nullable": true
+      },
+      "PostApiV4RunnersVerifyRequestInfoConfig": {
+        "type": "object",
+        "properties": {
+          "gpus": {
+            "type": "string",
+            "description": "GPUs enabled",
+            "nullable": true
+          }
+        },
+        "description": "Runner\u0027s config",
+        "nullable": true
+      },
+      "PostApiV4RunnersResetAuthenticationTokenRequestInfoConfig": {
+        "type": "object",
+        "properties": {
+          "gpus": {
+            "type": "string",
+            "description": "GPUs enabled",
+            "nullable": true
+          }
+        },
+        "description": "Runner\u0027s config",
         "nullable": true
       },
       "PostApiV4JobsRequestRequestInfoConfig": {
@@ -216675,14 +216840,16 @@
         "description": "Position of the note in the diff. Returned only for diff notes."
       },
       "ApiEntitiesNoteCommandsChangesProperty": {
-        "type": "object"
+        "type": "object",
+        "description": "Changes made by quick actions in the note, keyed by the attribute they change, such as \u0060label_ids\u0060 or \u0060spend_time\u0060. Empty except in the response to creating or editing the note."
       },
       "ApiEntitiesIssueNoteWithCommandSummaryPositionProperty": {
         "type": "object",
         "description": "Position of the note in the diff. Returned only for diff notes."
       },
       "ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty": {
-        "type": "object"
+        "type": "object",
+        "description": "Changes made by quick actions in the note, keyed by the attribute they change, such as \u0060label_ids\u0060 or \u0060spend_time\u0060. Empty except in the response to creating or editing the note."
       },
       "ApiEntitiesWikiPageFrontMatterProperty": {
         "type": "object",
@@ -217468,6 +217635,26 @@
       "PutApiV4ProjectsIdFeatureFlagsFeatureFlagNameRequestStrategiesItemParametersProperty": {
         "type": "object",
         "description": "Strategy parameters as a JSON-formatted string, for example \u0060{\u0022userIds\u0022:\u0022user1\u0022}\u0060.",
+        "nullable": true
+      },
+      "PostApiV4RunnersVerifyRequestInfoFeaturesProperty": {
+        "type": "object",
+        "description": "Runner\u0027s features",
+        "nullable": true
+      },
+      "PostApiV4RunnersVerifyRequestInfoLabelsProperty": {
+        "type": "object",
+        "description": "Runner\u0027s labels",
+        "nullable": true
+      },
+      "PostApiV4RunnersResetAuthenticationTokenRequestInfoFeaturesProperty": {
+        "type": "object",
+        "description": "Runner\u0027s features",
+        "nullable": true
+      },
+      "PostApiV4RunnersResetAuthenticationTokenRequestInfoLabelsProperty": {
+        "type": "object",
+        "description": "Runner\u0027s labels",
         "nullable": true
       },
       "PostApiV4JobsRequestRequestInfoFeaturesProperty": {
@@ -219485,7 +219672,8 @@
       "ApiEntitiesPlanLimitGitEgressLimitMode": {
         "enum": [
           "log",
-          "hard"
+          "hard",
+          "throttle"
         ],
         "type": "string",
         "example": "hard",
@@ -219500,6 +219688,10 @@
             {
               "value": "hard",
               "name": "Hard"
+            },
+            {
+              "value": "throttle",
+              "name": "Throttle"
             }
           ]
         }
@@ -222005,6 +222197,24 @@
             {
               "value": "activate",
               "name": "Activate"
+            }
+          ]
+        }
+      },
+      "MainDatabase": {
+        "enum": [
+          "main"
+        ],
+        "type": "string",
+        "description": "ClickHouse database for which the migration is skipped.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "MainDatabase",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "main",
+              "name": "Main"
             }
           ]
         }
@@ -228678,10 +228888,11 @@
       "PutApiV4ApplicationPlanLimitsRequestGitEgressLimitMode": {
         "enum": [
           "log",
-          "hard"
+          "hard",
+          "throttle"
         ],
         "type": "string",
-        "description": "What Gitway does with Git requests for a namespace that has reached \u0060git_egress_bytes_per_month\u0060 this month. \u0060log\u0060, the default, allows them and logs them. \u0060hard\u0060 refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.",
+        "description": "What Gitway does with Git requests for a namespace that has reached \u0060git_egress_bytes_per_month\u0060 this month. \u0060log\u0060, the default, allows them and logs them. \u0060throttle\u0060 allows them and slows down clones and fetches over HTTPS and SSH at a rate configured in Gitway. \u0060hard\u0060 refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. \u0060throttle\u0060 mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8.",
         "nullable": true,
         "x-ms-enum": {
           "name": "PutApiV4ApplicationPlanLimitsRequestGitEgressLimitMode",
@@ -228694,6 +228905,10 @@
             {
               "value": "hard",
               "name": "Hard"
+            },
+            {
+              "value": "throttle",
+              "name": "Throttle"
             }
           ]
         }
@@ -249517,7 +249732,10 @@
     },
     {
       "name": "CI catalog",
-      "description": "Use this API to publish a release of a component project to the\n[CI/CD catalog](https://docs.gitlab.com/ci/components/).\n\nThis endpoint is intended for CLI tooling and must be authenticated with a\n[job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).",
+      "description": "Use this API to publish a release of a component project to the\n[CI/CD catalog](https://docs.gitlab.com/ci/components/).\n\nIn a CI/CD job, you can authenticate with a\n[CI/CD job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).",
+      "externalDocs": {
+        "url": "https://docs.gitlab.com/api/ci_catalog/"
+      },
       "x-displayName": "CI/CD catalog"
     },
     {
@@ -250084,7 +250302,7 @@
     },
     {
       "name": "Migrations",
-      "description": "Use this API to mark GitLab database migrations as successful, so that a deployment can proceed\nwithout re-running them.\n\nThese endpoints are available for GitLab Self-Managed and require administrator access to the instance.",
+      "description": "Use this API to list pending PostgreSQL and ClickHouse migrations, and to mark them as successful\nso that a deployment can proceed without running them.\n\nThese endpoints are available for GitLab Self-Managed and require administrator access to the instance.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/database_migrations/"
       },
@@ -250889,14 +251107,16 @@
       "description": "Position of the note in the diff. Returned only for diff notes."
     },
     "ApiEntitiesNoteCommandsChanges": {
-      "type": "object"
+      "type": "object",
+      "description": "Changes made by quick actions in the note, keyed by the attribute they change, such as \u0060label_ids\u0060 or \u0060spend_time\u0060. Empty except in the response to creating or editing the note."
     },
     "ApiEntitiesIssueNoteWithCommandSummaryPosition": {
       "type": "object",
       "description": "Position of the note in the diff. Returned only for diff notes."
     },
     "ApiEntitiesIssueNoteWithCommandSummaryCommandsChanges": {
-      "type": "object"
+      "type": "object",
+      "description": "Changes made by quick actions in the note, keyed by the attribute they change, such as \u0060label_ids\u0060 or \u0060spend_time\u0060. Empty except in the response to creating or editing the note."
     },
     "ApiEntitiesWikiPageFrontMatter": {
       "type": "object",
@@ -251682,6 +251902,26 @@
     "PutApiV4ProjectsIdFeatureFlagsFeatureFlagNameRequestStrategiesItemParameters": {
       "type": "object",
       "description": "Strategy parameters as a JSON-formatted string, for example \u0060{\u0022userIds\u0022:\u0022user1\u0022}\u0060.",
+      "nullable": true
+    },
+    "PostApiV4RunnersVerifyRequestInfoFeatures": {
+      "type": "object",
+      "description": "Runner\u0027s features",
+      "nullable": true
+    },
+    "PostApiV4RunnersVerifyRequestInfoLabels": {
+      "type": "object",
+      "description": "Runner\u0027s labels",
+      "nullable": true
+    },
+    "PostApiV4RunnersResetAuthenticationTokenRequestInfoFeatures": {
+      "type": "object",
+      "description": "Runner\u0027s features",
+      "nullable": true
+    },
+    "PostApiV4RunnersResetAuthenticationTokenRequestInfoLabels": {
+      "type": "object",
+      "description": "Runner\u0027s labels",
       "nullable": true
     },
     "PostApiV4JobsRequestRequestInfoFeatures": {

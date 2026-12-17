@@ -89,7 +89,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
         private string _explicitNullValueBody = default!;
 #endif
-        /// <summary>The commands_changes property</summary>
+        /// <summary>Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty? CommandsChanges { get => _explicitNullValueCommandsChanges; set { _explicitNullValueCommandsChanges = value; AdditionalData?.Remove("commands_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commands_changes"); else _explicitNullProperties?.Remove("commands_changes"); } }
@@ -99,7 +99,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty CommandsChanges { get => _explicitNullValueCommandsChanges; set { _explicitNullValueCommandsChanges = value; AdditionalData?.Remove("commands_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commands_changes"); else _explicitNullProperties?.Remove("commands_changes"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIssueNoteWithCommandSummaryCommandsChangesProperty _explicitNullValueCommandsChanges = default!;
 #endif
-        /// <summary>The commit_id property</summary>
+        /// <summary>SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CommitId { get => _explicitNullValueCommitId; set { _explicitNullValueCommitId = value; AdditionalData?.Remove("commit_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commit_id"); else _explicitNullProperties?.Remove("commit_id"); } }
@@ -109,7 +109,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string CommitId { get => _explicitNullValueCommitId; set { _explicitNullValueCommitId = value; AdditionalData?.Remove("commit_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commit_id"); else _explicitNullProperties?.Remove("commit_id"); } }
         private string _explicitNullValueCommitId = default!;
 #endif
-        /// <summary>The confidential property</summary>
+        /// <summary>Earlier name of `internal`, with the same value. Use `internal` instead.</summary>
         public bool? Confidential { get => _explicitNullValueConfidential; set { _explicitNullValueConfidential = value; AdditionalData?.Remove("confidential"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confidential"); else _explicitNullProperties?.Remove("confidential"); } }
         private bool? _explicitNullValueConfidential = default!;
         /// <summary>Date and time when the note was created.</summary>
@@ -118,10 +118,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the note.</summary>
         public long? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private long? _explicitNullValueId = default!;
-        /// <summary>The imported property</summary>
+        /// <summary>Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.</summary>
         public bool? Imported { get => _explicitNullValueImported; set { _explicitNullValueImported = value; AdditionalData?.Remove("imported"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("imported"); else _explicitNullProperties?.Remove("imported"); } }
         private bool? _explicitNullValueImported = default!;
-        /// <summary>The imported_from property</summary>
+        /// <summary>Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImportedFrom { get => _explicitNullValueImportedFrom; set { _explicitNullValueImportedFrom = value; AdditionalData?.Remove("imported_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("imported_from"); else _explicitNullProperties?.Remove("imported_from"); } }
@@ -131,13 +131,13 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ImportedFrom { get => _explicitNullValueImportedFrom; set { _explicitNullValueImportedFrom = value; AdditionalData?.Remove("imported_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("imported_from"); else _explicitNullProperties?.Remove("imported_from"); } }
         private string _explicitNullValueImportedFrom = default!;
 #endif
-        /// <summary>The internal property</summary>
+        /// <summary>Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes.</summary>
         public bool? Internal { get => _explicitNullValueInternal; set { _explicitNullValueInternal = value; AdditionalData?.Remove("internal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("internal"); else _explicitNullProperties?.Remove("internal"); } }
         private bool? _explicitNullValueInternal = default!;
         /// <summary>ID of the object the note belongs to, such as an issue or merge request.</summary>
         public long? NoteableId { get => _explicitNullValueNoteableId; set { _explicitNullValueNoteableId = value; AdditionalData?.Remove("noteable_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("noteable_id"); else _explicitNullProperties?.Remove("noteable_id"); } }
         private long? _explicitNullValueNoteableId = default!;
-        /// <summary>The noteable_iid property</summary>
+        /// <summary>Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages.</summary>
         public int? NoteableIid { get => _explicitNullValueNoteableIid; set { _explicitNullValueNoteableIid = value; AdditionalData?.Remove("noteable_iid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("noteable_iid"); else _explicitNullProperties?.Remove("noteable_iid"); } }
         private int? _explicitNullValueNoteableIid = default!;
         /// <summary>Type of the object the note belongs to, such as `Issue` or `MergeRequest`.</summary>

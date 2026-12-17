@@ -55,6 +55,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ci_variable_value_size") is { } nullNodeCiVariableValueSize && nullNodeCiVariableValueSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiVariableValueSize = null;
             if (parseNode.GetChildNode("conan_max_file_size") is null) { _explicitNullValueConanMaxFileSize = default!; _explicitNullProperties?.Remove("conan_max_file_size"); }
             else if (parseNode.GetChildNode("conan_max_file_size") is { } nullNodeConanMaxFileSize && nullNodeConanMaxFileSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConanMaxFileSize = null;
+            if (parseNode.GetChildNode("dap_concurrent_sessions") is null) { _explicitNullValueDapConcurrentSessions = default!; _explicitNullProperties?.Remove("dap_concurrent_sessions"); }
+            else if (parseNode.GetChildNode("dap_concurrent_sessions") is { } nullNodeDapConcurrentSessions && nullNodeDapConcurrentSessions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DapConcurrentSessions = null;
             if (parseNode.GetChildNode("dotenv_size") is null) { _explicitNullValueDotenvSize = default!; _explicitNullProperties?.Remove("dotenv_size"); }
             else if (parseNode.GetChildNode("dotenv_size") is { } nullNodeDotenvSize && nullNodeDotenvSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DotenvSize = null;
             if (parseNode.GetChildNode("dotenv_variables") is null) { _explicitNullValueDotenvVariables = default!; _explicitNullProperties?.Remove("dotenv_variables"); }
@@ -170,6 +172,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum Conan package file size in bytes.</summary>
         public int? ConanMaxFileSize { get => _explicitNullValueConanMaxFileSize; set { _explicitNullValueConanMaxFileSize = value; AdditionalData?.Remove("conan_max_file_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conan_max_file_size"); else _explicitNullProperties?.Remove("conan_max_file_size"); } }
         private int? _explicitNullValueConanMaxFileSize = default!;
+        /// <summary>Maximum number of active GitLab Duo Agent Platform sessions per top-level namespace. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067) in GitLab 19.8. This parameter is in beta and might be changed or removed without notice.</summary>
+        public int? DapConcurrentSessions { get => _explicitNullValueDapConcurrentSessions; set { _explicitNullValueDapConcurrentSessions = value; AdditionalData?.Remove("dap_concurrent_sessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dap_concurrent_sessions"); else _explicitNullProperties?.Remove("dap_concurrent_sessions"); } }
+        private int? _explicitNullValueDapConcurrentSessions = default!;
         /// <summary>Maximum size of a dotenv artifact in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529) in GitLab 17.1.</summary>
         public int? DotenvSize { get => _explicitNullValueDotenvSize; set { _explicitNullValueDotenvSize = value; AdditionalData?.Remove("dotenv_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dotenv_size"); else _explicitNullProperties?.Remove("dotenv_size"); } }
         private int? _explicitNullValueDotenvSize = default!;
@@ -188,7 +193,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of bytes a top-level group or personal namespace can fetch through Gitway each month. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.</summary>
         public int? GitEgressBytesPerMonth { get => _explicitNullValueGitEgressBytesPerMonth; set { _explicitNullValueGitEgressBytesPerMonth = value; AdditionalData?.Remove("git_egress_bytes_per_month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("git_egress_bytes_per_month"); else _explicitNullProperties?.Remove("git_egress_bytes_per_month"); } }
         private int? _explicitNullValueGitEgressBytesPerMonth = default!;
-        /// <summary>What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.</summary>
+        /// <summary>What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `throttle` allows them and slows down clones and fetches over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationPlanLimitsRequestGitEgressLimitMode? GitEgressLimitMode { get => _explicitNullValueGitEgressLimitMode; set { _explicitNullValueGitEgressLimitMode = value; AdditionalData?.Remove("git_egress_limit_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("git_egress_limit_mode"); else _explicitNullProperties?.Remove("git_egress_limit_mode"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationPlanLimitsRequestGitEgressLimitMode? _explicitNullValueGitEgressLimitMode = default!;
         /// <summary>Maximum Helm chart file size in bytes.</summary>
@@ -274,7 +279,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(46)
+            return new Dictionary<string, Action<IParseNode>>(47)
             {
                 { "ai_project_memories_per_user", n => { AiProjectMemoriesPerUser = n.GetIntValue(); } },
                 { "cargo_max_file_size", n => { CargoMaxFileSize = n.GetIntValue(); } },
@@ -295,6 +300,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ci_variable_file_value_size", n => { CiVariableFileValueSize = n.GetIntValue(); } },
                 { "ci_variable_value_size", n => { CiVariableValueSize = n.GetIntValue(); } },
                 { "conan_max_file_size", n => { ConanMaxFileSize = n.GetIntValue(); } },
+                { "dap_concurrent_sessions", n => { DapConcurrentSessions = n.GetIntValue(); } },
                 { "dotenv_size", n => { DotenvSize = n.GetIntValue(); } },
                 { "dotenv_variables", n => { DotenvVariables = n.GetIntValue(); } },
                 { "draft_notes_per_merge_request", n => { DraftNotesPerMergeRequest = n.GetIntValue(); } },
@@ -350,6 +356,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("ci_variable_file_value_size", CiVariableFileValueSize);
             writer.WriteIntValue("ci_variable_value_size", CiVariableValueSize);
             writer.WriteIntValue("conan_max_file_size", ConanMaxFileSize);
+            writer.WriteIntValue("dap_concurrent_sessions", DapConcurrentSessions);
             writer.WriteIntValue("dotenv_size", DotenvSize);
             writer.WriteIntValue("dotenv_variables", DotenvVariables);
             writer.WriteIntValue("draft_notes_per_merge_request", DraftNotesPerMergeRequest);

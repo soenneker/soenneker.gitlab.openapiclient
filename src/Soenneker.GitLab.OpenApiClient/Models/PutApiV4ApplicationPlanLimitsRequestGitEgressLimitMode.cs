@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.</summary>
+    /// <summary>What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `throttle` allows them and slows down clones and fetches over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PutApiV4ApplicationPlanLimitsRequestGitEgressLimitMode
     {
@@ -14,6 +14,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         [EnumMember(Value = "hard")]
         #pragma warning disable CS1591
         Hard,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "throttle")]
+        #pragma warning disable CS1591
+        Throttle,
         #pragma warning restore CS1591
     }
 }

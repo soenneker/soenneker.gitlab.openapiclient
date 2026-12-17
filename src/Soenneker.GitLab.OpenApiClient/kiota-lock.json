@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "F64CA06D00CD381A347D33E5627236B45CA9EB151E4F89A3D3C5B8627A6E7687D8B44683CF2E2B1365EC1D9A3322BE38CC651ECB632F3996857EE885E89857C3",
+  "descriptionHash": "82DE4E004407735782B70D98ECF5BD98841A1E200F55701AD67D393D2AE575AEAD3A631078E9CAE6DFBD9E2C175FBCAF61CFCFA7DC1791C59949ACB1D200FB95",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "GitLabOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.GitLab.OpenApiClient",

@@ -54,10 +54,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNote> Notes { get => _explicitNullValueNotes; set { _explicitNullValueNotes = value; AdditionalData?.Remove("notes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes"); else _explicitNullProperties?.Remove("notes"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesNote> _explicitNullValueNotes = default!;
 #endif
-        /// <summary>The resolvable property</summary>
+        /// <summary>If `true`, the thread can be resolved. True for a thread that has at least one thread or diff note that is not a system note, on an issue, work item, merge request, design, wiki page, epic (Premium and Ultimate only), or compliance violation (Ultimate only). False for a single note that is not a thread, for threads on commits and snippets, and for threads of older-format diff notes (`type` is `LegacyDiffNote`), such as most diff comments imported from GitHub.</summary>
         public bool? Resolvable { get => _explicitNullValueResolvable; set { _explicitNullValueResolvable = value; AdditionalData?.Remove("resolvable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resolvable"); else _explicitNullProperties?.Remove("resolvable"); } }
         private bool? _explicitNullValueResolvable = default!;
-        /// <summary>The resolved property</summary>
+        /// <summary>If `true`, every note in the thread that can be resolved is resolved. Changes back to `false` when the thread is unresolved. A reply to a resolved thread is resolved too, so it does not change the value. Returned only for resolvable threads.</summary>
         public bool? Resolved { get => _explicitNullValueResolved; set { _explicitNullValueResolved = value; AdditionalData?.Remove("resolved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resolved"); else _explicitNullProperties?.Remove("resolved"); } }
         private bool? _explicitNullValueResolved = default!;
         /// <summary>

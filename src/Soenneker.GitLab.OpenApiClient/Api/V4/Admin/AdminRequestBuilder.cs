@@ -6,6 +6,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Active_context;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Batched_background_migrations;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Batched_background_operations;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Ci;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clickhouse;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clusters;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Data_management;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Databases;
@@ -47,6 +48,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Ci.CiRequestBuilder Ci
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Ci.CiRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The clickhouse property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clickhouse.ClickhouseRequestBuilder Clickhouse
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clickhouse.ClickhouseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The clusters property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clusters.ClustersRequestBuilder Clusters
