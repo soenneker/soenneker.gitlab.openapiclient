@@ -15,6 +15,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Link
 using Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Notes;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Related_branches;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Related_merge_requests;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Resource_label_events;
 using Soenneker.GitLab.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -88,6 +89,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Related_merge_requests.Related_merge_requestsRequestBuilder Related_merge_requests
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Related_merge_requests.Related_merge_requestsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The resource_label_events property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Resource_label_events.Resource_label_eventsRequestBuilder Resource_label_events
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.Resource_label_events.Resource_label_eventsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item.WithWorkItemIItemRequestBuilder"/> and sets the default values.

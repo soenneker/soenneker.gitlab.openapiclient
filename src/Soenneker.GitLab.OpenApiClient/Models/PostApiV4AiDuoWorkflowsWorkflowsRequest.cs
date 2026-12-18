@@ -107,7 +107,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Image { get => _explicitNullValueImage; set { _explicitNullValueImage = value; AdditionalData?.Remove("image"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image"); else _explicitNullProperties?.Remove("image"); } }
         private string _explicitNullValueImage = default!;
 #endif
-        /// <summary>Internal ID of the issue to associate the flow with. Requires `project_id`.</summary>
+        /// <summary>Internal ID of the issue to associate the flow with. Requires `project_id`, or `namespace_id` of a group for a work item of that group, such as an epic.</summary>
         public int? IssueId { get => _explicitNullValueIssueId; set { _explicitNullValueIssueId = value; AdditionalData?.Remove("issue_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_id"); else _explicitNullProperties?.Remove("issue_id"); } }
         private int? _explicitNullValueIssueId = default!;
         /// <summary>Internal ID of the merge request to associate the flow with. Requires `project_id`.</summary>

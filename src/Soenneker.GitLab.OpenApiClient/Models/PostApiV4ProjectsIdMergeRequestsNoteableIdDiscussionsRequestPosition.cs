@@ -71,7 +71,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>For `image` diff notes, the height of the image</summary>
         public int? Height { get => _explicitNullValueHeight; set { _explicitNullValueHeight = value; AdditionalData?.Remove("height"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("height"); else _explicitNullProperties?.Remove("height"); } }
         private int? _explicitNullValueHeight = default!;
-        /// <summary>Multi-line start and end</summary>
+        /// <summary>Line range for a multi-line diff note. If omitted for a `text` diff note, the range defaults to the single line given by `position[old_line]` and `position[new_line]`. Changed to default to a single line for `text` diff notes in GitLab 19.8</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4ProjectsIdMergeRequestsNoteableIdDiscussionsRequestPositionLineRange? LineRange { get => _explicitNullValueLineRange; set { _explicitNullValueLineRange = value; AdditionalData?.Remove("line_range"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("line_range"); else _explicitNullProperties?.Remove("line_range"); } }

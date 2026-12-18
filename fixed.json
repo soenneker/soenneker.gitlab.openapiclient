@@ -47719,6 +47719,477 @@
         "x-gitlab-lifecycle": "beta"
       }
     },
+    "/api/v4/namespaces/{id}/-/work_items/{workItemIid}/resource_label_events": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "List label events of a work item.",
+        "description": "This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a namespace, ordered by ID. Project and group namespaces are supported.",
+        "operationId": "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID or URL-encoded path of the namespace.",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor for obtaining the next set of records.",
+            "schema": {
+              "maxLength": 1024,
+              "type": "string",
+              "nullable": true
+            },
+            "example": "eyJpZCI6IjE0In0"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items to list per page (maximum 100).",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20,
+              "nullable": true
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
+    "/api/v4/namespaces/{id}/-/work_items/{workItemIid}/resource_label_events/{eventId}": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "Get a label event of a work item.",
+        "description": "This feature was introduced in GitLab 19.8. Get a single label event for a work item in a namespace. Project and group namespaces are supported.",
+        "operationId": "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID or URL-encoded path of the namespace.",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "eventId",
+            "in": "path",
+            "description": "The ID of the label event",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
+    "/api/v4/projects/{id}/-/work_items/{workItemIid}/resource_label_events": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "List label events of a work item in a project.",
+        "description": "This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a project, ordered by ID.",
+        "operationId": "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID or URL-encoded path of the project",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor for obtaining the next set of records.",
+            "schema": {
+              "maxLength": 1024,
+              "type": "string",
+              "nullable": true
+            },
+            "example": "eyJpZCI6IjE0In0"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items to list per page (maximum 100).",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20,
+              "nullable": true
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
+    "/api/v4/projects/{id}/-/work_items/{workItemIid}/resource_label_events/{eventId}": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "Get a label event of a work item in a project.",
+        "description": "This feature was introduced in GitLab 19.8. Get a single label event for a work item in a project.",
+        "operationId": "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID or URL-encoded path of the project",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "eventId",
+            "in": "path",
+            "description": "The ID of the label event",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
+    "/api/v4/groups/{id}/-/work_items/{workItemIid}/resource_label_events": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "List label events of a work item in a group.",
+        "description": "This feature was introduced in GitLab 19.8. Get a paginated list of label events for a work item in a group, ordered by ID.",
+        "operationId": "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID or URL-encoded path of the group",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Cursor for obtaining the next set of records.",
+            "schema": {
+              "maxLength": 1024,
+              "type": "string",
+              "nullable": true
+            },
+            "example": "eyJpZCI6IjE0In0"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items to list per page (maximum 100).",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20,
+              "nullable": true
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
+    "/api/v4/groups/{id}/-/work_items/{workItemIid}/resource_label_events/{eventId}": {
+      "get": {
+        "tags": [
+          "Work items"
+        ],
+        "summary": "Get a label event of a work item in a group.",
+        "description": "This feature was introduced in GitLab 19.8. Get a single label event for a work item in a group.",
+        "operationId": "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID or URL-encoded path of the group",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "workItemIid",
+            "in": "path",
+            "description": "The internal ID of the work item",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "eventId",
+            "in": "path",
+            "description": "The ID of the label event",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden - you do not have permission to perform the action, or your token scope or CI/CD job token permissions do not allow it"
+          },
+          "404": {
+            "description": "Not found - the resource does not exist, you cannot view it, or the work_item_rest_api feature flag is disabled"
+          }
+        },
+        "x-gitlab-lifecycle": "beta"
+      }
+    },
     "/api/v4/namespaces/{id}/-/work_items/{workItemIid}/award_emoji": {
       "get": {
         "tags": [
@@ -67569,6 +68040,9 @@
           "404": {
             "description": "Not found"
           },
+          "429": {
+            "description": "Too many requests"
+          },
           "400": {
             "description": "Bad Request"
           }
@@ -83189,7 +83663,7 @@
           "Merge requests"
         ],
         "summary": "Rebase a merge request",
-        "description": "Rebases a merge request. Automatically rebases the \u0060source_branch\u0060 of the merge request against its \u0060target_branch\u0060. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with \u0060include_rebase_in_progress\u0060 set to \u0060true\u0060. While the rebase runs, \u0060rebase_in_progress\u0060 is \u0060true\u0060. When it ends, \u0060rebase_in_progress\u0060 is \u0060false\u0060, and \u0060merge_error\u0060 holds the error if the rebase failed. By default, this endpoint has a rate limit of 30 requests every minute for each user, set by the \u0060merge_requests_rebase_limit\u0060 application setting. Rebases from the UI and the \u0060/rebase\u0060 quick action count toward the same limit. Set the limit to \u00600\u0060 to turn it off. Exceeding the limit returns \u0060429 Too Many Requests\u0060. The rate limit is behind a feature flag named \u0060merge_requests_rebase_rate_limit\u0060, disabled by default.",
+        "description": "Rebases a merge request. Automatically rebases the \u0060source_branch\u0060 of the merge request against its \u0060target_branch\u0060. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with \u0060include_rebase_in_progress\u0060 set to \u0060true\u0060. While the rebase runs, \u0060rebase_in_progress\u0060 is \u0060true\u0060. When it ends, \u0060rebase_in_progress\u0060 is \u0060false\u0060, and \u0060merge_error\u0060 holds the error if the rebase failed. This endpoint can have a rate limit for each user, set by the \u0060merge_requests_rebase_limit\u0060 application setting. Default: \u00600\u0060, which turns off the limit. On GitLab.com, the limit is 30 requests every minute. Rebases from the UI and the \u0060/rebase\u0060 quick action count toward the same limit. Exceeding the limit returns \u0060429 Too Many Requests\u0060.",
         "operationId": "PutApiV4ProjectsIdMergeRequestsMergeRequestIidRebase",
         "parameters": [
           {
@@ -129147,6 +129621,9 @@
           "404": {
             "description": "Not found"
           },
+          "429": {
+            "description": "Too many requests"
+          },
           "400": {
             "description": "Bad Request"
           }
@@ -138139,7 +138616,7 @@
           },
           "status": {
             "type": "string",
-            "description": "Current flow status. Possible values: \u0060created\u0060, \u0060running\u0060, \u0060paused\u0060, \u0060finished\u0060, \u0060failed\u0060, \u0060stopped\u0060, \u0060input_required\u0060, \u0060plan_approval_required\u0060, \u0060tool_call_approval_required\u0060, or \u0060idle\u0060. GitLab might add new values."
+            "description": "Current flow status, in lowercase. For the possible values, see the \u0060DuoWorkflowStatus\u0060 enum in the GraphQL API reference. GitLab might add new values."
           },
           "summary": {
             "type": "string",
@@ -143359,6 +143836,50 @@
             "type": "integer",
             "nullable": true
           },
+          "duo_workflows_session_files_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksum_total_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksummed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksum_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_synced_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_registry_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verification_total_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verified_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verification_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_oldest_unsynced_time": {
+            "type": "integer",
+            "nullable": true
+          },
           "group_uploads_count": {
             "type": "integer",
             "nullable": true
@@ -144777,6 +145298,12 @@
             "type": "string"
           },
           "design_management_repositories_verified_in_percentage": {
+            "type": "string"
+          },
+          "duo_workflows_session_files_synced_in_percentage": {
+            "type": "string"
+          },
+          "duo_workflows_session_files_verified_in_percentage": {
             "type": "string"
           },
           "group_uploads_synced_in_percentage": {
@@ -145778,6 +146305,50 @@
             "type": "integer",
             "nullable": true
           },
+          "duo_workflows_session_files_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksum_total_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksummed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_checksum_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_synced_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_registry_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verification_total_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verified_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_verification_failed_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "duo_workflows_session_files_oldest_unsynced_time": {
+            "type": "integer",
+            "nullable": true
+          },
           "group_uploads_count": {
             "type": "integer",
             "nullable": true
@@ -147196,6 +147767,12 @@
             "type": "string"
           },
           "design_management_repositories_verified_in_percentage": {
+            "type": "string"
+          },
+          "duo_workflows_session_files_synced_in_percentage": {
+            "type": "string"
+          },
+          "duo_workflows_session_files_verified_in_percentage": {
             "type": "string"
           },
           "group_uploads_synced_in_percentage": {
@@ -154287,6 +154864,12 @@
             "type": "string"
           },
           "dast_configuration_show_limit": {
+            "type": "string"
+          },
+          "dependency_firewall_cache_evaluation_limit": {
+            "type": "string"
+          },
+          "dependency_firewall_evaluation_limit": {
             "type": "string"
           },
           "scanned_resources_artifacts_count_limit": {
@@ -170744,6 +171327,38 @@
             "type": "boolean",
             "description": "If \u0060true\u0060, the GitLab Duo remote flows setting is enforced by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only."
           },
+          "ai_governance_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, AI Governance is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only."
+          },
+          "lock_ai_governance_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the AI Governance setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only."
+          },
+          "ai_governance_dap_dashboard_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the AI Governance dashboard for GitLab Duo Agent Platform is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
+          "lock_ai_governance_dap_dashboard_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the \u0060ai_governance_dap_dashboard_enabled\u0060 setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
+          "ai_governance_external_agents_dashboard_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the AI Governance dashboard for external agents is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
+          "lock_ai_governance_external_agents_dashboard_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the \u0060ai_governance_external_agents_dashboard_enabled\u0060 setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
+          "ai_governance_mcp_auditing_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, MCP auditing is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
+          "lock_ai_governance_mcp_auditing_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the \u0060ai_governance_mcp_auditing_enabled\u0060 setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the \u0060ai_governance_settings_page\u0060 feature flag is enabled. Premium and Ultimate only."
+          },
           "membership_lock": {
             "type": "boolean"
           },
@@ -172309,7 +172924,7 @@
           },
           "issue_id": {
             "type": "integer",
-            "description": "Internal ID of the issue that the workflow is associated with. Requires \u0060project_id\u0060.",
+            "description": "Internal ID of the issue that the workflow is associated with. Requires \u0060project_id\u0060, or \u0060namespace_id\u0060 of a group for a work item of that group, such as an epic.",
             "nullable": true,
             "example": 123
           },
@@ -172622,7 +173237,7 @@
           },
           "issue_id": {
             "type": "integer",
-            "description": "Internal ID of the issue to associate the flow with. Requires \u0060project_id\u0060.",
+            "description": "Internal ID of the issue to associate the flow with. Requires \u0060project_id\u0060, or \u0060namespace_id\u0060 of a group for a work item of that group, such as an epic.",
             "nullable": true,
             "example": 123
           },
@@ -174197,7 +174812,7 @@
           },
           "read_agent_artifacts": {
             "type": "boolean",
-            "description": "Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard.",
+            "description": "Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack.",
             "default": false,
             "nullable": true
           },
@@ -174536,7 +175151,7 @@
           },
           "read_agent_artifacts": {
             "type": "boolean",
-            "description": "Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard.",
+            "description": "Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack.",
             "default": false,
             "nullable": true
           },
@@ -178643,7 +179258,7 @@
           },
           "merge_requests_rebase_limit": {
             "type": "integer",
-            "description": "Maximum number of merge request rebases per minute for each user. Applies to the \u0060PUT /projects/:id/merge_requests/:merge_request_iid/rebase\u0060 endpoint, rebasing from the UI, and the \u0060/rebase\u0060 quick action. Default: \u006030\u0060. Set to \u00600\u0060 to disable the rate limit. Behind a feature flag named \u0060merge_requests_rebase_rate_limit\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6. This parameter is in beta and might be changed or removed without notice.",
+            "description": "Maximum number of merge request rebases per minute for each user. Applies to the \u0060PUT /projects/:id/merge_requests/:merge_request_iid/rebase\u0060 endpoint, rebasing from the UI, and the \u0060/rebase\u0060 quick action. Default: \u00600\u0060, which disables the rate limit. On GitLab.com, the limit is \u006030\u0060. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6.",
             "nullable": true
           },
           "merge_requests_read_diffs_limit": {
@@ -178668,7 +179283,7 @@
           },
           "notes_update_limit": {
             "type": "integer",
-            "description": "Maximum number of note edit requests per minute for each user. Default: \u0060300\u0060. Set to \u00600\u0060 to disable the rate limit. Introduced in GitLab 19.7.",
+            "description": "Maximum number of note edit requests per minute for each user. Default: \u00600\u0060, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274796) in GitLab 19.7.",
             "nullable": true
           },
           "o11y_provisioner_api_key": {
@@ -180840,6 +181455,16 @@
             "description": "Maximum number of Insights chart queries per minute for each user or IP address, for each group or project. Default: \u00600\u0060, which disables the rate limit. GitLab.com uses \u006060\u0060. Ultimate only.",
             "nullable": true
           },
+          "dependency_firewall_cache_evaluation_limit": {
+            "type": "integer",
+            "description": "Maximum number of packages the Dependency Firewall evaluates from a CI/CD cache every minute for each project, pipeline, and user. Each package counts once. Default: \u00605000\u0060. Set to \u00600\u0060 to disable the rate limit. A value below \u0060500\u0060, the most packages the cache check sends in one request, makes every full request fail with \u0060429\u0060. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281457) in GitLab 19.8.",
+            "nullable": true
+          },
+          "dependency_firewall_evaluation_limit": {
+            "type": "integer",
+            "description": "Maximum number of packages the Dependency Firewall job proxy evaluates every minute for each project, pipeline, and user. Default: \u00605000\u0060. Set to \u00600\u0060 to disable the rate limit. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284232) in GitLab 19.8.",
+            "nullable": true
+          },
           "dast_configuration_show_limit": {
             "type": "integer",
             "description": "Maximum number of DAST configuration page views per minute for each user. Default: \u00600\u0060, which disables the rate limit. GitLab.com uses \u006010\u0060. Ultimate only. Behind a feature flag named \u0060dast_configuration_rate_limit\u0060, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7.",
@@ -181476,7 +182101,7 @@
             "items": {
               "type": "integer"
             },
-            "description": "List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Ultimate only.",
+            "description": "List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Premium and Ultimate only. On Premium, the dependency firewall must be available.",
             "nullable": true
           },
           "password_lowercase_required": {
@@ -189653,7 +190278,7 @@
         "properties": {
           "async": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, creates the merge request pipeline asynchronously outside the API request, returning an empty response with a \u0060202\u0060 status code. Pipeline creation can still fail after a \u0060202\u0060 response.",
+            "description": "If \u0060true\u0060, creates the pipeline asynchronously and returns \u0060202 Accepted\u0060 without the pipeline in the response. Pipeline creation can still fail after the \u0060202\u0060 response. Default is \u0060false\u0060. Introduced in GitLab 17.3.",
             "default": false,
             "nullable": true
           }
@@ -210580,7 +211205,7 @@
             "$ref": "#/components/schemas/PostApiV4ProjectsIdMergeRequestsNoteableIdDiscussionsRequestPositionLineRangeEnd"
           }
         },
-        "description": "Multi-line start and end",
+        "description": "Line range for a multi-line diff note. If omitted for a \u0060text\u0060 diff note, the range defaults to the single line given by \u0060position[old_line]\u0060 and \u0060position[new_line]\u0060. Changed to default to a single line for \u0060text\u0060 diff notes in GitLab 19.8",
         "nullable": true
       },
       "PostApiV4ProjectsIdRepositoryCommitsNoteableIdDiscussionsRequestPositionLineRange": {
@@ -215139,6 +215764,24 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesClosingMergeRequest"
+        }
+      },
+      "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+        }
+      },
+      "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+        }
+      },
+      "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
         }
       },
       "GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji200ResponseSchema": {
@@ -250035,7 +250678,7 @@
     },
     {
       "name": "GitLab Duo workflows",
-      "description": "Use this API to create and manage [flows](https://docs.gitlab.com/user/duo_agent_platform/flows/) in the\n[GitLab Duo Agent Platform](https://docs.gitlab.com/user/duo_agent_platform/).\nFlows are combinations of AI agents that work together to complete developer tasks,\nsuch as fixing bugs, writing code, or resolving vulnerabilities.\n\nTo get an \u0060ai_catalog_item_consumer_id\u0060, use the GraphQL API to retrieve the ID from the AI Catalog.\nThe item must already be enabled for the project:\n\n\u0060\u0060\u0060graphql\nquery {\n  aiCatalogConfiguredItems(projectId: \u0022gid://gitlab/Project/\u003Cproject_id\u003E\u0022) {\n    nodes {\n      id\n      item { name }\n    }\n  }\n}\n\u0060\u0060\u0060\n\nThe \u0060id\u0060 field is a Global ID in the format \u0060gid://gitlab/AiCatalogItemConsumer/\u003Cnumeric_id\u003E\u0060.\nUse the numeric suffix as the \u0060ai_catalog_item_consumer_id\u0060 value.\n\nTo check the status of a flow after you create it, use the \u0060duoWorkflowWorkflows\u0060 GraphQL query,\nwhere \u0060\u003Cflow_id\u003E\u0060 is the \u0060id\u0060 from the create response:\n\n\u0060\u0060\u0060graphql\nquery {\n  duoWorkflowWorkflows(workflowId: \u0022gid://gitlab/Ai::DuoWorkflows::Workflow/\u003Cflow_id\u003E\u0022) {\n    nodes {\n      status\n      webUrl\n    }\n  }\n}\n\u0060\u0060\u0060\n\nWhen the flow ends, \u0060status\u0060 is \u0060FINISHED\u0060, \u0060FAILED\u0060, or \u0060STOPPED\u0060. The statuses \u0060PAUSED\u0060,\n\u0060INPUT_REQUIRED\u0060, \u0060PLAN_APPROVAL_REQUIRED\u0060, and \u0060TOOL_CALL_APPROVAL_REQUIRED\u0060 mean that the flow is\nwaiting for a user.",
+      "description": "Use this API to create and manage [flows](https://docs.gitlab.com/user/duo_agent_platform/flows/) in the\n[GitLab Duo Agent Platform](https://docs.gitlab.com/user/duo_agent_platform/).\nFlows are combinations of AI agents that work together to complete developer tasks,\nsuch as fixing bugs, writing code, or resolving vulnerabilities.\n\nTo get an \u0060ai_catalog_item_consumer_id\u0060, use the GraphQL API to retrieve the ID from the AI Catalog.\nThe item must already be enabled for the project:\n\n\u0060\u0060\u0060graphql\nquery {\n  aiCatalogConfiguredItems(projectId: \u0022gid://gitlab/Project/\u003Cproject_id\u003E\u0022) {\n    nodes {\n      id\n      item { name }\n    }\n  }\n}\n\u0060\u0060\u0060\n\nThe \u0060id\u0060 field is a Global ID in the format \u0060gid://gitlab/AiCatalogItemConsumer/\u003Cnumeric_id\u003E\u0060.\nUse the numeric suffix as the \u0060ai_catalog_item_consumer_id\u0060 value.\n\nTo check the status of a flow after you create it, use the \u0060duoWorkflowWorkflows\u0060 GraphQL query,\nwhere \u0060\u003Cflow_id\u003E\u0060 is the \u0060id\u0060 from the create response:\n\n\u0060\u0060\u0060graphql\nquery {\n  duoWorkflowWorkflows(workflowId: \u0022gid://gitlab/Ai::DuoWorkflows::Workflow/\u003Cflow_id\u003E\u0022) {\n    nodes {\n      status\n      statusGroup\n      webUrl\n    }\n  }\n}\n\u0060\u0060\u0060\n\nFor what each status means, see the \u0060DuoWorkflowStatus\u0060 enum in the GraphQL API reference.\nGitLab might add new statuses.\n\nTo wait for the agent, poll while \u0060statusGroup\u0060 is \u0060ACTIVE\u0060.\nAny other status group means that the agent is not working on the flow.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/duo_agent_platform_flows/"
       },
@@ -250355,7 +250998,7 @@
     },
     {
       "name": "Orbit",
-      "description": "Use this API to query [GitLab Orbit](https://docs.gitlab.com/orbit/),\nwhich indexes a group\u0027s software development lifecycle.\nIt runs queries and named queries, searches for entities, and retrieves entity context and skills.\nThis reference does not include \u0060GET /orbit/grep\u0060 or \u0060POST /orbit/mcp\u0060.\n\n## Rate limits\n\nThe Orbit query rate limit allows 60 requests per minute for each user by default.\nAdministrators can change the limit and exclude users.\n\nThese requests count toward the limit:\n\n- \u0060GET /orbit/grep\u0060\n- \u0060POST /orbit/context\u0060\n- \u0060POST /orbit/query\u0060\n- \u0060POST /orbit/query/:name\u0060\n- \u0060GET /orbit/skills\u0060, \u0060GET /orbit/skills/:name\u0060, and \u0060GET /orbit/skills/:name/*path\u0060, including \u0060HEAD\u0060 requests\n- The \u0060query_graph\u0060 command on the MCP endpoint \u0060POST /orbit/mcp\u0060\n\nWhen you exceed the limit, the endpoint returns \u0060429 Too Many Requests\u0060 with a \u0060Retry-After\u0060 header.\n\n## Endpoint status\n\nEach endpoint has its own status. Experiment endpoints can change or be removed without notice.\n\u0060GET /orbit/grep\u0060 and \u0060POST /orbit/context\u0060 are experiments. The query and skills endpoints are generally available.\n\n## Query errors\n\n\u0060POST /orbit/query\u0060 and \u0060POST /orbit/query/:name\u0060 can return these errors.\nWhen Orbit reports a query error, the body is JSON with \u0060code\u0060 and \u0060message\u0060.\n\n- \u0060400 Bad Request\u0060: The request is not valid, or the query does not compile or fails validation.\n  For a query error, \u0060code\u0060 is \u0060compile_error\u0060, \u0060validation_error\u0060, or \u0060invalid_request\u0060.\n- \u0060401 Unauthorized\u0060: The request has no valid token.\n- \u0060402 Payment Required\u0060: Your Orbit credits are used up. The JSON body has \u0060code\u0060 \u0060quota_exhausted\u0060,\n  \u0060message\u0060, and \u0060reason\u0060 \u0060GITLAB_CREDITS_EXHAUSTED\u0060.\n- \u0060403 Forbidden\u0060: Orbit is not available for you, or you have no Orbit-enabled group.\n- \u0060404 Not Found\u0060: Orbit is not configured on the instance.\n- \u0060422 Unprocessable Entity\u0060: On GitLab.com, you must select a default group for Orbit billing.\n  The JSON body has \u0060code\u0060 \u0060billing_namespace_required\u0060, \u0060message\u0060, \u0060deep_link\u0060 to your preferences,\n  and \u0060candidates\u0060, the groups you can select.\n- \u0060429 Too Many Requests\u0060: You exceeded the Orbit query rate limit.\n- \u0060502 Bad Gateway\u0060: Orbit could not run the query, or the connection to Orbit failed. The body is JSON\n  with \u0060code\u0060 \u0060execution_error\u0060 or \u0060internal_error\u0060, or plain text when the connection failed.\n- \u0060504 Gateway Timeout\u0060: The query did not finish in time. \u0060code\u0060 is \u0060timeout\u0060 when Orbit reports it.\n\n## Skills\n\nSkill endpoints require authentication with the \u0060read_api\u0060 or \u0060ai_workflows\u0060 scope.\nThey do not check the Orbit license, so unavailable skills return \u0060404 Not Found\u0060 instead of \u0060403 Forbidden\u0060.\nThe response is \u0060404 Not Found\u0060 with the message \u0060Skills are not available\u0060 when:\n\n- The Orbit service is an older version without skill RPCs.\n- The Orbit service is not configured on the instance. On GitLab Self-Managed, this is\n  controlled by \u0060orbit.enabled\u0060 in \u0060gitlab.yml\u0060.\n- The current user does not have at least the Reporter role in a group whose top-level group has Orbit\n  turned on. Administrators in Admin Mode and auditors are exempt from this role requirement.\n\nIn these cases, the Orbit CLI uses its embedded local skill.\n\nA skill name must start with a lowercase letter or digit, and contain only lowercase letters, digits, and hyphens.\nOther values return \u0060400 Bad Request\u0060.",
+      "description": "Use this API to query [GitLab Orbit](https://docs.gitlab.com/orbit/),\nwhich indexes a group\u0027s software development lifecycle.\nIt runs queries and named queries, searches for entities, and retrieves entity context and skills.\nThis reference does not include \u0060GET /orbit/grep\u0060 or \u0060POST /orbit/mcp\u0060.\n\n## Rate limits\n\nThe Orbit query rate limit allows 60 requests per minute for each user by default.\nAdministrators can change the limit and exclude users.\n\nThese requests count toward the limit:\n\n- \u0060GET /orbit/grep\u0060\n- \u0060POST /orbit/context\u0060\n- \u0060POST /orbit/query\u0060\n- \u0060POST /orbit/query/:name\u0060\n- \u0060GET /orbit/skills\u0060, \u0060GET /orbit/skills/:name\u0060, and \u0060GET /orbit/skills/:name/*path\u0060, including \u0060HEAD\u0060 requests\n- The \u0060query_graph\u0060 and \u0060get_orbit_context\u0060 tools on the MCP endpoint \u0060POST /orbit/mcp\u0060\n\nWhen you exceed the limit, REST endpoints and \u0060query_graph\u0060 on \u0060POST /orbit/mcp\u0060 return \u0060429 Too Many Requests\u0060 with a \u0060Retry-After\u0060 header.\n\u0060get_orbit_context\u0060 on \u0060POST /orbit/mcp\u0060 returns an MCP tool error with \u0060rate_limited\u0060 and \u0060retry_after_seconds\u0060.\n\n## Endpoint status\n\nEach endpoint has its own status. Experiment endpoints can change or be removed without notice.\n\u0060GET /orbit/grep\u0060 and \u0060POST /orbit/context\u0060 are experiments. The query and skills endpoints are generally available.\n\n## Query errors\n\n\u0060POST /orbit/query\u0060 and \u0060POST /orbit/query/:name\u0060 can return these errors.\nWhen Orbit reports a query error, the body is JSON with \u0060code\u0060 and \u0060message\u0060.\n\n- \u0060400 Bad Request\u0060: The request is not valid, or the query does not compile or fails validation.\n  For a query error, \u0060code\u0060 is \u0060compile_error\u0060, \u0060validation_error\u0060, or \u0060invalid_request\u0060.\n- \u0060401 Unauthorized\u0060: The request has no valid token.\n- \u0060402 Payment Required\u0060: Your Orbit credits are used up. The JSON body has \u0060code\u0060 \u0060quota_exhausted\u0060,\n  \u0060message\u0060, and \u0060reason\u0060 \u0060GITLAB_CREDITS_EXHAUSTED\u0060.\n- \u0060403 Forbidden\u0060: Orbit is not available for you, or you have no Orbit-enabled group.\n- \u0060404 Not Found\u0060: Orbit is not configured on the instance.\n- \u0060422 Unprocessable Entity\u0060: On GitLab.com, you must select a default group for Orbit billing.\n  The JSON body has \u0060code\u0060 \u0060billing_namespace_required\u0060, \u0060message\u0060, \u0060deep_link\u0060 to your preferences,\n  and \u0060candidates\u0060, the groups you can select.\n- \u0060429 Too Many Requests\u0060: You exceeded the Orbit query rate limit.\n- \u0060502 Bad Gateway\u0060: Orbit could not run the query, or the connection to Orbit failed. The body is JSON\n  with \u0060code\u0060 \u0060execution_error\u0060 or \u0060internal_error\u0060, or plain text when the connection failed.\n- \u0060504 Gateway Timeout\u0060: The query did not finish in time. \u0060code\u0060 is \u0060timeout\u0060 when Orbit reports it.\n\n## Skills\n\nSkill endpoints require authentication with the \u0060read_api\u0060 or \u0060ai_workflows\u0060 scope.\nThey do not check the Orbit license, so unavailable skills return \u0060404 Not Found\u0060 instead of \u0060403 Forbidden\u0060.\nThe response is \u0060404 Not Found\u0060 with the message \u0060Skills are not available\u0060 when:\n\n- The Orbit service is an older version without skill RPCs.\n- The Orbit service is not configured on the instance. On GitLab Self-Managed, this is\n  controlled by \u0060orbit.enabled\u0060 in \u0060gitlab.yml\u0060.\n- The current user does not have at least the Reporter role in a group whose top-level group has Orbit\n  turned on. Administrators in Admin Mode and auditors are exempt from this role requirement.\n\nIn these cases, the Orbit CLI uses its embedded local skill.\n\nA skill name must start with a lowercase letter or digit, and contain only lowercase letters, digits, and hyphens.\nOther values return \u0060400 Bad Request\u0060.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/api/orbit/"
       },
@@ -250864,7 +251507,7 @@
     },
     {
       "name": "Work items",
-      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is in [beta](https://docs.gitlab.com/policy/development_stages_support/#beta).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## Pagination\n\nCollection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).\n\nSome collections stop paging after about 10,000 records.\nThe last page before that limit still returns the \u0060X-Next-Cursor\u0060 and \u0060Link\u0060 headers.\nThe next request returns \u0060400 Bad Request\u0060 with the message \u0060cursor is past the paging limit\u0060.\nThis error means more records exist past the limit, not that you reached the end of the collection.\nTo read every work item, sort by \u0060created_at\u0060, \u0060updated_at\u0060, \u0060title\u0060, \u0060due_date\u0060, \u0060relative_position\u0060, or \u0060weight\u0060.\n\nThe limit applies to every other work item sort.\nIt also applies to emoji reactions, email participants, closing merge requests, related merge requests,\nrelated branches, linked resources, to-do items, and feature flags.\nNo parameter gets past it.\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.\n- Endpoints with a paging limit\n  [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit\n  that leads to \u0060400 Bad Request\u0060 in GitLab 19.7.\n- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to\n  [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.\n- Endpoint to list work items [limits](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279343)\n  the size of array filters, and the \u0060timeframe\u0060 span for groups, in GitLab 19.7.",
+      "description": "Use this API to manage [work items](https://docs.gitlab.com/user/work_items/) in a project, a group,\nor a namespace. Work items are the core elements for planning and tracking work, and cover\n[types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.\n\nAlongside the work items themselves, you can retrieve their children, linked items, linked resources,\nnotes, discussions, emoji reactions, label events, email participants, and the current user\u0027s to-do items.\nYou can also list their closing and related merge requests, related branches, and feature flags.\n\nLabel events have the same shape as the [issue label events](https://docs.gitlab.com/api/resource_label_events/).\n\u0060resource_type\u0060 is \u0060Issue\u0060 and \u0060resource_id\u0060 is the work item\u0027s \u0060id\u0060, not its \u0060iid\u0060.\nFor an epic, events recorded on its legacy epic have \u0060resource_type\u0060 \u0060Epic\u0060 and the epic\u0027s ID.\n\nBy default, responses include only the \u0060id\u0060, \u0060iid\u0060, \u0060global_id\u0060, and \u0060title\u0060 of each work item.\nUse the \u0060fields\u0060 and \u0060features\u0060 parameters to request more attributes.\n\n\u003E [!note]\n\u003E The availability of these endpoints is controlled by the \u0060work_item_rest_api\u0060 feature flag.\n\u003E For more information, see the history.\n\u003E If the flag is disabled, every endpoint except the list endpoints returns \u0060404 Not Found\u0060.\n\nThis API is in [beta](https://docs.gitlab.com/policy/development_stages_support/#beta).\nTo share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).\n\n## Pagination\n\nCollection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).\n\nSome collections stop paging after about 10,000 records.\nThe last page before that limit still returns the \u0060X-Next-Cursor\u0060 and \u0060Link\u0060 headers.\nThe next request returns \u0060400 Bad Request\u0060 with the message \u0060cursor is past the paging limit\u0060.\nThis error means more records exist past the limit, not that you reached the end of the collection.\nTo read every work item, sort by \u0060created_at\u0060, \u0060updated_at\u0060, \u0060title\u0060, \u0060due_date\u0060, \u0060relative_position\u0060, or \u0060weight\u0060.\n\nThe limit applies to every other work item sort.\nIt also applies to emoji reactions, email participants, closing merge requests, related merge requests,\nrelated branches, linked resources, to-do items, and feature flags.\nNo parameter gets past it.\n\n## History\n\n- Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)\n  as an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment) in GitLab 18.10\n  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named \u0060work_item_rest_api\u0060.\n  Disabled by default.\n- Endpoints to create and delete work items added in GitLab 18.11.\n- Endpoint to update work items added in GitLab 19.0.\n- Endpoint to list work items can also be enabled with the \u0060work_item_rest_api_index\u0060 feature flag\n  in GitLab 19.1. Disabled by default.\n- Endpoints to list emoji reactions, children, email participants, linked items, linked resources,\n  and notes added in GitLab 19.1.\n- Endpoint to list work items no longer behind a feature flag in GitLab 19.2.\n  Feature flag \u0060work_item_rest_api_index\u0060 [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243015).\n- Endpoints to list the current user\u0027s to-do items and discussions added in GitLab 19.2.\n- Endpoints to add a child, to list closing and related merge requests, and to list feature flags\n  added in GitLab 19.3.\n- Endpoints to remove and reorder children, get a discussion, get and create notes, and list related\n  branches added in GitLab 19.4.\n- Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.\n- Endpoints to update and delete notes added in GitLab 19.6.\n- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)\n  in GitLab 19.7.\n- Endpoints with a paging limit\n  [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit\n  that leads to \u0060400 Bad Request\u0060 in GitLab 19.7.\n- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to\n  [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.\n- Endpoint to list work items [limits](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279343)\n  the size of array filters, and the \u0060timeframe\u0060 span for groups, in GitLab 19.7.\n- Endpoints to list and get label events added in GitLab 19.8.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/user/work_items/"
       },
@@ -253020,6 +253663,24 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesClosingMergeRequest"
+      }
+    },
+    "GetApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+      }
+    },
+    "GetApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
+      }
+    },
+    "GetApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesResourceLabelEvent"
       }
     },
     "GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji200Response": {

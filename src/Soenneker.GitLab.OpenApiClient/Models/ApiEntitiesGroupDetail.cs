@@ -17,6 +17,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("ai_governance_dap_dashboard_enabled") is null) { _explicitNullValueAiGovernanceDapDashboardEnabled = default!; _explicitNullProperties?.Remove("ai_governance_dap_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_dap_dashboard_enabled") is { } nullNodeAiGovernanceDapDashboardEnabled && nullNodeAiGovernanceDapDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceDapDashboardEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_enabled") is null) { _explicitNullValueAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("ai_governance_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_enabled") is { } nullNodeAiGovernanceEnabled && nullNodeAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_external_agents_dashboard_enabled") is null) { _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = default!; _explicitNullProperties?.Remove("ai_governance_external_agents_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_external_agents_dashboard_enabled") is { } nullNodeAiGovernanceExternalAgentsDashboardEnabled && nullNodeAiGovernanceExternalAgentsDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceExternalAgentsDashboardEnabled = null;
+            if (parseNode.GetChildNode("ai_governance_mcp_auditing_enabled") is null) { _explicitNullValueAiGovernanceMcpAuditingEnabled = default!; _explicitNullProperties?.Remove("ai_governance_mcp_auditing_enabled"); }
+            else if (parseNode.GetChildNode("ai_governance_mcp_auditing_enabled") is { } nullNodeAiGovernanceMcpAuditingEnabled && nullNodeAiGovernanceMcpAuditingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGovernanceMcpAuditingEnabled = null;
             if (parseNode.GetChildNode("ai_settings") is null) { _explicitNullValueAiSettings = default!; _explicitNullProperties?.Remove("ai_settings"); }
             else if (parseNode.GetChildNode("ai_settings") is { } nullNodeAiSettings && nullNodeAiSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiSettings = null;
             if (parseNode.GetChildNode("allowed_email_domains_list") is null) { _explicitNullValueAllowedEmailDomainsList = default!; _explicitNullProperties?.Remove("allowed_email_domains_list"); }
@@ -95,6 +103,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("ldap_group_links") is { } nullNodeLdapGroupLinks && nullNodeLdapGroupLinks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LdapGroupLinks = null;
             if (parseNode.GetChildNode("lfs_enabled") is null) { _explicitNullValueLfsEnabled = default!; _explicitNullProperties?.Remove("lfs_enabled"); }
             else if (parseNode.GetChildNode("lfs_enabled") is { } nullNodeLfsEnabled && nullNodeLfsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LfsEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_dap_dashboard_enabled") is null) { _explicitNullValueLockAiGovernanceDapDashboardEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_dap_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_dap_dashboard_enabled") is { } nullNodeLockAiGovernanceDapDashboardEnabled && nullNodeLockAiGovernanceDapDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceDapDashboardEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_enabled") is null) { _explicitNullValueLockAiGovernanceEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_enabled") is { } nullNodeLockAiGovernanceEnabled && nullNodeLockAiGovernanceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_external_agents_dashboard_enabled") is null) { _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_external_agents_dashboard_enabled") is { } nullNodeLockAiGovernanceExternalAgentsDashboardEnabled && nullNodeLockAiGovernanceExternalAgentsDashboardEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceExternalAgentsDashboardEnabled = null;
+            if (parseNode.GetChildNode("lock_ai_governance_mcp_auditing_enabled") is null) { _explicitNullValueLockAiGovernanceMcpAuditingEnabled = default!; _explicitNullProperties?.Remove("lock_ai_governance_mcp_auditing_enabled"); }
+            else if (parseNode.GetChildNode("lock_ai_governance_mcp_auditing_enabled") is { } nullNodeLockAiGovernanceMcpAuditingEnabled && nullNodeLockAiGovernanceMcpAuditingEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockAiGovernanceMcpAuditingEnabled = null;
             if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is null) { _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!; _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); }
             else if (parseNode.GetChildNode("lock_built_in_project_templates_enabled") is { } nullNodeLockBuiltInProjectTemplatesEnabled && nullNodeLockBuiltInProjectTemplatesEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockBuiltInProjectTemplatesEnabled = null;
             if (parseNode.GetChildNode("lock_duo_code_suggestions_enabled") is null) { _explicitNullValueLockDuoCodeSuggestionsEnabled = default!; _explicitNullProperties?.Remove("lock_duo_code_suggestions_enabled"); }
@@ -201,6 +217,18 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>If `true`, the AI Governance dashboard for GitLab Duo Agent Platform is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? AiGovernanceDapDashboardEnabled { get => _explicitNullValueAiGovernanceDapDashboardEnabled; set { _explicitNullValueAiGovernanceDapDashboardEnabled = value; AdditionalData?.Remove("ai_governance_dap_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_dap_dashboard_enabled"); else _explicitNullProperties?.Remove("ai_governance_dap_dashboard_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceDapDashboardEnabled = default!;
+        /// <summary>If `true`, AI Governance is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only.</summary>
+        public bool? AiGovernanceEnabled { get => _explicitNullValueAiGovernanceEnabled; set { _explicitNullValueAiGovernanceEnabled = value; AdditionalData?.Remove("ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_enabled"); else _explicitNullProperties?.Remove("ai_governance_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceEnabled = default!;
+        /// <summary>If `true`, the AI Governance dashboard for external agents is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? AiGovernanceExternalAgentsDashboardEnabled { get => _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled; set { _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = value; AdditionalData?.Remove("ai_governance_external_agents_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_external_agents_dashboard_enabled"); else _explicitNullProperties?.Remove("ai_governance_external_agents_dashboard_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceExternalAgentsDashboardEnabled = default!;
+        /// <summary>If `true`, MCP auditing is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? AiGovernanceMcpAuditingEnabled { get => _explicitNullValueAiGovernanceMcpAuditingEnabled; set { _explicitNullValueAiGovernanceMcpAuditingEnabled = value; AdditionalData?.Remove("ai_governance_mcp_auditing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_governance_mcp_auditing_enabled"); else _explicitNullProperties?.Remove("ai_governance_mcp_auditing_enabled"); } }
+        private bool? _explicitNullValueAiGovernanceMcpAuditingEnabled = default!;
         /// <summary>The ai_settings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -430,6 +458,18 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>The lfs_enabled property</summary>
         public bool? LfsEnabled { get => _explicitNullValueLfsEnabled; set { _explicitNullValueLfsEnabled = value; AdditionalData?.Remove("lfs_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lfs_enabled"); else _explicitNullProperties?.Remove("lfs_enabled"); } }
         private bool? _explicitNullValueLfsEnabled = default!;
+        /// <summary>If `true`, the `ai_governance_dap_dashboard_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? LockAiGovernanceDapDashboardEnabled { get => _explicitNullValueLockAiGovernanceDapDashboardEnabled; set { _explicitNullValueLockAiGovernanceDapDashboardEnabled = value; AdditionalData?.Remove("lock_ai_governance_dap_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_dap_dashboard_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_dap_dashboard_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceDapDashboardEnabled = default!;
+        /// <summary>If `true`, the AI Governance setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only.</summary>
+        public bool? LockAiGovernanceEnabled { get => _explicitNullValueLockAiGovernanceEnabled; set { _explicitNullValueLockAiGovernanceEnabled = value; AdditionalData?.Remove("lock_ai_governance_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceEnabled = default!;
+        /// <summary>If `true`, the `ai_governance_external_agents_dashboard_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? LockAiGovernanceExternalAgentsDashboardEnabled { get => _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled; set { _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = value; AdditionalData?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_external_agents_dashboard_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_external_agents_dashboard_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceExternalAgentsDashboardEnabled = default!;
+        /// <summary>If `true`, the `ai_governance_mcp_auditing_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only.</summary>
+        public bool? LockAiGovernanceMcpAuditingEnabled { get => _explicitNullValueLockAiGovernanceMcpAuditingEnabled; set { _explicitNullValueLockAiGovernanceMcpAuditingEnabled = value; AdditionalData?.Remove("lock_ai_governance_mcp_auditing_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_ai_governance_mcp_auditing_enabled"); else _explicitNullProperties?.Remove("lock_ai_governance_mcp_auditing_enabled"); } }
+        private bool? _explicitNullValueLockAiGovernanceMcpAuditingEnabled = default!;
         /// <summary>The lock_built_in_project_templates_enabled property</summary>
         public bool? LockBuiltInProjectTemplatesEnabled { get => _explicitNullValueLockBuiltInProjectTemplatesEnabled; set { _explicitNullValueLockBuiltInProjectTemplatesEnabled = value; AdditionalData?.Remove("lock_built_in_project_templates_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lock_built_in_project_templates_enabled"); else _explicitNullProperties?.Remove("lock_built_in_project_templates_enabled"); } }
         private bool? _explicitNullValueLockBuiltInProjectTemplatesEnabled = default!;
@@ -746,8 +786,12 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(90)
+            return new Dictionary<string, Action<IParseNode>>(98)
             {
+                { "ai_governance_dap_dashboard_enabled", n => { AiGovernanceDapDashboardEnabled = n.GetBoolValue(); } },
+                { "ai_governance_enabled", n => { AiGovernanceEnabled = n.GetBoolValue(); } },
+                { "ai_governance_external_agents_dashboard_enabled", n => { AiGovernanceExternalAgentsDashboardEnabled = n.GetBoolValue(); } },
+                { "ai_governance_mcp_auditing_enabled", n => { AiGovernanceMcpAuditingEnabled = n.GetBoolValue(); } },
                 { "ai_settings", n => { AiSettings = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings.CreateFromDiscriminatorValue); } },
                 { "allow_merge_on_skipped_pipeline", n => { AllowMergeOnSkippedPipeline = n.GetBoolValue(); } },
                 { "allow_personal_snippets", n => { AllowPersonalSnippets = n.GetBoolValue(); } },
@@ -787,6 +831,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "ldap_cn", n => { LdapCn = n.GetStringValue(); } },
                 { "ldap_group_links", n => { LdapGroupLinks = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lfs_enabled", n => { LfsEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_dap_dashboard_enabled", n => { LockAiGovernanceDapDashboardEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_enabled", n => { LockAiGovernanceEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_external_agents_dashboard_enabled", n => { LockAiGovernanceExternalAgentsDashboardEnabled = n.GetBoolValue(); } },
+                { "lock_ai_governance_mcp_auditing_enabled", n => { LockAiGovernanceMcpAuditingEnabled = n.GetBoolValue(); } },
                 { "lock_built_in_project_templates_enabled", n => { LockBuiltInProjectTemplatesEnabled = n.GetBoolValue(); } },
                 { "lock_duo_code_suggestions_enabled", n => { LockDuoCodeSuggestionsEnabled = n.GetBoolValue(); } },
                 { "lock_duo_features_enabled", n => { LockDuoFeaturesEnabled = n.GetBoolValue(); } },
@@ -847,6 +895,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("ai_governance_dap_dashboard_enabled", AiGovernanceDapDashboardEnabled);
+            writer.WriteBoolValue("ai_governance_enabled", AiGovernanceEnabled);
+            writer.WriteBoolValue("ai_governance_external_agents_dashboard_enabled", AiGovernanceExternalAgentsDashboardEnabled);
+            writer.WriteBoolValue("ai_governance_mcp_auditing_enabled", AiGovernanceMcpAuditingEnabled);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesAiSettings>("ai_settings", AiSettings);
             writer.WriteStringValue("allowed_email_domains_list", AllowedEmailDomainsList);
             writer.WriteBoolValue("allow_merge_on_skipped_pipeline", AllowMergeOnSkippedPipeline);
@@ -886,6 +938,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("ldap_cn", LdapCn);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesLdapGroupLink>("ldap_group_links", LdapGroupLinks);
             writer.WriteBoolValue("lfs_enabled", LfsEnabled);
+            writer.WriteBoolValue("lock_ai_governance_dap_dashboard_enabled", LockAiGovernanceDapDashboardEnabled);
+            writer.WriteBoolValue("lock_ai_governance_enabled", LockAiGovernanceEnabled);
+            writer.WriteBoolValue("lock_ai_governance_external_agents_dashboard_enabled", LockAiGovernanceExternalAgentsDashboardEnabled);
+            writer.WriteBoolValue("lock_ai_governance_mcp_auditing_enabled", LockAiGovernanceMcpAuditingEnabled);
             writer.WriteBoolValue("lock_built_in_project_templates_enabled", LockBuiltInProjectTemplatesEnabled);
             writer.WriteBoolValue("lock_duo_code_suggestions_enabled", LockDuoCodeSuggestionsEnabled);
             writer.WriteBoolValue("lock_duo_features_enabled", LockDuoFeaturesEnabled);

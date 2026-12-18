@@ -309,6 +309,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("deletion_adjourned_period") is { } nullNodeDeletionAdjournedPeriod && nullNodeDeletionAdjournedPeriod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletionAdjournedPeriod = null;
             if (parseNode.GetChildNode("deny_all_requests_except_allowed") is null) { _explicitNullValueDenyAllRequestsExceptAllowed = default!; _explicitNullProperties?.Remove("deny_all_requests_except_allowed"); }
             else if (parseNode.GetChildNode("deny_all_requests_except_allowed") is { } nullNodeDenyAllRequestsExceptAllowed && nullNodeDenyAllRequestsExceptAllowed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DenyAllRequestsExceptAllowed = null;
+            if (parseNode.GetChildNode("dependency_firewall_cache_evaluation_limit") is null) { _explicitNullValueDependencyFirewallCacheEvaluationLimit = default!; _explicitNullProperties?.Remove("dependency_firewall_cache_evaluation_limit"); }
+            else if (parseNode.GetChildNode("dependency_firewall_cache_evaluation_limit") is { } nullNodeDependencyFirewallCacheEvaluationLimit && nullNodeDependencyFirewallCacheEvaluationLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DependencyFirewallCacheEvaluationLimit = null;
+            if (parseNode.GetChildNode("dependency_firewall_evaluation_limit") is null) { _explicitNullValueDependencyFirewallEvaluationLimit = default!; _explicitNullProperties?.Remove("dependency_firewall_evaluation_limit"); }
+            else if (parseNode.GetChildNode("dependency_firewall_evaluation_limit") is { } nullNodeDependencyFirewallEvaluationLimit && nullNodeDependencyFirewallEvaluationLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DependencyFirewallEvaluationLimit = null;
             if (parseNode.GetChildNode("dependency_firewall_policies_per_configuration_limit") is null) { _explicitNullValueDependencyFirewallPoliciesPerConfigurationLimit = default!; _explicitNullProperties?.Remove("dependency_firewall_policies_per_configuration_limit"); }
             else if (parseNode.GetChildNode("dependency_firewall_policies_per_configuration_limit") is { } nullNodeDependencyFirewallPoliciesPerConfigurationLimit && nullNodeDependencyFirewallPoliciesPerConfigurationLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DependencyFirewallPoliciesPerConfigurationLimit = null;
             if (parseNode.GetChildNode("dependency_management_settings") is null) { _explicitNullValueDependencyManagementSettings = default!; _explicitNullProperties?.Remove("dependency_management_settings"); }
@@ -3075,6 +3079,26 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public string DenyAllRequestsExceptAllowed { get => _explicitNullValueDenyAllRequestsExceptAllowed; set { _explicitNullValueDenyAllRequestsExceptAllowed = value; AdditionalData?.Remove("deny_all_requests_except_allowed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deny_all_requests_except_allowed"); else _explicitNullProperties?.Remove("deny_all_requests_except_allowed"); } }
         private string _explicitNullValueDenyAllRequestsExceptAllowed = default!;
+#endif
+        /// <summary>The dependency_firewall_cache_evaluation_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DependencyFirewallCacheEvaluationLimit { get => _explicitNullValueDependencyFirewallCacheEvaluationLimit; set { _explicitNullValueDependencyFirewallCacheEvaluationLimit = value; AdditionalData?.Remove("dependency_firewall_cache_evaluation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_cache_evaluation_limit"); else _explicitNullProperties?.Remove("dependency_firewall_cache_evaluation_limit"); } }
+        private string? _explicitNullValueDependencyFirewallCacheEvaluationLimit = default!;
+#nullable restore
+#else
+        public string DependencyFirewallCacheEvaluationLimit { get => _explicitNullValueDependencyFirewallCacheEvaluationLimit; set { _explicitNullValueDependencyFirewallCacheEvaluationLimit = value; AdditionalData?.Remove("dependency_firewall_cache_evaluation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_cache_evaluation_limit"); else _explicitNullProperties?.Remove("dependency_firewall_cache_evaluation_limit"); } }
+        private string _explicitNullValueDependencyFirewallCacheEvaluationLimit = default!;
+#endif
+        /// <summary>The dependency_firewall_evaluation_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DependencyFirewallEvaluationLimit { get => _explicitNullValueDependencyFirewallEvaluationLimit; set { _explicitNullValueDependencyFirewallEvaluationLimit = value; AdditionalData?.Remove("dependency_firewall_evaluation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_evaluation_limit"); else _explicitNullProperties?.Remove("dependency_firewall_evaluation_limit"); } }
+        private string? _explicitNullValueDependencyFirewallEvaluationLimit = default!;
+#nullable restore
+#else
+        public string DependencyFirewallEvaluationLimit { get => _explicitNullValueDependencyFirewallEvaluationLimit; set { _explicitNullValueDependencyFirewallEvaluationLimit = value; AdditionalData?.Remove("dependency_firewall_evaluation_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_firewall_evaluation_limit"); else _explicitNullProperties?.Remove("dependency_firewall_evaluation_limit"); } }
+        private string _explicitNullValueDependencyFirewallEvaluationLimit = default!;
 #endif
         /// <summary>The dependency_firewall_policies_per_configuration_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -9761,7 +9785,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(829)
+            return new Dictionary<string, Action<IParseNode>>(831)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -9909,6 +9933,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "delete_unconfirmed_users", n => { DeleteUnconfirmedUsers = n.GetStringValue(); } },
                 { "deletion_adjourned_period", n => { DeletionAdjournedPeriod = n.GetStringValue(); } },
                 { "deny_all_requests_except_allowed", n => { DenyAllRequestsExceptAllowed = n.GetStringValue(); } },
+                { "dependency_firewall_cache_evaluation_limit", n => { DependencyFirewallCacheEvaluationLimit = n.GetStringValue(); } },
+                { "dependency_firewall_evaluation_limit", n => { DependencyFirewallEvaluationLimit = n.GetStringValue(); } },
                 { "dependency_firewall_policies_per_configuration_limit", n => { DependencyFirewallPoliciesPerConfigurationLimit = n.GetStringValue(); } },
                 { "dependency_management_settings", n => { DependencyManagementSettings = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDependencyManagementSettingsProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDependencyManagementSettingsProperty.CreateFromDiscriminatorValue); } },
                 { "dependency_scanning_sbom_scan_api_download_limit", n => { DependencyScanningSbomScanApiDownloadLimit = n.GetStringValue(); } },
@@ -10747,6 +10773,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("delete_unconfirmed_users", DeleteUnconfirmedUsers);
             writer.WriteStringValue("deletion_adjourned_period", DeletionAdjournedPeriod);
             writer.WriteStringValue("deny_all_requests_except_allowed", DenyAllRequestsExceptAllowed);
+            writer.WriteStringValue("dependency_firewall_cache_evaluation_limit", DependencyFirewallCacheEvaluationLimit);
+            writer.WriteStringValue("dependency_firewall_evaluation_limit", DependencyFirewallEvaluationLimit);
             writer.WriteStringValue("dependency_firewall_policies_per_configuration_limit", DependencyFirewallPoliciesPerConfigurationLimit);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDependencyManagementSettingsProperty>("dependency_management_settings", DependencyManagementSettings);
             writer.WriteStringValue("dependency_scanning_sbom_scan_api_download_limit", DependencyScanningSbomScanApiDownloadLimit);

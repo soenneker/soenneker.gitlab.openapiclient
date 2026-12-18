@@ -157,7 +157,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID of the service account the flow runs as. `null` if not set.</summary>
         public int? ServiceAccountId { get => _explicitNullValueServiceAccountId; set { _explicitNullValueServiceAccountId = value; AdditionalData?.Remove("service_account_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_account_id"); else _explicitNullProperties?.Remove("service_account_id"); } }
         private int? _explicitNullValueServiceAccountId = default!;
-        /// <summary>Current flow status. Possible values: `created`, `running`, `paused`, `finished`, `failed`, `stopped`, `input_required`, `plan_approval_required`, `tool_call_approval_required`, or `idle`. GitLab might add new values.</summary>
+        /// <summary>Current flow status, in lowercase. For the possible values, see the `DuoWorkflowStatus` enum in the GraphQL API reference. GitLab might add new values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }

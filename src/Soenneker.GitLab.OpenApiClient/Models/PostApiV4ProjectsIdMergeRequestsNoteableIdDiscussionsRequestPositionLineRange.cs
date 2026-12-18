@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
     /// <summary>
-    /// Multi-line start and end
+    /// Line range for a multi-line diff note. If omitted for a `text` diff note, the range defaults to the single line given by `position[old_line]` and `position[new_line]`. Changed to default to a single line for `text` diff notes in GitLab 19.8
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostApiV4ProjectsIdMergeRequestsNoteableIdDiscussionsRequestPositionLineRange : IAdditionalDataHolder, IParsable
