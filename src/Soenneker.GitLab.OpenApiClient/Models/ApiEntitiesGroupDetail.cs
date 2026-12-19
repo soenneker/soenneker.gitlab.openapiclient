@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -281,15 +282,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? BuiltInProjectTemplatesEnabled { get => _explicitNullValueBuiltInProjectTemplatesEnabled; set { _explicitNullValueBuiltInProjectTemplatesEnabled = value; AdditionalData?.Remove("built_in_project_templates_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("built_in_project_templates_enabled"); else _explicitNullProperties?.Remove("built_in_project_templates_enabled"); } }
         private bool? _explicitNullValueBuiltInProjectTemplatesEnabled = default!;
         /// <summary>The created_at property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
-        private string? _explicitNullValueCreatedAt = default!;
-#nullable restore
-#else
-        public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
-        private string _explicitNullValueCreatedAt = default!;
-#endif
+        public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
+        private DateTimeOffset? _explicitNullValueCreatedAt = default!;
         /// <summary>The crm_enabled property</summary>
         public bool? CrmEnabled { get => _explicitNullValueCrmEnabled; set { _explicitNullValueCrmEnabled = value; AdditionalData?.Remove("crm_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("crm_enabled"); else _explicitNullProperties?.Remove("crm_enabled"); } }
         private bool? _explicitNullValueCrmEnabled = default!;
@@ -495,15 +489,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public bool? MarkedForDeletion { get => _explicitNullValueMarkedForDeletion; set { _explicitNullValueMarkedForDeletion = value; AdditionalData?.Remove("marked_for_deletion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("marked_for_deletion"); else _explicitNullProperties?.Remove("marked_for_deletion"); } }
         private bool? _explicitNullValueMarkedForDeletion = default!;
         /// <summary>The marked_for_deletion_on property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MarkedForDeletionOn { get => _explicitNullValueMarkedForDeletionOn; set { _explicitNullValueMarkedForDeletionOn = value; AdditionalData?.Remove("marked_for_deletion_on"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("marked_for_deletion_on"); else _explicitNullProperties?.Remove("marked_for_deletion_on"); } }
-        private string? _explicitNullValueMarkedForDeletionOn = default!;
-#nullable restore
-#else
-        public string MarkedForDeletionOn { get => _explicitNullValueMarkedForDeletionOn; set { _explicitNullValueMarkedForDeletionOn = value; AdditionalData?.Remove("marked_for_deletion_on"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("marked_for_deletion_on"); else _explicitNullProperties?.Remove("marked_for_deletion_on"); } }
-        private string _explicitNullValueMarkedForDeletionOn = default!;
-#endif
+        public Date? MarkedForDeletionOn { get => _explicitNullValueMarkedForDeletionOn; set { _explicitNullValueMarkedForDeletionOn = value; AdditionalData?.Remove("marked_for_deletion_on"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("marked_for_deletion_on"); else _explicitNullProperties?.Remove("marked_for_deletion_on"); } }
+        private Date? _explicitNullValueMarkedForDeletionOn = default!;
         /// <summary>The math_rendering_limits_enabled property</summary>
         public bool? MathRenderingLimitsEnabled { get => _explicitNullValueMathRenderingLimitsEnabled; set { _explicitNullValueMathRenderingLimitsEnabled = value; AdditionalData?.Remove("math_rendering_limits_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("math_rendering_limits_enabled"); else _explicitNullProperties?.Remove("math_rendering_limits_enabled"); } }
         private bool? _explicitNullValueMathRenderingLimitsEnabled = default!;
@@ -802,7 +789,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "auto_duo_code_review_enabled", n => { AutoDuoCodeReviewEnabled = n.GetBoolValue(); } },
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
                 { "built_in_project_templates_enabled", n => { BuiltInProjectTemplatesEnabled = n.GetBoolValue(); } },
-                { "created_at", n => { CreatedAt = n.GetStringValue(); } },
+                { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "crm_enabled", n => { CrmEnabled = n.GetBoolValue(); } },
                 { "custom_attributes", n => { CustomAttributes = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "default_branch", n => { DefaultBranch = n.GetStringValue(); } },
@@ -843,7 +830,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "lock_require_sha_for_merge", n => { LockRequireShaForMerge = n.GetBoolValue(); } },
                 { "lock_resource_access_token_notify_inherited", n => { LockResourceAccessTokenNotifyInherited = n.GetBoolValue(); } },
                 { "marked_for_deletion", n => { MarkedForDeletion = n.GetBoolValue(); } },
-                { "marked_for_deletion_on", n => { MarkedForDeletionOn = n.GetStringValue(); } },
+                { "marked_for_deletion_on", n => { MarkedForDeletionOn = n.GetDateValue(); } },
                 { "math_rendering_limits_enabled", n => { MathRenderingLimitsEnabled = n.GetBoolValue(); } },
                 { "max_artifacts_size", n => { MaxArtifactsSize = n.GetIntValue(); } },
                 { "membership_lock", n => { MembershipLock = n.GetBoolValue(); } },
@@ -909,7 +896,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("auto_duo_code_review_enabled", AutoDuoCodeReviewEnabled);
             writer.WriteStringValue("avatar_url", AvatarUrl);
             writer.WriteBoolValue("built_in_project_templates_enabled", BuiltInProjectTemplatesEnabled);
-            writer.WriteStringValue("created_at", CreatedAt);
+            writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteBoolValue("crm_enabled", CrmEnabled);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>("custom_attributes", CustomAttributes);
             writer.WriteStringValue("default_branch", DefaultBranch);
@@ -950,7 +937,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("lock_require_sha_for_merge", LockRequireShaForMerge);
             writer.WriteBoolValue("lock_resource_access_token_notify_inherited", LockResourceAccessTokenNotifyInherited);
             writer.WriteBoolValue("marked_for_deletion", MarkedForDeletion);
-            writer.WriteStringValue("marked_for_deletion_on", MarkedForDeletionOn);
+            writer.WriteDateValue("marked_for_deletion_on", MarkedForDeletionOn);
             writer.WriteBoolValue("math_rendering_limits_enabled", MathRenderingLimitsEnabled);
             writer.WriteIntValue("max_artifacts_size", MaxArtifactsSize);
             writer.WriteBoolValue("membership_lock", MembershipLock);

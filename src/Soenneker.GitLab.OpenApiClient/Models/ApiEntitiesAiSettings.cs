@@ -27,6 +27,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("allow_project_extension") is { } nullNodeAllowProjectExtension && nullNodeAllowProjectExtension.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowProjectExtension = null;
             if (parseNode.GetChildNode("duo_agent_platform_enabled") is null) { _explicitNullValueDuoAgentPlatformEnabled = default!; _explicitNullProperties?.Remove("duo_agent_platform_enabled"); }
             else if (parseNode.GetChildNode("duo_agent_platform_enabled") is { } nullNodeDuoAgentPlatformEnabled && nullNodeDuoAgentPlatformEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoAgentPlatformEnabled = null;
+            if (parseNode.GetChildNode("duo_project_memory_enabled") is null) { _explicitNullValueDuoProjectMemoryEnabled = default!; _explicitNullProperties?.Remove("duo_project_memory_enabled"); }
+            else if (parseNode.GetChildNode("duo_project_memory_enabled") is { } nullNodeDuoProjectMemoryEnabled && nullNodeDuoProjectMemoryEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoProjectMemoryEnabled = null;
             if (parseNode.GetChildNode("duo_workflow_file_attachments_enabled") is null) { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = default!; _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); }
             else if (parseNode.GetChildNode("duo_workflow_file_attachments_enabled") is { } nullNodeDuoWorkflowFileAttachmentsEnabled && nullNodeDuoWorkflowFileAttachmentsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoWorkflowFileAttachmentsEnabled = null;
             if (parseNode.GetChildNode("duo_workflow_mcp_enabled") is null) { _explicitNullValueDuoWorkflowMcpEnabled = default!; _explicitNullProperties?.Remove("duo_workflow_mcp_enabled"); }
@@ -70,6 +72,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>If `true`, GitLab Duo Agent Platform features are enabled for the group.</summary>
         public bool? DuoAgentPlatformEnabled { get => _explicitNullValueDuoAgentPlatformEnabled; set { _explicitNullValueDuoAgentPlatformEnabled = value; AdditionalData?.Remove("duo_agent_platform_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_agent_platform_enabled"); else _explicitNullProperties?.Remove("duo_agent_platform_enabled"); } }
         private bool? _explicitNullValueDuoAgentPlatformEnabled = default!;
+        /// <summary>If `true`, project memory is allowed for the group. Returned only for top-level groups on GitLab.com. On GitLab Self-Managed and GitLab Dedicated, use the instance-level setting.</summary>
+        public bool? DuoProjectMemoryEnabled { get => _explicitNullValueDuoProjectMemoryEnabled; set { _explicitNullValueDuoProjectMemoryEnabled = value; AdditionalData?.Remove("duo_project_memory_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_project_memory_enabled"); else _explicitNullProperties?.Remove("duo_project_memory_enabled"); } }
+        private bool? _explicitNullValueDuoProjectMemoryEnabled = default!;
         /// <summary>If `true`, file attachments are allowed in GitLab Duo Chat for the group. Returned only for top-level groups on GitLab.com.</summary>
         public bool? DuoWorkflowFileAttachmentsEnabled { get => _explicitNullValueDuoWorkflowFileAttachmentsEnabled; set { _explicitNullValueDuoWorkflowFileAttachmentsEnabled = value; AdditionalData?.Remove("duo_workflow_file_attachments_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_workflow_file_attachments_enabled"); else _explicitNullProperties?.Remove("duo_workflow_file_attachments_enabled"); } }
         private bool? _explicitNullValueDuoWorkflowFileAttachmentsEnabled = default!;
@@ -129,13 +134,14 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "ai_catalog_restricted_to_group_hierarchy", n => { AiCatalogRestrictedToGroupHierarchy = n.GetBoolValue(); } },
                 { "ai_usage_data_collection_enabled", n => { AiUsageDataCollectionEnabled = n.GetBoolValue(); } },
                 { "allow_all_unix_sockets", n => { AllowAllUnixSockets = n.GetBoolValue(); } },
                 { "allow_project_extension", n => { AllowProjectExtension = n.GetBoolValue(); } },
                 { "duo_agent_platform_enabled", n => { DuoAgentPlatformEnabled = n.GetBoolValue(); } },
+                { "duo_project_memory_enabled", n => { DuoProjectMemoryEnabled = n.GetBoolValue(); } },
                 { "duo_workflow_file_attachments_enabled", n => { DuoWorkflowFileAttachmentsEnabled = n.GetBoolValue(); } },
                 { "duo_workflow_mcp_enabled", n => { DuoWorkflowMcpEnabled = n.GetBoolValue(); } },
                 { "external_agent_audit_event_content_enabled", n => { ExternalAgentAuditEventContentEnabled = n.GetBoolValue(); } },
@@ -162,6 +168,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("allow_all_unix_sockets", AllowAllUnixSockets);
             writer.WriteBoolValue("allow_project_extension", AllowProjectExtension);
             writer.WriteBoolValue("duo_agent_platform_enabled", DuoAgentPlatformEnabled);
+            writer.WriteBoolValue("duo_project_memory_enabled", DuoProjectMemoryEnabled);
             writer.WriteBoolValue("duo_workflow_file_attachments_enabled", DuoWorkflowFileAttachmentsEnabled);
             writer.WriteBoolValue("duo_workflow_mcp_enabled", DuoWorkflowMcpEnabled);
             writer.WriteBoolValue("external_agent_audit_event_content_enabled", ExternalAgentAuditEventContentEnabled);

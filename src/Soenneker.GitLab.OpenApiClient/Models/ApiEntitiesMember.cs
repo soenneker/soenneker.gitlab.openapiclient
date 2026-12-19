@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -96,15 +97,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueAvatarUrl = default!;
 #endif
         /// <summary>The created_at property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
-        private string? _explicitNullValueCreatedAt = default!;
-#nullable restore
-#else
-        public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
-        private string _explicitNullValueCreatedAt = default!;
-#endif
+        public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
+        private DateTimeOffset? _explicitNullValueCreatedAt = default!;
         /// <summary>The created_by property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -136,15 +130,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEmail = default!;
 #endif
         /// <summary>The expires_at property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_at"); else _explicitNullProperties?.Remove("expires_at"); } }
-        private string? _explicitNullValueExpiresAt = default!;
-#nullable restore
-#else
-        public string ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_at"); else _explicitNullProperties?.Remove("expires_at"); } }
-        private string _explicitNullValueExpiresAt = default!;
-#endif
+        public Date? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_at"); else _explicitNullProperties?.Remove("expires_at"); } }
+        private Date? _explicitNullValueExpiresAt = default!;
         /// <summary>The group_saml_identity property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -278,11 +265,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "access_level", n => { AccessLevel = n.GetStringValue(); } },
                 { "avatar_path", n => { AvatarPath = n.GetStringValue(); } },
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
-                { "created_at", n => { CreatedAt = n.GetStringValue(); } },
+                { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by", n => { CreatedBy = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic.CreateFromDiscriminatorValue); } },
                 { "custom_attributes", n => { CustomAttributes = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
-                { "expires_at", n => { ExpiresAt = n.GetStringValue(); } },
+                { "expires_at", n => { ExpiresAt = n.GetDateValue(); } },
                 { "group_saml_identity", n => { GroupSamlIdentity = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity.CreateFromDiscriminatorValue); } },
                 { "group_scim_identity", n => { GroupScimIdentity = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetLongValue(); } },
@@ -309,11 +296,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("access_level", AccessLevel);
             writer.WriteStringValue("avatar_path", AvatarPath);
             writer.WriteStringValue("avatar_url", AvatarUrl);
-            writer.WriteStringValue("created_at", CreatedAt);
+            writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic>("created_by", CreatedBy);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>("custom_attributes", CustomAttributes);
             writer.WriteStringValue("email", Email);
-            writer.WriteStringValue("expires_at", ExpiresAt);
+            writer.WriteDateValue("expires_at", ExpiresAt);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesIdentity>("group_saml_identity", GroupSamlIdentity);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesScimIdentity>("group_scim_identity", GroupScimIdentity);
             writer.WriteLongValue("id", Id);

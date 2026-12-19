@@ -19,6 +19,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("agent_plan") is null) { _explicitNullValueAgentPlan = default!; _explicitNullProperties?.Remove("agent_plan"); }
             else if (parseNode.GetChildNode("agent_plan") is { } nullNodeAgentPlan && nullNodeAgentPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentPlan = null;
+            if (parseNode.GetChildNode("agent_presence") is null) { _explicitNullValueAgentPresence = default!; _explicitNullProperties?.Remove("agent_presence"); }
+            else if (parseNode.GetChildNode("agent_presence") is { } nullNodeAgentPresence && nullNodeAgentPresence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentPresence = null;
             if (parseNode.GetChildNode("assignees") is null) { _explicitNullValueAssignees = default!; _explicitNullProperties?.Remove("assignees"); }
             else if (parseNode.GetChildNode("assignees") is { } nullNodeAssignees && nullNodeAssignees.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Assignees = null;
             if (parseNode.GetChildNode("award_emoji") is null) { _explicitNullValueAwardEmoji = default!; _explicitNullProperties?.Remove("award_emoji"); }
@@ -76,6 +78,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
 #else
         public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPlan AgentPlan { get => _explicitNullValueAgentPlan; set { _explicitNullValueAgentPlan = value; AdditionalData?.Remove("agent_plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_plan"); else _explicitNullProperties?.Remove("agent_plan"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPlan _explicitNullValueAgentPlan = default!;
+#endif
+        /// <summary>The agent_presence property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence? AgentPresence { get => _explicitNullValueAgentPresence; set { _explicitNullValueAgentPresence = value; AdditionalData?.Remove("agent_presence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_presence"); else _explicitNullProperties?.Remove("agent_presence"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence? _explicitNullValueAgentPresence = default!;
+#nullable restore
+#else
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence AgentPresence { get => _explicitNullValueAgentPresence; set { _explicitNullValueAgentPresence = value; AdditionalData?.Remove("agent_presence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_presence"); else _explicitNullProperties?.Remove("agent_presence"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence _explicitNullValueAgentPresence = default!;
 #endif
         /// <summary>Users assigned to the work item. Empty if no one is assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -320,9 +332,10 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "agent_plan", n => { AgentPlan = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPlan>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPlan.CreateFromDiscriminatorValue); } },
+                { "agent_presence", n => { AgentPresence = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence.CreateFromDiscriminatorValue); } },
                 { "assignees", n => { Assignees = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "award_emoji", n => { AwardEmoji = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAwardEmoji>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAwardEmoji.CreateFromDiscriminatorValue); } },
                 { "color", n => { Color = n.GetObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesColor>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesColor.CreateFromDiscriminatorValue); } },
@@ -355,6 +368,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPlan>("agent_plan", AgentPlan);
+            writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAgentPresence>("agent_presence", AgentPresence);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesUserBasic>("assignees", Assignees);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesAwardEmoji>("award_emoji", AwardEmoji);
             writer.WriteObjectValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesWorkItemsFeaturesColor>("color", Color);

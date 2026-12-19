@@ -235,15 +235,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         private string _explicitNullValueEmail = default!;
 #endif
         /// <summary>The enterprise_group_associated_at property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EnterpriseGroupAssociatedAt { get => _explicitNullValueEnterpriseGroupAssociatedAt; set { _explicitNullValueEnterpriseGroupAssociatedAt = value; AdditionalData?.Remove("enterprise_group_associated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_associated_at"); else _explicitNullProperties?.Remove("enterprise_group_associated_at"); } }
-        private string? _explicitNullValueEnterpriseGroupAssociatedAt = default!;
-#nullable restore
-#else
-        public string EnterpriseGroupAssociatedAt { get => _explicitNullValueEnterpriseGroupAssociatedAt; set { _explicitNullValueEnterpriseGroupAssociatedAt = value; AdditionalData?.Remove("enterprise_group_associated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_associated_at"); else _explicitNullProperties?.Remove("enterprise_group_associated_at"); } }
-        private string _explicitNullValueEnterpriseGroupAssociatedAt = default!;
-#endif
+        public DateTimeOffset? EnterpriseGroupAssociatedAt { get => _explicitNullValueEnterpriseGroupAssociatedAt; set { _explicitNullValueEnterpriseGroupAssociatedAt = value; AdditionalData?.Remove("enterprise_group_associated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_associated_at"); else _explicitNullProperties?.Remove("enterprise_group_associated_at"); } }
+        private DateTimeOffset? _explicitNullValueEnterpriseGroupAssociatedAt = default!;
         /// <summary>The enterprise_group_id property</summary>
         public long? EnterpriseGroupId { get => _explicitNullValueEnterpriseGroupId; set { _explicitNullValueEnterpriseGroupId = value; AdditionalData?.Remove("enterprise_group_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enterprise_group_id"); else _explicitNullProperties?.Remove("enterprise_group_id"); } }
         private long? _explicitNullValueEnterpriseGroupId = default!;
@@ -537,7 +530,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "custom_attributes", n => { CustomAttributes = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "discord", n => { Discord = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
-                { "enterprise_group_associated_at", n => { EnterpriseGroupAssociatedAt = n.GetStringValue(); } },
+                { "enterprise_group_associated_at", n => { EnterpriseGroupAssociatedAt = n.GetDateTimeOffsetValue(); } },
                 { "enterprise_group_id", n => { EnterpriseGroupId = n.GetLongValue(); } },
                 { "external", n => { External = n.GetBoolValue(); } },
                 { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetIntValue(); } },
@@ -602,7 +595,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCustomAttribute>("custom_attributes", CustomAttributes);
             writer.WriteStringValue("discord", Discord);
             writer.WriteStringValue("email", Email);
-            writer.WriteStringValue("enterprise_group_associated_at", EnterpriseGroupAssociatedAt);
+            writer.WriteDateTimeOffsetValue("enterprise_group_associated_at", EnterpriseGroupAssociatedAt);
             writer.WriteLongValue("enterprise_group_id", EnterpriseGroupId);
             writer.WriteBoolValue("external", External);
             writer.WriteIntValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);

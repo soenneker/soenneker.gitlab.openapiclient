@@ -240,7 +240,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Namespaces.Item.Work_items.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithWorkItemIItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.</summary>
+            /// <summary>Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("features")]

@@ -419,6 +419,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("duo_foundational_flows_enabled") is { } nullNodeDuoFoundationalFlowsEnabled && nullNodeDuoFoundationalFlowsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoFoundationalFlowsEnabled = null;
             if (parseNode.GetChildNode("duo_namespace_access_rules") is null) { _explicitNullValueDuoNamespaceAccessRules = default!; _explicitNullProperties?.Remove("duo_namespace_access_rules"); }
             else if (parseNode.GetChildNode("duo_namespace_access_rules") is { } nullNodeDuoNamespaceAccessRules && nullNodeDuoNamespaceAccessRules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoNamespaceAccessRules = null;
+            if (parseNode.GetChildNode("duo_project_memory_enabled") is null) { _explicitNullValueDuoProjectMemoryEnabled = default!; _explicitNullProperties?.Remove("duo_project_memory_enabled"); }
+            else if (parseNode.GetChildNode("duo_project_memory_enabled") is { } nullNodeDuoProjectMemoryEnabled && nullNodeDuoProjectMemoryEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoProjectMemoryEnabled = null;
             if (parseNode.GetChildNode("duo_remote_flows_availability") is null) { _explicitNullValueDuoRemoteFlowsAvailability = default!; _explicitNullProperties?.Remove("duo_remote_flows_availability"); }
             else if (parseNode.GetChildNode("duo_remote_flows_availability") is { } nullNodeDuoRemoteFlowsAvailability && nullNodeDuoRemoteFlowsAvailability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DuoRemoteFlowsAvailability = null;
             if (parseNode.GetChildNode("duo_remote_flows_enabled") is null) { _explicitNullValueDuoRemoteFlowsEnabled = default!; _explicitNullProperties?.Remove("duo_remote_flows_enabled"); }
@@ -3595,6 +3597,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDuoNamespaceAccessRulesItemProperty> DuoNamespaceAccessRules { get => _explicitNullValueDuoNamespaceAccessRules; set { _explicitNullValueDuoNamespaceAccessRules = value; AdditionalData?.Remove("duo_namespace_access_rules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_namespace_access_rules"); else _explicitNullProperties?.Remove("duo_namespace_access_rules"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDuoNamespaceAccessRulesItemProperty> _explicitNullValueDuoNamespaceAccessRules = default!;
 #endif
+        /// <summary>The duo_project_memory_enabled property</summary>
+        public bool? DuoProjectMemoryEnabled { get => _explicitNullValueDuoProjectMemoryEnabled; set { _explicitNullValueDuoProjectMemoryEnabled = value; AdditionalData?.Remove("duo_project_memory_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_project_memory_enabled"); else _explicitNullProperties?.Remove("duo_project_memory_enabled"); } }
+        private bool? _explicitNullValueDuoProjectMemoryEnabled = default!;
         /// <summary>The duo_remote_flows_availability property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9785,7 +9790,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(831)
+            return new Dictionary<string, Action<IParseNode>>(832)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -9988,6 +9993,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "duo_foundational_flows_availability", n => { DuoFoundationalFlowsAvailability = n.GetStringValue(); } },
                 { "duo_foundational_flows_enabled", n => { DuoFoundationalFlowsEnabled = n.GetStringValue(); } },
                 { "duo_namespace_access_rules", n => { DuoNamespaceAccessRules = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDuoNamespaceAccessRulesItemProperty>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDuoNamespaceAccessRulesItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "duo_project_memory_enabled", n => { DuoProjectMemoryEnabled = n.GetBoolValue(); } },
                 { "duo_remote_flows_availability", n => { DuoRemoteFlowsAvailability = n.GetStringValue(); } },
                 { "duo_remote_flows_enabled", n => { DuoRemoteFlowsEnabled = n.GetStringValue(); } },
                 { "duo_scheduled_automations_availability", n => { DuoScheduledAutomationsAvailability = n.GetStringValue(); } },
@@ -10828,6 +10834,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("duo_foundational_flows_availability", DuoFoundationalFlowsAvailability);
             writer.WriteStringValue("duo_foundational_flows_enabled", DuoFoundationalFlowsEnabled);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesApplicationSettingDuoNamespaceAccessRulesItemProperty>("duo_namespace_access_rules", DuoNamespaceAccessRules);
+            writer.WriteBoolValue("duo_project_memory_enabled", DuoProjectMemoryEnabled);
             writer.WriteStringValue("duo_remote_flows_availability", DuoRemoteFlowsAvailability);
             writer.WriteStringValue("duo_remote_flows_enabled", DuoRemoteFlowsEnabled);
             writer.WriteStringValue("duo_scheduled_automations_availability", DuoScheduledAutomationsAvailability);

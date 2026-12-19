@@ -48752,7 +48752,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -48872,7 +48872,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -48992,7 +48992,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -49112,7 +49112,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -49458,7 +49458,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -49804,7 +49804,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -50150,7 +50150,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -50355,7 +50355,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -50560,7 +50560,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -51784,7 +51784,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -52983,7 +52983,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -54154,7 +54154,7 @@
           {
             "name": "features",
             "in": "query",
-            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_plan, custom_fields.",
+            "description": "Comma-separated list of feature payloads to include. No feature payloads are returned unless specified. Supported values: description, assignees, labels, milestone, start_and_due_date, designs, time_tracking, error_tracking, hierarchy, award_emoji, development, notifications, color, progress, iteration, health_status, weight, requirement_legacy, status, verification_status, linked_items, agent_presence, agent_plan, custom_fields.",
             "schema": {
               "type": "string",
               "nullable": true
@@ -140012,7 +140012,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "parent_id": {
             "type": "integer",
@@ -140039,7 +140040,8 @@
             "$ref": "#/components/schemas/ApiEntitiesGroupStatistics"
           },
           "marked_for_deletion_on": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           },
           "root_storage_statistics": {
             "$ref": "#/components/schemas/ApiEntitiesNamespaceRootStorageStatistics"
@@ -151622,7 +151624,8 @@
             "nullable": true
           },
           "enterprise_group_associated_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -154707,6 +154710,9 @@
           "duo_cli_enabled": {
             "type": "string"
           },
+          "duo_project_memory_enabled": {
+            "type": "boolean"
+          },
           "ai_audit_events_streaming_enabled": {
             "type": "boolean"
           },
@@ -156858,6 +156864,59 @@
           }
         }
       },
+      "ApiEntitiesWorkItemsFeaturesAgentPresenceUserPermissions": {
+        "type": "object",
+        "properties": {
+          "read_duo_workflow": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "ApiEntitiesWorkItemsFeaturesAgentPresence": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Global ID of the session that created the object.",
+            "example": "gid://gitlab/Ai::DuoWorkflows::Workflow/1"
+          },
+          "session_web_path": {
+            "type": "string",
+            "description": "Web path of the session. Null unless the current user can read the session.",
+            "example": "/gitlab-org/gitlab/-/automate/agent-sessions/1"
+          },
+          "agent_name": {
+            "type": "string",
+            "description": "Name of the agent that ran the session.",
+            "example": "Developer Agent"
+          },
+          "agent_catalog_web_path": {
+            "type": "string",
+            "description": "Web path of the agent in the AI Catalog. Null when the agent has no catalog profile.",
+            "example": "/explore/ai-catalog/agents/1"
+          },
+          "source_type": {
+            "type": "string",
+            "description": "Type of source that initiated the session.",
+            "example": "slack"
+          },
+          "source_link": {
+            "type": "string",
+            "description": "URL or deep link to where the session was triggered from. Null unless the current user can read the session.",
+            "example": "https://slack.com/archives/C123/p456"
+          },
+          "trigger_source": {
+            "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesAgentPresenceTriggerSource"
+          },
+          "user": {
+            "$ref": "#/components/schemas/ApiEntitiesUserBasic"
+          },
+          "user_permissions": {
+            "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesAgentPresenceUserPermissions"
+          }
+        }
+      },
       "ApiEntitiesWorkItemsFeaturesAgentPlan": {
         "type": "object",
         "properties": {
@@ -157049,6 +157108,9 @@
           },
           "linked_items": {
             "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesLinkedItems"
+          },
+          "agent_presence": {
+            "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesAgentPresence"
           },
           "agent_plan": {
             "$ref": "#/components/schemas/ApiEntitiesWorkItemsFeaturesAgentPlan"
@@ -162913,7 +162975,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "tags": {
             "type": "array",
@@ -163848,7 +163911,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "domain": {
             "type": "string"
@@ -163899,7 +163963,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "domain": {
             "type": "string"
@@ -166118,13 +166183,15 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "created_by": {
             "$ref": "#/components/schemas/ApiEntitiesUserBasic"
           },
           "expires_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           },
           "two_factor_enabled": {
             "type": "boolean",
@@ -167070,10 +167137,12 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "expires_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           },
           "invite_email": {
             "type": "string"
@@ -167511,7 +167580,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "domain": {
             "type": "string"
@@ -170989,6 +171059,11 @@
             "description": "If \u0060true\u0060, web search is enabled in GitLab Duo Chat for the group.",
             "example": false
           },
+          "duo_project_memory_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, project memory is allowed for the group. Returned only for top-level groups on GitLab.com. On GitLab Self-Managed and GitLab Dedicated, use the instance-level setting.",
+            "example": false
+          },
           "duo_workflow_file_attachments_enabled": {
             "type": "boolean",
             "description": "If \u0060true\u0060, file attachments are allowed in GitLab Duo Chat for the group. Returned only for top-level groups on GitLab.com.",
@@ -171136,7 +171211,8 @@
             "type": "string"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "parent_id": {
             "type": "integer",
@@ -171163,7 +171239,8 @@
             "$ref": "#/components/schemas/ApiEntitiesGroupDetailStatistics"
           },
           "marked_for_deletion_on": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           },
           "root_storage_statistics": {
             "$ref": "#/components/schemas/ApiEntitiesNamespaceRootStorageStatistics"
@@ -181968,6 +182045,11 @@
           "duo_agent_platform_enabled": {
             "type": "boolean",
             "description": "If \u0060true\u0060, turns on GitLab Duo Agent Platform features for this instance. Default: \u0060true\u0060. GitLab Self-Managed, Premium and Ultimate only.",
+            "nullable": true
+          },
+          "duo_project_memory_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, allows project memory for this instance. Default: \u0060false\u0060. GitLab Self-Managed, Premium and Ultimate only.",
             "nullable": true
           },
           "duo_availability": {
@@ -210669,6 +210751,11 @@
             "description": "Whether Duo Agent Platform features are enabled",
             "nullable": true
           },
+          "duo_project_memory_enabled": {
+            "type": "boolean",
+            "description": "Allow project memory for this group. When off, project memory cannot be read, saved, or deleted. Off by default.",
+            "nullable": true
+          },
           "duo_workflow_mcp_enabled": {
             "type": "boolean",
             "description": "Enable MCP support for Duo Agent Platform",
@@ -210816,6 +210903,11 @@
           "duo_agent_platform_enabled": {
             "type": "boolean",
             "description": "Whether Duo Agent Platform features are enabled",
+            "nullable": true
+          },
+          "duo_project_memory_enabled": {
+            "type": "boolean",
+            "description": "Allow project memory for this group. When off, project memory cannot be read, saved, or deleted. Off by default.",
             "nullable": true
           },
           "duo_workflow_mcp_enabled": {
@@ -218997,6 +219089,44 @@
             {
               "value": "unverified",
               "name": "Unverified"
+            }
+          ]
+        }
+      },
+      "ApiEntitiesWorkItemsFeaturesAgentPresenceTriggerSource": {
+        "enum": [
+          "human",
+          "system",
+          "scheduled",
+          "verification",
+          "flow"
+        ],
+        "type": "string",
+        "description": "Kind of initiator that started the session.",
+        "example": "human",
+        "x-ms-enum": {
+          "name": "ApiEntitiesWorkItemsFeaturesAgentPresenceTriggerSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "human",
+              "name": "Human"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            },
+            {
+              "value": "scheduled",
+              "name": "Scheduled"
+            },
+            {
+              "value": "verification",
+              "name": "Verification"
+            },
+            {
+              "value": "flow",
+              "name": "Flow"
             }
           ]
         }
