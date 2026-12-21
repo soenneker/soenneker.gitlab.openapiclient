@@ -2732,7 +2732,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public List<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDuoNamespaceAccessRulesItem> DuoNamespaceAccessRules { get => _explicitNullValueDuoNamespaceAccessRules; set { _explicitNullValueDuoNamespaceAccessRules = value; AdditionalData?.Remove("duo_namespace_access_rules"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_namespace_access_rules"); else _explicitNullProperties?.Remove("duo_namespace_access_rules"); } }
         private List<global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ApplicationSettingsRequestDuoNamespaceAccessRulesItem> _explicitNullValueDuoNamespaceAccessRules = default!;
 #endif
-        /// <summary>If `true`, allows project memory for this instance. Default: `false`. GitLab Self-Managed, Premium and Ultimate only.</summary>
+        /// <summary>If `true`, allows project memory for this instance. Default: `false`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only.</summary>
         public bool? DuoProjectMemoryEnabled { get => _explicitNullValueDuoProjectMemoryEnabled; set { _explicitNullValueDuoProjectMemoryEnabled = value; AdditionalData?.Remove("duo_project_memory_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duo_project_memory_enabled"); else _explicitNullProperties?.Remove("duo_project_memory_enabled"); } }
         private bool? _explicitNullValueDuoProjectMemoryEnabled = default!;
         /// <summary>The duo_remote_flows_availability property</summary>

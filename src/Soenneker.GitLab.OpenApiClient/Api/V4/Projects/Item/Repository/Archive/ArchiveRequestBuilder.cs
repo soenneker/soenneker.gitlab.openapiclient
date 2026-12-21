@@ -34,7 +34,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Archive
         {
         }
         /// <summary>
-        /// Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute.
+        /// Retrieves the file archive of a specified repository. This endpoint can be accessed withoutauthentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a ratelimit threshold of 5 requests per minute.The top-level directory in the archive and the archive filename (without the file extension) use the same name.The name joins these parts with hyphens (`-`):- The project path, without the group or namespace- The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix- The full SHA of the commit- The value of `path`, if you specify itIf you omit `sha`, GitLab uses the name of the default branch.GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen.If you pass an empty string (`path=`), GitLab archives the whole repository andthe name ends with a hyphen.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Archive
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute.
+        /// Retrieves the file archive of a specified repository. This endpoint can be accessed withoutauthentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a ratelimit threshold of 5 requests per minute.The top-level directory in the archive and the archive filename (without the file extension) use the same name.The name joins these parts with hyphens (`-`):- The project path, without the group or namespace- The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix- The full SHA of the commit- The value of `path`, if you specify itIf you omit `sha`, GitLab uses the name of the default branch.GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen.If you pass an empty string (`path=`), GitLab archives the whole repository andthe name ends with a hyphen.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -79,7 +79,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Archive
             return new global::Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Archive.ArchiveRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute.
+        /// Retrieves the file archive of a specified repository. This endpoint can be accessed withoutauthentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a ratelimit threshold of 5 requests per minute.The top-level directory in the archive and the archive filename (without the file extension) use the same name.The name joins these parts with hyphens (`-`):- The project path, without the group or namespace- The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix- The full SHA of the commit- The value of `path`, if you specify itIf you omit `sha`, GitLab uses the name of the default branch.GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen.If you pass an empty string (`path=`), GitLab archives the whole repository andthe name ends with a hyphen.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ArchiveRequestBuilderGetQueryParameters 

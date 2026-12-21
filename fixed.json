@@ -1600,6 +1600,148 @@
         },
         "x-gitlab-lifecycle": "experiment",
         "x-gitlab-tier": "premium"
+      },
+      "get": {
+        "tags": [
+          "Projects",
+          "Ai agent identities"
+        ],
+        "summary": "List external agent identities for a project.",
+        "description": "Returns a paginated list of the agent identities the current user registered for the project, most recently synced first.",
+        "operationId": "GetApiV4ProjectsIdAiAgentIdentities",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter by status. An active identity is unrevoked and synced in the last 30 days.",
+            "schema": {
+              "$ref": "#/components/schemas/GetApiV4ProjectsIdAiAgentIdentitiesStatusParameter"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number of results to retrieve.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "nullable": true
+            },
+            "example": 1
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "description": "Number of items to list per page.",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "nullable": true
+            },
+            "example": 20
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID or URL-encoded path of the project.",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4ProjectsIdAiAgentIdentities200ResponseSchema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "x-gitlab-lifecycle": "experiment",
+        "x-gitlab-tier": "premium"
+      }
+    },
+    "/api/v4/projects/{id}/ai_agent/identities/{identityId}": {
+      "delete": {
+        "tags": [
+          "Projects",
+          "Ai agent identities"
+        ],
+        "summary": "Revoke an external agent identity.",
+        "description": "Revokes an agent identity the current user registered for the project, and stops its open sessions. The identity can no longer register or start new sessions. Revoking it does not revoke the access token, so an agent with the token can register a new identity. Revoking an identity that is already revoked only stops any sessions still open.",
+        "operationId": "DeleteApiV4ProjectsIdAiAgentIdentitiesIdentityId",
+        "parameters": [
+          {
+            "name": "identityId",
+            "in": "path",
+            "description": "The agent identity ID.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID or URL-encoded path of the project.",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "x-gitlab-lifecycle": "experiment",
+        "x-gitlab-tier": "premium"
       }
     },
     "/api/v4/projects/{id}/ai_agent/audit_events": {
@@ -56641,7 +56783,7 @@
           {
             "name": "order_by",
             "in": "query",
-            "description": "Sort results by the specified field. Sorting by version uses the semantic version number.",
+            "description": "Sort results by the specified field. With \u0060order_by=version\u0060, GitLab sorts tag names of any format using the \u0060version:refname\u0060 order in Git.",
             "schema": {
               "$ref": "#/components/schemas/GetApiV4ProjectsIdRepositoryTagsOrderByParameter"
             }
@@ -61033,7 +61175,7 @@
           "Repositories"
         ],
         "summary": "Retrieve file archive from a repository",
-        "description": "Retrieves the file archive of a specified repository. This endpoint can be accessed without authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate limit threshold of 5 requests per minute.",
+        "description": "Retrieves the file archive of a specified repository. This endpoint can be accessed without\nauthentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate\nlimit threshold of 5 requests per minute.\n\nThe top-level directory in the archive and the archive filename (without the file extension) use the same name.\nThe name joins these parts with hyphens (\u0060-\u0060):\n\n- The project path, without the group or namespace\n- The value of \u0060sha\u0060, without a \u0060refs/heads/\u0060 or \u0060refs/tags/\u0060 prefix\n- The full SHA of the commit\n- The value of \u0060path\u0060, if you specify it\n\nIf you omit \u0060sha\u0060, GitLab uses the name of the default branch.\n\nGitLab replaces each slash (\u0060/\u0060) in the branch, tag, or commit name and in \u0060path\u0060 with a hyphen.\nIf you pass an empty string (\u0060path=\u0060), GitLab archives the whole repository and\nthe name ends with a hyphen.\n",
         "operationId": "GetApiV4ProjectsIdRepositoryArchive",
         "parameters": [
           {
@@ -79106,7 +79248,7 @@
           "Mobile push subscriptions"
         ],
         "summary": "Register a mobile device for push notifications",
-        "description": "Idempotently registers the calling user\u0027s device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the \u0060last_seen_at\u0060 timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user\u0027s pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named \u0060mobile_push_badge_sync\u0060, disabled by default. This endpoint is behind a feature flag named \u0060mobile_push_registration_api\u0060, disabled by default. This feature was introduced in GitLab 19.3.",
+        "description": "Idempotently registers the calling user\u0027s device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the \u0060last_seen_at\u0060 timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices of each \u0060kind\u0060. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user\u0027s pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named \u0060mobile_push_badge_sync\u0060, disabled by default. This endpoint is behind a feature flag named \u0060mobile_push_registration_api\u0060, disabled by default. This feature was introduced in GitLab 19.3.",
         "operationId": "PostApiV4UserPushSubscriptions",
         "requestBody": {
           "content": {
@@ -107363,7 +107505,7 @@
           "Features"
         ],
         "summary": "Create or update a feature flag",
-        "description": "Creates or updates a feature flag value. If a feature with the given name doesn\u0027t exist yet, the operation creates one. The value can be a boolean or an integer to indicate percentage of time. A single call can enable or disable a feature for a \u0060feature_group\u0060, a \u0060user\u0060, a \u0060group\u0060, a \u0060namespace\u0060, a \u0060project\u0060, an \u0060organization\u0060, a \u0060repository\u0060, and a \u0060runner\u0060. Enabling a feature that is still in development has security and stability risks.",
+        "description": "Creates or updates a feature flag value. If a feature with the given name doesn\u0027t exist yet, the operation creates one. A single call can enable or disable a feature for a \u0060feature_group\u0060, a \u0060user\u0060, a \u0060group\u0060, a \u0060namespace\u0060, a \u0060project\u0060, an \u0060organization\u0060, a \u0060repository\u0060, and a \u0060runner\u0060. Enabling a feature that is still in development has security and stability risks.",
         "operationId": "PostApiV4FeaturesName",
         "parameters": [
           {
@@ -136597,6 +136739,37 @@
               }
             },
             "x-client-success-response-status": "201"
+          }
+        }
+      }
+    },
+    "/api/v4/admin/encryption_key_rotations": {
+      "get": {
+        "tags": [
+          "Encryption key rotations"
+        ],
+        "summary": "Get the status of the encryption key rotations",
+        "description": "This feature was introduced in GitLab 19.8.",
+        "operationId": "GetApiV4AdminEncryptionKeyRotations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiV4AdminEncryptionKeyRotations200ResponseSchema"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 Unauthorized"
+          },
+          "403": {
+            "description": "403 Forbidden"
+          },
+          "404": {
+            "description": "404 Not found"
           }
         }
       }
@@ -172166,6 +172339,62 @@
           }
         }
       },
+      "ApiEntitiesCellsEncryptionKeyRotationTable": {
+        "type": "object",
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "example": "web_hooks"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApiEntitiesCellsEncryptionKeyRotationTableStatus"
+          },
+          "pass": {
+            "type": "integer",
+            "nullable": true,
+            "example": 1
+          }
+        }
+      },
+      "ApiEntitiesCellsEncryptionKeyRotation": {
+        "type": "object",
+        "properties": {
+          "key_family": {
+            "type": "string",
+            "example": "db_key_base"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ApiEntitiesCellsEncryptionKeyRotationStatus"
+          },
+          "rotation_id": {
+            "type": "string",
+            "nullable": true,
+            "example": "3f9a1c0d2b7e4a65"
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2026-12-01T10:00:00Z"
+          },
+          "completed": {
+            "type": "boolean",
+            "example": false
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2026-12-03T08:00:00Z"
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEntitiesCellsEncryptionKeyRotationTable"
+            }
+          }
+        }
+      },
       "ApiEntitiesSystemBroadcastMessage": {
         "type": "object",
         "properties": {
@@ -182049,7 +182278,7 @@
           },
           "duo_project_memory_enabled": {
             "type": "boolean",
-            "description": "If \u0060true\u0060, allows project memory for this instance. Default: \u0060false\u0060. GitLab Self-Managed, Premium and Ultimate only.",
+            "description": "If \u0060true\u0060, allows project memory for this instance. Default: \u0060false\u0060. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only.",
             "nullable": true
           },
           "duo_availability": {
@@ -189978,6 +190207,9 @@
           "payload_mode": {
             "$ref": "#/components/schemas/PostApiV4UserPushSubscriptionsRequestPayloadMode"
           },
+          "kind": {
+            "$ref": "#/components/schemas/PostApiV4UserPushSubscriptionsRequestKind"
+          },
           "content_key": {
             "type": "string",
             "description": "A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app\u0027s notification extension and the alert is generic. Send it only when the response reports \u0060content_key\u0060 as \u0060missing\u0060.",
@@ -191180,6 +191412,12 @@
             "maxLength": 255,
             "type": "string",
             "description": "Jira site (cloud) id the delegation is scoped to",
+            "nullable": true
+          },
+          "app_id": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Forge app id (ARI) the delegation is scoped to. Must be a configured Forge app id.",
             "nullable": true
           }
         }
@@ -204796,7 +205034,7 @@
             "nullable": true
           }
         ],
-        "description": "Value to set for the feature flag. Use \u0060true\u0060 or \u0060false\u0060 to enable or disable it, or an integer for the percentage of time it should be enabled."
+        "description": "Use \u0060true\u0060 or \u0060false\u0060 to enable or disable the flag, or an integer for a percentage rollout. Use \u0060opt_out\u0060 or \u0060remove_opt_out\u0060 with a specific actor to add or remove an opt-out."
       },
       "PostApiV4ProjectsIdRepositoryCommitsRequestStartProject": {
         "oneOf": [
@@ -212592,8 +212830,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060. A status in a closed category creates the work item as closed.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060. A status in a closed category creates the work item as closed. Introduced in GitLab 19.8."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -212844,8 +213087,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060. A status in a closed category creates the work item as closed.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060. A status in a closed category creates the work item as closed. Introduced in GitLab 19.8."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -213096,8 +213344,13 @@
         "properties": {
           "status_id": {
             "type": "integer",
-            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace.",
+            "description": "ID of the status to assign to the work item. The namespace determines whether this resolves to a custom status or a system-defined status, as the two are mutually exclusive per namespace. Cannot be used with \u0060name\u0060. A status in a closed category creates the work item as closed.",
             "nullable": true
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the status to assign to the work item. Resolved case-insensitively against the work item\u0027s status lifecycle. Cannot be used with \u0060status_id\u0060. A status in a closed category creates the work item as closed. Introduced in GitLab 19.8."
           }
         },
         "description": "Input for status feature. Premium and Ultimate only.",
@@ -214780,6 +215033,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ApiEntitiesAiExternalAgentsSession"
+        }
+      },
+      "GetApiV4ProjectsIdAiAgentIdentities200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesAiExternalAgentsIdentity"
         }
       },
       "GetApiV4AiDuoWorkflowsWorkflowsWorkflowIdCapsules200ResponseSchema": {
@@ -217230,6 +217489,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ApiEntitiesCluster"
+        }
+      },
+      "GetApiV4AdminEncryptionKeyRotations200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ApiEntitiesCellsEncryptionKeyRotation"
         }
       },
       "GetApiV4AdminCiVariables200ResponseSchema": {
@@ -220465,6 +220730,70 @@
             {
               "value": "throttle",
               "name": "Throttle"
+            }
+          ]
+        }
+      },
+      "ApiEntitiesCellsEncryptionKeyRotationTableStatus": {
+        "enum": [
+          "first_pass",
+          "verification",
+          "done",
+          "exhausted"
+        ],
+        "type": "string",
+        "example": "verification",
+        "x-ms-enum": {
+          "name": "ApiEntitiesCellsEncryptionKeyRotationTableStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "first_pass",
+              "name": "FirstPass"
+            },
+            {
+              "value": "verification",
+              "name": "Verification"
+            },
+            {
+              "value": "done",
+              "name": "Done"
+            },
+            {
+              "value": "exhausted",
+              "name": "Exhausted"
+            }
+          ]
+        }
+      },
+      "ApiEntitiesCellsEncryptionKeyRotationStatus": {
+        "enum": [
+          "no_rotation",
+          "not_started",
+          "in_progress",
+          "completed"
+        ],
+        "type": "string",
+        "example": "in_progress",
+        "x-ms-enum": {
+          "name": "ApiEntitiesCellsEncryptionKeyRotationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "no_rotation",
+              "name": "NoRotation"
+            },
+            {
+              "value": "not_started",
+              "name": "NotStarted"
+            },
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
             }
           ]
         }
@@ -227371,6 +227700,29 @@
             {
               "value": "id_only",
               "name": "IdOnly"
+            }
+          ]
+        }
+      },
+      "PostApiV4UserPushSubscriptionsRequestKind": {
+        "enum": [
+          "alert",
+          "widgets"
+        ],
+        "type": "string",
+        "description": "What the token is for. \u0060alert\u0060: the device token that receives to-do notifications. \u0060widgets\u0060: a WidgetKit push token, which receives only the notification that tells the app\u0027s widgets to reload. New registrations default to \u0060alert\u0060. Introduced in GitLab 19.8.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "PostApiV4UserPushSubscriptionsRequestKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "alert",
+              "name": "Alert"
+            },
+            {
+              "value": "widgets",
+              "name": "Widgets"
             }
           ]
         }
@@ -234420,6 +234772,33 @@
             {
               "value": "stopped",
               "name": "Stopped"
+            }
+          ]
+        }
+      },
+      "GetApiV4ProjectsIdAiAgentIdentitiesStatusParameter": {
+        "enum": [
+          "active",
+          "inactive",
+          "revoked"
+        ],
+        "type": "string",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "GetApiV4ProjectsIdAiAgentIdentitiesStatusParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "active",
+              "name": "Active"
+            },
+            {
+              "value": "inactive",
+              "name": "Inactive"
+            },
+            {
+              "value": "revoked",
+              "name": "Revoked"
             }
           ]
         }
@@ -250377,7 +250756,7 @@
     },
     {
       "name": "Ai agent identities",
-      "description": "Use this API to register an external agent identity for a project, so that agent\nsessions can be attributed to a user and a machine. Registration returns the existing record if one\nalready exists, or is rejected if the identity has been revoked.\n\nExternal agents are published through the\n[AI Catalog](https://docs.gitlab.com/user/duo_agent_platform/ai_catalog/), and act with a\n[composite identity](https://docs.gitlab.com/user/duo_agent_platform/composite_identity/) that\ncombines a service account with the human user who initiated the request.",
+      "description": "Use this API to register an external agent identity for a project, so that agent\nsessions can be attributed to a user and a machine. Registration returns the existing record if one\nalready exists, or is rejected if the identity has been revoked. You can also list the identities\nyou registered for a project, and revoke one so it can no longer register or start new sessions.\nRevoking an identity also stops its open sessions.\n\nAn identity attributes sessions to a machine. It is not a security control: revoking it does not\nrevoke the access token, and an agent with the token can register again under a new machine\nfingerprint. To cut off a compromised credential, revoke the token.\n\nExternal agents are published through the\n[AI Catalog](https://docs.gitlab.com/user/duo_agent_platform/ai_catalog/), and act with a\n[composite identity](https://docs.gitlab.com/user/duo_agent_platform/composite_identity/) that\ncombines a service account with the human user who initiated the request.",
       "externalDocs": {
         "url": "https://docs.gitlab.com/user/duo_agent_platform/composite_identity/"
       },
@@ -250693,6 +251072,14 @@
         "url": "https://docs.gitlab.com/api/draft_notes/"
       },
       "x-displayName": "Draft notes"
+    },
+    {
+      "name": "Encryption key rotations",
+      "description": "Use this API to see how far GitLab is in re-encrypting data with a new encryption key.\n\nThis API is read-only. It reads the status GitLab keeps for each rotation, so it stays\navailable after the background operations that re-encrypt the data are removed.",
+      "externalDocs": {
+        "url": "https://docs.gitlab.com/api/admin/encryption_key_rotations/"
+      },
+      "x-displayName": "Encryption key rotations"
     },
     {
       "name": "Enterprise users",
@@ -252717,6 +253104,12 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ApiEntitiesAiExternalAgentsSession"
+      }
+    },
+    "GetApiV4ProjectsIdAiAgentIdentities200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesAiExternalAgentsIdentity"
       }
     },
     "GetApiV4AiDuoWorkflowsWorkflowsWorkflowIdCapsules200Response": {
@@ -255188,6 +255581,12 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/ApiEntitiesCluster"
+      }
+    },
+    "GetApiV4AdminEncryptionKeyRotations200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiEntitiesCellsEncryptionKeyRotation"
       }
     },
     "GetApiV4AdminCiVariables200Response": {

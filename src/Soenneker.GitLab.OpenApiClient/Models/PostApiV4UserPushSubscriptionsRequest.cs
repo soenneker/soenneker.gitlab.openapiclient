@@ -29,6 +29,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("device_name") is { } nullNodeDeviceName && nullNodeDeviceName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeviceName = null;
             if (parseNode.GetChildNode("device_token") is null) { _explicitNullValueDeviceToken = default!; _explicitNullProperties?.Remove("device_token"); }
             else if (parseNode.GetChildNode("device_token") is { } nullNodeDeviceToken && nullNodeDeviceToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeviceToken = null;
+            if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
+            else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("locale") is null) { _explicitNullValueLocale = default!; _explicitNullProperties?.Remove("locale"); }
             else if (parseNode.GetChildNode("locale") is { } nullNodeLocale && nullNodeLocale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Locale = null;
             if (parseNode.GetChildNode("payload_mode") is null) { _explicitNullValuePayloadMode = default!; _explicitNullProperties?.Remove("payload_mode"); }
@@ -92,6 +94,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string DeviceToken { get => _explicitNullValueDeviceToken; set { _explicitNullValueDeviceToken = value; AdditionalData?.Remove("device_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device_token"); else _explicitNullProperties?.Remove("device_token"); } }
         private string _explicitNullValueDeviceToken = default!;
 #endif
+        /// <summary>What the token is for. `alert`: the device token that receives to-do notifications. `widgets`: a WidgetKit push token, which receives only the notification that tells the app&apos;s widgets to reload. New registrations default to `alert`. Introduced in GitLab 19.8.</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestKind? _explicitNullValueKind = default!;
         /// <summary>The device locale</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,7 +136,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "apns_environment", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestApnsEnvironment>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueApnsEnvironment = default; _explicitNullProperties?.Remove("apns_environment"); AdditionalData["apns_environment"] = unknown; } else { ApnsEnvironment = parsed; AdditionalData.Remove("apns_environment"); } } },
                 { "app_version", n => { AppVersion = n.GetStringValue(); } },
@@ -139,6 +144,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "content_key", n => { ContentKey = n.GetStringValue(); } },
                 { "device_name", n => { DeviceName = n.GetStringValue(); } },
                 { "device_token", n => { DeviceToken = n.GetStringValue(); } },
+                { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "payload_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePayloadMode = default; _explicitNullProperties?.Remove("payload_mode"); AdditionalData["payload_mode"] = unknown; } else { PayloadMode = parsed; AdditionalData.Remove("payload_mode"); } } },
                 { "platform", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPlatform>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePlatform = default; _explicitNullProperties?.Remove("platform"); AdditionalData["platform"] = unknown; } else { Platform = parsed; AdditionalData.Remove("platform"); } } },
@@ -157,6 +163,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("content_key", ContentKey);
             writer.WriteStringValue("device_name", DeviceName);
             writer.WriteStringValue("device_token", DeviceToken);
+            writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestKind>("kind", Kind);
             writer.WriteStringValue("locale", Locale);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPayloadMode>("payload_mode", PayloadMode);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4UserPushSubscriptionsRequestPlatform>("platform", Platform);

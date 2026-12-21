@@ -141,7 +141,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Repository.Tags
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TagsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Sort results by the specified field. Sorting by version uses the semantic version number.</summary>
+            /// <summary>Sort results by the specified field. With `order_by=version`, GitLab sorts tag names of any format using the `version:refname` order in Git.</summary>
             [QueryParameter("order_by")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4ProjectsIdRepositoryTagsOrderByParameter? OrderBy { get; set; }
             /// <summary>Page number of results to retrieve.</summary>

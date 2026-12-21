@@ -10,6 +10,7 @@ using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clickhouse;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Clusters;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Data_management;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Databases;
+using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Encryption_key_rotations;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Knowledge_graph;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Migrations;
 using Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Search;
@@ -68,6 +69,11 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Admin
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Databases.DatabasesRequestBuilder Databases
         {
             get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Databases.DatabasesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The encryption_key_rotations property</summary>
+        public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Encryption_key_rotations.Encryption_key_rotationsRequestBuilder Encryption_key_rotations
+        {
+            get => new global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Encryption_key_rotations.Encryption_key_rotationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The knowledge_graph property</summary>
         public global::Soenneker.GitLab.OpenApiClient.Api.V4.Admin.Knowledge_graph.Knowledge_graphRequestBuilder Knowledge_graph
