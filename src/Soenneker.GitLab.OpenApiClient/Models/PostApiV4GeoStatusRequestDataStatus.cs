@@ -124,12 +124,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("lfs_objects_verification_total_count") is { } nullNodeLfsObjectsVerificationTotalCount && nullNodeLfsObjectsVerificationTotalCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LfsObjectsVerificationTotalCount = null;
             if (parseNode.GetChildNode("lfs_objects_verified_count") is null) { _explicitNullValueLfsObjectsVerifiedCount = default!; _explicitNullProperties?.Remove("lfs_objects_verified_count"); }
             else if (parseNode.GetChildNode("lfs_objects_verified_count") is { } nullNodeLfsObjectsVerifiedCount && nullNodeLfsObjectsVerifiedCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LfsObjectsVerifiedCount = null;
+            if (parseNode.GetChildNode("logical_replication_enabled") is null) { _explicitNullValueLogicalReplicationEnabled = default!; _explicitNullProperties?.Remove("logical_replication_enabled"); }
+            else if (parseNode.GetChildNode("logical_replication_enabled") is { } nullNodeLogicalReplicationEnabled && nullNodeLogicalReplicationEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationEnabled = null;
             if (parseNode.GetChildNode("logical_replication_relations_not_ready_count") is null) { _explicitNullValueLogicalReplicationRelationsNotReadyCount = default!; _explicitNullProperties?.Remove("logical_replication_relations_not_ready_count"); }
             else if (parseNode.GetChildNode("logical_replication_relations_not_ready_count") is { } nullNodeLogicalReplicationRelationsNotReadyCount && nullNodeLogicalReplicationRelationsNotReadyCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationRelationsNotReadyCount = null;
             if (parseNode.GetChildNode("logical_replication_subscription_errors_count") is null) { _explicitNullValueLogicalReplicationSubscriptionErrorsCount = default!; _explicitNullProperties?.Remove("logical_replication_subscription_errors_count"); }
             else if (parseNode.GetChildNode("logical_replication_subscription_errors_count") is { } nullNodeLogicalReplicationSubscriptionErrorsCount && nullNodeLogicalReplicationSubscriptionErrorsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationSubscriptionErrorsCount = null;
             if (parseNode.GetChildNode("logical_replication_subscriptions_count") is null) { _explicitNullValueLogicalReplicationSubscriptionsCount = default!; _explicitNullProperties?.Remove("logical_replication_subscriptions_count"); }
             else if (parseNode.GetChildNode("logical_replication_subscriptions_count") is { } nullNodeLogicalReplicationSubscriptionsCount && nullNodeLogicalReplicationSubscriptionsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationSubscriptionsCount = null;
+            if (parseNode.GetChildNode("logical_replication_subscriptions_disabled_count") is null) { _explicitNullValueLogicalReplicationSubscriptionsDisabledCount = default!; _explicitNullProperties?.Remove("logical_replication_subscriptions_disabled_count"); }
+            else if (parseNode.GetChildNode("logical_replication_subscriptions_disabled_count") is { } nullNodeLogicalReplicationSubscriptionsDisabledCount && nullNodeLogicalReplicationSubscriptionsDisabledCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationSubscriptionsDisabledCount = null;
             if (parseNode.GetChildNode("logical_replication_subscriptions_down_count") is null) { _explicitNullValueLogicalReplicationSubscriptionsDownCount = default!; _explicitNullProperties?.Remove("logical_replication_subscriptions_down_count"); }
             else if (parseNode.GetChildNode("logical_replication_subscriptions_down_count") is { } nullNodeLogicalReplicationSubscriptionsDownCount && nullNodeLogicalReplicationSubscriptionsDownCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogicalReplicationSubscriptionsDownCount = null;
             if (parseNode.GetChildNode("merge_request_diffs_checksum_failed_count") is null) { _explicitNullValueMergeRequestDiffsChecksumFailedCount = default!; _explicitNullProperties?.Remove("merge_request_diffs_checksum_failed_count"); }
@@ -461,6 +465,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Number of LFS objects verified.</summary>
         public int? LfsObjectsVerifiedCount { get => _explicitNullValueLfsObjectsVerifiedCount; set { _explicitNullValueLfsObjectsVerifiedCount = value; AdditionalData?.Remove("lfs_objects_verified_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lfs_objects_verified_count"); else _explicitNullProperties?.Remove("lfs_objects_verified_count"); } }
         private int? _explicitNullValueLfsObjectsVerifiedCount = default!;
+        /// <summary>If `true`, the secondary site receives its database through logical replication.</summary>
+        public bool? LogicalReplicationEnabled { get => _explicitNullValueLogicalReplicationEnabled; set { _explicitNullValueLogicalReplicationEnabled = value; AdditionalData?.Remove("logical_replication_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logical_replication_enabled"); else _explicitNullProperties?.Remove("logical_replication_enabled"); } }
+        private bool? _explicitNullValueLogicalReplicationEnabled = default!;
         /// <summary>Number of subscribed tables not yet synchronized.</summary>
         public int? LogicalReplicationRelationsNotReadyCount { get => _explicitNullValueLogicalReplicationRelationsNotReadyCount; set { _explicitNullValueLogicalReplicationRelationsNotReadyCount = value; AdditionalData?.Remove("logical_replication_relations_not_ready_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logical_replication_relations_not_ready_count"); else _explicitNullProperties?.Remove("logical_replication_relations_not_ready_count"); } }
         private int? _explicitNullValueLogicalReplicationRelationsNotReadyCount = default!;
@@ -470,6 +477,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Number of logical replication subscriptions on the secondary site.</summary>
         public int? LogicalReplicationSubscriptionsCount { get => _explicitNullValueLogicalReplicationSubscriptionsCount; set { _explicitNullValueLogicalReplicationSubscriptionsCount = value; AdditionalData?.Remove("logical_replication_subscriptions_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logical_replication_subscriptions_count"); else _explicitNullProperties?.Remove("logical_replication_subscriptions_count"); } }
         private int? _explicitNullValueLogicalReplicationSubscriptionsCount = default!;
+        /// <summary>Number of logical replication subscriptions disabled on the secondary site. They also count as down.</summary>
+        public int? LogicalReplicationSubscriptionsDisabledCount { get => _explicitNullValueLogicalReplicationSubscriptionsDisabledCount; set { _explicitNullValueLogicalReplicationSubscriptionsDisabledCount = value; AdditionalData?.Remove("logical_replication_subscriptions_disabled_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logical_replication_subscriptions_disabled_count"); else _explicitNullProperties?.Remove("logical_replication_subscriptions_disabled_count"); } }
+        private int? _explicitNullValueLogicalReplicationSubscriptionsDisabledCount = default!;
         /// <summary>Number of logical replication subscriptions that are missing, disabled, without an apply worker, or not receiving.</summary>
         public int? LogicalReplicationSubscriptionsDownCount { get => _explicitNullValueLogicalReplicationSubscriptionsDownCount; set { _explicitNullValueLogicalReplicationSubscriptionsDownCount = value; AdditionalData?.Remove("logical_replication_subscriptions_down_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("logical_replication_subscriptions_down_count"); else _explicitNullProperties?.Remove("logical_replication_subscriptions_down_count"); } }
         private int? _explicitNullValueLogicalReplicationSubscriptionsDownCount = default!;
@@ -747,7 +757,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(140)
+            return new Dictionary<string, Action<IParseNode>>(142)
             {
                 { "ci_secure_files_checksum_failed_count", n => { CiSecureFilesChecksumFailedCount = n.GetIntValue(); } },
                 { "ci_secure_files_checksum_total_count", n => { CiSecureFilesChecksumTotalCount = n.GetIntValue(); } },
@@ -802,9 +812,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "lfs_objects_verification_failed_count", n => { LfsObjectsVerificationFailedCount = n.GetIntValue(); } },
                 { "lfs_objects_verification_total_count", n => { LfsObjectsVerificationTotalCount = n.GetIntValue(); } },
                 { "lfs_objects_verified_count", n => { LfsObjectsVerifiedCount = n.GetIntValue(); } },
+                { "logical_replication_enabled", n => { LogicalReplicationEnabled = n.GetBoolValue(); } },
                 { "logical_replication_relations_not_ready_count", n => { LogicalReplicationRelationsNotReadyCount = n.GetIntValue(); } },
                 { "logical_replication_subscription_errors_count", n => { LogicalReplicationSubscriptionErrorsCount = n.GetIntValue(); } },
                 { "logical_replication_subscriptions_count", n => { LogicalReplicationSubscriptionsCount = n.GetIntValue(); } },
+                { "logical_replication_subscriptions_disabled_count", n => { LogicalReplicationSubscriptionsDisabledCount = n.GetIntValue(); } },
                 { "logical_replication_subscriptions_down_count", n => { LogicalReplicationSubscriptionsDownCount = n.GetIntValue(); } },
                 { "merge_request_diffs_checksum_failed_count", n => { MergeRequestDiffsChecksumFailedCount = n.GetIntValue(); } },
                 { "merge_request_diffs_checksum_total_count", n => { MergeRequestDiffsChecksumTotalCount = n.GetIntValue(); } },
@@ -951,9 +963,11 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("lfs_objects_verification_failed_count", LfsObjectsVerificationFailedCount);
             writer.WriteIntValue("lfs_objects_verification_total_count", LfsObjectsVerificationTotalCount);
             writer.WriteIntValue("lfs_objects_verified_count", LfsObjectsVerifiedCount);
+            writer.WriteBoolValue("logical_replication_enabled", LogicalReplicationEnabled);
             writer.WriteIntValue("logical_replication_relations_not_ready_count", LogicalReplicationRelationsNotReadyCount);
             writer.WriteIntValue("logical_replication_subscription_errors_count", LogicalReplicationSubscriptionErrorsCount);
             writer.WriteIntValue("logical_replication_subscriptions_count", LogicalReplicationSubscriptionsCount);
+            writer.WriteIntValue("logical_replication_subscriptions_disabled_count", LogicalReplicationSubscriptionsDisabledCount);
             writer.WriteIntValue("logical_replication_subscriptions_down_count", LogicalReplicationSubscriptionsDownCount);
             writer.WriteIntValue("merge_request_diffs_checksum_failed_count", MergeRequestDiffsChecksumFailedCount);
             writer.WriteIntValue("merge_request_diffs_checksummed_count", MergeRequestDiffsChecksummedCount);

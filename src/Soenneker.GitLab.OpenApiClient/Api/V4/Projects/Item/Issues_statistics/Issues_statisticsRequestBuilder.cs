@@ -145,7 +145,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Projects.Item.Issues_statistics
             [QueryParameter("in")]
             public string In { get; set; }
 #endif
-            /// <summary>Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`.</summary>
+            /// <summary>Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project&apos;s group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`.</summary>
             [QueryParameter("iteration_id")]
             public int? IterationId { get; set; }
             /// <summary>Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`.</summary>

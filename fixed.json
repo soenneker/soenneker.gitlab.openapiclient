@@ -3189,7 +3189,7 @@
           "GitLab Duo workflows"
         ],
         "summary": "Create a flow",
-        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060 and the flow resolves a SAST vulnerability detected on a branch that was deleted, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060branch_deleted\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. This requirement is behind a feature flag named \u0060enforce_composite_identity_for_api_started_workflows\u0060, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060session_in_flight\u0060. This check is behind a feature flag named \u0060sast_fp_detection_one_session_per_vulnerability\u0060, disabled by default.",
+        "description": "Creates and starts a flow. Returns \u0060403 Forbidden\u0060 if the user must complete identity verification before using GitLab Duo Agent Platform. If \u0060start_workflow\u0060 is \u0060true\u0060 and the project has an empty repository, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060repository_empty\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060 and the flow resolves a SAST vulnerability detected on a branch that was deleted, returns \u0060422 Unprocessable entity\u0060 with \u0060reason\u0060 set to \u0060branch_deleted\u0060. If \u0060start_workflow\u0060 is \u0060true\u0060, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request\u0027s composite identity. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060resolution_in_progress\u0060 or \u0060resolution_merge_request_open\u0060. A resolution is in progress when a session for it is \u0060created\u0060 or \u0060running\u0060, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named \u0060prevent_duplicate_sast_vulnerability_resolutions\u0060, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns \u0060409 Conflict\u0060 with \u0060reason\u0060 set to \u0060session_in_flight\u0060. This check is behind a feature flag named \u0060sast_fp_detection_one_session_per_vulnerability\u0060, disabled by default.",
         "operationId": "PostApiV4AiDuoWorkflowsWorkflows",
         "requestBody": {
           "content": {
@@ -21916,15 +21916,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesBoard"
-                }
-              }
-            }
+          "204": {
+            "description": "Board was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -33312,15 +33305,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -33649,15 +33635,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -33986,15 +33965,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -34323,15 +34295,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -34664,15 +34629,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -35006,15 +34964,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -35348,15 +35299,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Note was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -37098,15 +37042,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesProjectLabel"
-                }
-              }
-            }
+          "204": {
+            "description": "Label was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -37286,15 +37223,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesProjectLabel"
-                }
-              }
-            }
+          "204": {
+            "description": "Label was deleted"
           },
           "400": {
             "description": "Label is locked and was not removed"
@@ -37678,15 +37608,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesGroupLabel"
-                }
-              }
-            }
+          "204": {
+            "description": "Label was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -37865,15 +37788,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesGroupLabel"
-                }
-              }
-            }
+          "204": {
+            "description": "Label was deleted"
           },
           "400": {
             "description": "Label is locked and was not removed"
@@ -38187,15 +38103,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesList"
-                }
-              }
-            }
+          "204": {
+            "description": "List was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -38782,15 +38691,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Comment was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -39312,15 +39214,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Comment was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -39907,15 +39802,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Comment was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -40437,15 +40325,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Comment was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -41032,15 +40913,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Comment was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -41335,15 +41209,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesBoard"
-                }
-              }
-            }
+          "204": {
+            "description": "Board was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -41683,15 +41550,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesList"
-                }
-              }
-            }
+          "204": {
+            "description": "List was deleted"
           },
           "404": {
             "description": "Not Found"
@@ -85856,6 +85716,9 @@
           "200": {
             "description": "OK"
           },
+          "204": {
+            "description": "Checksum matches the package file"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -87446,7 +87309,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -87893,7 +87756,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -88427,7 +88290,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -88866,7 +88729,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -89686,7 +89549,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -90196,7 +90059,7 @@
           {
             "name": "iteration_id",
             "in": "query",
-            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
+            "description": "Return issues assigned to the iteration with the given ID. \u0060None\u0060 returns issues that do not belong to an iteration. \u0060Any\u0060 returns issues that belong to an iteration. \u0060Current\u0060 returns issues assigned to a current iteration of the group, or of the project\u0027s group, including ancestor groups. Without a group or project, \u0060Current\u0060 returns no issues. Premium and Ultimate only. Mutually exclusive with \u0060iteration_title\u0060.",
             "schema": {
               "oneOf": [
                 {
@@ -109796,15 +109659,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiEntitiesDraftNote"
-                }
-              }
-            }
+          "204": {
+            "description": "Draft note was deleted"
           },
           "401": {
             "description": "Unauthorized"
@@ -112271,6 +112127,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -112358,6 +112217,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -112425,6 +112287,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -112503,6 +112368,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -112580,6 +112448,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -112667,6 +112538,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -113025,6 +112899,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -113112,6 +112989,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -113179,6 +113059,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -113257,6 +113140,9 @@
           "202": {
             "description": "Accepted"
           },
+          "204": {
+            "description": "The index is empty"
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -113334,6 +113220,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -113421,6 +113310,9 @@
           },
           "202": {
             "description": "Accepted"
+          },
+          "204": {
+            "description": "The index is empty"
           },
           "400": {
             "description": "Bad Request"
@@ -135826,6 +135718,58 @@
       }
     },
     "/api/v4/applications/{id}": {
+      "put": {
+        "tags": [
+          "Applications"
+        ],
+        "summary": "Update an application",
+        "description": "Updates an instance application. You cannot update the \u0060redirect_uri\u0060 and \u0060confidential\u0060 attributes of an existing application. To change them, delete the application and create it again. \u0060granular_scopes\u0060 replaces the declared set of access levels and permissions, and an empty array clears it. When an application that already declared a set gets a different one, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. The \u0060granular_scopes\u0060 parameter requires the \u0060granular_oauth_tokens\u0060 feature flag.",
+        "operationId": "PutApiV4ApplicationsId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the application. Not the \u0060application_id\u0060, which is the OAuth client ID.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutApiV4ApplicationsIdRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEntitiesApplication"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
       "delete": {
         "tags": [
           "Applications"
@@ -145738,6 +145682,30 @@
             "type": "boolean"
           },
           "db_replication_lag_seconds": {
+            "type": "integer",
+            "nullable": true
+          },
+          "logical_replication_enabled": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "logical_replication_subscriptions_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "logical_replication_subscriptions_down_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "logical_replication_subscriptions_disabled_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "logical_replication_subscription_errors_count": {
+            "type": "integer",
+            "nullable": true
+          },
+          "logical_replication_relations_not_ready_count": {
             "type": "integer",
             "nullable": true
           },
@@ -174938,7 +174906,7 @@
           },
           "archive_subgroup": {
             "type": "boolean",
-            "description": "Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either.",
+            "description": "Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either.",
             "default": false,
             "nullable": true
           },
@@ -175277,7 +175245,7 @@
           },
           "archive_subgroup": {
             "type": "boolean",
-            "description": "Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either.",
+            "description": "Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either.",
             "default": false,
             "nullable": true
           },
@@ -204009,6 +203977,30 @@
           }
         }
       },
+      "PutApiV4ApplicationsIdRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the application.",
+            "nullable": true,
+            "example": "MyApplication"
+          },
+          "scopes": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Scopes available to the application. Separate multiple scopes with a space."
+          },
+          "granular_scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PutApiV4ApplicationsIdRequestGranularScopesItem"
+            },
+            "description": "List of granular scopes to assign, one object for each scope. Each scope pairs an access level with a list of permissions.",
+            "nullable": true
+          }
+        }
+      },
       "PutApiV4ApplicationAppearanceRequest": {
         "type": "object",
         "properties": {
@@ -211357,6 +211349,42 @@
           }
         }
       },
+      "PutApiV4ApplicationsIdRequestGranularScopesItem": {
+        "required": [
+          "access",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "access": {
+            "$ref": "#/components/schemas/PutApiV4ApplicationsIdRequestGranularScopesItemAccess"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of permissions for the granular scope.",
+            "nullable": true
+          },
+          "project_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of projects to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          },
+          "group_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of groups to associate with the granular scope, when access is \u0060selected_memberships\u0060.",
+            "nullable": true
+          }
+        }
+      },
       "PutApiV4AdminClustersClusterIdRequestPlatformKubernetesAttributes": {
         "type": "object",
         "properties": {
@@ -213560,6 +213588,11 @@
       "PostApiV4GeoStatusRequestDataStatus": {
         "type": "object",
         "properties": {
+          "logical_replication_enabled": {
+            "type": "boolean",
+            "description": "If \u0060true\u0060, the secondary site receives its database through logical replication.",
+            "nullable": true
+          },
           "logical_replication_subscriptions_count": {
             "type": "integer",
             "description": "Number of logical replication subscriptions on the secondary site.",
@@ -213568,6 +213601,11 @@
           "logical_replication_subscriptions_down_count": {
             "type": "integer",
             "description": "Number of logical replication subscriptions that are missing, disabled, without an apply worker, or not receiving.",
+            "nullable": true
+          },
+          "logical_replication_subscriptions_disabled_count": {
+            "type": "integer",
+            "description": "Number of logical replication subscriptions disabled on the secondary site. They also count as down.",
             "nullable": true
           },
           "logical_replication_subscription_errors_count": {
@@ -234073,6 +234111,39 @@
         "description": "Access to configure for the granular scope.",
         "x-ms-enum": {
           "name": "PostApiV4ApplicationsRequestGranularScopesItemAccess",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "instance",
+              "name": "Instance"
+            },
+            {
+              "value": "all_memberships",
+              "name": "AllMemberships"
+            },
+            {
+              "value": "selected_memberships",
+              "name": "SelectedMemberships"
+            }
+          ]
+        }
+      },
+      "PutApiV4ApplicationsIdRequestGranularScopesItemAccess": {
+        "minLength": 1,
+        "enum": [
+          "user",
+          "instance",
+          "all_memberships",
+          "selected_memberships"
+        ],
+        "type": "string",
+        "description": "Access to configure for the granular scope.",
+        "x-ms-enum": {
+          "name": "PutApiV4ApplicationsIdRequestGranularScopesItemAccess",
           "modelAsString": false,
           "values": [
             {

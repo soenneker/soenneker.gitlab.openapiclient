@@ -156,7 +156,7 @@ namespace Soenneker.GitLab.OpenApiClient.Api.V4.Groups.Item.Issues
             /// <summary>The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket</summary>
             [QueryParameter("issue_type")]
             public global::Soenneker.GitLab.OpenApiClient.Models.GetApiV4GroupsIdIssuesIssueTypeParameter? IssueType { get; set; }
-            /// <summary>Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`.</summary>
+            /// <summary>Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project&apos;s group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`.</summary>
             [QueryParameter("iteration_id")]
             public int? IterationId { get; set; }
             /// <summary>Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`.</summary>
