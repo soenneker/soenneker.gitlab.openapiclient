@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.GitLab.OpenApiClient.Models
 {
-    /// <summary>Type of the variable. Defaults to `env_var`.</summary>
+    /// <summary>Type of the variable. If not set, the type is not changed.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdVariablesKeyRequestVariableType
     {

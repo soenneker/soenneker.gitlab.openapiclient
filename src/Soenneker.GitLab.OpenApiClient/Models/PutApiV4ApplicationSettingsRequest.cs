@@ -1637,6 +1637,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("wiki_read_request_limit_unauthenticated") is { } nullNodeWikiReadRequestLimitUnauthenticated && nullNodeWikiReadRequestLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WikiReadRequestLimitUnauthenticated = null;
             if (parseNode.GetChildNode("work_item_hierarchy_add_children_limit") is null) { _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!; _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); }
             else if (parseNode.GetChildNode("work_item_hierarchy_add_children_limit") is { } nullNodeWorkItemHierarchyAddChildrenLimit && nullNodeWorkItemHierarchyAddChildrenLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemHierarchyAddChildrenLimit = null;
+            if (parseNode.GetChildNode("work_item_link_create_limit") is null) { _explicitNullValueWorkItemLinkCreateLimit = default!; _explicitNullProperties?.Remove("work_item_link_create_limit"); }
+            else if (parseNode.GetChildNode("work_item_link_create_limit") is { } nullNodeWorkItemLinkCreateLimit && nullNodeWorkItemLinkCreateLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemLinkCreateLimit = null;
             if (parseNode.GetChildNode("work_item_move_limit") is null) { _explicitNullValueWorkItemMoveLimit = default!; _explicitNullProperties?.Remove("work_item_move_limit"); }
             else if (parseNode.GetChildNode("work_item_move_limit") is { } nullNodeWorkItemMoveLimit && nullNodeWorkItemMoveLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemMoveLimit = null;
             if (parseNode.GetChildNode("work_item_update_limit") is null) { _explicitNullValueWorkItemUpdateLimit = default!; _explicitNullProperties?.Remove("work_item_update_limit"); }
@@ -2179,7 +2181,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of simultaneous batch export jobs to process. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/169122) in GitLab 17.6.</summary>
         public int? ConcurrentRelationBatchExportLimit { get => _explicitNullValueConcurrentRelationBatchExportLimit; set { _explicitNullValueConcurrentRelationBatchExportLimit = value; AdditionalData?.Remove("concurrent_relation_batch_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_batch_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_batch_export_limit"); } }
         private int? _explicitNullValueConcurrentRelationBatchExportLimit = default!;
-        /// <summary>Maximum number of simultaneous project file exports to process. Default: `25`. Behind a feature flag named `limit_concurrent_project_exports`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4.</summary>
+        /// <summary>Maximum number of simultaneous project file exports to process. Default: `25`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4.</summary>
         public int? ConcurrentRelationExportLimit { get => _explicitNullValueConcurrentRelationExportLimit; set { _explicitNullValueConcurrentRelationExportLimit = value; AdditionalData?.Remove("concurrent_relation_export_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_relation_export_limit"); else _explicitNullProperties?.Remove("concurrent_relation_export_limit"); } }
         private int? _explicitNullValueConcurrentRelationExportLimit = default!;
         /// <summary>If `true`, enables [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#enable-the-cleanup-policy) for all projects.</summary>
@@ -5856,6 +5858,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Maximum number of child items each user can add to work items or epics every minute. Applies to the `workItemHierarchyAddChildrenItems` GraphQL mutation, `childrenIds` in the `workItemUpdate` GraphQL mutation, the `/add_child` quick action, and the REST API endpoints for assigning an issue to an epic and assigning a child epic. Default: `300`. Set to `0` to disable the rate limit. Behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
         public int? WorkItemHierarchyAddChildrenLimit { get => _explicitNullValueWorkItemHierarchyAddChildrenLimit; set { _explicitNullValueWorkItemHierarchyAddChildrenLimit = value; AdditionalData?.Remove("work_item_hierarchy_add_children_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_hierarchy_add_children_limit"); else _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); } }
         private int? _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!;
+        /// <summary>Maximum number of work items each user can link every minute through the `workItemAddLinkedItems` GraphQL mutation. Each linked work item counts once. Default: `0`, which disables the rate limit. Behind a feature flag named `work_item_link_create_rate_limit`, disabled by default. This parameter is in beta and might be changed or removed without notice.</summary>
+        public int? WorkItemLinkCreateLimit { get => _explicitNullValueWorkItemLinkCreateLimit; set { _explicitNullValueWorkItemLinkCreateLimit = value; AdditionalData?.Remove("work_item_link_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_link_create_limit"); else _explicitNullProperties?.Remove("work_item_link_create_limit"); } }
+        private int? _explicitNullValueWorkItemLinkCreateLimit = default!;
         /// <summary>The work_item_move_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -6089,7 +6094,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(831)
+            return new Dictionary<string, Action<IParseNode>>(832)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetBoolValue(); } },
@@ -6901,6 +6906,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "wiki_page_max_content_bytes", n => { WikiPageMaxContentBytes = n.GetIntValue(); } },
                 { "wiki_read_request_limit_unauthenticated", n => { WikiReadRequestLimitUnauthenticated = n.GetIntValue(); } },
                 { "work_item_hierarchy_add_children_limit", n => { WorkItemHierarchyAddChildrenLimit = n.GetIntValue(); } },
+                { "work_item_link_create_limit", n => { WorkItemLinkCreateLimit = n.GetIntValue(); } },
                 { "work_item_move_limit", n => { WorkItemMoveLimit = n.GetStringValue(); } },
                 { "work_item_update_limit", n => { WorkItemUpdateLimit = n.GetStringValue(); } },
                 { "zoekt_auto_index_root_namespace", n => { ZoektAutoIndexRootNamespace = n.GetStringValue(); } },
@@ -7741,6 +7747,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("wiki_page_max_content_bytes", WikiPageMaxContentBytes);
             writer.WriteIntValue("wiki_read_request_limit_unauthenticated", WikiReadRequestLimitUnauthenticated);
             writer.WriteIntValue("work_item_hierarchy_add_children_limit", WorkItemHierarchyAddChildrenLimit);
+            writer.WriteIntValue("work_item_link_create_limit", WorkItemLinkCreateLimit);
             writer.WriteStringValue("work_item_move_limit", WorkItemMoveLimit);
             writer.WriteStringValue("work_item_update_limit", WorkItemUpdateLimit);
             writer.WriteStringValue("zoekt_auto_index_root_namespace", ZoektAutoIndexRootNamespace);

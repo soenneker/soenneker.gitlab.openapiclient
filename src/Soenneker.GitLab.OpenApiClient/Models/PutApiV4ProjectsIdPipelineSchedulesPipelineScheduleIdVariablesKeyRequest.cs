@@ -35,7 +35,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
         private string _explicitNullValueValue = default!;
 #endif
-        /// <summary>Type of the variable. Defaults to `env_var`.</summary>
+        /// <summary>Type of the variable. If not set, the type is not changed.</summary>
         public global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdVariablesKeyRequestVariableType? VariableType { get => _explicitNullValueVariableType; set { _explicitNullValueVariableType = value; AdditionalData?.Remove("variable_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variable_type"); else _explicitNullProperties?.Remove("variable_type"); } }
         private global::Soenneker.GitLab.OpenApiClient.Models.PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdVariablesKeyRequestVariableType? _explicitNullValueVariableType = default!;
         /// <summary>

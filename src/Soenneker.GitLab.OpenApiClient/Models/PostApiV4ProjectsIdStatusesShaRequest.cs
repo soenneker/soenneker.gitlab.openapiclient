@@ -60,7 +60,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>String label to differentiate this status from the status of other systems. Default is `default`.</summary>
+        /// <summary>String label to differentiate this status from the status of other systems. If not set, the value of `context` is used, which defaults to `default`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -102,6 +102,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public PostApiV4ProjectsIdStatusesShaRequest()
         {
             AdditionalData = new Dictionary<string, object>();
+            Context = "default";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

@@ -1639,6 +1639,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("wiki_read_request_limit_unauthenticated") is { } nullNodeWikiReadRequestLimitUnauthenticated && nullNodeWikiReadRequestLimitUnauthenticated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WikiReadRequestLimitUnauthenticated = null;
             if (parseNode.GetChildNode("work_item_hierarchy_add_children_limit") is null) { _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!; _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); }
             else if (parseNode.GetChildNode("work_item_hierarchy_add_children_limit") is { } nullNodeWorkItemHierarchyAddChildrenLimit && nullNodeWorkItemHierarchyAddChildrenLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemHierarchyAddChildrenLimit = null;
+            if (parseNode.GetChildNode("work_item_link_create_limit") is null) { _explicitNullValueWorkItemLinkCreateLimit = default!; _explicitNullProperties?.Remove("work_item_link_create_limit"); }
+            else if (parseNode.GetChildNode("work_item_link_create_limit") is { } nullNodeWorkItemLinkCreateLimit && nullNodeWorkItemLinkCreateLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemLinkCreateLimit = null;
             if (parseNode.GetChildNode("work_item_move_limit") is null) { _explicitNullValueWorkItemMoveLimit = default!; _explicitNullProperties?.Remove("work_item_move_limit"); }
             else if (parseNode.GetChildNode("work_item_move_limit") is { } nullNodeWorkItemMoveLimit && nullNodeWorkItemMoveLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkItemMoveLimit = null;
             if (parseNode.GetChildNode("work_item_update_limit") is null) { _explicitNullValueWorkItemUpdateLimit = default!; _explicitNullProperties?.Remove("work_item_update_limit"); }
@@ -9557,6 +9559,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string WorkItemHierarchyAddChildrenLimit { get => _explicitNullValueWorkItemHierarchyAddChildrenLimit; set { _explicitNullValueWorkItemHierarchyAddChildrenLimit = value; AdditionalData?.Remove("work_item_hierarchy_add_children_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_hierarchy_add_children_limit"); else _explicitNullProperties?.Remove("work_item_hierarchy_add_children_limit"); } }
         private string _explicitNullValueWorkItemHierarchyAddChildrenLimit = default!;
 #endif
+        /// <summary>The work_item_link_create_limit property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkItemLinkCreateLimit { get => _explicitNullValueWorkItemLinkCreateLimit; set { _explicitNullValueWorkItemLinkCreateLimit = value; AdditionalData?.Remove("work_item_link_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_link_create_limit"); else _explicitNullProperties?.Remove("work_item_link_create_limit"); } }
+        private string? _explicitNullValueWorkItemLinkCreateLimit = default!;
+#nullable restore
+#else
+        public string WorkItemLinkCreateLimit { get => _explicitNullValueWorkItemLinkCreateLimit; set { _explicitNullValueWorkItemLinkCreateLimit = value; AdditionalData?.Remove("work_item_link_create_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_link_create_limit"); else _explicitNullProperties?.Remove("work_item_link_create_limit"); } }
+        private string _explicitNullValueWorkItemLinkCreateLimit = default!;
+#endif
         /// <summary>The work_item_move_limit property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -9790,7 +9802,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(832)
+            return new Dictionary<string, Action<IParseNode>>(833)
             {
                 { "abuse_notification_email", n => { AbuseNotificationEmail = n.GetStringValue(); } },
                 { "active_context_pause_indexing", n => { ActiveContextPauseIndexing = n.GetStringValue(); } },
@@ -10603,6 +10615,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "wiki_page_max_content_bytes", n => { WikiPageMaxContentBytes = n.GetStringValue(); } },
                 { "wiki_read_request_limit_unauthenticated", n => { WikiReadRequestLimitUnauthenticated = n.GetStringValue(); } },
                 { "work_item_hierarchy_add_children_limit", n => { WorkItemHierarchyAddChildrenLimit = n.GetStringValue(); } },
+                { "work_item_link_create_limit", n => { WorkItemLinkCreateLimit = n.GetStringValue(); } },
                 { "work_item_move_limit", n => { WorkItemMoveLimit = n.GetStringValue(); } },
                 { "work_item_update_limit", n => { WorkItemUpdateLimit = n.GetStringValue(); } },
                 { "zoekt_auto_index_root_namespace", n => { ZoektAutoIndexRootNamespace = n.GetStringValue(); } },
@@ -11444,6 +11457,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("wiki_page_max_content_bytes", WikiPageMaxContentBytes);
             writer.WriteStringValue("wiki_read_request_limit_unauthenticated", WikiReadRequestLimitUnauthenticated);
             writer.WriteStringValue("work_item_hierarchy_add_children_limit", WorkItemHierarchyAddChildrenLimit);
+            writer.WriteStringValue("work_item_link_create_limit", WorkItemLinkCreateLimit);
             writer.WriteStringValue("work_item_move_limit", WorkItemMoveLimit);
             writer.WriteStringValue("work_item_update_limit", WorkItemUpdateLimit);
             writer.WriteStringValue("zoekt_auto_index_root_namespace", ZoektAutoIndexRootNamespace);

@@ -45,15 +45,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public DateTimeOffset? FirstSeenAt { get => _explicitNullValueFirstSeenAt; set { _explicitNullValueFirstSeenAt = value; AdditionalData?.Remove("first_seen_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_seen_at"); else _explicitNullProperties?.Remove("first_seen_at"); } }
         private DateTimeOffset? _explicitNullValueFirstSeenAt = default!;
         /// <summary>The key_family property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? KeyFamily { get => _explicitNullValueKeyFamily; set { _explicitNullValueKeyFamily = value; AdditionalData?.Remove("key_family"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_family"); else _explicitNullProperties?.Remove("key_family"); } }
-        private string? _explicitNullValueKeyFamily = default!;
-#nullable restore
-#else
-        public string KeyFamily { get => _explicitNullValueKeyFamily; set { _explicitNullValueKeyFamily = value; AdditionalData?.Remove("key_family"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_family"); else _explicitNullProperties?.Remove("key_family"); } }
-        private string _explicitNullValueKeyFamily = default!;
-#endif
+        public global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationKeyFamily? KeyFamily { get => _explicitNullValueKeyFamily; set { _explicitNullValueKeyFamily = value; AdditionalData?.Remove("key_family"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_family"); else _explicitNullProperties?.Remove("key_family"); } }
+        private global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationKeyFamily? _explicitNullValueKeyFamily = default!;
         /// <summary>The rotation_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,7 +98,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "completed", n => { Completed = n.GetBoolValue(); } },
                 { "completed_at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "first_seen_at", n => { FirstSeenAt = n.GetDateTimeOffsetValue(); } },
-                { "key_family", n => { KeyFamily = n.GetStringValue(); } },
+                { "key_family", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationKeyFamily>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKeyFamily = default; _explicitNullProperties?.Remove("key_family"); AdditionalData["key_family"] = unknown; } else { KeyFamily = parsed; AdditionalData.Remove("key_family"); } } },
                 { "rotation_id", n => { RotationId = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "tables", n => { Tables = n.GetCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationTable>(global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationTable.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -121,7 +114,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteBoolValue("completed", Completed);
             writer.WriteDateTimeOffsetValue("completed_at", CompletedAt);
             writer.WriteDateTimeOffsetValue("first_seen_at", FirstSeenAt);
-            writer.WriteStringValue("key_family", KeyFamily);
+            writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationKeyFamily>("key_family", KeyFamily);
             writer.WriteStringValue("rotation_id", RotationId);
             writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationStatus>("status", Status);
             writer.WriteCollectionOfObjectValues<global::Soenneker.GitLab.OpenApiClient.Models.ApiEntitiesCellsEncryptionKeyRotationTable>("tables", Tables);

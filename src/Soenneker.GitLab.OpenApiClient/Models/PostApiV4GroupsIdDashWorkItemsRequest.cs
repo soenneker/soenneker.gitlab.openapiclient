@@ -74,9 +74,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>Numeric ID of the work item type. At least one of `work_item_type_name`, `work_item_type_id` must be provided.</summary>
         public int? WorkItemTypeId { get => _explicitNullValueWorkItemTypeId; set { _explicitNullValueWorkItemTypeId = value; AdditionalData?.Remove("work_item_type_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_id"); else _explicitNullProperties?.Remove("work_item_type_id"); } }
         private int? _explicitNullValueWorkItemTypeId = default!;
-        /// <summary>Name of the work item type (for example, &quot;task&quot;, &quot;issue&quot;, &quot;epic&quot;). At least one of `work_item_type_name`, `work_item_type_id` must be provided.</summary>
-        public global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName? WorkItemTypeName { get => _explicitNullValueWorkItemTypeName; set { _explicitNullValueWorkItemTypeName = value; AdditionalData?.Remove("work_item_type_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_name"); else _explicitNullProperties?.Remove("work_item_type_name"); } }
-        private global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName? _explicitNullValueWorkItemTypeName = default!;
+        /// <summary>Name of the work item type, such as `Issue`, `Task`, or a custom type name. Custom types are Premium and Ultimate only. If no type has that name, GitLab looks up the base type identifier: `issue`, `incident`, `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`, `requirement`, or `test_case` (the last four are Ultimate only). The identifier works even when the name differs, such as `test_case` for `Test Case`, or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive. Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331) in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id` must be provided.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WorkItemTypeName { get => _explicitNullValueWorkItemTypeName; set { _explicitNullValueWorkItemTypeName = value; AdditionalData?.Remove("work_item_type_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_name"); else _explicitNullProperties?.Remove("work_item_type_name"); } }
+        private string? _explicitNullValueWorkItemTypeName = default!;
+#nullable restore
+#else
+        public string WorkItemTypeName { get => _explicitNullValueWorkItemTypeName; set { _explicitNullValueWorkItemTypeName = value; AdditionalData?.Remove("work_item_type_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("work_item_type_name"); else _explicitNullProperties?.Remove("work_item_type_name"); } }
+        private string _explicitNullValueWorkItemTypeName = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashWorkItemsRequest"/> and sets the default values.
         /// </summary>
@@ -108,7 +115,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "fields", n => { Fields = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "work_item_type_id", n => { WorkItemTypeId = n.GetIntValue(); } },
-                { "work_item_type_name", n => { var parsed = n.GetEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWorkItemTypeName = default; _explicitNullProperties?.Remove("work_item_type_name"); AdditionalData["work_item_type_name"] = unknown; } else { WorkItemTypeName = parsed; AdditionalData.Remove("work_item_type_name"); } } },
+                { "work_item_type_name", n => { WorkItemTypeName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -124,7 +131,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteStringValue("fields", Fields);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("work_item_type_id", WorkItemTypeId);
-            writer.WriteEnumValue<global::Soenneker.GitLab.OpenApiClient.Models.PostApiV4GroupsIdDashWorkItemsRequestWorkItemTypeName>("work_item_type_name", WorkItemTypeName);
+            writer.WriteStringValue("work_item_type_name", WorkItemTypeName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

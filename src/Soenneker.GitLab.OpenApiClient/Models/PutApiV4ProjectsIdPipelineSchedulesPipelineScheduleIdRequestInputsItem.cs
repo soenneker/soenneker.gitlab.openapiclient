@@ -56,6 +56,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public PutApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdRequestInputsItem()
         {
             AdditionalData = new Dictionary<string, object>();
+            Destroy = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
