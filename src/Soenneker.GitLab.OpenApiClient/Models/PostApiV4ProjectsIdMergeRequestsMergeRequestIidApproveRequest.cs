@@ -37,7 +37,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         public string ApprovalPassword { get => _explicitNullValueApprovalPassword; set { _explicitNullValueApprovalPassword = value; AdditionalData?.Remove("approval_password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approval_password"); else _explicitNullProperties?.Remove("approval_password"); } }
         private string _explicitNullValueApprovalPassword = default!;
 #endif
-        /// <summary>If `true`, submits pending review comments.</summary>
+        /// <summary>If `true`, publishes the current user&apos;s pending draft notes before the approval. If the review cannot be published, returns `500` and does not approve. If a single draft note cannot be published, the approval continues and the note stays a draft. For bot users and service accounts, the note is deleted. Published notes remain on the merge request if the approval fails. Introduced in GitLab 18.6.</summary>
         public bool? PublishReview { get => _explicitNullValuePublishReview; set { _explicitNullValuePublishReview = value; AdditionalData?.Remove("publish_review"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publish_review"); else _explicitNullProperties?.Remove("publish_review"); } }
         private bool? _explicitNullValuePublishReview = default!;
         /// <summary>SHA at `HEAD` of the source branch of the merge request.</summary>

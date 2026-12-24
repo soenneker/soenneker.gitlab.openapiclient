@@ -89262,6 +89262,7 @@ paths:
           - duo_workflow
           - pipeline_execution_policy_schedule
           - dependency_management_security_update
+          - environment_service
           nullable: true
         in: query
         example: push
@@ -90181,6 +90182,7 @@ paths:
           - duo_workflow
           - pipeline_execution_policy_schedule
           - dependency_management_security_update
+          - environment_service
           nullable: true
         in: query
         example: push
@@ -136058,6 +136060,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136227,6 +136234,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136375,6 +136387,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136524,6 +136541,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -155999,7 +156021,12 @@ components:
           nullable: true
         publish_review:
           type: boolean
-          description: If `true`, submits pending review comments.
+          description: If `true`, publishes the current user's pending draft notes
+            before the approval. If the review cannot be published, returns `500`
+            and does not approve. If a single draft note cannot be published, the
+            approval continues and the note stays a draft. For bot users and service
+            accounts, the note is deleted. Published notes remain on the merge request
+            if the approval fails. Introduced in GitLab 18.6.
           nullable: true
         approval_password:
           type: string

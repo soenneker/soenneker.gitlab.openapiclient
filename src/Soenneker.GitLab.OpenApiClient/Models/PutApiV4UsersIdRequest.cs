@@ -45,6 +45,8 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             else if (parseNode.GetChildNode("github") is { } nullNodeGithub && nullNodeGithub.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Github = null;
             if (parseNode.GetChildNode("group_id_for_saml") is null) { _explicitNullValueGroupIdForSaml = default!; _explicitNullProperties?.Remove("group_id_for_saml"); }
             else if (parseNode.GetChildNode("group_id_for_saml") is { } nullNodeGroupIdForSaml && nullNodeGroupIdForSaml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupIdForSaml = null;
+            if (parseNode.GetChildNode("job_title") is null) { _explicitNullValueJobTitle = default!; _explicitNullProperties?.Remove("job_title"); }
+            else if (parseNode.GetChildNode("job_title") is { } nullNodeJobTitle && nullNodeJobTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobTitle = null;
             if (parseNode.GetChildNode("linkedin") is null) { _explicitNullValueLinkedin = default!; _explicitNullProperties?.Remove("linkedin"); }
             else if (parseNode.GetChildNode("linkedin") is { } nullNodeLinkedin && nullNodeLinkedin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Linkedin = null;
             if (parseNode.GetChildNode("location") is null) { _explicitNullValueLocation = default!; _explicitNullProperties?.Remove("location"); }
@@ -178,6 +180,16 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <summary>ID for group where SAML has been configured</summary>
         public int? GroupIdForSaml { get => _explicitNullValueGroupIdForSaml; set { _explicitNullValueGroupIdForSaml = value; AdditionalData?.Remove("group_id_for_saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_id_for_saml"); else _explicitNullProperties?.Remove("group_id_for_saml"); } }
         private int? _explicitNullValueGroupIdForSaml = default!;
+        /// <summary>The job title of the user. Empty string or nil clears the field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobTitle { get => _explicitNullValueJobTitle; set { _explicitNullValueJobTitle = value; AdditionalData?.Remove("job_title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_title"); else _explicitNullProperties?.Remove("job_title"); } }
+        private string? _explicitNullValueJobTitle = default!;
+#nullable restore
+#else
+        public string JobTitle { get => _explicitNullValueJobTitle; set { _explicitNullValueJobTitle = value; AdditionalData?.Remove("job_title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("job_title"); else _explicitNullProperties?.Remove("job_title"); } }
+        private string _explicitNullValueJobTitle = default!;
+#endif
         /// <summary>The LinkedIn username</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -342,7 +354,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(33)
+            return new Dictionary<string, Action<IParseNode>>(34)
             {
                 { "admin", n => { Admin = n.GetBoolValue(); } },
                 { "auditor", n => { Auditor = n.GetBoolValue(); } },
@@ -358,6 +370,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
                 { "extra_shared_runners_minutes_limit", n => { ExtraSharedRunnersMinutesLimit = n.GetIntValue(); } },
                 { "github", n => { Github = n.GetStringValue(); } },
                 { "group_id_for_saml", n => { GroupIdForSaml = n.GetIntValue(); } },
+                { "job_title", n => { JobTitle = n.GetStringValue(); } },
                 { "linkedin", n => { Linkedin = n.GetStringValue(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -400,6 +413,7 @@ namespace Soenneker.GitLab.OpenApiClient.Models
             writer.WriteIntValue("extra_shared_runners_minutes_limit", ExtraSharedRunnersMinutesLimit);
             writer.WriteStringValue("github", Github);
             writer.WriteIntValue("group_id_for_saml", GroupIdForSaml);
+            writer.WriteStringValue("job_title", JobTitle);
             writer.WriteStringValue("linkedin", Linkedin);
             writer.WriteStringValue("location", Location);
             writer.WriteStringValue("name", Name);

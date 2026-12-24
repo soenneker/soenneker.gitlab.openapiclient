@@ -88,5 +88,9 @@ namespace Soenneker.GitLab.OpenApiClient.Models
         #pragma warning disable CS1591
         DependencyManagementSecurityUpdate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "environment_service")]
+        #pragma warning disable CS1591
+        EnvironmentService,
+        #pragma warning restore CS1591
     }
 }
