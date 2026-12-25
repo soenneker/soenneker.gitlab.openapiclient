@@ -5048,12 +5048,11 @@ paths:
         that already has a resolution in progress, returns `409 Conflict` with `reason`
         set to `resolution_in_progress` or `resolution_merge_request_open`. A resolution
         is in progress when a session for it is `created` or `running`, or when the
-        vulnerability has an open merge request from a resolution. This check is behind
-        a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
-        by default. If the flow detects SAST false positives and a session of the
-        flow is already running for the vulnerability, returns `409 Conflict` with
-        `reason` set to `session_in_flight`. This check is behind a feature flag named
-        `sast_fp_detection_one_session_per_vulnerability`, enabled by default.
+        vulnerability has an open merge request from a resolution. If the flow detects
+        SAST false positives and a session of the flow is already running for the
+        vulnerability, returns `409 Conflict` with `reason` set to `session_in_flight`.
+        This check is behind a feature flag named `sast_fp_detection_one_session_per_vulnerability`,
+        enabled by default.
       tags:
       - GitLab Duo workflows
       responses:
